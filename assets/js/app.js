@@ -179,8 +179,16 @@
             return g.length ? '<h3 class="grupo-t">' + esc(n) + ' <span>' + g.length + "</span></h3>" + listaHtml(g, enLista, "h4") : "";
           }).join("");
         }
+        /* Aerosoles, químicos para agua y albercas no son de una sola industria: al ver por industria se avisa dónde están */
+        var generales = "";
+        if (f.ind) {
+          var sinInd = nombres.filter(function (n) { return !QM.productos.some(function (p) { return p.linea === n && p.industrias.length; }); });
+          if (sinInd.length) generales = '<p class="tambien otras-lineas">Para cualquier industria: ' + sinInd.map(function (n) {
+            return '<a href="productos.html?linea=' + encodeURIComponent(n) + '" data-linea="' + esc(n) + '">' + esc(n) + " (" + QM.productos.filter(function (p) { return p.linea === n; }).length + ")</a>";
+          }).join(" · ") + "</p>";
+        }
         res.innerHTML = '<div class="cabeza res-cabeza"><div><h2 id="t-res">' + esc(titulo) + '</h2><p class="nota" id="conteo">' + conteo +
-          (f.lin ? ". " + esc(QM.lineas[f.lin].texto) : "") + '</p></div></div>' + cuerpo + '<a class="arriba" href="#categorias">↑ Volver a las categorías</a>';
+          (f.lin ? ". " + esc(QM.lineas[f.lin].texto) : "") + '</p></div></div>' + generales + cuerpo + '<a class="arriba" href="#categorias">↑ Volver a las categorías</a>';
       }
       if (mover) irA($("#t-res"));
     }
@@ -198,6 +206,8 @@
       pintar(true);
     });
     res.addEventListener("click", function (e) {
+      var otra = e.target.closest("a[data-linea]");
+      if (otra && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); f = { q: "", ind: "", lin: otra.dataset.linea, todos: false }; q.value = ""; pintar(true); return; }
       if (e.target.closest("#quitar-busqueda")) { q.value = ""; f = { q: "", ind: "", lin: "", todos: false }; pintar(false); q.focus(); return; }
       var b = e.target.closest("[data-agregar]");
       if (b) { var p = producto(b.dataset.agregar); agregar(p.id, porDefecto(p), 1); b.outerHTML = enLaLista; avisoAgregado(p, porDefecto(p), 1); return; }

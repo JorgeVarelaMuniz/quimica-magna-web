@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-15k"
+VERSION = "2026-12-15m"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -215,9 +215,10 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
 <div class="industrias">
 <a class="industria c-mm" href="productos.html?industria=mm"><img src="assets/img/ind-metalmecanica.webp" alt="Corte de perfiles metálicos con disco abrasivo" loading="lazy" width="319" height="319"><h3>Metalmecánica</h3><p>Desengrasantes de uso rudo, ácidos para óxido, refrigerantes de corte e inhibidores de corrosión.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
 <a class="industria c-au" href="productos.html?industria=au"><img src="assets/img/ind-automotriz.webp" alt="Línea de ensamble automotriz con robots" loading="lazy" width="582" height="600"><h3>Automotriz</h3><p>Solventes dieléctricos, removedores, anticongelante y productos para la línea de transportes.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
-<a class="industria c-al" href="productos.html?industria=al"><img src="assets/img/ind-alimenticia.webp" alt="Cocina industrial de acero inoxidable" loading="lazy" width="800" height="600"><h3>Alimenticia</h3><p>Limpiadores y desinfectantes para áreas de proceso: yodados, clorados y detergentes.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
-<a class="industria c-in" href="productos.html?industria=in"><img src="assets/img/ind-institucional.webp" alt="Pasillo de hospital" loading="lazy" width="453" height="356"><h3>Institucional</h3><p>Higiene para oficinas, escuelas y hospitales: desinfectantes, jarciería, ceras y aromas.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
+<a class="industria c-al" href="productos.html?industria=al"><img src="assets/img/ind-alimenticia.webp" alt="Cocina industrial de acero inoxidable" loading="lazy" width="800" height="600"><h3>Alimenticia</h3><p>Limpiadores y desinfectantes: yodados, clorados, detergentes y lavatrastes.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
+<a class="industria c-in" href="productos.html?industria=in"><img src="assets/img/ind-institucional.webp" alt="Pasillo de hospital" loading="lazy" width="453" height="356"><h3>Institucional</h3><p>Limpieza de oficinas e instituciones: desinfectantes, jarciería, ceras, shampoos y aromas.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
 </div>
+<p class="rutas otras-lineas">Para cualquier industria: <a href="productos.html?linea=Aerosoles">Aerosoles</a> · <a href="productos.html?linea=Qu%C3%ADmicos%20para%20agua">Químicos para agua</a> · <a href="productos.html?linea=Albercas">Albercas</a></p>
 </div>
 </section>
 
@@ -374,13 +375,13 @@ SERVICIOS = [
         ("Derrames químicos", "Limpieza de derrames químicos."),
         ("Equipos industriales", "Mantenimiento y reparación de equipos, como intercambiadores de calor."),
         ("Espacios confinados", "Limpieza y mantenimiento de cisternas, fosas, hornos y tanques."),
-        ("Comedores industriales", "Extractores de campana, lavalozas, planchas, hornos, estufones, cuartos de conservación, cámaras de congelación, refrigeradores, minisplits y máquinas de hielo."),
+        ("Comedores industriales", "Mantenimiento de extractores de campana, lavalozas, conservadores calientes, cortinas de aire, planchas, hornos, estufones, baños maría, cuartos de conservación, cámaras de congelación, refrigeradores, minisplits, tinacos, pisos y máquinas de hielo."),
      ]),
     ("aguas", "Tratamiento de aguas", "assets/img/tratamiento-agua.webp", "servicios",
      "Análisis de laboratorio, equipos, pólizas de mantenimiento y agua de proceso.",
      "Tratamiento de aguas y análisis de laboratorio",
      'Los químicos se cotizan aparte, en Productos: <a href="productos.html?linea=Qu%C3%ADmicos%20para%20agua">Químicos para agua</a> y <a href="productos.html?linea=Albercas">Albercas</a>.', [
-        ("Análisis de laboratorio", "Análisis fisicoquímicos y microbiológicos de agua, con los parámetros de las normas NOM-001, NOM-002 y NOM-003 de SEMARNAT y la NOM-127-SSA1. El tiempo de entrega depende del análisis y se indica en su cotización."),
+        ("Análisis de laboratorio", "Análisis fisicoquímicos y microbiológicos de agua, con los parámetros de las normas NOM-001, NOM-002 y NOM-003 de SEMARNAT y la NOM-127-SSA1. El tiempo de entrega depende del análisis."),
         ("Equipos e instalación", "Venta e instalación de equipos para plantas tratadoras de agua. Un técnico lo acompaña durante la compra y la instalación."),
         ("Póliza integral de mantenimiento", "Personal calificado y asesoría técnica. Caracterizamos su agua en nuestro laboratorio."),
         ("Agua de proceso y consumibles", "Agua de ósmosis, destilada y suavizada; sal en pellet, tiras indicadoras de pH y consumibles de ósmosis."),
