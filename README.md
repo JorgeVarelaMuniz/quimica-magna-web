@@ -53,9 +53,19 @@ _headers                   Encabezados de seguridad para Netlify / Cloudflare Pa
 - **No repetir un dato en la misma pantalla.** En la página de producto, la tabla “Datos del producto” aparece solo cuando hay datos propios (aspecto, pH, dilución, base, biodegradable).
 - **Antes de agregar algo, preguntar qué se quita.** Si un enlace nuevo lleva a donde ya lleva otro en la misma pantalla, sobra uno.
 
+## De dónde sale cada dato (para no inventar)
+
+- **Productos, descripciones y sector de cada uno:** catálogo 2026. Un producto lleva la etiqueta de un sector solo si el catálogo lo lista en esa sección; los aerosoles no llevan sector porque en el catálogo son una línea aparte.
+- **Categorías:** los títulos del catálogo (Desengrasantes, Ácidos y decapantes, Solventes, Línea de transportes, Desinfectantes, Albercas…). Dos son agrupaciones hechas para el sitio: “Refrigerantes y antioxidantes” (dos secciones del catálogo) y “Limpieza institucional” (Aceites y ácidos, Shampoos, Aromas y Jarciería).
+- **Presentaciones:** galón, cubeta, tambo y contenedor, sin litros, hasta que la empresa confirme las capacidades.
+- **Política, misión, visión y valores:** texto del catálogo 2026, tal cual.
+- **Fundación (2005), cotización en menos de 24 horas, sin precios, hoja de seguridad con la compra:** respuestas de la dirección.
+- **Certificados ISO:** los dos PDF de TÜV NORD.
+- **Redacción propia del sitio:** el titular de la portada (“Química que mantiene su planta trabajando.”) y los textos cortos de cada categoría e industria, que resumen los productos que contienen.
+
 ## Versiones de color
 
-La franja de prueba trae un selector con cuatro versiones: Blanco, Hielo, Arena y Marino. También se puede abrir una versión directa agregando `?tema=hielo`, `?tema=arena` o `?tema=marino` a la dirección.
+La franja de prueba trae un selector con tres versiones: Blanco, Hielo y Marino (Arena se descartó). También se puede abrir una versión directa agregando `?tema=hielo` o `?tema=marino` a la dirección.
 Cuando la empresa elija una, se copian sus valores al bloque `:root` de `assets/css/styles.css`, se borran los bloques `html[data-tema=...]` y se quita el selector junto con la franja de prueba.
 
 ## Catálogo 2026
@@ -72,9 +82,9 @@ Los productos y servicios siguen el archivo “CATALOGO ultimo 2026”. Respecto
 
 - 98 páginas (9 generales y 89 de producto) en escritorio (1280 px) y celular (390 px): sin desbordes ni errores de JavaScript.
 - Política de seguridad de contenido estricta: 0 bloqueos.
-- Buscador, categorías, lista de cotización, formularios y enlaces internos: 58 pruebas automáticas, todas aprobadas.
+- Buscador, categorías, lista de cotización, formularios y enlaces internos: 61 pruebas automáticas, todas aprobadas.
 - El inicio en celular pasó de 8,840 px de alto a 4,020 px.
-- Contraste de color: 16 combinaciones, todas cumplen WCAG 2.2 AA.
+- Contraste de color revisado en las tres versiones (Blanco, Hielo y Marino): cumple WCAG 2.2 AA.
 - Cada página tiene un solo título principal, textos alternativos en las imágenes y etiquetas en todos los campos.
 
 ## Antes de publicar en el dominio real

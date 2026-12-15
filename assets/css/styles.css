@@ -356,11 +356,6 @@ html[data-tema="hielo"] {
   --resalte: #CFE2EC; --sec-hover: #DBE8F0; --sec-fondo: #FFFFFF;
   --linea: #C2D1DB; --linea-2: #AFC1CD; --enlace: #0E6384; --btn: #0E6384; --foco: #0E6384;
 }
-html[data-tema="arena"] {
-  --fondo: #F5F1E8; --fondo-alt: #EAE4D6; --fondo-enc: #FFFFFF;
-  --resalte: #E2DAC8; --sec-hover: #EAE4D6; --sec-fondo: #FFFFFF;
-  --linea: #D7CFBF; --linea-2: #C4BBA8; --texto-suave: #4A525A; --enlace: #0E6384; --btn: #0E6384; --foco: #0E6384;
-}
 html[data-tema="marino"] {
   --fondo: #061F3D; --fondo-alt: #0A2A50; --fondo-enc: #061F3D;
   --texto: #F2F6FA; --texto-medio: #D5DEE8; --texto-suave: #B4C3D3; --titulos: #FFFFFF;

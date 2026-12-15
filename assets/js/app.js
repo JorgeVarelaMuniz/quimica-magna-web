@@ -80,10 +80,9 @@
     var cats = $("#categorias"), res = $("#resultados");
     if (!cats || !res) return;
     var params = new URLSearchParams(location.search);
-    var f = { q: params.get("q") || "", ind: params.get("industria") || "", pro: params.get("problema") || "", lin: params.get("linea") || "", todos: params.get("todos") === "1" };
+    var f = { q: params.get("q") || "", ind: params.get("industria") || "", lin: params.get("linea") || "", todos: params.get("todos") === "1" };
     if (!QM.lineas[f.lin]) f.lin = "";
     if (!QM.industrias[f.ind]) f.ind = "";
-    if (!QM.problemas[f.pro]) f.pro = "";
     var q = $(".buscador input"); q.value = f.q;
     var nombres = Object.keys(QM.lineas);
 
@@ -105,20 +104,18 @@
       }).join("");
     }
     function pintar(mover) {
-      var hay = f.q || f.ind || f.pro || f.lin || f.todos;
+      var hay = f.q || f.ind || f.lin || f.todos;
       cats.querySelectorAll(".cat").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.linea === f.lin ? "true" : "false"); });
       var u = new URLSearchParams();
       if (f.q) u.set("q", f.q);
       if (f.ind) u.set("industria", f.ind);
-      if (f.pro) u.set("problema", f.pro);
       if (f.lin) u.set("linea", f.lin);
-      if (f.todos && !f.q && !f.ind && !f.pro && !f.lin) u.set("todos", "1");
+      if (f.todos && !f.q && !f.ind && !f.lin) u.set("todos", "1");
       try { history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u : "")); } catch (e) { /* vista previa */ }
       res.hidden = !hay;
       if (!hay) { res.innerHTML = ""; return; }
       var lista = QM.productos.filter(function (p) {
         if (f.ind && p.industrias.indexOf(f.ind) < 0) return false;
-        if (f.pro && p.problemas.indexOf(f.pro) < 0) return false;
         if (f.lin && p.linea !== f.lin) return false;
         if (f.q && norm(p.nombre + " " + p.descripcion + " " + p.linea).indexOf(norm(f.q)) < 0) return false;
         return true;
@@ -128,7 +125,6 @@
       var partes = [];
       if (f.lin) partes.push(f.lin);
       if (f.ind) partes.push("Industria " + QM.industrias[f.ind].nombre.toLowerCase());
-      if (f.pro) partes.push(QM.problemas[f.pro]);
       if (f.q) partes.push("Búsqueda: “" + f.q + "”");
       var titulo = partes.join(" · ") || "Todos los productos";
       var enLista = leer().map(function (x) { return x.id; });
@@ -141,7 +137,7 @@
     }
     cats.addEventListener("click", function (e) {
       var b = e.target.closest(".cat"); if (!b) return;
-      f = { q: "", ind: "", pro: "", lin: b.dataset.linea, todos: false }; q.value = "";
+      f = { q: "", ind: "", lin: b.dataset.linea, todos: false }; q.value = "";
       pintar(true);
     });
     res.addEventListener("click", function (e) {
@@ -151,12 +147,12 @@
       var art = e.target.closest(".prod"), enlace = art && art.querySelector("a.nombre");
       if (enlace && !e.target.closest("a, button") && !String(window.getSelection && window.getSelection()).length) location.href = enlace.href;
     });
-    function buscar(mover) { f = { q: q.value.trim(), ind: "", pro: "", lin: "", todos: false }; pintar(mover); }
+    function buscar(mover) { f = { q: q.value.trim(), ind: "", lin: "", todos: false }; pintar(mover); }
     q.addEventListener("input", function () { buscar(false); });
     q.form.addEventListener("submit", function (e) { e.preventDefault(); buscar(true); if ($("#t-res")) q.blur(); });
     pintarCategorias();
     pintar(false);
-    if ((f.q || f.ind || f.pro || f.lin) && $("#t-res")) setTimeout(function () { irA($("#t-res")); }, 60);
+    if ((f.q || f.ind || f.lin) && $("#t-res")) setTimeout(function () { irA($("#t-res")); }, 60);
   }
 
   /* ---------- Ficha de producto (el contenido ya viene en el HTML) ---------- */

@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-15d"
+VERSION = "2026-12-15e"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -45,7 +45,7 @@ AVISO_PRUEBA = (
     '<div class="pendiente" role="note"><div class="contenedor"><span>Versión de prueba para revisión interna.</span>'
     '<div class="temas-sel" role="group" aria-label="Versión de color"><span>Colores:</span>'
     '<button type="button" data-tema="blanco">Blanco</button><button type="button" data-tema="hielo">Hielo</button>'
-    '<button type="button" data-tema="arena">Arena</button><button type="button" data-tema="marino">Marino</button></div>'
+    '<button type="button" data-tema="marino">Marino</button></div>'
     '</div></div>'
 )
 
@@ -182,7 +182,7 @@ def formulario(boton="btn"):
 PAGINAS = {}
 
 PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Saltillo",
- "Fabricantes en Saltillo de productos químicos para mantenimiento y limpieza industrial, con servicio en planta, tratamiento de aguas y laboratorio. ISO 9001:2015.",
+ "Fabricantes en Saltillo de productos químicos para mantenimiento y limpieza industrial. Tratamiento de superficies, tratamiento de aguas y laboratorio. ISO 9001:2015.",
  "", """
 <section class="hero oscura" aria-label="Presentación">
 <div class="hero-fotos" aria-hidden="true">
@@ -196,7 +196,7 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
 <div class="hero-txt">
 <p class="hero-sobre">Fabricantes de química industrial · Saltillo, Coahuila</p>
 <h1>Química que mantiene su planta trabajando.</h1>
-<p class="lead">Fabricamos desengrasantes, solventes, refrigerantes de corte y sanitizantes, y damos el servicio en su planta.</p>
+<p class="lead">Fabricamos desengrasantes, solventes, refrigerantes de corte y desinfectantes. También damos tratamiento de superficies, limpieza industrial, tratamiento de aguas y análisis de laboratorio.</p>
 <div class="acciones">
 <a class="btn btn-claro" href="cotizacion.html">Solicitar cotización</a>
 <a class="btn btn-sec" href="productos.html">Ver productos</a>
@@ -226,7 +226,7 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
 
 <section class="seccion suave" aria-labelledby="t-serv">
 <div class="contenedor">
-<div class="cabeza"><h2 id="t-serv">Servicios en su planta</h2><a href="servicios.html">Ver todos los servicios</a></div>
+<div class="cabeza"><h2 id="t-serv">Servicios industriales</h2><a href="servicios.html">Ver todos los servicios</a></div>
 <div class="industrias">
 <a class="industria" href="servicios.html#superficies"><img src="assets/img/galvanizado.webp" alt="Línea de galvanizado" loading="lazy" width="725" height="336"><h3>Tratamiento de superficies</h3><p>Pavonado, zincado, tropicalizado, fosfatizado, decapado, pasivado, despintado y desengrasado.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
 <a class="industria" href="servicios.html#mantenimiento"><img src="assets/img/servicio-campo.webp" alt="Técnicos con equipo de protección revisando maquinaria" loading="lazy" width="192" height="268"><h3>Limpieza y mantenimiento</h3><p>Pisos, domos, ductos, intercambiadores, espacios confinados y comedores industriales.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
@@ -253,7 +253,7 @@ PAGINAS["productos.html"] = ("Productos | Química Magna de México",
 <div class="cabeza col"><h1>Productos</h1><p class="texto-apoyo">Elija una categoría. Agregue a su lista lo que le interese y pida la cotización de todo junto.</p></div>
 <h2 class="sr" id="t-cat">Categorías</h2>
 <div class="cats" id="categorias"></div>
-<p class="rutas">Ver por industria: <a href="productos.html?industria=mm">Metalmecánica</a> · <a href="productos.html?industria=au">Automotriz</a> · <a href="productos.html?industria=al">Alimenticia</a> · <a href="productos.html?industria=in">Institucional</a> · <a href="productos.html?industria=ag">Tratamiento de aguas</a> · <a href="productos.html?todos=1">Los """ + str(len(PRODUCTOS)) + """ productos</a></p>
+<p class="rutas">Ver por industria: <a href="productos.html?industria=mm">Metalmecánica</a> · <a href="productos.html?industria=au">Automotriz</a> · <a href="productos.html?industria=al">Alimenticia</a> · <a href="productos.html?industria=in">Institucional</a> · <a href="productos.html?todos=1">Los """ + str(len(PRODUCTOS)) + """ productos</a></p>
 <div class="resultados" id="resultados" aria-live="polite"></div>
 <details class="indice"><summary>Lista de la A a la Z</summary>
 <ul>""" + "".join(f'<li><a href="{url_producto(x["id"])}">{esc(x["nombre"])}</a></li>' for x in sorted(PRODUCTOS, key=lambda x: x["nombre"].lower())) + """</ul>
@@ -287,8 +287,9 @@ def pagina_producto(p):
     ficha = p.get("ficha")
     doc_ficha = (
         f'<a href="{esc(ficha)}"><span><strong>Ficha técnica</strong><small>Propiedades, dilución y modo de uso</small></span><span class="accion">Ver PDF →</span></a>' if ficha else
-        f'<a href="{esc(whats("Hola, necesito la ficha técnica de " + p["nombre"] + "."))}"><span><strong>Ficha técnica</strong><small>Propiedades, dilución y modo de uso</small></span><span class="accion">Pedir por WhatsApp →</span></a>'
+        f'<a href="{esc(whats("Hola, tengo una duda sobre " + p["nombre"] + "."))}"><span><strong>¿Dudas sobre este producto?</strong><small>Uso, dilución o compatibilidad</small></span><span class="accion">Preguntar por WhatsApp →</span></a>'
     )
+    hoja = "" if p.get("sinHoja") else '<p class="nota doc-info">La hoja de datos de seguridad (NOM-018-STPS-2015) se entrega con su compra.</p>'
     # Solo datos propios del producto. Línea, industrias y presentaciones ya se ven arriba; no se repiten.
     filas = [
         ("Aspecto", esc(p.get("aspecto", ""))), ("pH", esc(p.get("ph", ""))),
@@ -316,7 +317,7 @@ def pagina_producto(p):
 <div>{etiquetas(p)}</div>
 <h1>{esc(p["nombre"])}</h1>
 <p class="lead">{esc(p["descripcion"])}</p>
-<p class="plazo"><b>Cotización en menos de 24 horas</b><span class="nota">El precio depende de la presentación y el volumen. Fabricado en Saltillo bajo un sistema de calidad <a href="nosotros.html#certificados">ISO 9001:2015</a>.</span></p>
+<p class="plazo"><b>Cotización en menos de 24 horas</b><span class="nota">El precio depende de la presentación y el volumen. Empresa con sistema de calidad <a href="nosotros.html#certificados">ISO 9001:2015</a>.</span></p>
 <form id="f-form" class="pila">
 <fieldset class="grupo"><legend>Elija la presentación</legend><div class="presentaciones">{radios}</div></fieldset>
 <div class="acciones abajo">
@@ -327,7 +328,7 @@ def pagina_producto(p):
 </form>
 <div class="docs" id="documentos">
 {doc_ficha}
-<p class="nota doc-info">La hoja de datos de seguridad (NOM-018-STPS-2015) se entrega con su compra.</p>
+{hoja}
 </div>
 </div>
 </div>
@@ -339,12 +340,11 @@ def pagina_producto(p):
 """
     ld = {
         "@context": "https://schema.org", "@type": "Product", "name": p["nombre"], "description": p["descripcion"],
-        "category": linea, "brand": {"@type": "Brand", "name": "Química Magna"},
-        "manufacturer": {"@type": "Organization", "name": "Química Magna de México S.A. de C.V."},
+        "category": linea,
         "image": DOMINIO + "/" + (foto or foto_linea or "assets/img/presentaciones.webp"),
     }
     titulo = f'{p["nombre"]} | {linea} | Química Magna de México'
-    desc = p["descripcion"] + " Fabricado en Saltillo por Química Magna de México. Cotización en menos de 24 horas."
+    desc = p["descripcion"] + " Química Magna de México, Saltillo. Cotización en menos de 24 horas."
     return esc(titulo), esc(desc), url_producto(p["id"]), cuerpo, ld, whats("Hola, me interesa " + p["nombre"] + ". ¿Me pueden ayudar?")
 
 
@@ -365,7 +365,7 @@ SERVICIOS = [
         ("Desengrasado", "Remueve grasas y aceites de la superficie con un desengrasante alcalino que no afecta el material.", "assets/img/serv/desengrasado.webp"),
      ]),
     ("mantenimiento", "Limpieza y mantenimiento industrial", "assets/img/servicio-campo.webp", "servicios",
-     "Limpieza y mantenimiento de instalaciones y equipos industriales, con personal capacitado.",
+     "Limpieza y mantenimiento de instalaciones y equipos industriales.",
      "Limpieza y mantenimiento industrial", "Registro REPSE ARR3191/2024.", [
         ("Pisos de concreto", "Limpieza y descontaminación de pisos de concreto."),
         ("Domos y ductos de extracción", "Limpieza de domos y de ductos de extracción."),
@@ -423,7 +423,7 @@ PAGINAS["servicios.html"] = ("Servicios industriales | Química Magna de México
  "servicios.html", """
 <section class="seccion pagina">
 <div class="contenedor">
-<div class="cabeza col"><h1>Servicios</h1><p class="texto-apoyo">Elija un servicio para ver lo que incluye. Los realiza nuestro personal, con los productos que fabricamos.</p></div>
+<div class="cabeza col"><h1>Servicios</h1><p class="texto-apoyo">Elija un servicio para ver lo que incluye.</p></div>
 <div class="cats cats-4" id="categorias-servicio">
 """ + _CATS_SERV + """
 </div>
@@ -460,9 +460,9 @@ PAGINAS["nosotros.html"] = ("Nosotros | Química Magna de México",
 <section class="seccion">
 <div class="contenedor">
 <div class="temas tres">
-<div><h2 class="h3">Política de calidad</h2><p>Estamos comprometidos con aumentar la satisfacción de nuestros clientes mediante la elaboración y comercialización de productos químicos y la prestación de servicios especializados en tratamiento de superficies, cumpliendo los requisitos de nuestras partes interesadas y llevando cotidianamente la mejora continua, bajo los lineamientos de la ISO 9001:2015.</p></div>
-<div><h2 class="h3">Misión</h2><p>Elaborar y comercializar productos químicos y ofrecer servicios de tratamiento de superficies con calidad garantizada, que aseguren la satisfacción de nuestros clientes, a la vanguardia en productos, procesos y prácticas amigables con el medio ambiente.</p></div>
-<div><h2 class="h3">Visión</h2><p>Ser el modelo y la mejor opción en la elaboración y comercialización de productos y en servicios de tratamiento de superficies, por el valor agregado, la satisfacción de clientes, proveedores y colaboradores, y la mejora continua.</p></div>
+<div><h2 class="h3">Política de calidad</h2><p>En Química Magna de México S.A. de C.V. estamos comprometidos en aumentar la satisfacción de nuestros clientes, mediante la elaboración y comercialización de productos químicos y la prestación de servicios especializados en tratamiento de superficie, cumpliendo con los requisitos y necesidades de nuestras partes interesadas y llevando cotidianamente la mejora continua, bajo los lineamientos de la ISO 9001:2015.</p></div>
+<div><h2 class="h3">Misión</h2><p>Elaborar y comercializar productos químicos y ofrecer servicios de tratamiento de superficies, garantizando la calidad que asegure la satisfacción de nuestros clientes, así como el reconocimiento por estar en la vanguardia en producto, procesos y prácticas amigables con el medio ambiente, en actitud socialmente responsable.</p></div>
+<div><h2 class="h3">Visión</h2><p>Destacarse como el modelo y la mejor opción en la elaboración y comercialización de productos y servicios de tratamiento de superficies, a través del valor agregado, la satisfacción de clientes, proveedores y colaboradores, y un compromiso constante con la mejora continua.</p></div>
 </div>
 <p class="rutas"><strong>Valores:</strong> integridad, calidad, innovación y respeto.</p>
 </div>
