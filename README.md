@@ -67,7 +67,7 @@ _headers                   Encabezados de seguridad para Netlify / Cloudflare Pa
 
 - **Productos, descripciones y sector de cada uno:** catálogo 2026. Un producto lleva la etiqueta de un sector solo si el catálogo lo lista en esa sección; los aerosoles no llevan sector porque en el catálogo son una línea aparte.
 - **Categorías:** los títulos del catálogo (Desengrasantes, Ácidos y decapantes, Solventes, Línea de transportes, Desinfectantes, Albercas…). Dos son agrupaciones hechas para el sitio: “Refrigerantes y antioxidantes” (dos secciones del catálogo) y “Limpieza institucional” (Aceites y ácidos, Shampoos, Aromas y Jarciería).
-- **Presentaciones:** galón, cubeta, tambo y contenedor, sin litros, hasta que la empresa confirme las capacidades.
+- **Presentaciones:** galón, porrón, tambo y contenedor (confirmado por la empresa el 15-dic-2026). El litro no se ofrece en el sitio: solo se vende en mostrador.
 - **Política, misión, visión y valores:** texto del catálogo 2026, tal cual.
 - **Fundación (2005), cotización en menos de 24 horas, sin precios, hoja de seguridad con la compra:** respuestas de la dirección.
 - **Certificados ISO:** los dos PDF de TÜV NORD.

@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-15i"
+VERSION = "2026-12-15j"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -279,7 +279,7 @@ def pagina_producto(p):
     elif foto_linea:
         fig = f'<figure class="foto-prod entera"><img src="{esc(foto_linea)}" alt="{esc(linea)}" width="1034" height="511"><figcaption>{esc(linea)}. Imagen ilustrativa.</figcaption></figure>'
     else:
-        fig = ('<figure class="foto-prod"><img src="assets/img/presentaciones.webp" alt="Garrafa, cubeta, tambo y contenedor en el almacén" width="725" height="336">'
+        fig = ('<figure class="foto-prod"><img src="assets/img/presentaciones.webp" alt="Galón, porrón, tambo y contenedor en el almacén" width="725" height="336">'
                "<figcaption>Presentaciones disponibles. Imagen ilustrativa.</figcaption></figure>")
     pres = p["presentaciones"]
     defecto = pres[min(1, len(pres) - 1)]
