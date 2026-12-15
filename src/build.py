@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-15j"
+VERSION = "2026-12-15k"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -451,14 +451,13 @@ PAGINAS["nosotros.html"] = ("Nosotros | Química Magna de México",
 </section>
 <section class="seccion">
 <div class="contenedor">
-<details class="mas"><summary>Política de calidad, misión, visión y valores</summary>
+<h2 class="sr">Política de calidad, misión, visión y valores</h2>
 <div class="temas tres">
-<div><h2 class="h3">Política de calidad</h2><p>En Química Magna de México S.A. de C.V. estamos comprometidos en aumentar la satisfacción de nuestros clientes, mediante la elaboración y comercialización de productos químicos y la prestación de servicios especializados en tratamiento de superficie, cumpliendo con los requisitos y necesidades de nuestras partes interesadas y llevando cotidianamente la mejora continua, bajo los lineamientos de la ISO 9001:2015.</p></div>
-<div><h2 class="h3">Misión</h2><p>Elaborar y comercializar productos químicos y ofrecer servicios de tratamiento de superficies, garantizando la calidad que asegure la satisfacción de nuestros clientes, así como el reconocimiento por estar en la vanguardia en producto, procesos y prácticas amigables con el medio ambiente, en actitud socialmente responsable.</p></div>
-<div><h2 class="h3">Visión</h2><p>Destacarse como el modelo y la mejor opción en la elaboración y comercialización de productos y servicios de tratamiento de superficies, a través del valor agregado, la satisfacción de clientes, proveedores y colaboradores, y un compromiso constante con la mejora continua.</p></div>
+<div><h3>Política de calidad</h3><p>En Química Magna de México S.A. de C.V. estamos comprometidos en aumentar la satisfacción de nuestros clientes, mediante la elaboración y comercialización de productos químicos y la prestación de servicios especializados en tratamiento de superficie, cumpliendo con los requisitos y necesidades de nuestras partes interesadas y llevando cotidianamente la mejora continua, bajo los lineamientos de la ISO 9001:2015.</p></div>
+<div><h3>Misión</h3><p>Elaborar y comercializar productos químicos y ofrecer servicios de tratamiento de superficies, garantizando la calidad que asegure la satisfacción de nuestros clientes, así como el reconocimiento por estar en la vanguardia en producto, procesos y prácticas amigables con el medio ambiente, en actitud socialmente responsable.</p></div>
+<div><h3>Visión</h3><p>Destacarse como el modelo y la mejor opción en la elaboración y comercialización de productos y servicios de tratamiento de superficies, a través del valor agregado, la satisfacción de clientes, proveedores y colaboradores, y un compromiso constante con la mejora continua.</p></div>
 </div>
-<p class="rutas"><strong>Valores:</strong> integridad, calidad, innovación y respeto.</p>
-</details>
+<p class="rutas valores"><strong>Valores:</strong> integridad, calidad, innovación y respeto.</p>
 </div>
 </section>
 """, None)

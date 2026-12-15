@@ -28,8 +28,9 @@
   --sombra-btn: 0 1px 2px rgba(1, 45, 91, .25);
   --max: 1240px;
   /* Tokens semánticos: son los que cambian en cada versión de color */
-  --fondo: #FFFFFF;
-  --fondo-alt: #F4F8FB;
+  /* Fondo: blanco suave (no blanco puro) para bajar el deslumbramiento; encabezado, campos y botones quedan en blanco puro */
+  --fondo: #F7F9FB;
+  --fondo-alt: #EDF2F6;
   --fondo-enc: #FFFFFF;
   --superficie: #FFFFFF;
   --superficie-texto: #0F1A20;
@@ -497,13 +498,12 @@ html[data-tema="marino"] .datos, html[data-tema="marino"] .encabezado { border-c
 
 /* Rutas alternas e índice del catálogo */
 .rutas { margin-top: 28px; color: var(--texto-suave); font-size: 15px; }
+.rutas.valores { margin-top: 24px; font-size: inherit; color: var(--texto-medio); }
 .indice { margin-top: 20px; }
-.mas summary { cursor: pointer; font: 700 22px/1.2 var(--titulo); font-stretch: 90%; color: var(--enlace); min-height: 44px; display: flex; align-items: center; gap: 8px; }
-.mas[open] summary { margin-bottom: 20px; }
-.indice summary, .mas summary { list-style: none; }
-.indice summary::-webkit-details-marker, .mas summary::-webkit-details-marker { display: none; }
-.indice summary::after, .mas summary::after { content: "+"; font: 400 24px/1 var(--fuente); }
-.indice[open] summary::after, .mas[open] summary::after { content: "–"; }
+.indice summary { list-style: none; }
+.indice summary::-webkit-details-marker { display: none; }
+.indice summary::after { content: "+"; font: 400 24px/1 var(--fuente); }
+.indice[open] summary::after { content: "–"; }
 .indice summary { cursor: pointer; font-weight: 600; color: var(--enlace); min-height: 44px; display: flex; align-items: center; gap: 8px; }
 .indice ul { list-style: none; margin: 12px 0 0; padding: 0; columns: 4 220px; column-gap: 32px; }
 .indice li { padding: 5px 0; break-inside: avoid; font-size: 15px; }
