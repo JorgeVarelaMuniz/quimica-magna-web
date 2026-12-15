@@ -1,0 +1,165 @@
+{
+  "opciones": {
+    "fotoDeCategoriaEnTarjetas": false
+  },
+  "empresa": {
+    "nombre": "Química Magna de México S.A. de C.V.",
+    "direccion": "Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila",
+    "telVentas": "(844) 193 01 05",
+    "telVentasLink": "+528441930105",
+    "tel2": "(844) 431 11 27",
+    "whatsapp": "528445940545",
+    "whatsappTexto": "(844) 594 05 45",
+    "correo": "ventas@quimicamagna.com",
+    "horario": "Lunes a viernes de 8:30 a 18:00 · Sábado de 9:00 a 14:30"
+  },
+  "industrias": {
+    "mm": {
+      "nombre": "Metalmecánica"
+    },
+    "au": {
+      "nombre": "Automotriz"
+    },
+    "al": {
+      "nombre": "Alimenticia"
+    },
+    "in": {
+      "nombre": "Institucional"
+    },
+    "ag": {
+      "nombre": "Tratamiento de aguas"
+    }
+  },
+  "lineas": {
+    "Desengrasantes": {
+      "img": "assets/img/ind-metalmecanica.webp",
+      "texto": "Para grasa mecánica, vegetal o animal en motores, maquinaria y pisos."
+    },
+    "Ácidos": {
+      "img": "assets/img/galvanizado.webp",
+      "texto": "Quitan óxido, escoria e incrustaciones; abrillantan aluminio y acero inoxidable."
+    },
+    "Refrigerantes y especializados": {
+      "img": "assets/img/maquinado.webp",
+      "texto": "Fluidos de corte, estampado e inhibidores de corrosión."
+    },
+    "Solventes": {
+      "img": "assets/img/ind-automotriz.webp",
+      "texto": "Limpieza de equipo eléctrico y remoción de pintura y adhesivos."
+    },
+    "Línea de transportes": {
+      "img": "assets/img/presentaciones.webp",
+      "texto": "Anticongelante y cuidado de tableros, asientos y llantas."
+    },
+    "Limpieza institucional": {
+      "img": "assets/img/ind-escuela.webp",
+      "texto": "Pisos, baños, vidrios, alfombras y cocinas."
+    },
+    "Aerosoles": {
+      "img": "assets/img/presentaciones.webp",
+      "texto": "Aflojatodo, dieléctricos, grasa de litio y desmoldantes."
+    },
+    "Sanitizantes y desinfectantes": {
+      "img": "assets/img/ind-institucional.webp",
+      "texto": "Desinfección de superficies, áreas de proceso y manos."
+    },
+    "Tratamiento de agua": {
+      "img": "assets/img/tratamiento-agua.webp",
+      "texto": "Torres de enfriamiento, circuitos cerrados y ósmosis inversa."
+    },
+    "Albercas": {
+      "img": "assets/img/presentaciones.webp",
+      "texto": "Cloro, alguicidas, clarificadores y control de pH."
+    }
+  },
+  "problemas": {
+    "grasa": "Quitar grasa pesada",
+    "oxido": "Eliminar óxido y escoria",
+    "desinfectar": "Desinfectar áreas y equipos",
+    "corte": "Enfriar y lubricar el corte",
+    "corrosion": "Proteger contra la corrosión",
+    "electrico": "Limpiar equipo eléctrico",
+    "torres": "Tratar agua de enfriamiento",
+    "alberca": "Mantener una alberca",
+    "pisos": "Limpiar y dar brillo a pisos"
+  },
+  "presentacionesBase": [
+    "Galón 3.8 L",
+    "Cubeta 19 L",
+    "Tambo 200 L",
+    "Contenedor 1000 L"
+  ],
+  "productos": [
+    {"id":"magno-grass-super","nombre":"Magno Grass Super","linea":"Desengrasantes","industrias":["mm","au","al"],"problemas":["grasa"],"descripcion":"Desengrasante formulado con detergentes tensoactivos para trabajos de uso rudo y grasas difíciles de remover."},
+    {"id":"magno-sprex-i","nombre":"Magno Sprex I","linea":"Desengrasantes","industrias":["mm","au"],"problemas":["grasa"],"descripcion":"Limpiador granulado que remueve residuos de grasa difíciles de quitar."},
+    {"id":"magno-grass-sw","nombre":"Magno Grass SW","linea":"Desengrasantes","industrias":["mm","au"],"problemas":["grasa","pisos"],"descripcion":"Limpia pisos, motores, herramientas y maquinaria en general. Corta la grasa mecánica, vegetal o animal."},
+    {"id":"magno-solv-f3","nombre":"Magno Solv F3","linea":"Desengrasantes","industrias":["mm","au"],"problemas":["grasa"],"descripcion":"Emulsificante químico orgánico sintético para trabajo pesado en motores, maquinaria, herramientas y pisos."},
+    {"id":"magno-solv-f4","nombre":"Magno Solv F4","linea":"Desengrasantes","industrias":["mm"],"problemas":["grasa"],"descripcion":"Desengrasante con emulsionantes y solventes activos que remueve todo tipo de grasas y aceites con agua fría."},
+    {"id":"magno-clean-m-500","nombre":"Magno Clean M 500","linea":"Desengrasantes","industrias":["mm"],"problemas":["grasa"],"descripcion":"Desengrasante base solvente, no tóxico, con gran capacidad de solvencia frente a aceites, lubricantes y grasas."},
+    {"id":"crema-exfoliante","nombre":"Crema Exfoliante","linea":"Desengrasantes","industrias":["mm","au"],"problemas":["grasa"],"descripcion":"Desengrasante granulado para manos, con aroma agradable, que deja las manos libres de mugre."},
+    {"id":"magna-crema","nombre":"Magna Crema","linea":"Desengrasantes","industrias":["mm","au"],"problemas":["grasa"],"descripcion":"Desengrasante para manos que elimina cualquier clase de mugre."},
+    {"id":"brazo-magno","nombre":"Brazo Magno","linea":"Desengrasantes","industrias":["mm"],"problemas":["grasa"],"descripcion":"Limpia superficies metálicas, pule y da brillo."},
+    {"id":"magno-dex-5000","nombre":"Magno Dex 5000","linea":"Ácidos","industrias":["mm","al"],"problemas":["oxido"],"descripcion":"Detergente ácido que remueve grasas y limpia óxidos en aceros al carbón."},
+    {"id":"magno-clean-inox","nombre":"Magno Clean Inox","linea":"Ácidos","industrias":["mm","au"],"problemas":["oxido"],"descripcion":"Producto líquido especializado para la limpieza de acero inoxidable, que lo deja limpio, brillante y libre de corrosión."},
+    {"id":"remove-magno-f1","nombre":"Remove Magno F1","linea":"Ácidos","industrias":["mm"],"problemas":["oxido"],"descripcion":"Limpia óxido y escoria de piezas metálicas. Desoxida en cuestión de minutos."},
+    {"id":"magno-bright-fc","nombre":"Magno Bright FC","linea":"Ácidos","industrias":["mm","au"],"problemas":["oxido"],"descripcion":"Remueve la mugre de superficies de aluminio y las deja limpias, brillantes y libres de corrosión."},
+    {"id":"magno-bright-fc-plus","nombre":"Magno Bright FC Plus","linea":"Ácidos","industrias":["mm"],"problemas":["oxido"],"descripcion":"Limpiador líquido con ácidos inhibidos y tensoactivos estables que remueve la mugre de superficies de aluminio."},
+    {"id":"desincrustante-magno-k","nombre":"Desincrustante Magno K","linea":"Ácidos","industrias":["mm"],"problemas":["oxido"],"descripcion":"Desincrustante con inhibidores de corrosión que evita el ataque violento sobre el metal."},
+    {"id":"antiox-f1-magno","nombre":"Antiox F1 Magno","linea":"Refrigerantes y especializados","industrias":["mm"],"problemas":["corrosion"],"descripcion":"Inhibidor de corrosión a base de mezclas de sales que previene la oxidación."},
+    {"id":"antiox-t1-magno","nombre":"Antiox T1 Magno","linea":"Refrigerantes y especializados","industrias":["mm"],"problemas":["corrosion"],"descripcion":"Inhibidor de corrosión de tipo fílmico a base de sustancias inorgánicas."},
+    {"id":"magno-coolant-sm","nombre":"Magno Coolant SM","linea":"Refrigerantes y especializados","industrias":["mm"],"problemas":["corte"],"descripcion":"Aceite emulsificable en agua para corte y esmerilado de trabajo pesado. Recomendado para machueleado."},
+    {"id":"magno-coolant-s","nombre":"Magno Coolant S","linea":"Refrigerantes y especializados","industrias":["mm"],"problemas":["corte"],"descripcion":"Refrigerante sintético miscible en agua para esmerilado donde las tolerancias y el acabado son críticos."},
+    {"id":"magno-coolant-alc1-m","nombre":"Magno Coolant ALC1 M","linea":"Refrigerantes y especializados","industrias":["mm"],"problemas":["corte"],"descripcion":"Aceite semisintético emulsionable en agua para mecanizado de aluminio, bronce, latón y acero al carbón."},
+    {"id":"magno-drawsint-33","nombre":"Magno Drawsint 33","linea":"Refrigerantes y especializados","industrias":["mm"],"problemas":["corte"],"descripcion":"Líquido base agua para estampado que facilita el movimiento del metal a través de las matrices."},
+    {"id":"dielectrol-28","nombre":"Dielectrol 28","linea":"Solventes","industrias":["au","mm"],"problemas":["electrico","grasa"],"descripcion":"Solvente para desengrasar equipo eléctrico donde no se permite agua y se requiere evaporación moderadamente rápida."},
+    {"id":"magno-tronick","nombre":"Magno Tronick","linea":"Solventes","industrias":["au"],"problemas":["electrico"],"descripcion":"Solvente de limpieza de precisión que limpia y protege componentes electrónicos y contactos sensibles."},
+    {"id":"removedor-pintura","nombre":"Removedor de Pintura","linea":"Solventes","industrias":["au"],"problemas":[],"descripcion":"Remueve pintura, barniz y esmaltes."},
+    {"id":"removedor-mk3","nombre":"Removedor MK3","linea":"Solventes","industrias":["au"],"problemas":[],"descripcion":"Remueve lacas, barniz, cintas reflectoras, calcomanías, adhesivos y resinas epóxicas y de poliuretano."},
+    {"id":"anticongelante","nombre":"Anticongelante","linea":"Línea de transportes","industrias":["au"],"problemas":["corrosion"],"descripcion":"Protege el sistema de enfriamiento del motor y el metal contra el óxido y la corrosión."},
+    {"id":"magno-roll-f1","nombre":"Magno Roll F1","linea":"Línea de transportes","industrias":["au"],"problemas":[],"descripcion":"Deja una capa protectora y brillante en tableros, asientos y llantas."},
+    {"id":"magno-roll-f2","nombre":"Magno Roll F2","linea":"Línea de transportes","industrias":["au"],"problemas":[],"descripcion":"Da brillo y protege las llantas."},
+    {"id":"limpiavidrios-magno","nombre":"Limpiavidrios Magno","linea":"Limpieza institucional","industrias":["au","in"],"problemas":[],"descripcion":"Limpia vidrios, cristales y espejos. Elimina grasa, mugre y película aceitosa."},
+    {"id":"aflojatodo","nombre":"Aflojatodo (aerosol)","linea":"Aerosoles","industrias":["au","mm"],"problemas":["corrosion"],"descripcion":"Acción súper penetrante y lubricante que afloja componentes oxidados y protege las partes móviles.","presentaciones":["Aerosol"]},
+    {"id":"electroklyn","nombre":"Electroklyn (aerosol)","linea":"Aerosoles","industrias":["mm","au"],"problemas":["electrico"],"descripcion":"Solvente para limpiar controles de precisión, tableros de circuito y cajas de contacto.","presentaciones":["Aerosol"]},
+    {"id":"carboklyn","nombre":"Carboklyn (aerosol)","linea":"Aerosoles","industrias":["au"],"problemas":["grasa"],"descripcion":"Remueve del sistema de carburación depósitos de aceite, gomas, polvo y barnices.","presentaciones":["Aerosol"]},
+    {"id":"grasa-litio","nombre":"Grasa Litio (aerosol)","linea":"Aerosoles","industrias":["mm","au"],"problemas":["corrosion"],"descripcion":"Grasa que resiste altas presiones y evita la corrosión y el óxido sobre metales.","presentaciones":["Aerosol"]},
+    {"id":"dielect-nf","nombre":"Dielect NF (aerosol)","linea":"Aerosoles","industrias":["mm","au"],"problemas":["electrico"],"descripcion":"Alcanza áreas inaccesibles para limpiar motores, switches y fusibles.","presentaciones":["Aerosol"]},
+    {"id":"solvetronico","nombre":"Solvetrónico (aerosol)","linea":"Aerosoles","industrias":["mm","au"],"problemas":["electrico"],"descripcion":"Solvente dieléctrico de seguridad, de rápida evaporación.","presentaciones":["Aerosol"]},
+    {"id":"citrisolv","nombre":"Citrisolv (aerosol)","linea":"Aerosoles","industrias":["mm","au"],"problemas":["electrico"],"descripcion":"Limpieza de todo tipo de equipos eléctricos y electrónicos.","presentaciones":["Aerosol"]},
+    {"id":"desmosil","nombre":"Desmosil (aerosol)","linea":"Aerosoles","industrias":["mm"],"problemas":[],"descripcion":"Desmoldante, lubricante y protector a base de polisiloxano.","presentaciones":["Aerosol"]},
+    {"id":"antispatter","nombre":"Antispatter (aerosol)","linea":"Aerosoles","industrias":["mm"],"problemas":[],"descripcion":"Evita las perlas de soldadura en la pieza a tratar.","presentaciones":["Aerosol"]},
+    {"id":"antiadherente","nombre":"Antiadherente (aerosol)","linea":"Aerosoles","industrias":["mm"],"problemas":[],"descripcion":"Desmoldante y protector con silicón, ideal para procesar plásticos.","presentaciones":["Aerosol"]},
+    {"id":"sanitec-magno","nombre":"Sanitec Magno","linea":"Sanitizantes y desinfectantes","industrias":["al","in"],"problemas":["desinfectar"],"descripcion":"Sanitizante para todo tipo de superficies, de secado rápido y compatible con la piel. Aroma cítrico o manzana."},
+    {"id":"sanitec-aerosol","nombre":"Sanitec en aerosol","linea":"Sanitizantes y desinfectantes","industrias":["in"],"problemas":["desinfectar"],"descripcion":"Sanitizante para equipos y espacios difíciles de alcanzar, compatible con la piel."},
+    {"id":"sanitec-base-aceite","nombre":"Sanitec base aceite","linea":"Sanitizantes y desinfectantes","industrias":["in"],"problemas":["desinfectar"],"descripcion":"Sanitizante para termonebulizadores y difusores."},
+    {"id":"magno-germ","nombre":"Magno Germ","linea":"Sanitizantes y desinfectantes","industrias":["al","in"],"problemas":["desinfectar"],"descripcion":"Desinfectante para pisos, paredes, mesas y cocinas."},
+    {"id":"magno-yodo","nombre":"Magno Yodo","linea":"Sanitizantes y desinfectantes","industrias":["al"],"problemas":["desinfectar"],"descripcion":"Compuesto yodóforo limpiador contra microorganismos patógenos."},
+    {"id":"magno-grass-iodado","nombre":"Magno Grass Iodado","linea":"Sanitizantes y desinfectantes","industrias":["al","in"],"problemas":["desinfectar"],"descripcion":"Limpiador desinfectante a base de yodo para cualquier superficie lavable."},
+    {"id":"magno-kloro","nombre":"Magno Kloro","linea":"Sanitizantes y desinfectantes","industrias":["al","in"],"problemas":["desinfectar"],"descripcion":"Solución de hipoclorito de sodio para la desinfección de áreas."},
+    {"id":"magno-pin-50","nombre":"Magno Pin 50","linea":"Sanitizantes y desinfectantes","industrias":["al","in"],"problemas":["desinfectar","pisos"],"descripcion":"Limpiador desinfectante para pisos, paredes y muebles."},
+    {"id":"fabuloso-magno","nombre":"Desinfectante Magno multiusos","linea":"Sanitizantes y desinfectantes","industrias":["al","in"],"problemas":["desinfectar","pisos"],"descripcion":"Desinfectante para pisos, baños y oficinas que elimina bacterias y deja un olor agradable."},
+    {"id":"gel-antibacterial","nombre":"Gel antibacterial","linea":"Sanitizantes y desinfectantes","industrias":["al","in"],"problemas":["desinfectar"],"descripcion":"Gel desinfectante para manos."},
+    {"id":"lavatrastes-magno","nombre":"Lavatrastes Magno","linea":"Limpieza institucional","industrias":["al","in"],"problemas":[],"descripcion":"Elimina grasa y suciedad de trastes, con aroma agradable."},
+    {"id":"cera-para-pisos","nombre":"Cera para pisos","linea":"Limpieza institucional","industrias":["in"],"problemas":["pisos"],"descripcion":"Líquido emulsionado para limpiar y dar brillo a los pisos."},
+    {"id":"lustra-pisos","nombre":"Lustra Pisos","linea":"Limpieza institucional","industrias":["in"],"problemas":["pisos"],"descripcion":"Líquido neutro, con o sin aroma, para limpieza en seco con trapeador."},
+    {"id":"magno-sarr","nombre":"Magno Sarr","linea":"Limpieza institucional","industrias":["in"],"problemas":[],"descripcion":"Limpiador para tazas de baño, urinales, paredes, pisos y azulejos."},
+    {"id":"destapacanos","nombre":"Destapacaños","linea":"Limpieza institucional","industrias":["in"],"problemas":[],"descripcion":"Líquido desinfectante y desincrustante que destapa tuberías, sanitarios y trampas de desagüe."},
+    {"id":"magno-carpet","nombre":"Magno Carpet","linea":"Limpieza institucional","industrias":["in","au"],"problemas":[],"descripcion":"Limpia alfombras, tapetes y vestiduras sin remojar las superficies."},
+    {"id":"deteroxi-magno","nombre":"Deteroxi Magno","linea":"Limpieza institucional","industrias":["in"],"problemas":["desinfectar"],"descripcion":"Detergente líquido para decolorar y desinfectar ropa."},
+    {"id":"tca-3-magno","nombre":"TCA-3 Magno","linea":"Tratamiento de agua","industrias":["ag"],"problemas":["torres","corrosion"],"descripcion":"Controla corrosión, incrustación y ensuciamiento en sistemas de agua de enfriamiento de circuito abierto."},
+    {"id":"tcc-3-magno","nombre":"TCC-3 Magno","linea":"Tratamiento de agua","industrias":["ag"],"problemas":["torres","corrosion"],"descripcion":"Inhibidor de corrosión y dispersante de lodos para circuitos cerrados."},
+    {"id":"magno-clean-35-al","nombre":"Magno Clean 35 AL","linea":"Tratamiento de agua","industrias":["ag"],"problemas":["torres"],"descripcion":"Detergente alcalino para limpiar serpentines de intercambiadores de calor."},
+    {"id":"magno-clean-35-ac","nombre":"Magno Clean 35 AC","linea":"Tratamiento de agua","industrias":["ag"],"problemas":["torres"],"descripcion":"Detergente ácido para limpiar serpentines de intercambiadores de calor."},
+    {"id":"magno-flock-1290","nombre":"Magno Flock 1290","linea":"Tratamiento de agua","industrias":["ag"],"problemas":[],"descripcion":"Producto inorgánico catiónico a base de sales férricas para separar aguas emulsificadas."},
+    {"id":"magno-flock-1201","nombre":"Magno Flock 1201","linea":"Tratamiento de agua","industrias":["ag"],"problemas":[],"descripcion":"Producto aniónico para el tratamiento de efluentes de aguas residuales."},
+    {"id":"magno-biocida-20","nombre":"Magno Biocida 20","linea":"Tratamiento de agua","industrias":["ag"],"problemas":["torres"],"descripcion":"Biocida no oxidante de amplio espectro para torres de enfriamiento."},
+    {"id":"magno-clean-mac","nombre":"Magno Clean MAC","linea":"Tratamiento de agua","industrias":["ag"],"problemas":[],"descripcion":"Limpiador ácido desincrustante para membranas de ósmosis inversa."},
+    {"id":"sequest-magno","nombre":"Sequest Magno","linea":"Tratamiento de agua","industrias":["ag"],"problemas":["torres"],"descripcion":"Antiincrustante para aguas de alimentación con óxidos metálicos, sílice y otros minerales."},
+    {"id":"magno-scaling","nombre":"Magno Scaling","linea":"Tratamiento de agua","industrias":["ag"],"problemas":["torres"],"descripcion":"Antiescalante para aguas de alimentación con óxidos metálicos, sílice y otros minerales."},
+    {"id":"cloro-alberca","nombre":"Cloro para alberca","linea":"Albercas","industrias":["ag"],"problemas":["alberca"],"descripcion":"Combate los gérmenes dentro de las albercas."},
+    {"id":"alguicida-clarificador","nombre":"Alguicida clarificador","linea":"Albercas","industrias":["ag"],"problemas":["alberca"],"descripcion":"Elimina y previene el crecimiento de alga verde o amarilla."},
+    {"id":"clarificador-l","nombre":"Clarificador L","linea":"Albercas","industrias":["ag"],"problemas":["alberca"],"descripcion":"Quita la turbidez del agua y la deja brillante."},
+    {"id":"acido-alberca","nombre":"Ácido para alberca","linea":"Albercas","industrias":["ag"],"problemas":["alberca"],"descripcion":"Controla el pH de las albercas."},
+    {"id":"estabilizador-ph","nombre":"Estabilizador de pH","linea":"Albercas","industrias":["ag"],"problemas":["alberca"],"descripcion":"Controla el pH de piscinas y albercas. Para pH alcalino y ácido."}
+  ]
+}
