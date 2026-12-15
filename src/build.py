@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-15g"
+VERSION = "2026-12-15h"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -242,7 +242,7 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
 """, ORGANIZACION)
 
 PAGINAS["productos.html"] = ("Productos | Química Magna de México",
- "Catálogo de productos químicos industriales: desengrasantes, ácidos, solventes, refrigerantes de corte, sanitizantes, aerosoles y tratamiento de agua.",
+ "Catálogo de productos químicos industriales: desengrasantes, ácidos y decapantes, solventes, refrigerantes de corte, desinfectantes, aerosoles y químicos para agua.",
  "productos.html", """
 <section class="seccion pagina">
 <div class="contenedor" id="catalogo">
@@ -516,7 +516,8 @@ PAGINAS["404.html"] = ("Página no encontrada | Química Magna de México", "Pá
 
 
 def main():
-    # 1) datos para el navegador
+    # 1) datos para el navegador (incluye los nombres de servicios, para que el buscador también los encuentre)
+    DATOS["servicios"] = [{"id": sid, "nombre": nombre, "palabras": " ".join([nombre, _d] + [it[0] + " " + it[1] for it in items])} for sid, nombre, _i, _u, _d, _t, _e, items in SERVICIOS]
     (RAIZ / "assets" / "js" / "datos.js").write_text(
         "/* Archivo generado por src/build.py a partir de src/datos.json. No lo edite a mano. */\nwindow.QM = "
         + json.dumps(DATOS, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")

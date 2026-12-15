@@ -88,11 +88,27 @@
     var enLaLista = '<a class="btn btn-chico btn-lista" href="cotizacion.html"><span aria-hidden="true">✓</span> En su lista</a>';
 
     /* Búsqueda: todas las palabras deben aparecer, en cualquier orden; sin acentos y aceptando plural o singular */
+    var VACIAS = ["de", "del", "la", "el", "los", "las", "para", "con", "en", "y", "o", "un", "una", "que", "por"];
+    function palabras(consulta) {
+      var t = norm(consulta).split(/\s+/).filter(function (x) { return x && VACIAS.indexOf(x) < 0; });
+      return t.length ? t : norm(consulta).split(/\s+/).filter(Boolean);
+    }
+    function raizDe(t) { return t.length > 4 ? t.replace(/(es|s)$/, "") : t; }
+    /* Cada palabra puede aparecer tal cual, en singular, o como alguno de sus sinónimos (datos.json → sinonimos) */
+    function variantes(t) {
+      var s = (QM.sinonimos || {})[t] || (QM.sinonimos || {})[raizDe(t)] || [];
+      return [t, raizDe(t)].concat(s);
+    }
     function coincide(p, consulta) {
       var texto = norm(p.nombre + " " + p.descripcion + " " + p.linea + " " + p.industrias.map(function (k) { return QM.industrias[k].nombre; }).join(" "));
-      return norm(consulta).split(/\s+/).filter(Boolean).every(function (t) {
-        var raiz = t.length > 4 ? t.replace(/(es|s)$/, "") : t;
-        return texto.indexOf(t) >= 0 || texto.indexOf(raiz) >= 0;
+      return palabras(consulta).every(function (t) { return variantes(t).some(function (v) { return texto.indexOf(v) >= 0; }); });
+    }
+    /* Si lo que se busca es un servicio (pavonado, galvanizado, laboratorio…), se ofrece el enlace */
+    function serviciosDe(consulta) {
+      var t = palabras(consulta);
+      return (QM.servicios || []).filter(function (sv) {
+        var texto = norm(sv.palabras);
+        return t.every(function (x) { return x.length > 3 && (texto.indexOf(x) >= 0 || texto.indexOf(raizDe(x)) >= 0); });
       });
     }
     function fila(p, enLista, h, sinEtiquetas) {
@@ -144,10 +160,12 @@
       if (f.q) {
         /* Al buscar, los resultados ocupan el lugar de las categorías: se ven en cuanto se escribe */
         titulo = "Resultados para “" + f.q + "”";
-        if (lista.length) cuerpo = listaHtml(lista, enLista, "h3");
+        var sv = serviciosDe(f.q);
+        var enServicios = sv.length ? '<p class="tambien">En Servicios: ' + sv.map(function (x) { return '<a href="servicios.html#' + x.id + '">' + esc(x.nombre) + "</a>"; }).join(" · ") + "</p>" : "";
+        if (lista.length) cuerpo = enServicios + listaHtml(lista, enLista, "h3");
         else {
           if (zona) zona.classList.add("sin-resultados");
-          cuerpo = '<p class="vacio">No encontramos productos con esas palabras. Revise la ortografía, pruebe con otra palabra o elija una categoría. También puede <a href="' + whats("Hola, busco un producto para: " + f.q) + '">preguntarnos por WhatsApp</a>.</p>';
+          cuerpo = enServicios + '<p class="vacio">No encontramos productos con esas palabras. Revise la ortografía, pruebe con otra palabra o elija una categoría. También puede <a href="' + whats("Hola, busco un producto para: " + f.q) + '">preguntarnos por WhatsApp</a>.</p>';
         }
         res.innerHTML = '<div class="cabeza res-cabeza"><div><h2 id="t-res">' + esc(titulo) + '</h2><p class="nota" id="conteo">' + conteo + '</p></div><button type="button" class="btn btn-sec btn-chico" id="quitar-busqueda">Quitar búsqueda</button></div>' + cuerpo;
       } else {
@@ -179,7 +197,7 @@
       if (enlace && !e.target.closest("a, button") && !String(window.getSelection && window.getSelection()).length) location.href = enlace.href;
     });
     function buscar(mover) { f = { q: q.value.trim(), ind: "", lin: "", todos: false }; pintar(mover); }
-    q.addEventListener("input", function () { buscar(false); });
+    q.addEventListener("input", function () { buscar(false); if (f.q && window.scrollY > 120) window.scrollTo(0, 0); });
     q.form.addEventListener("submit", function (e) { e.preventDefault(); buscar(false); if (f.q) { window.scrollTo(0, 0); q.blur(); } });
     pintarCategorias();
     pintar(false);

@@ -53,11 +53,6 @@
       "texto": "Anticongelante, limpiavidrios y cuidado de tableros, asientos y llantas.",
       "ajuste": "entera"
     },
-    "Limpieza institucional": {
-      "img": "assets/img/prod/acido-muriatico.webp",
-      "texto": "Pisos, baños, alfombras, ropa, manos, aromas y jarciería.",
-      "ajuste": "entera"
-    },
     "Aerosoles": {
       "img": "assets/img/aerosoles.webp",
       "texto": "Aflojatodo, dieléctricos, grasa de litio, desmoldantes y espuma limpiadora.",
@@ -67,6 +62,11 @@
     "Desinfectantes": {
       "img": "assets/img/prod/fabuloso-magno.webp",
       "texto": "Desinfección de superficies, áreas de proceso y manos.",
+      "ajuste": "entera"
+    },
+    "Limpieza institucional": {
+      "img": "assets/img/prod/acido-muriatico.webp",
+      "texto": "Pisos, baños, alfombras, ropa, manos, aromas y jarciería.",
       "ajuste": "entera"
     },
     "Químicos para agua": {
@@ -86,6 +86,82 @@
     "Tambo",
     "Contenedor"
   ],
+  "sinonimos": {
+    "sanitizante": [
+      "desinfect"
+    ],
+    "sanitizar": [
+      "desinfect"
+    ],
+    "quitagrasa": [
+      "desengras",
+      "grasa"
+    ],
+    "desgrasante": [
+      "desengras"
+    ],
+    "desoxidante": [
+      "oxido"
+    ],
+    "herrumbre": [
+      "oxido"
+    ],
+    "anticorrosivo": [
+      "corrosion",
+      "antiox"
+    ],
+    "sarro": [
+      "sarr",
+      "incrust",
+      "descalcific"
+    ],
+    "soluble": [
+      "emulsific",
+      "miscible"
+    ],
+    "limpiapisos": [
+      "pisos"
+    ],
+    "trapear": [
+      "pisos"
+    ],
+    "aromatizante": [
+      "aroma"
+    ],
+    "pino": [
+      "pin 50"
+    ],
+    "drenaje": [
+      "destapa",
+      "tuberia",
+      "desague"
+    ],
+    "coladera": [
+      "destapa",
+      "desague"
+    ],
+    "molde": [
+      "desmold"
+    ],
+    "piscina": [
+      "alberca",
+      "piscina"
+    ],
+    "jabon": [
+      "jabon",
+      "shampoo"
+    ],
+    "inodoro": [
+      "tazas de bano"
+    ],
+    "wc": [
+      "tazas de bano"
+    ],
+    "sanitario": [
+      "sanitario",
+      "tazas de bano"
+    ]
+  },
   "productos": [
     {"id":"magno-grass-super","nombre":"Magno Grass Super","linea":"Desengrasantes","industrias":["mm","au","al"],"descripcion":"Desengrasante industrial biodegradable, formulado con detergentes tensoactivos, para trabajos de uso rudo y grasas difíciles de remover.","biodegradable":true,"foto":"assets/img/prod/magno-grass-super.webp","fotoAncho":373,"fotoAlto":490},
     {"id":"magno-grass-sw","nombre":"Magno Grass SW","linea":"Desengrasantes","industrias":["mm","au"],"descripcion":"Limpia pisos, motores, herramientas y maquinaria en general. Corta la grasa mecánica, vegetal o animal.","foto":"assets/img/prod/magno-grass-sw.webp","fotoAncho":264,"fotoAlto":356},
@@ -126,22 +202,6 @@
     {"id":"magno-roll-f1","nombre":"Magno Roll F1","linea":"Línea de transportes","industrias":["au"],"descripcion":"Deja una capa protectora y brillante en tableros, asientos y llantas."},
     {"id":"magno-roll-f2","nombre":"Magno Roll F2","linea":"Línea de transportes","industrias":["au"],"descripcion":"Da brillo y protege las llantas."},
     {"id":"limpiavidrios-magno","nombre":"Limpiavidrios Magno","linea":"Línea de transportes","industrias":["au"],"descripcion":"Limpia vidrios, cristales y espejos. Elimina grasa, mugre y película aceitosa."},
-    {"id":"cera-para-pisos","nombre":"Cera para pisos","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Líquido emulsionado para limpiar y dar brillo a los pisos."},
-    {"id":"lustra-pisos","nombre":"Lustra Pisos","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Líquido neutro, con o sin aroma, para limpieza en seco con trapeador."},
-    {"id":"alto-brillo","nombre":"Alto Brillo","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Deja una capa protectora y brillante. Para la limpieza de oficinas y hogar."},
-    {"id":"aceite-polish","nombre":"Aceite Polish","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Para las franelas o trapos con que se limpian muebles en seco."},
-    {"id":"magno-sarr","nombre":"Magno Sarr","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Limpiador para tazas de baño, urinales, paredes, pisos y azulejos."},
-    {"id":"acido-muriatico","nombre":"Ácido muriático","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Ácido altamente desinfectante.","foto":"assets/img/prod/acido-muriatico.webp","fotoAncho":361,"fotoAlto":472},
-    {"id":"destapacanos","nombre":"Destapacaños","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Líquido desinfectante y desincrustante que destapa tuberías, sanitarios y trampas de desagüe."},
-    {"id":"magno-carpet","nombre":"Magno Carpet","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Limpia alfombras, tapetes y vestiduras sin remojar las superficies."},
-    {"id":"lavatrastes-magno","nombre":"Lavatrastes Magno","linea":"Limpieza institucional","industrias":["al","in"],"descripcion":"Elimina grasa y suciedad de trastes, con aroma agradable."},
-    {"id":"shampoo-para-manos","nombre":"Shampoo para manos","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Jabón líquido para manos con humectantes y emolientes, ideal para el pH de la piel."},
-    {"id":"shampoo-minsa","nombre":"Shampoo Minsa","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Limpiador líquido para todo tipo de superficies, con efecto desinfectante."},
-    {"id":"deteroxi-magno","nombre":"Deteroxi Magno","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Detergente líquido para decolorar y desinfectar ropa."},
-    {"id":"deter-h-plus-magno","nombre":"Deter H Plus Magno","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Detergente líquido para el cuidado de los colores de la ropa."},
-    {"id":"softly-magno","nombre":"Softly Magno","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Suavizante de telas que protege y elimina asperezas."},
-    {"id":"aromas","nombre":"Aromas","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Para aromatizar vehículos y superficies durante la limpieza: coco, manzana, manzana-canela, limón, naranja, fresa, tutifrutti, almendras y sándalo, entre otros."},
-    {"id":"jarcieria","nombre":"Jarciería","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Trapeadores, escobas, recogedores, mops, fibras, franelas, bolsas, papel higiénico, toallas, guantes, pastillas de cloro y más.","presentaciones":["Por pieza"],"sinHoja":true},
     {"id":"aflojatodo","nombre":"Aflojatodo (aerosol)","linea":"Aerosoles","industrias":[],"descripcion":"Acción súper penetrante y lubricante que afloja componentes oxidados y protege las partes móviles.","presentaciones":["Aerosol"]},
     {"id":"electroklyn","nombre":"Electroklyn (aerosol)","linea":"Aerosoles","industrias":[],"descripcion":"Solvente para limpiar controles de precisión, tableros de circuito y cajas de contacto.","presentaciones":["Aerosol"]},
     {"id":"carboklyn","nombre":"Carboklyn (aerosol)","linea":"Aerosoles","industrias":[],"descripcion":"Remueve del sistema de carburación depósitos de aceite, gomas, polvo y barnices.","presentaciones":["Aerosol"]},
@@ -160,6 +220,22 @@
     {"id":"magno-pin-50","nombre":"Magno Pin 50","linea":"Desinfectantes","industrias":["al","in"],"descripcion":"Limpiador desinfectante para pisos, paredes y muebles."},
     {"id":"fabuloso-magno","nombre":"Desinfectante Magno multiusos","linea":"Desinfectantes","industrias":["al","in"],"descripcion":"Desinfectante para pisos, baños y oficinas que elimina bacterias y deja un olor agradable.","foto":"assets/img/prod/fabuloso-magno.webp","fotoAncho":239,"fotoAlto":288},
     {"id":"gel-antibacterial","nombre":"Gel antibacterial","linea":"Desinfectantes","industrias":["al","in"],"descripcion":"Gel desinfectante para manos."},
+    {"id":"cera-para-pisos","nombre":"Cera para pisos","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Líquido emulsionado para limpiar y dar brillo a los pisos."},
+    {"id":"lustra-pisos","nombre":"Lustra Pisos","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Líquido neutro, con o sin aroma, para limpieza en seco con trapeador."},
+    {"id":"alto-brillo","nombre":"Alto Brillo","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Deja una capa protectora y brillante. Para la limpieza de oficinas y hogar."},
+    {"id":"aceite-polish","nombre":"Aceite Polish","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Para las franelas o trapos con que se limpian muebles en seco."},
+    {"id":"magno-sarr","nombre":"Magno Sarr","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Limpiador para tazas de baño, urinales, paredes, pisos y azulejos."},
+    {"id":"acido-muriatico","nombre":"Ácido muriático","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Ácido altamente desinfectante.","foto":"assets/img/prod/acido-muriatico.webp","fotoAncho":361,"fotoAlto":472},
+    {"id":"destapacanos","nombre":"Destapacaños","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Líquido desinfectante y desincrustante que destapa tuberías, sanitarios y trampas de desagüe."},
+    {"id":"magno-carpet","nombre":"Magno Carpet","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Limpia alfombras, tapetes y vestiduras sin remojar las superficies."},
+    {"id":"lavatrastes-magno","nombre":"Lavatrastes Magno","linea":"Limpieza institucional","industrias":["al","in"],"descripcion":"Elimina grasa y suciedad de trastes, con aroma agradable."},
+    {"id":"shampoo-para-manos","nombre":"Shampoo para manos","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Jabón líquido para manos con humectantes y emolientes, ideal para el pH de la piel."},
+    {"id":"shampoo-minsa","nombre":"Shampoo Minsa","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Limpiador líquido para todo tipo de superficies, con efecto desinfectante."},
+    {"id":"deteroxi-magno","nombre":"Deteroxi Magno","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Detergente líquido para decolorar y desinfectar ropa."},
+    {"id":"deter-h-plus-magno","nombre":"Deter H Plus Magno","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Detergente líquido para el cuidado de los colores de la ropa."},
+    {"id":"softly-magno","nombre":"Softly Magno","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Suavizante de telas que protege y elimina asperezas."},
+    {"id":"aromas","nombre":"Aromas","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Para aromatizar vehículos y superficies durante la limpieza: coco, manzana, manzana-canela, limón, naranja, fresa, tutifrutti, almendras y sándalo, entre otros."},
+    {"id":"jarcieria","nombre":"Jarciería","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Trapeadores, escobas, recogedores, mops, fibras, franelas, bolsas, papel higiénico, toallas, guantes, pastillas de cloro y más.","presentaciones":["Por pieza"],"sinHoja":true},
     {"id":"tca-3-magno","nombre":"TCA-3 Magno","linea":"Químicos para agua","industrias":[],"descripcion":"Controla corrosión, incrustación y ensuciamiento en sistemas de agua de enfriamiento de circuito abierto."},
     {"id":"tcc-3-magno","nombre":"TCC-3 Magno","linea":"Químicos para agua","industrias":[],"descripcion":"Inhibidor de corrosión y dispersante de lodos para circuitos cerrados.","foto":"assets/img/prod/tcc-3-magno.webp","fotoAncho":218,"fotoAlto":333},
     {"id":"magno-clean-35-al","nombre":"Magno Clean 35 AL","linea":"Químicos para agua","industrias":[],"descripcion":"Detergente alcalino para limpiar serpentines de intercambiadores de calor."},
