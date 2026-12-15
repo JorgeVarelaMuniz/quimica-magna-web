@@ -17,17 +17,15 @@ y abra http://localhost:8000
 ```
 index.html                 Inicio
 productos.html             Catálogo: primero las categorías; al elegir una aparecen abajo sus productos
-producto-NOMBRE.html       Una página por producto (71), generada sola: presentaciones y ficha técnica, sin precios; la hoja de seguridad se entrega con la compra
+producto-NOMBRE.html       Una página por producto (89), generada sola: presentaciones y ficha técnica, sin precios; la hoja de seguridad se entrega con la compra
 producto.html              Solo redirige los enlaces viejos
-servicios.html             Tratamiento de superficies y mantenimiento industrial
-tratamiento-de-aguas.html  Torres, ósmosis, albercas, equipos y pólizas
-laboratorio.html           Análisis fisicoquímicos y microbiológicos
+servicios.html             Los 4 servicios en una sola página: superficies, mantenimiento, tratamiento de aguas y laboratorio
 nosotros.html              Empresa, certificados ISO 9001:2015 (Saltillo y Arteaga), política de calidad
 contacto.html              Datos de contacto y formulario
 cotizacion.html            Lista de cotización (sin crear cuenta)
 aviso-de-privacidad.html   Borrador según art. 15 de la LFPDPPP 2025
 assets/css/styles.css      Estilos y tokens de diseño (colores, tipografía, espaciado)
-src/datos.json             ÚNICA fuente de datos: empresa, categorías y los 71 productos. Aquí se edita.
+src/datos.json             ÚNICA fuente de datos: empresa, categorías y los 89 productos (catálogo 2026). Aquí se edita.
 assets/js/datos.js         Copia generada para el navegador. No se edita a mano.
 assets/js/app.js           Buscador, filtros, lista de cotización y formularios
 assets/js/tema.js          Versión de color elegida (solo mientras se decide; ver abajo)
@@ -39,29 +37,49 @@ _headers                   Encabezados de seguridad para Netlify / Cloudflare Pa
 
 ## Cómo editar
 
-- **Productos:** `src/datos.json`, un renglón por producto. Puede agregarle `"foto"`, `"ficha"` (PDF), `"aspecto"`, `"ph"`, `"dilucion"`, `"base"`, `"biodegradable": true` o `"presentaciones"`. Lo que no se llene no se muestra. Después ejecute `python src/build.py`: se regeneran las 71 páginas, el catálogo y el mapa del sitio.
-- **Fotos en las tarjetas:** una tarjeta muestra foto solo si el producto o tratamiento tiene la suya. Para usar mientras tanto la foto de la categoría en todas, ponga `"fotoDeCategoriaEnTarjetas": true` en `src/datos.json`.
+- **Productos:** `src/datos.json`, un renglón por producto. Puede agregarle `"foto"`, `"ficha"` (PDF), `"aspecto"`, `"ph"`, `"dilucion"`, `"base"`, `"biodegradable": true` o `"presentaciones"`. Lo que no se llene no se muestra. Después ejecute `python src/build.py`: se regeneran las páginas de producto, el catálogo y el mapa del sitio.
+- **Fotos de producto:** van en `assets/img/prod/` y se anotan en el producto con `"foto"`, `"fotoAncho"` y `"fotoAlto"`. Hoy 17 productos tienen la foto de su envase, tomada del catálogo 2026 y verificada contra la etiqueta. Son recortes con fondo transparente (WebP): el sitio les pone a todas el mismo fondo gris azulado claro y una sombra suave (variables `--fondo-foto` y `--sombra-foto` en `assets/css/styles.css`), para que los envases blancos se distingan y todas las fotos se vean iguales. Una foto nueva debe venir recortada igual, sin fondo. En las listas, los que tienen foto salen primero. Una tarjeta sin foto propia no muestra imagen; para usar mientras tanto la foto de la categoría en todas, ponga `"fotoDeCategoriaEnTarjetas": true` en `src/datos.json`.
+- **Fotos de tratamientos:** `assets/img/serv/`; se anotan como tercer dato de cada tratamiento en la lista `SERVICIOS` de `src/build.py`.
 - **Hojas de seguridad:** la empresa las entrega con la compra; la página solo lo informa en cada producto.
 - **Textos de las páginas, encabezado y pie:** `src/build.py`, luego ejecutar `python src/build.py`.
 - **Colores y tipografía:** variables al inicio de `assets/css/styles.css`.
 - **Regla:** no usar `style="..."` dentro del HTML. La política de seguridad (`_headers`) los bloquea.
+
+## Reglas para no saturar (revisión del 15 de diciembre de 2026)
+
+- **Cada cosa, una sola vez.** Un menú de 5 destinos, un buscador (el de arriba; en Productos filtra al escribir), un botón de WhatsApp (el flotante) y una acción principal por pantalla.
+- **Un tema, una página.** Tratamiento de aguas y Laboratorio viven dentro de Servicios; no hay páginas que repitan lo mismo.
+- **El inicio solo orienta:** portada, cuatro datos de confianza, productos por industria, servicios y un cierre con una acción. El formulario está en Contacto y en Mi cotización.
+- **No repetir un dato en la misma pantalla.** En la página de producto, la tabla “Datos del producto” aparece solo cuando hay datos propios (aspecto, pH, dilución, base, biodegradable).
+- **Antes de agregar algo, preguntar qué se quita.** Si un enlace nuevo lleva a donde ya lleva otro en la misma pantalla, sobra uno.
 
 ## Versiones de color
 
 La franja de prueba trae un selector con cuatro versiones: Blanco, Hielo, Arena y Marino. También se puede abrir una versión directa agregando `?tema=hielo`, `?tema=arena` o `?tema=marino` a la dirección.
 Cuando la empresa elija una, se copian sus valores al bloque `:root` de `assets/css/styles.css`, se borran los bloques `html[data-tema=...]` y se quita el selector junto con la franja de prueba.
 
+## Catálogo 2026
+
+Los productos y servicios siguen el archivo “CATALOGO ultimo 2026”. Respecto al catálogo 2021:
+
+- **Salieron** (no aparecen en 2026): Magno Clean M 500, Magno Bright FC Plus, Desincrustante Magno K, Magno Coolant ALC1 M, Magno Drawsint 33, Sanitec Magno, Sanitec en aerosol y Sanitec base aceite.
+- **Cambiaron de nombre:** Magna Crema → Limpia Manos Exfoliante; Citrisolv → Limpiador Magno; Antiadherente → Antiadherente LS.
+- **Entraron 26:** Magno Clean MDI, Magno Clean OX, Magno Dex 3000, ácido sulfúrico, ácido para baterías, Nital 5%, Magno Coolant SMD02, Stamp Press Magno, Agua Glicol Magno, Antiox SF900, T-OL, LPU y SF/PR, Aflojatodo Magno, Anticongelante concentrado, Espum Act, Aceite Polish, Alto Brillo, ácido muriático, Shampoo para manos, Shampoo Minsa, Softly Magno, Deter H Plus Magno, Aromas, Jarciería y Alguicida L.
+- **Biodegradables** (así lo dice el catálogo): Magno Grass Super, Magno Clean MDI y Magno Coolant SMD02.
+- **Fotos que no se usaron:** las de uso (manos, motores, albercas) parecen fotos de internet y una trae marca de agua de Shutterstock. Solo se usaron los envases con etiqueta de la empresa y las piezas de los tratamientos.
+
 ## Qué se revisó (15 de diciembre de 2026)
 
-- 82 páginas (11 generales y 71 de producto) en escritorio (1280 px) y celular (390 px): sin desbordes ni errores de JavaScript.
+- 98 páginas (9 generales y 89 de producto) en escritorio (1280 px) y celular (390 px): sin desbordes ni errores de JavaScript.
 - Política de seguridad de contenido estricta: 0 bloqueos.
-- Buscador, filtros, lista de cotización, formularios y enlaces internos: 45 pruebas automáticas, todas aprobadas.
+- Buscador, categorías, lista de cotización, formularios y enlaces internos: 58 pruebas automáticas, todas aprobadas.
+- El inicio en celular pasó de 8,840 px de alto a 4,020 px.
 - Contraste de color: 16 combinaciones, todas cumplen WCAG 2.2 AA.
 - Cada página tiene un solo título principal, textos alternativos en las imágenes y etiquetas en todos los campos.
 
 ## Antes de publicar en el dominio real
 
-1. Reemplazar las fotos por fotos propias en alta resolución (mínimo 1600 px de ancho) y tomar una foto de cada producto.
+1. Reemplazar las fotos de portada, industrias y categorías por fotos propias en alta resolución (mínimo 1600 px de ancho), tomar la foto de los 72 productos que aún no la tienen y confirmar el derecho de uso de las fotos de tratamientos.
 2. Subir las fichas técnicas (opcional).
 3. Completar las especificaciones de cada producto y marcar los biodegradables.
 4. Conectar los formularios a un servicio de correo (Netlify Forms, Formspree o el servidor de la empresa). Hoy preparan el mensaje y lo mandan por WhatsApp o correo.

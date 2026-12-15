@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-15a"
+VERSION = "2026-12-15d"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -21,7 +21,6 @@ for _p in DATOS["productos"]:
     _p.setdefault("presentaciones", DATOS["presentacionesBase"])
     _p["biodegradable"] = _p.get("biodegradable") is True
 PRODUCTOS = DATOS["productos"]
-FOTO_CAT = DATOS["opciones"].get("fotoDeCategoriaEnTarjetas", False)
 
 
 def esc(t):
@@ -37,13 +36,13 @@ def whats(texto):
 
 
 def etiquetas(p):
+    bio = '<span class="etq bio">Biodegradable</span>' if p["biodegradable"] else ""
     return '<span class="etqs">' + "".join(
         f'<span class="etq c-{k}"><i></i>{esc(DATOS["industrias"][k]["nombre"])}</span>' for k in p["industrias"]
-    ) + "</span>"
+    ) + bio + "</span>"
 
 AVISO_PRUEBA = (
-    '<div class="pendiente" role="note"><div class="contenedor"><span>Versión de prueba para revisión interna. '
-    'Faltan fotos propias.</span>'
+    '<div class="pendiente" role="note"><div class="contenedor"><span>Versión de prueba para revisión interna.</span>'
     '<div class="temas-sel" role="group" aria-label="Versión de color"><span>Colores:</span>'
     '<button type="button" data-tema="blanco">Blanco</button><button type="button" data-tema="hielo">Hielo</button>'
     '<button type="button" data-tema="arena">Arena</button><button type="button" data-tema="marino">Marino</button></div>'
@@ -81,7 +80,7 @@ def head(titulo, descripcion, ruta, datos=None):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titulo}</title>
-<meta name="claude:search" content="Sitio web de Química Magna de México, fabricante de productos químicos industriales en Saltillo. Catálogo con filtros, fichas de producto, hojas de seguridad, servicios industriales y lista de cotización.">
+<meta name="claude:search" content="Sitio web de Química Magna de México, fabricante de productos químicos industriales en Saltillo. Catálogo por categorías, página de cada producto, servicios industriales y lista de cotización.">
 <meta name="description" content="{descripcion}">
 <link rel="canonical" href="{DOMINIO}/{ruta}">
 <meta property="og:title" content="{titulo}">
@@ -105,8 +104,6 @@ NAV = [
     ("index.html", "Inicio"),
     ("productos.html", "Productos"),
     ("servicios.html", "Servicios"),
-    ("tratamiento-de-aguas.html", "Tratamiento de aguas"),
-    ("laboratorio.html", "Laboratorio"),
     ("nosotros.html", "Nosotros"),
     ("contacto.html", "Contacto"),
 ]
@@ -139,38 +136,32 @@ def encabezado(activo):
 <nav class="nav" aria-label="Principal">
 {nav}
 </nav>
-<div class="enc-links"><a href="{WHATS_HOLA}">WhatsApp</a></div>
 </div></div>
 </header>
 <main id="contenido">
 """
 
 
-PIE = f"""</main>
+def pie(whats_url=None, whats_texto="WhatsApp"):
+    """Pie común. whats_url permite que el botón flotante lleve un mensaje ya escrito (por ejemplo, el producto que se está viendo)."""
+    return f"""</main>
 <footer class="pie">
 <div class="contenedor">
 <div class="pie-cols">
-<div><strong>Plantas</strong><span>Saltillo: Telares #130, Col. La Aurora, C.P. 25298</span><span>Arteaga: San Isidro de las Palomas, C.P. 25354</span><a href="contacto.html">Cómo llegar</a></div>
-<div><strong>Productos</strong><a href="productos.html?industria=mm">Metalmecánica</a><a href="productos.html?industria=au">Automotriz</a><a href="productos.html?industria=al">Alimenticia</a><a href="productos.html?industria=in">Institucional</a><a href="productos.html?todos=1">Todos los productos</a></div>
-<div><strong>Servicios</strong><a href="servicios.html#superficies">Tratamiento de superficies</a><a href="servicios.html#mantenimiento">Limpieza y mantenimiento</a><a href="tratamiento-de-aguas.html">Tratamiento de aguas</a><a href="laboratorio.html">Laboratorio</a></div>
-<div><strong>Contacto</strong><a href="tel:+528441930105">Ventas (844) 193 01 05</a><a href="tel:+528444311127">Ventas (844) 431 11 27</a><a href="{WHATS_HOLA}">WhatsApp (844) 594 05 45</a><a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a><span>Lun a vie 8:30–18:00 · Sáb 9:00–14:30</span></div>
+<div class="pie-marca"><strong>Química Magna de México</strong><span>Por un mundo sustentable con calidad de vida.</span><a href="nosotros.html#certificados">ISO 9001:2015, certificado por TÜV NORD</a></div>
+<div><strong>Sitio</strong><a href="productos.html">Productos</a><a href="servicios.html">Servicios</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a></div>
+<div><strong>Plantas</strong><span>Saltillo: Telares #130, Col. La Aurora, C.P. 25298</span><span>Arteaga: San Isidro de las Palomas, C.P. 25354</span></div>
+<div><strong>Contacto</strong><a href="tel:+528441930105">Ventas (844) 193 01 05</a><a href="tel:+528444311127">Ventas (844) 431 11 27</a><a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a><span>Lun a vie 8:30–18:00</span><span>Sáb 9:00–14:30</span></div>
 </div>
-<div class="pie-legal"><span>© 2026 Química Magna de México S.A. de C.V. · <a href="nosotros.html#certificados">ISO 9001:2015, certificado por TÜV NORD</a></span><span><a href="aviso-de-privacidad.html">Aviso de privacidad</a></span></div>
+<div class="pie-legal"><span>© 2026 Química Magna de México S.A. de C.V.</span><span><a href="aviso-de-privacidad.html">Aviso de privacidad</a></span></div>
 </div>
 </footer>
-<a class="whats-flotante" href="{WHATS_HOLA}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B7A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>WhatsApp</a>
+<a class="whats-flotante" href="{whats_url or WHATS_HOLA}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B7A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>{whats_texto}</a>
 <script src="assets/js/datos.js?v={VERSION}"></script>
 <script src="assets/js/app.js?v={VERSION}"></script>
 </body>
 </html>
 """
-
-
-def migas(*pares):
-    items = "".join(
-        f'<li><a href="{h}">{t}</a></li>' if h else f'<li aria-current="page">{t}</li>' for h, t in pares
-    )
-    return f'<nav class="migas contenedor" aria-label="Ruta"><ol><li><a href="index.html">Inicio</a></li>{items}</ol></nav>'
 
 
 def formulario(boton="btn"):
@@ -203,9 +194,9 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
 </div>
 <div class="contenedor hero-cont">
 <div class="hero-txt">
-<p class="hero-sobre">Fabricantes de química industrial en Saltillo, Coahuila · Desde 2005 · ISO 9001:2015</p>
+<p class="hero-sobre">Fabricantes de química industrial · Saltillo, Coahuila</p>
 <h1>Química que mantiene su planta trabajando.</h1>
-<p class="lead">Desengrasantes, solventes, refrigerantes de corte y sanitizantes hechos aquí, y el servicio que los acompaña: tratamiento de superficies, limpieza industrial, tratamiento de aguas y laboratorio.</p>
+<p class="lead">Fabricamos desengrasantes, solventes, refrigerantes de corte y sanitizantes, y damos el servicio en su planta.</p>
 <div class="acciones">
 <a class="btn btn-claro" href="cotizacion.html">Solicitar cotización</a>
 <a class="btn btn-sec" href="productos.html">Ver productos</a>
@@ -221,23 +212,9 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
 <div><dt>Gobierno</dt><dd>Proveedor registrado en Saltillo y Coahuila</dd></div>
 </dl></div>
 
-<section class="seccion suave" aria-labelledby="t-problema">
-<div class="contenedor">
-<div class="cabeza col"><h2 id="t-problema">¿Qué necesita resolver hoy?</h2><p class="texto-apoyo">Elija el problema y vea los productos que lo resuelven.</p></div>
-<div class="rejilla-2 filas">
-<a class="fila" href="productos.html?problema=grasa"><strong>Quitar grasa pesada</strong><span class="flecha" aria-hidden="true">→</span></a>
-<a class="fila" href="productos.html?problema=oxido"><strong>Eliminar óxido y escoria</strong><span class="flecha" aria-hidden="true">→</span></a>
-<a class="fila" href="productos.html?problema=desinfectar"><strong>Desinfectar áreas y equipos</strong><span class="flecha" aria-hidden="true">→</span></a>
-<a class="fila" href="productos.html?problema=corte"><strong>Enfriar y lubricar el corte</strong><span class="flecha" aria-hidden="true">→</span></a>
-<a class="fila" href="productos.html?problema=torres"><strong>Tratar agua de enfriamiento</strong><span class="flecha" aria-hidden="true">→</span></a>
-<a class="fila" href="servicios.html#superficies"><strong>Proteger piezas contra la corrosión</strong><span class="flecha" aria-hidden="true">→</span></a>
-</div>
-</div>
-</section>
-
 <section class="seccion" aria-labelledby="t-ind">
 <div class="contenedor">
-<div class="cabeza"><h2 id="t-ind">Productos por industria</h2><a href="productos.html?todos=1">Ver los 71 productos</a></div>
+<div class="cabeza"><h2 id="t-ind">Productos por industria</h2><a href="productos.html">Ver todas las categorías</a></div>
 <div class="industrias">
 <a class="industria c-mm" href="productos.html?industria=mm"><img src="assets/img/ind-metalmecanica.webp" alt="Corte de perfiles metálicos con disco abrasivo" loading="lazy" width="319" height="319"><h3>Metalmecánica</h3><p>Desengrasantes de uso rudo, ácidos para óxido, refrigerantes de corte e inhibidores de corrosión.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
 <a class="industria c-au" href="productos.html?industria=au"><img src="assets/img/ind-automotriz.webp" alt="Línea de ensamble automotriz con robots" loading="lazy" width="582" height="600"><h3>Automotriz</h3><p>Solventes dieléctricos, removedores, anticongelante y productos para la línea de transportes.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
@@ -249,52 +226,36 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
 
 <section class="seccion suave" aria-labelledby="t-serv">
 <div class="contenedor">
-<div class="cabeza col"><h2 id="t-serv">Además del producto, el servicio en su planta</h2><p class="texto-apoyo">Un solo proveedor para el químico, su aplicación y el análisis de laboratorio.</p></div>
+<div class="cabeza"><h2 id="t-serv">Servicios en su planta</h2><a href="servicios.html">Ver todos los servicios</a></div>
 <div class="industrias">
-<a class="industria" href="servicios.html#superficies"><img src="assets/img/galvanizado.webp" alt="Línea de galvanizado" loading="lazy" width="725" height="336"><h3>Tratamiento de superficies</h3><p>Pavonado, galvanizado, tropicalizado, fosfatizado, decapado y pasivado.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
-<a class="industria" href="servicios.html#mantenimiento"><img src="assets/img/servicio-campo.webp" alt="Técnicos con equipo de protección revisando maquinaria" loading="lazy" width="192" height="268"><h3>Limpieza y mantenimiento</h3><p>Ductos, turbinas, intercambiadores de calor; alturas y espacios confinados.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
-<a class="industria c-ag" href="tratamiento-de-aguas.html"><img src="assets/img/tratamiento-agua.webp" alt="Equipo de ósmosis inversa" loading="lazy" width="401" height="267"><h3>Tratamiento de aguas</h3><p>Torres de enfriamiento, ósmosis inversa, albercas, equipos y pólizas.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
-<a class="industria" href="laboratorio.html"><img src="assets/img/laboratorio.webp" alt="Matraz con muestra en el laboratorio" loading="lazy" width="291" height="196"><h3>Laboratorio</h3><p>Análisis fisicoquímicos y microbiológicos de agua y procesos.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
+<a class="industria" href="servicios.html#superficies"><img src="assets/img/galvanizado.webp" alt="Línea de galvanizado" loading="lazy" width="725" height="336"><h3>Tratamiento de superficies</h3><p>Pavonado, zincado, tropicalizado, fosfatizado, decapado, pasivado, despintado y desengrasado.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
+<a class="industria" href="servicios.html#mantenimiento"><img src="assets/img/servicio-campo.webp" alt="Técnicos con equipo de protección revisando maquinaria" loading="lazy" width="192" height="268"><h3>Limpieza y mantenimiento</h3><p>Pisos, domos, ductos, intercambiadores, espacios confinados y comedores industriales.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
+<a class="industria c-ag" href="servicios.html#aguas"><img src="assets/img/tratamiento-agua.webp" alt="Equipo de ósmosis inversa" loading="lazy" width="401" height="267"><h3>Tratamiento de aguas</h3><p>Torres de enfriamiento, ósmosis inversa, albercas, equipos y pólizas de mantenimiento.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
+<a class="industria" href="servicios.html#laboratorio"><img src="assets/img/laboratorio.webp" alt="Matraz con muestra en el laboratorio" loading="lazy" width="291" height="196"><h3>Laboratorio</h3><p>Análisis fisicoquímicos y microbiológicos de agua.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
 </div>
 </div>
 </section>
 
-<section class="banda-verde" aria-label="Compromiso ambiental">
+<section class="cierre oscura" aria-labelledby="t-cot">
 <div class="contenedor">
-<blockquote>Por un mundo sustentable con calidad de vida.</blockquote>
-<p>Contamos con productos biodegradables. Pregunte a su asesor cuál conviene a su proceso.</p>
-</div>
-</section>
-
-<section class="seccion oscura" id="cotizar" aria-labelledby="t-cot">
-<div class="contenedor dos-col">
-<div class="pila">
-<h2 id="t-cot">Cuéntenos qué necesita su planta.</h2>
-<p class="lead">Le enviamos su cotización en menos de 24 horas, con producto, presentación y precio por volumen.</p>
-<dl class="contacto-dl">
-<dt>WhatsApp</dt><dd><a href="https://wa.me/528445940545">(844) 594 05 45</a></dd>
-<dt>Ventas</dt><dd><a href="tel:+528441930105">(844) 193 01 05</a> · <a href="tel:+528444311127">(844) 431 11 27</a></dd>
-<dt>Correo</dt><dd><a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a></dd>
-<dt>Horario</dt><dd>Lun a vie 8:30–18:00 · Sáb 9:00–14:30</dd>
-</dl>
-</div>
-""" + formulario("btn btn-claro") + """
+<div><h2 id="t-cot">Cuéntenos qué necesita su planta.</h2>
+<p class="lead">Le respondemos su cotización en menos de 24 horas.</p></div>
+<div class="acciones"><a class="btn btn-claro" href="cotizacion.html">Solicitar cotización</a><a class="btn btn-sec" href="tel:+528441930105">Llamar al (844) 193 01 05</a></div>
 </div>
 </section>
 """, ORGANIZACION)
 
 PAGINAS["productos.html"] = ("Productos | Química Magna de México",
  "Catálogo de productos químicos industriales: desengrasantes, ácidos, solventes, refrigerantes de corte, sanitizantes, aerosoles y tratamiento de agua.",
- "productos.html", migas((None, "Productos")) + """
+ "productos.html", """
 <section class="seccion pagina">
 <div class="contenedor">
-<div class="cabeza col"><h1>Productos</h1><p class="texto-apoyo">Elija una categoría para ver sus productos. Agregue a su lista los que le interesen y pídanos la cotización de todos juntos, sin crear cuenta.</p></div>
-<form id="form-catalogo" role="search" class="mb"><label class="campo medio">Buscar por nombre o por uso<input type="search" id="q-catalogo" enterkeyhint="search"></label></form>
-<h2 class="h2-m mb" id="t-cat">Categorías</h2>
+<div class="cabeza col"><h1>Productos</h1><p class="texto-apoyo">Elija una categoría. Agregue a su lista lo que le interese y pida la cotización de todo junto.</p></div>
+<h2 class="sr" id="t-cat">Categorías</h2>
 <div class="cats" id="categorias"></div>
-<p class="rutas">También puede ver los productos por industria: <a href="productos.html?industria=mm">Metalmecánica</a> · <a href="productos.html?industria=au">Automotriz</a> · <a href="productos.html?industria=al">Alimenticia</a> · <a href="productos.html?industria=in">Institucional</a> · <a href="productos.html?industria=ag">Tratamiento de aguas</a></p>
+<p class="rutas">Ver por industria: <a href="productos.html?industria=mm">Metalmecánica</a> · <a href="productos.html?industria=au">Automotriz</a> · <a href="productos.html?industria=al">Alimenticia</a> · <a href="productos.html?industria=in">Institucional</a> · <a href="productos.html?industria=ag">Tratamiento de aguas</a> · <a href="productos.html?todos=1">Los """ + str(len(PRODUCTOS)) + """ productos</a></p>
 <div class="resultados" id="resultados" aria-live="polite"></div>
-<details class="indice"><summary>Lista completa de productos, de la A a la Z (""" + str(len(PRODUCTOS)) + """)</summary>
+<details class="indice"><summary>Lista de la A a la Z</summary>
 <ul>""" + "".join(f'<li><a href="{url_producto(x["id"])}">{esc(x["nombre"])}</a></li>' for x in sorted(PRODUCTOS, key=lambda x: x["nombre"].lower())) + """</ul>
 </details>
 </div>
@@ -310,8 +271,14 @@ def pagina_producto(p):
     """Página propia de cada producto: todo el contenido va en el HTML, para que cargue rápido y Google la lea completa."""
     linea = p["linea"]
     foto = p.get("foto")
-    img = (f'<img src="{esc(foto)}" alt="{esc(p["nombre"])}" width="800" height="600"><figcaption>{esc(p["nombre"])}</figcaption>' if foto else
-           '<img src="assets/img/presentaciones.webp" alt="Garrafa, cubeta, tambo y contenedor en el almacén" width="725" height="336"><figcaption>Presentaciones disponibles. Imagen ilustrativa.</figcaption>')
+    foto_linea = DATOS["lineas"][linea].get("fotoProducto")
+    if foto:
+        fig = f'<figure class="foto-prod entera"><img src="{esc(foto)}" alt="Envase de {esc(p["nombre"])} con su etiqueta" width="{p.get("fotoAncho", 400)}" height="{p.get("fotoAlto", 500)}"></figure>'
+    elif foto_linea:
+        fig = f'<figure class="foto-prod entera"><img src="{esc(foto_linea)}" alt="{esc(linea)}" width="1034" height="511"><figcaption>{esc(linea)}. Imagen ilustrativa.</figcaption></figure>'
+    else:
+        fig = ('<figure class="foto-prod"><img src="assets/img/presentaciones.webp" alt="Garrafa, cubeta, tambo y contenedor en el almacén" width="725" height="336">'
+               "<figcaption>Presentaciones disponibles. Imagen ilustrativa.</figcaption></figure>")
     pres = p["presentaciones"]
     defecto = pres[min(1, len(pres) - 1)]
     radios = "".join(
@@ -322,17 +289,21 @@ def pagina_producto(p):
         f'<a href="{esc(ficha)}"><span><strong>Ficha técnica</strong><small>Propiedades, dilución y modo de uso</small></span><span class="accion">Ver PDF →</span></a>' if ficha else
         f'<a href="{esc(whats("Hola, necesito la ficha técnica de " + p["nombre"] + "."))}"><span><strong>Ficha técnica</strong><small>Propiedades, dilución y modo de uso</small></span><span class="accion">Pedir por WhatsApp →</span></a>'
     )
+    # Solo datos propios del producto. Línea, industrias y presentaciones ya se ven arriba; no se repiten.
     filas = [
-        ("Línea", esc(linea)),
-        ("Se usa en", esc(", ".join(DATOS["industrias"][k]["nombre"] for k in p["industrias"]))),
         ("Aspecto", esc(p.get("aspecto", ""))), ("pH", esc(p.get("ph", ""))),
         ("Dilución recomendada", esc(p.get("dilucion", ""))), ("Base", esc(p.get("base", ""))),
-        ("Biodegradable", "Sí" if p["biodegradable"] else ""),
-        ("Presentaciones", esc(", ".join(pres))),
-        ("Fabricado en", "Saltillo, Coahuila"),
-        ("Calidad", 'Sistema de gestión ISO 9001:2015 · <a href="nosotros.html#certificados">ver certificados</a>'),
     ]
     specs = "".join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a, b in filas if b)
+    if specs and p["biodegradable"]:
+        specs += "<tr><th scope=\"row\">Biodegradable</th><td>Sí</td></tr>"
+    datos_prod = f"""<section class="seccion suave">
+<div class="contenedor dos-col">
+<h2>Datos del producto</h2>
+<table class="specs"><tbody>{specs}</tbody></table>
+</div>
+</section>
+""" if specs else ""
     rel = [x for x in PRODUCTOS if x["linea"] == linea and x["id"] != p["id"]][:4]
     relacionados = "".join(
         f'<a class="fila" href="{url_producto(x["id"])}"><strong>{esc(x["nombre"])}</strong><span class="medio">{esc(x["descripcion"])}</span><span class="flecha" aria-hidden="true">→</span></a>' for x in rel
@@ -340,121 +311,107 @@ def pagina_producto(p):
     cuerpo = f"""<nav class="migas contenedor" aria-label="Ruta"><ol><li><a href="index.html">Inicio</a></li><li><a href="productos.html">Productos</a></li><li><a href="productos.html?linea={quote(linea)}">{esc(linea)}</a></li><li aria-current="page">{esc(p["nombre"])}</li></ol></nav>
 <div class="contenedor" id="ficha" data-id="{esc(p["id"])}">
 <div class="ficha">
-<figure class="foto-prod">{img}</figure>
+{fig}
 <div class="ficha-info">
 <div>{etiquetas(p)}</div>
 <h1>{esc(p["nombre"])}</h1>
 <p class="lead">{esc(p["descripcion"])}</p>
-<p class="plazo"><b>Cotización en menos de 24 horas</b><span class="nota">El precio depende de la presentación y el volumen.</span></p>
+<p class="plazo"><b>Cotización en menos de 24 horas</b><span class="nota">El precio depende de la presentación y el volumen. Fabricado en Saltillo bajo un sistema de calidad <a href="nosotros.html#certificados">ISO 9001:2015</a>.</span></p>
 <form id="f-form" class="pila">
 <fieldset class="grupo"><legend>Elija la presentación</legend><div class="presentaciones">{radios}</div></fieldset>
 <div class="acciones abajo">
 <label class="campo corto">Cantidad<input id="f-cant" type="number" min="1" value="1" inputmode="numeric"></label>
 <button class="btn" type="submit">Agregar a mi cotización</button>
-<a class="btn btn-sec" href="{esc(whats("Hola, me interesa cotizar " + p["nombre"] + ". ¿Me pueden ayudar?"))}">Preguntar por WhatsApp</a>
 </div>
 <p class="mensaje" id="f-ok" hidden role="status">Agregado. <a href="cotizacion.html">Ver mi cotización</a></p>
 </form>
 <div class="docs" id="documentos">
-<div class="doc-info"><span><strong>Hoja de datos de seguridad</strong><small>Se entrega con su compra. 16 secciones, conforme a la NOM-018-STPS-2015.</small></span></div>
 {doc_ficha}
+<p class="nota doc-info">La hoja de datos de seguridad (NOM-018-STPS-2015) se entrega con su compra.</p>
 </div>
 </div>
 </div>
 </div>
-<section class="seccion suave">
-<div class="contenedor dos-col">
-<h2>Datos del producto</h2>
-<table class="specs"><tbody>{specs}</tbody></table>
-</div>
-</section>
-<section class="seccion">
-<div class="contenedor"><h2 class="mb">Productos de la misma línea</h2><div class="filas">{relacionados}</div>
-<p class="rutas"><a href="productos.html?linea={quote(linea)}">Ver todos los productos de {esc(linea)}</a></p></div>
+{datos_prod}<section class="seccion suave">
+<div class="contenedor"><h2 class="mb h2-m">Otros productos de {esc(linea)}</h2><div class="filas">{relacionados}</div>
+<p class="rutas"><a href="productos.html?linea={quote(linea)}">Ver todos los de {esc(linea)}</a></p></div>
 </section>
 """
     ld = {
         "@context": "https://schema.org", "@type": "Product", "name": p["nombre"], "description": p["descripcion"],
         "category": linea, "brand": {"@type": "Brand", "name": "Química Magna"},
         "manufacturer": {"@type": "Organization", "name": "Química Magna de México S.A. de C.V."},
-        "image": DOMINIO + "/" + (foto or "assets/img/presentaciones.webp"),
+        "image": DOMINIO + "/" + (foto or foto_linea or "assets/img/presentaciones.webp"),
     }
     titulo = f'{p["nombre"]} | {linea} | Química Magna de México'
     desc = p["descripcion"] + " Fabricado en Saltillo por Química Magna de México. Cotización en menos de 24 horas."
-    return esc(titulo), esc(desc), url_producto(p["id"]), cuerpo, ld
+    return esc(titulo), esc(desc), url_producto(p["id"]), cuerpo, ld, whats("Hola, me interesa " + p["nombre"] + ". ¿Me pueden ayudar?")
 
 
-# Categorías de servicio y sus tratamientos. Para ponerle foto propia a un tratamiento, agregue un tercer dato con la ruta de la imagen.
+# Servicios y lo que incluye cada uno. Todo vive en servicios.html (no hay páginas aparte que repitan lo mismo).
+# Cada servicio: (id, nombre, foto, unidad, descripción, opción del formulario, nota extra en HTML o None, lista).
+# Para ponerle foto propia a un tratamiento, agregue un tercer dato con la ruta de la imagen.
 SERVICIOS = [
     ("superficies", "Tratamiento de superficies", "assets/img/galvanizado.webp", "tratamientos",
-     "Protegemos y damos acabado a piezas de hierro y acero contra la corrosión, en nuestras plantas de Saltillo y Arteaga, ambas certificadas ISO 9001:2015.",
+     "Protegemos y damos acabado a piezas metálicas contra la corrosión, en Saltillo y Arteaga.",
      "Tratamiento de superficies", None, [
-        ("Pavonado", "Capa de óxido abrillantado, de acabado negro o azulado, aplicada por proceso termoquímico."),
-        ("Galvanizado o zincado", "Depósito de zinc de apariencia brillante que protege la pieza contra la corrosión."),
-        ("Tropicalizado", "Sellado sobre el galvanizado, resistente al agua, para piezas a la intemperie."),
-        ("Fosfatizado", "Capa de fosfato que mejora la adherencia de la pintura y la resistencia a la corrosión."),
-        ("Decapado", "Remoción química de óxido, cascarilla y escoria de la superficie del metal."),
-        ("Pasivado de tubería", "Limpieza química de tubería de acero al carbón: remueve residuos, viruta, corrosión e incrustaciones."),
+        ("Pavonado", "Proceso termoquímico que aplica una capa de óxido abrillantado a piezas de hierro o acero al carbón. Deja un acabado negro azulado que mejora el aspecto y evita la corrosión.", "assets/img/serv/pavonado.webp"),
+        ("Zincado", "Depósito de zinc de apariencia brillante que protege el acero de la corrosión.", "assets/img/serv/zincado.webp"),
+        ("Tropicalizado", "Sellado final sobre el galvanizado, muy resistente al agua, para piezas expuestas en exteriores.", "assets/img/serv/tropicalizado.webp"),
+        ("Decapado", "Elimina impurezas o recubrimientos de las piezas metálicas.", "assets/img/serv/decapado.webp"),
+        ("Fosfatizado", "Barrera química contra la corrosión que además aumenta la adherencia de la pintura.", "assets/img/serv/fosfatizado.webp"),
+        ("Pasivado", "Elimina químicamente la contaminación metálica de la superficie del acero inoxidable y regenera su capa pasiva.", "assets/img/serv/pasivado.webp"),
+        ("Despintado", "Elimina la pintura superficial de las piezas sin afectar sus propiedades.", "assets/img/serv/despintado.webp"),
+        ("Desengrasado", "Remueve grasas y aceites de la superficie con un desengrasante alcalino que no afecta el material.", "assets/img/serv/desengrasado.webp"),
      ]),
     ("mantenimiento", "Limpieza y mantenimiento industrial", "assets/img/servicio-campo.webp", "servicios",
-     "Limpieza profunda de equipos, fábricas, plantas y bodegas, con personal capacitado y equipo de protección.",
-     "Limpieza y mantenimiento industrial", None, [
-        ("Ductos, turbinas y compresores", "Limpieza de ductos de extracción, turbinas y compresores."),
-        ("Intercambiadores de calor", "Limpieza de intercambiadores de calor y módulos de enfriamiento."),
-        ("Aire acondicionado", "Mantenimiento de equipos de aire acondicionado de todas las capacidades."),
-        ("Naves, techos y comedores", "Remoción de grasa en paredes y pisos; limpieza de techos, azoteas y comedores industriales."),
-        ("Alturas y espacios confinados", "Trabajos en alturas y en espacios confinados."),
-        ("Pailería industrial", "Trabajos de pailería para su planta."),
+     "Limpieza y mantenimiento de instalaciones y equipos industriales, con personal capacitado.",
+     "Limpieza y mantenimiento industrial", "Registro REPSE ARR3191/2024.", [
+        ("Pisos de concreto", "Limpieza y descontaminación de pisos de concreto."),
+        ("Domos y ductos de extracción", "Limpieza de domos y de ductos de extracción."),
+        ("Derrames químicos", "Limpieza de derrames químicos."),
+        ("Equipos industriales", "Mantenimiento y reparación de equipos, como intercambiadores de calor."),
+        ("Espacios confinados", "Limpieza y mantenimiento de cisternas, fosas, hornos y tanques."),
+        ("Comedores industriales", "Extractores de campana, lavalozas, planchas, hornos, estufones, cuartos de conservación, cámaras de congelación, refrigeradores, minisplits y máquinas de hielo."),
      ]),
     ("aguas", "Tratamiento de aguas", "assets/img/tratamiento-agua.webp", "servicios",
-     "Analizamos su agua en nuestro laboratorio, recomendamos el tratamiento y, si hace falta, instalamos el equipo.",
-     "Tratamiento de aguas", ("tratamiento-de-aguas.html", "Ver más sobre tratamiento de aguas"), [
+     "Analizamos su agua, recomendamos el tratamiento y, si hace falta, instalamos el equipo.",
+     "Tratamiento de aguas", 'También fabricamos los químicos: <a href="productos.html?industria=ag">ver productos para tratamiento de agua</a>.', [
         ("Torres de enfriamiento y circuitos cerrados", "Control de corrosión, incrustación y ensuciamiento; biocidas y limpieza de serpentines."),
         ("Ósmosis inversa", "Antiincrustantes, antiescalantes y limpieza ácida de membranas."),
         ("Albercas", "Cloro, alguicidas, clarificadores y control de pH."),
-        ("Equipos y pólizas", "Venta e instalación de equipo para plantas tratadoras y póliza integral de mantenimiento."),
-        ("Suministro de agua", "Agua destilada, suavizada y de ósmosis; sal en pellet y tiras indicadoras de pH."),
+        ("Equipos e instalación", "Venta e instalación de equipos para plantas tratadoras de agua. Un técnico lo acompaña durante la compra y la instalación."),
+        ("Póliza integral de mantenimiento", "Personal calificado y asesoría técnica. Caracterizamos su agua en nuestro laboratorio."),
+        ("Agua de proceso y consumibles", "Agua de ósmosis, destilada y suavizada; sal en pellet, tiras indicadoras de pH y consumibles de ósmosis."),
      ]),
     ("laboratorio", "Laboratorio de análisis", "assets/img/laboratorio.webp", "análisis",
-     "Análisis fisicoquímicos y microbiológicos de agua y procesos industriales.",
-     "Análisis de laboratorio", ("laboratorio.html", "Ver más sobre el laboratorio"), [
-        ("Agua de uso y consumo humano", "Parámetros de la NOM-127-SSA1-2021."),
-        ("Descargas de aguas residuales", "Parámetros de la NOM-001-SEMARNAT-2021."),
-        ("Procesos industriales", "Análisis fisicoquímicos y microbiológicos de sus procesos."),
+     "Análisis fisicoquímicos y microbiológicos de agua.",
+     "Análisis de laboratorio", "El tiempo de entrega de resultados depende del análisis y se indica en su cotización.", [
+        ("Agua de uso y consumo humano", "Parámetros de la NOM-127-SSA1."),
+        ("Descargas de aguas residuales", "Parámetros de la NOM-001-SEMARNAT y la NOM-002-SEMARNAT."),
+        ("Agua residual tratada para reúso", "Parámetros de la NOM-003-SEMARNAT."),
      ]),
 ]
 
 
-def _q(t):
-    from urllib.parse import quote
-    return quote(t)
-
-
 def servicios_html():
     cats, paneles = [], []
-    for sid, nombre, img, unidad, desc, tipo, mas, items in SERVICIOS:
+    for sid, nombre, img, unidad, desc, tipo, extra, items in SERVICIOS:
         cats.append(
             f'<button type="button" class="cat" data-servicio="{sid}" aria-pressed="false">'
             f'<img src="{img}" alt="" width="400" height="300"><span class="cat-nombre">{nombre}</span>'
             f'<span class="cat-texto">{desc}</span><span class="cat-num">{len(items)} {unidad} <span aria-hidden="true">→</span></span></button>'
         )
-        def foto_item(it):
-            src = it[2] if len(it) > 2 else (img if FOTO_CAT else "")
-            return f'<div class="prod-foto"><img src="{src}" alt="" loading="lazy" width="400" height="300"></div>' if src else ""
-        tarjetas = "".join(
-            f'<article class="prod">{foto_item(it)}'
-            f'<div class="prod-txt"><h3>{it[0]}</h3><p>{it[1]}</p><div class="prod-acc">'
-            f'<a class="ver" href="contacto.html?servicio={_q(it[0])}&amp;tipo={_q(tipo)}">Cotizar este servicio<span class="sr">: {it[0]}</span> <span aria-hidden="true">→</span></a>'
-            f'</div></div></article>'
-            for it in items
-        )
-        enlace = f'<p><a href="{mas[0]}">{mas[1]}</a></p>' if mas else ""
+        def item(it):
+            if len(it) > 2:  # con foto propia: miniatura a la izquierda
+                return f'<div class="con-foto"><img src="{it[2]}" alt="" loading="lazy" width="120" height="120"><div><h3>{it[0]}</h3><p>{it[1]}</p></div></div>'
+            return f'<div><h3>{it[0]}</h3><p>{it[1]}</p></div>'
+        lista = "".join(item(it) for it in items)
+        nota = f'<p class="texto-apoyo">{extra}</p>' if extra else ""
         paneles.append(
-            f'<section class="panel-servicio" id="{sid}" aria-labelledby="t-{sid}"><div class="panel-cab"><div class="pila"><h2 id="t-{sid}">{nombre}</h2>'
-            f'<p class="texto-apoyo">{desc}</p>{enlace}'
-            f'<div><a class="btn" href="contacto.html?servicio={_q(nombre)}&amp;tipo={_q(tipo)}">Pedir cotización</a></div></div>'
-            f'<img class="foto-32" src="{img}" alt="" loading="lazy" width="600" height="400"></div>'
-            f'<div class="prods">{tarjetas}</div><a class="arriba" href="#categorias-servicio">↑ Volver a los servicios</a></section>'
+            f'<section class="panel-servicio" id="{sid}" aria-labelledby="t-{sid}"><div class="panel-cab"><div class="pila"><h2 id="t-{sid}">{nombre}</h2>{nota}</div>'
+            f'<a class="btn" href="contacto.html?servicio={quote(nombre)}&amp;tipo={quote(tipo)}">Pedir cotización</a></div>'
+            f'<div class="temas">{lista}</div></section>'
         )
     return "\n".join(cats), "\n".join(paneles)
 
@@ -462,65 +419,22 @@ def servicios_html():
 _CATS_SERV, _PANELES_SERV = servicios_html()
 
 PAGINAS["servicios.html"] = ("Servicios industriales | Química Magna de México",
- "Tratamiento de superficies, limpieza y mantenimiento industrial, tratamiento de aguas y laboratorio en Saltillo y Arteaga.",
- "servicios.html", migas((None, "Servicios")) + """
+ "Tratamiento de superficies, limpieza y mantenimiento industrial (REPSE), tratamiento de aguas y laboratorio de análisis en Saltillo y Arteaga.",
+ "servicios.html", """
 <section class="seccion pagina">
 <div class="contenedor">
-<div class="cabeza col"><h1>Servicios</h1><p class="texto-apoyo">Elija un servicio para ver lo que incluye. Lo hacemos con personal capacitado y con los productos que nosotros mismos fabricamos.</p></div>
+<div class="cabeza col"><h1>Servicios</h1><p class="texto-apoyo">Elija un servicio para ver lo que incluye. Los realiza nuestro personal, con los productos que fabricamos.</p></div>
 <div class="cats cats-4" id="categorias-servicio">
 """ + _CATS_SERV + """
 </div>
-<p class="vacio" id="pista-servicios" hidden>Elija un servicio para ver sus tratamientos.</p>
 """ + _PANELES_SERV + """
-</div>
-</section>
-""", None)
-
-PAGINAS["tratamiento-de-aguas.html"] = ("Tratamiento de aguas | Química Magna de México",
- "Químicos para torres de enfriamiento, ósmosis inversa y albercas; venta e instalación de equipos y pólizas de mantenimiento.",
- "tratamiento-de-aguas.html", migas((None, "Tratamiento de aguas")) + """
-<section class="seccion pagina">
-<div class="contenedor dos-col">
-<div class="pila"><h1>Tratamiento de aguas</h1>
-<p class="lead">Analizamos su agua en nuestro laboratorio, recomendamos el tratamiento y, si hace falta, instalamos el equipo.</p>
-<div class="acciones"><a class="btn" href="contacto.html">Solicitar diagnóstico</a><a class="btn btn-sec" href="productos.html?industria=ag">Ver químicos para agua</a></div></div>
-<img class="foto-32" src="assets/img/tratamiento-agua.webp" alt="Equipo de ósmosis inversa instalado" width="401" height="267">
-</div>
-</section>
-<section class="seccion suave">
-<div class="contenedor"><div class="temas">
-<div><h2>Torres de enfriamiento y circuitos cerrados</h2><p>Control de corrosión, incrustación y ensuciamiento; biocidas y limpieza de serpentines de intercambiadores.</p></div>
-<div><h2>Ósmosis inversa</h2><p>Antiincrustantes, antiescalantes y limpieza ácida de membranas.</p></div>
-<div><h2>Albercas</h2><p>Cloro, alguicidas, clarificadores y control de pH.</p></div>
-<div><h2>Equipos y pólizas</h2><p>Venta e instalación de equipo para plantas tratadoras y póliza integral de mantenimiento.</p></div>
-<div><h2>Suministro de agua</h2><p>Agua destilada, suavizada y de ósmosis; sal en pellet y tiras indicadoras de pH.</p></div>
-<div><h2>Análisis de laboratorio</h2><p>Análisis fisicoquímicos y microbiológicos para saber qué necesita su agua. <a href="laboratorio.html">Ver laboratorio</a></p></div>
-</div></div>
-</section>
-""", None)
-
-PAGINAS["laboratorio.html"] = ("Laboratorio de análisis | Química Magna de México",
- "Análisis fisicoquímicos y microbiológicos de agua y procesos industriales en Saltillo.",
- "laboratorio.html", migas((None, "Laboratorio")) + """
-<section class="seccion pagina">
-<div class="contenedor dos-col">
-<div class="pila"><h1>Laboratorio de análisis</h1>
-<p class="lead">Análisis fisicoquímicos y microbiológicos de agua y procesos industriales.</p>
-<table class="specs"><tbody>
-<tr><th scope="row">Agua de uso y consumo humano</th><td>Parámetros de la NOM-127-SSA1-2021</td></tr>
-<tr><th scope="row">Descargas de aguas residuales</th><td>Parámetros de la NOM-001-SEMARNAT-2021</td></tr>
-<tr><th scope="row">Tiempo de entrega de resultados</th><td>Depende del análisis; se indica en su cotización</td></tr>
-<tr><th scope="row">Calidad</th><td>Dentro del sistema de gestión ISO 9001:2015 de la empresa</td></tr>
-</tbody></table>
-<div class="acciones"><a class="btn" href="contacto.html">Cotizar un análisis</a></div></div>
-<img class="foto-32" src="assets/img/laboratorio.webp" alt="Matraz con muestra azul" width="291" height="196">
 </div>
 </section>
 """, None)
 
 PAGINAS["nosotros.html"] = ("Nosotros | Química Magna de México",
  "Fabricantes de productos químicos para mantenimiento y limpieza industrial en Saltillo desde 2005, con sistema de gestión de calidad ISO 9001:2015.",
- "nosotros.html", migas((None, "Nosotros")) + """
+ "nosotros.html", """
 <section class="seccion pagina">
 <div class="contenedor dos-col">
 <div class="pila"><h1>Química Magna de México</h1>
@@ -528,10 +442,9 @@ PAGINAS["nosotros.html"] = ("Nosotros | Química Magna de México",
 <p>Además prestamos servicios de tratamiento de superficies, limpieza y mantenimiento industrial, tratamiento de aguas y análisis de laboratorio.</p></div>
 <table class="specs arriba"><tbody>
 <tr><th scope="row">Razón social</th><td>Química Magna de México S.A. de C.V.</td></tr>
-<tr><th scope="row">Fundación</th><td>2005</td></tr>
-<tr><th scope="row">Calidad</th><td>ISO 9001:2015, certificado por TÜV NORD desde 2016 · <a href="#certificados">ver certificados</a></td></tr>
 <tr><th scope="row">Plantas</th><td>Saltillo (productos químicos y tratamiento de superficies) y Arteaga (tratamiento de superficies), Coahuila</td></tr>
 <tr><th scope="row">Proveedor de gobierno</th><td>Padrón de proveedores del municipio de Saltillo y de la administración pública estatal</td></tr>
+<tr><th scope="row">Registro REPSE</th><td>ARR3191/2024</td></tr>
 </tbody></table>
 </div>
 </section>
@@ -545,17 +458,20 @@ PAGINAS["nosotros.html"] = ("Nosotros | Química Magna de México",
 </div>
 </section>
 <section class="seccion">
-<div class="contenedor prosa">
-<h2>Política de calidad</h2>
-<p>Estamos comprometidos con aumentar la satisfacción de nuestros clientes mediante la elaboración y comercialización de productos químicos de las categorías industrial, metalmecánica, automotriz, alimenticia e institucional que cumplan con sus requisitos de entrega en tiempo y forma, atención personalizada y precios competitivos.</p>
-<p>Planificamos acciones para atender riesgos y oportunidades, buscamos cumplir los requisitos de las partes interesadas y llevamos cotidianamente la mejora continua, bajo los lineamientos de la norma ISO 9001:2015.</p>
+<div class="contenedor">
+<div class="temas tres">
+<div><h2 class="h3">Política de calidad</h2><p>Estamos comprometidos con aumentar la satisfacción de nuestros clientes mediante la elaboración y comercialización de productos químicos y la prestación de servicios especializados en tratamiento de superficies, cumpliendo los requisitos de nuestras partes interesadas y llevando cotidianamente la mejora continua, bajo los lineamientos de la ISO 9001:2015.</p></div>
+<div><h2 class="h3">Misión</h2><p>Elaborar y comercializar productos químicos y ofrecer servicios de tratamiento de superficies con calidad garantizada, que aseguren la satisfacción de nuestros clientes, a la vanguardia en productos, procesos y prácticas amigables con el medio ambiente.</p></div>
+<div><h2 class="h3">Visión</h2><p>Ser el modelo y la mejor opción en la elaboración y comercialización de productos y en servicios de tratamiento de superficies, por el valor agregado, la satisfacción de clientes, proveedores y colaboradores, y la mejora continua.</p></div>
+</div>
+<p class="rutas"><strong>Valores:</strong> integridad, calidad, innovación y respeto.</p>
 </div>
 </section>
 """, None)
 
 PAGINAS["contacto.html"] = ("Contacto | Química Magna de México",
  "Dirección, teléfonos, WhatsApp, correo y horario de Química Magna de México en Saltillo y Arteaga.",
- "contacto.html", migas((None, "Contacto")) + """
+ "contacto.html", """
 <section class="seccion pagina">
 <div class="contenedor dos-col">
 <div class="pila"><h1>Contacto</h1>
@@ -575,13 +491,13 @@ PAGINAS["contacto.html"] = ("Contacto | Química Magna de México",
 
 PAGINAS["cotizacion.html"] = ("Mi cotización | Química Magna de México",
  "Revise los productos de su lista y envíe su solicitud de cotización.",
- "cotizacion.html", migas((None, "Mi cotización")) + """
+ "cotizacion.html", """
 <section class="seccion pagina">
 <div class="contenedor dos-col">
 <div class="pila"><h1>Mi cotización</h1>
-<p class="texto-apoyo">Revise su lista, deje sus datos y envíe la solicitud por WhatsApp o por correo. No necesita crear cuenta. Le respondemos en menos de 24 horas.</p>
+<p class="texto-apoyo">Revise su lista, deje sus datos y envíe la solicitud. Le respondemos en menos de 24 horas.</p>
 <div class="lista-cot" id="lista-cotizacion"></div>
-<a href="productos.html">Agregar más productos</a></div>
+<a href="productos.html">Agregar productos</a></div>
 <div class="pila"><h2 class="h2-m">Sus datos</h2>""" + formulario() + """</div>
 </div>
 </section>
@@ -589,9 +505,9 @@ PAGINAS["cotizacion.html"] = ("Mi cotización | Química Magna de México",
 
 PAGINAS["aviso-de-privacidad.html"] = ("Aviso de privacidad | Química Magna de México",
  "Aviso de privacidad integral conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.",
- "aviso-de-privacidad.html", migas((None, "Aviso de privacidad")) + """
+ "aviso-de-privacidad.html", """
 <section class="seccion pagina">
-<div class="contenedor prosa">
+<div class="contenedor"><div class="prosa">
 <h1>Aviso de privacidad integral</h1>
 <p class="mensaje error">Borrador estructurado según el artículo 15 de la LFPDPPP (DOF 20 de marzo de 2025). Debe revisarlo el abogado de la empresa antes de publicar.</p>
 <h2>1. Identidad y domicilio del responsable</h2><p>Química Magna de México S.A. de C.V., con domicilio en Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila.</p>
@@ -601,7 +517,7 @@ PAGINAS["aviso-de-privacidad.html"] = ("Aviso de privacidad | Química Magna de 
 <h2>5. Derechos de acceso, rectificación, cancelación y oposición</h2><p>Puede presentar su solicitud por escrito en nuestro domicilio, a la atención de la Dirección, o al correo <a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a> con el asunto “Datos personales”. Le responderemos en los plazos que marca la ley.</p>
 <h2>6. Cambios a este aviso</h2><p>Publicaremos cualquier cambio en esta página, con su fecha de actualización.</p>
 <p class="nota">Última actualización: 11 de diciembre de 2026.</p>
-</div>
+</div></div>
 </section>
 """, None)
 
@@ -617,13 +533,13 @@ def main():
         + json.dumps(DATOS, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     # 2) páginas generales y 3) una página por producto
     paginas = dict(PAGINAS)
-    for viejo in RAIZ.glob("producto-*.html"):
-        viejo.unlink()
+    for viejo in list(RAIZ.glob("producto-*.html")) + [RAIZ / "tratamiento-de-aguas.html", RAIZ / "laboratorio.html"]:
+        viejo.unlink(missing_ok=True)
     for p in PRODUCTOS:
         paginas[url_producto(p["id"])] = pagina_producto(p)
-    for archivo, (titulo, desc, ruta, cuerpo, datos) in paginas.items():
+    for archivo, (titulo, desc, ruta, cuerpo, datos, *resto) in paginas.items():
         activo = archivo if archivo in dict(NAV) else ("productos.html" if archivo.startswith("producto") else "")
-        html = head(titulo, desc, ruta, datos) + encabezado(activo) + cuerpo + PIE
+        html = head(titulo, desc, ruta, datos) + encabezado(activo) + cuerpo + pie(*resto)
         assert 'style="' not in html, archivo
         (RAIZ / archivo).write_text(html, encoding="utf-8")
     # 4) mapa del sitio

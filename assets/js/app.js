@@ -18,7 +18,7 @@
   function etiquetas(p) {
     return '<span class="etqs">' + p.industrias.map(function (k) {
       return '<span class="etq c-' + k + '"><i></i>' + esc(QM.industrias[k].nombre) + "</span>";
-    }).join("") + "</span>";
+    }).join("") + (p.biodegradable ? '<span class="etq bio">Biodegradable</span>' : "") + "</span>";
   }
 
   /* ---------- Aviso de confirmación (visible y leído por lectores de pantalla) ---------- */
@@ -84,13 +84,13 @@
     if (!QM.lineas[f.lin]) f.lin = "";
     if (!QM.industrias[f.ind]) f.ind = "";
     if (!QM.problemas[f.pro]) f.pro = "";
-    var q = $("#q-catalogo"); q.value = f.q;
+    var q = $(".buscador input"); q.value = f.q;
     var nombres = Object.keys(QM.lineas);
 
     function tarjeta(p, enLista) {
       var ya = enLista.indexOf(p.id) >= 0, href = urlProducto(p.id);
       var img = p.foto || (QM.opciones.fotoDeCategoriaEnTarjetas ? QM.lineas[p.linea].img : "");
-      return '<article class="prod">' + (img ? '<a class="prod-foto" href="' + href + '" tabindex="-1" aria-hidden="true"><img src="' + esc(img) + '" alt="" loading="lazy" width="400" height="300"></a>' : "") +
+      return '<article class="prod">' + (img ? '<a class="prod-foto" href="' + href + '" tabindex="-1" aria-hidden="true"><img' + (p.foto ? ' class="entera"' : "") + ' src="' + esc(img) + '" alt="" loading="lazy" width="400" height="300"></a>' : "") +
         '<div class="prod-txt"><h3><a class="nombre" href="' + href + '">' + esc(p.nombre) + "</a></h3><p>" + esc(p.descripcion) + "</p>" + etiquetas(p) +
         '<div class="prod-acc">' + (ya ? enLaLista : '<button class="btn btn-sec btn-chico" type="button" data-agregar="' + p.id + '">Agregar<span class="sr"> ' + esc(p.nombre) + " a mi cotización</span></button>") +
         '<a class="ver" href="' + href + '">Ver ficha<span class="sr"> de ' + esc(p.nombre) + '</span> <span aria-hidden="true">→</span></a></div></div></article>';
@@ -101,7 +101,7 @@
       cats.innerHTML = nombres.map(function (n) {
         var c = QM.lineas[n], num = QM.productos.filter(function (p) { return p.linea === n; }).length;
         return '<button type="button" class="cat" data-linea="' + esc(n) + '" aria-pressed="' + (f.lin === n ? "true" : "false") + '">' +
-          '<img src="' + esc(c.img) + '" alt="" loading="lazy" width="400" height="300"><span class="cat-nombre">' + esc(n) + '</span><span class="cat-texto">' + esc(c.texto) + '</span><span class="cat-num">' + num + (num === 1 ? " producto" : " productos") + ' <span aria-hidden="true">→</span></span></button>';
+          '<img' + (c.ajuste === "entera" ? ' class="entera"' : "") + ' src="' + esc(c.img) + '" alt="" loading="lazy" width="400" height="300"><span class="cat-nombre">' + esc(n) + '</span><span class="cat-texto">' + esc(c.texto) + '</span><span class="cat-num">' + num + (num === 1 ? " producto" : " productos") + ' <span aria-hidden="true">→</span></span></button>';
       }).join("");
     }
     function pintar(mover) {
@@ -114,10 +114,8 @@
       if (f.lin) u.set("linea", f.lin);
       if (f.todos && !f.q && !f.ind && !f.pro && !f.lin) u.set("todos", "1");
       try { history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u : "")); } catch (e) { /* vista previa */ }
-      if (!hay) {
-        res.innerHTML = '<p class="vacio">Elija una categoría para ver sus productos, o <button type="button" class="enlace" data-todos>vea los ' + QM.productos.length + " productos juntos</button>.</p>";
-        return;
-      }
+      res.hidden = !hay;
+      if (!hay) { res.innerHTML = ""; return; }
       var lista = QM.productos.filter(function (p) {
         if (f.ind && p.industrias.indexOf(f.ind) < 0) return false;
         if (f.pro && p.problemas.indexOf(f.pro) < 0) return false;
@@ -125,6 +123,8 @@
         if (f.q && norm(p.nombre + " " + p.descripcion + " " + p.linea).indexOf(norm(f.q)) < 0) return false;
         return true;
       });
+      /* Los que ya tienen foto propia van primero, para que la lista no quede salteada */
+      lista = lista.filter(function (p) { return p.foto; }).concat(lista.filter(function (p) { return !p.foto; }));
       var partes = [];
       if (f.lin) partes.push(f.lin);
       if (f.ind) partes.push("Industria " + QM.industrias[f.ind].nombre.toLowerCase());
@@ -133,7 +133,7 @@
       var titulo = partes.join(" · ") || "Todos los productos";
       var enLista = leer().map(function (x) { return x.id; });
       res.innerHTML = '<div class="cabeza res-cabeza"><div><h2 id="t-res">' + esc(titulo) + '</h2><p class="nota" id="conteo">' + (lista.length === 1 ? "1 producto" : lista.length + " productos") +
-        (f.lin ? ". " + esc(QM.lineas[f.lin].texto) : "") + '</p></div><button type="button" class="btn btn-sec btn-chico" id="limpiar">Ver todas las categorías</button></div>' +
+        (f.lin ? ". " + esc(QM.lineas[f.lin].texto) : "") + '</p></div></div>' +
         (lista.length ? '<div class="prods">' + lista.map(function (p) { return tarjeta(p, enLista); }).join("") + "</div>"
           : '<p class="vacio">No encontramos productos. Pruebe con otra palabra o escríbanos por <a href="' + whats("Hola, busco un producto para: " + (f.q || "")) + '">WhatsApp</a> y le ayudamos a encontrarlo.</p>') +
         '<a class="arriba" href="#categorias">↑ Volver a las categorías</a>';
@@ -145,16 +145,15 @@
       pintar(true);
     });
     res.addEventListener("click", function (e) {
-      if (e.target.closest("#limpiar")) { f = { q: "", ind: "", pro: "", lin: "", todos: false }; q.value = ""; pintar(false); irA($("#t-cat")); return; }
-      if (e.target.closest("[data-todos]")) { f.todos = true; pintar(true); return; }
       var b = e.target.closest("[data-agregar]");
       if (b) { var p = producto(b.dataset.agregar); agregar(p.id, porDefecto(p), 1); b.outerHTML = enLaLista; avisoAgregado(p); return; }
       /* Clic en cualquier parte de la tarjeta abre la ficha */
       var art = e.target.closest(".prod"), enlace = art && art.querySelector("a.nombre");
       if (enlace && !e.target.closest("a, button") && !String(window.getSelection && window.getSelection()).length) location.href = enlace.href;
     });
-    q.addEventListener("input", function () { f.q = q.value.trim(); pintar(false); });
-    $("#form-catalogo").addEventListener("submit", function (e) { e.preventDefault(); f.q = q.value.trim(); pintar(true); });
+    function buscar(mover) { f = { q: q.value.trim(), ind: "", pro: "", lin: "", todos: false }; pintar(mover); }
+    q.addEventListener("input", function () { buscar(false); });
+    q.form.addEventListener("submit", function (e) { e.preventDefault(); buscar(true); if ($("#t-res")) q.blur(); });
     pintarCategorias();
     pintar(false);
     if ((f.q || f.ind || f.pro || f.lin) && $("#t-res")) setTimeout(function () { irA($("#t-res")); }, 60);
@@ -190,7 +189,7 @@
     function pintar() {
       var lista = leer();
       if (!lista.length) {
-        cont.innerHTML = '<p class="vacio">Su lista está vacía. Agregue productos desde el <a href="productos.html">catálogo</a> o describa lo que necesita en el formulario.</p>';
+        cont.innerHTML = '<p class="vacio">Su lista está vacía. Puede describir lo que necesita en el formulario.</p>';
         return;
       }
       cont.innerHTML = lista.map(function (x, i) {
@@ -259,12 +258,10 @@
   function servicios() {
     var cats = document.querySelectorAll("[data-servicio]"), paneles = document.querySelectorAll(".panel-servicio");
     if (!cats.length) return;
-    var pista = $("#pista-servicios");
     function abrir(id, mover) {
       var hay = false;
       paneles.forEach(function (p) { p.hidden = p.id !== id; if (p.id === id) hay = true; });
       cats.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.servicio === id && hay ? "true" : "false"); });
-      if (pista) pista.hidden = hay;
       if (hay) {
         try { history.replaceState(null, "", "#" + id); } catch (e) { /* vista previa */ }
         if (mover) irA(document.getElementById(id).querySelector("h2"));
@@ -312,6 +309,7 @@
 
   /* ---------- Buscador del encabezado ---------- */
   function buscador() {
+    if ($("#categorias")) return; /* en Productos el buscador filtra ahí mismo */
     document.querySelectorAll("form.buscador").forEach(function (f) {
       f.addEventListener("submit", function (e) {
         e.preventDefault();
