@@ -19,7 +19,7 @@ index.html                 Inicio
 productos.html             Catálogo: primero las categorías; al elegir una aparecen abajo sus productos
 producto-NOMBRE.html       Una página por producto (89), generada sola: presentaciones y ficha técnica, sin precios; la hoja de seguridad se entrega con la compra
 producto.html              Solo redirige los enlaces viejos
-servicios.html             Los 4 servicios en una sola página: superficies, mantenimiento, tratamiento de aguas y laboratorio
+servicios.html             Los 3 servicios en una sola página: superficies, limpieza y mantenimiento, y tratamiento de aguas (con laboratorio)
 nosotros.html              Empresa, certificados ISO 9001:2015 (Saltillo y Arteaga), política de calidad
 contacto.html              Datos de contacto y formulario
 cotizacion.html            Lista de cotización (sin crear cuenta)
@@ -48,7 +48,8 @@ _headers                   Encabezados de seguridad para Netlify / Cloudflare Pa
 ## Reglas para no saturar (revisión del 15 de diciembre de 2026)
 
 - **Cada cosa, una sola vez.** Un menú de 5 destinos, un buscador (el de arriba; en Productos filtra al escribir), un botón de WhatsApp (el flotante) y una acción principal por pantalla.
-- **Un tema, una página.** Tratamiento de aguas y Laboratorio viven dentro de Servicios; no hay páginas que repitan lo mismo.
+- **Un tema, un lugar.** Lo que se compra va en Productos; lo que se contrata, en Servicios. Los químicos para agua y albercas son productos; el servicio de Tratamiento de aguas solo lista laboratorio, equipos, pólizas y agua de proceso, y enlaza a esos productos.
+- **Ninguna foto dos veces.** Las categorías de producto usan la foto recortada de un envase de esa categoría; las fotos de industria y de servicio no se repiten entre páginas.
 - **El inicio solo orienta:** portada, cuatro datos de confianza, productos por industria, servicios y un cierre con una acción. El formulario está en Contacto y en Mi cotización.
 - **No repetir un dato en la misma pantalla.** En la página de producto, la tabla “Datos del producto” aparece solo cuando hay datos propios (aspecto, pH, dilución, base, biodegradable).
 - **Antes de agregar algo, preguntar qué se quita.** Si un enlace nuevo lleva a donde ya lleva otro en la misma pantalla, sobra uno.

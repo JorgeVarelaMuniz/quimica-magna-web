@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-15e"
+VERSION = "2026-12-15f"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -170,7 +170,7 @@ def formulario(boton="btn"):
 <label class="campo"><span>Empresa <span class="opc">(opcional)</span></span><input name="empresa" autocomplete="organization"></label>
 <label class="campo"><span>Correo electrónico <span class="req" aria-hidden="true">*</span></span><input name="correo" type="email" required autocomplete="email" inputmode="email"></label>
 <label class="campo"><span>Teléfono <span class="opc">(opcional)</span></span><input name="telefono" type="tel" autocomplete="tel" inputmode="tel"></label>
-<label class="campo completo">¿Qué necesita?<select name="necesidad"><option>Productos químicos</option><option>Tratamiento de superficies</option><option>Limpieza y mantenimiento industrial</option><option>Tratamiento de aguas</option><option>Análisis de laboratorio</option></select></label>
+<label class="campo completo">¿Qué necesita?<select name="necesidad"><option>Productos químicos</option><option>Tratamiento de superficies</option><option>Limpieza y mantenimiento industrial</option><option>Tratamiento de aguas y análisis de laboratorio</option></select></label>
 <label class="campo completo"><span>Detalles <span class="opc">(opcional)</span></span><span class="ayuda">Producto, cantidad, planta o problema a resolver</span><textarea name="detalles"></textarea></label>
 <p class="aviso-form completo">Química Magna de México usará sus datos solo para responder esta solicitud. Consulte el <a href="aviso-de-privacidad.html">aviso de privacidad</a>.</p>
 <p class="aviso-form completo"><span class="req" aria-hidden="true">*</span> Dato obligatorio.</p>
@@ -187,16 +187,13 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
 <section class="hero oscura" aria-label="Presentación">
 <div class="hero-fotos" aria-hidden="true">
 <img class="activa" src="assets/img/maquinado.webp" alt="" width="725" height="325" fetchpriority="high">
-<img data-src="assets/img/galvanizado.webp" alt="" width="725" height="336">
-<img data-src="assets/img/ind-alimenticia.webp" alt="" width="800" height="600">
 <img data-src="assets/img/presentaciones.webp" alt="" width="725" height="336">
-<img data-src="assets/img/ind-automotriz.webp" alt="" width="582" height="600">
 </div>
 <div class="contenedor hero-cont">
 <div class="hero-txt">
 <p class="hero-sobre">Fabricantes de química industrial · Saltillo, Coahuila</p>
 <h1>Química que mantiene su planta trabajando.</h1>
-<p class="lead">Fabricamos desengrasantes, solventes, refrigerantes de corte y desinfectantes. También damos tratamiento de superficies, limpieza industrial, tratamiento de aguas y análisis de laboratorio.</p>
+<p class="lead">Fabricamos productos químicos para mantenimiento y limpieza industrial, y damos servicio de tratamiento de superficies, limpieza industrial y tratamiento de aguas.</p>
 <div class="acciones">
 <a class="btn btn-claro" href="cotizacion.html">Solicitar cotización</a>
 <a class="btn btn-sec" href="productos.html">Ver productos</a>
@@ -227,11 +224,10 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
 <section class="seccion suave" aria-labelledby="t-serv">
 <div class="contenedor">
 <div class="cabeza"><h2 id="t-serv">Servicios industriales</h2><a href="servicios.html">Ver todos los servicios</a></div>
-<div class="industrias">
+<div class="industrias tres">
 <a class="industria" href="servicios.html#superficies"><img src="assets/img/galvanizado.webp" alt="Línea de galvanizado" loading="lazy" width="725" height="336"><h3>Tratamiento de superficies</h3><p>Pavonado, zincado, tropicalizado, fosfatizado, decapado, pasivado, despintado y desengrasado.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
 <a class="industria" href="servicios.html#mantenimiento"><img src="assets/img/servicio-campo.webp" alt="Técnicos con equipo de protección revisando maquinaria" loading="lazy" width="192" height="268"><h3>Limpieza y mantenimiento</h3><p>Pisos, domos, ductos, intercambiadores, espacios confinados y comedores industriales.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
-<a class="industria c-ag" href="servicios.html#aguas"><img src="assets/img/tratamiento-agua.webp" alt="Equipo de ósmosis inversa" loading="lazy" width="401" height="267"><h3>Tratamiento de aguas</h3><p>Torres de enfriamiento, ósmosis inversa, albercas, equipos y pólizas de mantenimiento.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
-<a class="industria" href="servicios.html#laboratorio"><img src="assets/img/laboratorio.webp" alt="Matraz con muestra en el laboratorio" loading="lazy" width="291" height="196"><h3>Laboratorio</h3><p>Análisis fisicoquímicos y microbiológicos de agua.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
+<a class="industria c-ag" href="servicios.html#aguas"><img src="assets/img/tratamiento-agua.webp" alt="Equipo de ósmosis inversa" loading="lazy" width="401" height="267"><h3>Tratamiento de aguas</h3><p>Análisis de laboratorio, equipos, pólizas de mantenimiento y agua de proceso.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
 </div>
 </div>
 </section>
@@ -375,21 +371,13 @@ SERVICIOS = [
         ("Comedores industriales", "Extractores de campana, lavalozas, planchas, hornos, estufones, cuartos de conservación, cámaras de congelación, refrigeradores, minisplits y máquinas de hielo."),
      ]),
     ("aguas", "Tratamiento de aguas", "assets/img/tratamiento-agua.webp", "servicios",
-     "Analizamos su agua, recomendamos el tratamiento y, si hace falta, instalamos el equipo.",
-     "Tratamiento de aguas", 'También fabricamos los químicos: <a href="productos.html?industria=ag">ver productos para tratamiento de agua</a>.', [
-        ("Torres de enfriamiento y circuitos cerrados", "Control de corrosión, incrustación y ensuciamiento; biocidas y limpieza de serpentines."),
-        ("Ósmosis inversa", "Antiincrustantes, antiescalantes y limpieza ácida de membranas."),
-        ("Albercas", "Cloro, alguicidas, clarificadores y control de pH."),
+     "Análisis de laboratorio, equipos, pólizas de mantenimiento y agua de proceso.",
+     "Tratamiento de aguas y análisis de laboratorio",
+     'Los químicos se cotizan aparte, en Productos: <a href="productos.html?linea=Qu%C3%ADmicos%20para%20agua">Químicos para agua</a> y <a href="productos.html?linea=Albercas">Albercas</a>.', [
+        ("Análisis de laboratorio", "Análisis fisicoquímicos y microbiológicos de agua, con los parámetros de las normas NOM-001, NOM-002 y NOM-003 de SEMARNAT y la NOM-127-SSA1. El tiempo de entrega depende del análisis y se indica en su cotización."),
         ("Equipos e instalación", "Venta e instalación de equipos para plantas tratadoras de agua. Un técnico lo acompaña durante la compra y la instalación."),
         ("Póliza integral de mantenimiento", "Personal calificado y asesoría técnica. Caracterizamos su agua en nuestro laboratorio."),
         ("Agua de proceso y consumibles", "Agua de ósmosis, destilada y suavizada; sal en pellet, tiras indicadoras de pH y consumibles de ósmosis."),
-     ]),
-    ("laboratorio", "Laboratorio de análisis", "assets/img/laboratorio.webp", "análisis",
-     "Análisis fisicoquímicos y microbiológicos de agua.",
-     "Análisis de laboratorio", "El tiempo de entrega de resultados depende del análisis y se indica en su cotización.", [
-        ("Agua de uso y consumo humano", "Parámetros de la NOM-127-SSA1."),
-        ("Descargas de aguas residuales", "Parámetros de la NOM-001-SEMARNAT y la NOM-002-SEMARNAT."),
-        ("Agua residual tratada para reúso", "Parámetros de la NOM-003-SEMARNAT."),
      ]),
 ]
 
@@ -419,12 +407,12 @@ def servicios_html():
 _CATS_SERV, _PANELES_SERV = servicios_html()
 
 PAGINAS["servicios.html"] = ("Servicios industriales | Química Magna de México",
- "Tratamiento de superficies, limpieza y mantenimiento industrial (REPSE), tratamiento de aguas y laboratorio de análisis en Saltillo y Arteaga.",
+ "Tratamiento de superficies, limpieza y mantenimiento industrial (REPSE) y tratamiento de aguas con laboratorio de análisis, en Saltillo y Arteaga.",
  "servicios.html", """
 <section class="seccion pagina">
 <div class="contenedor">
 <div class="cabeza col"><h1>Servicios</h1><p class="texto-apoyo">Elija un servicio para ver lo que incluye.</p></div>
-<div class="cats cats-4" id="categorias-servicio">
+<div class="cats cats-3" id="categorias-servicio">
 """ + _CATS_SERV + """
 </div>
 """ + _PANELES_SERV + """
@@ -438,11 +426,9 @@ PAGINAS["nosotros.html"] = ("Nosotros | Química Magna de México",
 <section class="seccion pagina">
 <div class="contenedor dos-col">
 <div class="pila"><h1>Química Magna de México</h1>
-<p class="lead">Desde 2005 fabricamos en Saltillo productos profesionales para el mantenimiento y la limpieza industrial, probados en la industria, el comercio y las instituciones.</p>
-<p>Además prestamos servicios de tratamiento de superficies, limpieza y mantenimiento industrial, tratamiento de aguas y análisis de laboratorio.</p></div>
+<p class="lead">Desde 2005 fabricamos en Saltillo productos profesionales para el mantenimiento y la limpieza industrial, probados en la industria, el comercio y las instituciones.</p></div>
 <table class="specs arriba"><tbody>
 <tr><th scope="row">Razón social</th><td>Química Magna de México S.A. de C.V.</td></tr>
-<tr><th scope="row">Plantas</th><td>Saltillo (productos químicos y tratamiento de superficies) y Arteaga (tratamiento de superficies), Coahuila</td></tr>
 <tr><th scope="row">Proveedor de gobierno</th><td>Padrón de proveedores del municipio de Saltillo y de la administración pública estatal</td></tr>
 <tr><th scope="row">Registro REPSE</th><td>ARR3191/2024</td></tr>
 </tbody></table>
@@ -459,12 +445,14 @@ PAGINAS["nosotros.html"] = ("Nosotros | Química Magna de México",
 </section>
 <section class="seccion">
 <div class="contenedor">
+<details class="mas"><summary>Política de calidad, misión, visión y valores</summary>
 <div class="temas tres">
 <div><h2 class="h3">Política de calidad</h2><p>En Química Magna de México S.A. de C.V. estamos comprometidos en aumentar la satisfacción de nuestros clientes, mediante la elaboración y comercialización de productos químicos y la prestación de servicios especializados en tratamiento de superficie, cumpliendo con los requisitos y necesidades de nuestras partes interesadas y llevando cotidianamente la mejora continua, bajo los lineamientos de la ISO 9001:2015.</p></div>
 <div><h2 class="h3">Misión</h2><p>Elaborar y comercializar productos químicos y ofrecer servicios de tratamiento de superficies, garantizando la calidad que asegure la satisfacción de nuestros clientes, así como el reconocimiento por estar en la vanguardia en producto, procesos y prácticas amigables con el medio ambiente, en actitud socialmente responsable.</p></div>
 <div><h2 class="h3">Visión</h2><p>Destacarse como el modelo y la mejor opción en la elaboración y comercialización de productos y servicios de tratamiento de superficies, a través del valor agregado, la satisfacción de clientes, proveedores y colaboradores, y un compromiso constante con la mejora continua.</p></div>
 </div>
 <p class="rutas"><strong>Valores:</strong> integridad, calidad, innovación y respeto.</p>
+</details>
 </div>
 </section>
 """, None)

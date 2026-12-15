@@ -200,6 +200,7 @@ a.fila:hover { background: var(--resalte); color: inherit; }
 .industria .ir { display: inline-block; margin-top: 10px; color: var(--enlace); font-weight: 600; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
 .industria:hover .ir { color: var(--enlace-hover); }
 .industria:hover h3 { color: var(--enlace); }
+@media (min-width: 900px) { .industrias.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); } .industrias.tres img { aspect-ratio: 16/10; } }
 @media (max-width: 600px) {
   .industrias { gap: 0; border-top: 2px solid var(--regla); }
   .industria { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 16px; align-content: start; padding: 16px 0; border-bottom: 1px solid var(--linea); }
@@ -384,8 +385,9 @@ html[data-tema="marino"] .datos, html[data-tema="marino"] .encabezado { border-c
 
 /* ============ Categorías primero, luego sus productos o tratamientos ============ */
 .cats { align-items: start; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 32px 20px; scroll-margin-top: 150px; }
-.cats-4 { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
-@media (max-width: 600px) { .cats, .cats-4 { grid-template-columns: 1fr 1fr; gap: 26px 14px; } }
+.cats-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .cats-3 { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .cats { grid-template-columns: 1fr 1fr; gap: 26px 14px; } .cats-3 { grid-template-columns: 1fr; } }
 .cat { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; }
 .cat img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; background: var(--resalte); }
 .cat img.entera { object-fit: contain; background: var(--fondo-foto); padding: 12px; }
@@ -446,6 +448,12 @@ html[data-tema="marino"] .datos, html[data-tema="marino"] .encabezado { border-c
 /* Rutas alternas e índice del catálogo */
 .rutas { margin-top: 28px; color: var(--texto-suave); font-size: 15px; }
 .indice { margin-top: 20px; }
+.mas summary { cursor: pointer; font: 700 22px/1.2 var(--titulo); font-stretch: 90%; color: var(--enlace); min-height: 44px; display: flex; align-items: center; gap: 8px; }
+.mas[open] summary { margin-bottom: 20px; }
+.indice summary, .mas summary { list-style: none; }
+.indice summary::-webkit-details-marker, .mas summary::-webkit-details-marker { display: none; }
+.indice summary::after, .mas summary::after { content: "+"; font: 400 24px/1 var(--fuente); }
+.indice[open] summary::after, .mas[open] summary::after { content: "–"; }
 .indice summary { cursor: pointer; font-weight: 600; color: var(--enlace); min-height: 44px; display: flex; align-items: center; gap: 8px; }
 .indice ul { list-style: none; margin: 12px 0 0; padding: 0; columns: 4 220px; column-gap: 32px; }
 .indice li { padding: 5px 0; break-inside: avoid; font-size: 15px; }

@@ -25,35 +25,38 @@
     },
     "in": {
       "nombre": "Institucional"
-    },
-    "ag": {
-      "nombre": "Tratamiento de aguas"
     }
   },
   "lineas": {
     "Desengrasantes": {
-      "img": "assets/img/ind-metalmecanica.webp",
-      "texto": "Para grasa mecánica, vegetal o animal en motores, maquinaria y pisos."
+      "img": "assets/img/prod/magno-grass-super.webp",
+      "texto": "Para grasa mecánica, vegetal o animal en motores, maquinaria y pisos.",
+      "ajuste": "entera"
     },
     "Ácidos y decapantes": {
-      "img": "assets/img/galvanizado.webp",
-      "texto": "Quitan óxido, escoria e incrustaciones; abrillantan aluminio y acero inoxidable."
+      "img": "assets/img/prod/magno-dex-5000.webp",
+      "texto": "Quitan óxido, escoria e incrustaciones; abrillantan aluminio y acero inoxidable.",
+      "ajuste": "entera"
     },
     "Refrigerantes y antioxidantes": {
-      "img": "assets/img/maquinado.webp",
-      "texto": "Fluidos de corte y estampado, y protección contra la oxidación."
+      "img": "assets/img/prod/antiox-sf-pr.webp",
+      "texto": "Fluidos de corte y estampado, y protección contra la oxidación.",
+      "ajuste": "entera"
     },
     "Solventes": {
-      "img": "assets/img/ind-automotriz.webp",
-      "texto": "Limpieza de equipo eléctrico, aflojatodo y remoción de pintura y adhesivos."
+      "img": "assets/img/prod/dielectrol-28.webp",
+      "texto": "Limpieza de equipo eléctrico, aflojatodo y remoción de pintura y adhesivos.",
+      "ajuste": "entera"
     },
     "Línea de transportes": {
-      "img": "assets/img/presentaciones.webp",
-      "texto": "Anticongelante, limpiavidrios y cuidado de tableros, asientos y llantas."
+      "img": "assets/img/prod/magno-bright-fc.webp",
+      "texto": "Anticongelante, limpiavidrios y cuidado de tableros, asientos y llantas.",
+      "ajuste": "entera"
     },
     "Limpieza institucional": {
-      "img": "assets/img/ind-escuela.webp",
-      "texto": "Pisos, baños, alfombras, ropa, manos, aromas y jarciería."
+      "img": "assets/img/prod/acido-muriatico.webp",
+      "texto": "Pisos, baños, alfombras, ropa, manos, aromas y jarciería.",
+      "ajuste": "entera"
     },
     "Aerosoles": {
       "img": "assets/img/aerosoles.webp",
@@ -62,16 +65,19 @@
       "ajuste": "entera"
     },
     "Desinfectantes": {
-      "img": "assets/img/ind-institucional.webp",
-      "texto": "Desinfección de superficies, áreas de proceso y manos."
+      "img": "assets/img/prod/fabuloso-magno.webp",
+      "texto": "Desinfección de superficies, áreas de proceso y manos.",
+      "ajuste": "entera"
     },
-    "Tratamiento de agua": {
-      "img": "assets/img/tratamiento-agua.webp",
-      "texto": "Torres de enfriamiento, circuitos cerrados y ósmosis inversa."
+    "Químicos para agua": {
+      "img": "assets/img/prod/magno-scaling.webp",
+      "texto": "Para torres de enfriamiento, circuitos cerrados, ósmosis inversa y aguas residuales.",
+      "ajuste": "entera"
     },
     "Albercas": {
-      "img": "assets/img/presentaciones.webp",
-      "texto": "Cloro, alguicidas, clarificadores y control de pH."
+      "img": "assets/img/prod/cloro-alberca.webp",
+      "texto": "Cloro, alguicidas, clarificadores y control de pH.",
+      "ajuste": "entera"
     }
   },
   "presentacionesBase": [
@@ -154,21 +160,21 @@
     {"id":"magno-pin-50","nombre":"Magno Pin 50","linea":"Desinfectantes","industrias":["al","in"],"descripcion":"Limpiador desinfectante para pisos, paredes y muebles."},
     {"id":"fabuloso-magno","nombre":"Desinfectante Magno multiusos","linea":"Desinfectantes","industrias":["al","in"],"descripcion":"Desinfectante para pisos, baños y oficinas que elimina bacterias y deja un olor agradable.","foto":"assets/img/prod/fabuloso-magno.webp","fotoAncho":239,"fotoAlto":288},
     {"id":"gel-antibacterial","nombre":"Gel antibacterial","linea":"Desinfectantes","industrias":["al","in"],"descripcion":"Gel desinfectante para manos."},
-    {"id":"tca-3-magno","nombre":"TCA-3 Magno","linea":"Tratamiento de agua","industrias":["ag"],"descripcion":"Controla corrosión, incrustación y ensuciamiento en sistemas de agua de enfriamiento de circuito abierto."},
-    {"id":"tcc-3-magno","nombre":"TCC-3 Magno","linea":"Tratamiento de agua","industrias":["ag"],"descripcion":"Inhibidor de corrosión y dispersante de lodos para circuitos cerrados.","foto":"assets/img/prod/tcc-3-magno.webp","fotoAncho":218,"fotoAlto":333},
-    {"id":"magno-clean-35-al","nombre":"Magno Clean 35 AL","linea":"Tratamiento de agua","industrias":["ag"],"descripcion":"Detergente alcalino para limpiar serpentines de intercambiadores de calor."},
-    {"id":"magno-clean-35-ac","nombre":"Magno Clean 35 AC","linea":"Tratamiento de agua","industrias":["ag"],"descripcion":"Detergente ácido para limpiar serpentines de intercambiadores de calor."},
-    {"id":"magno-flock-1290","nombre":"Magno Flock 1290","linea":"Tratamiento de agua","industrias":["ag"],"descripcion":"Producto inorgánico catiónico a base de sales férricas para separar aguas emulsificadas.","foto":"assets/img/prod/magno-flock-1290.webp","fotoAncho":337,"fotoAlto":441},
-    {"id":"magno-flock-1201","nombre":"Magno Flock 1201","linea":"Tratamiento de agua","industrias":["ag"],"descripcion":"Producto de alto peso molecular y fuerte carga aniónica para tratar efluentes de aguas residuales que contienen aceites."},
-    {"id":"magno-biocida-20","nombre":"Magno Biocida 20","linea":"Tratamiento de agua","industrias":["ag"],"descripcion":"Biocida no oxidante de amplio espectro para torres de enfriamiento."},
-    {"id":"magno-clean-mac","nombre":"Magno Clean MAC","linea":"Tratamiento de agua","industrias":["ag"],"descripcion":"Limpiador ácido desincrustante para membranas de ósmosis inversa."},
-    {"id":"sequest-magno","nombre":"Sequest Magno","linea":"Tratamiento de agua","industrias":["ag"],"descripcion":"Antiincrustante para aguas de alimentación con óxidos metálicos, sílice y otros minerales."},
-    {"id":"magno-scaling","nombre":"Magno Scaling","linea":"Tratamiento de agua","industrias":["ag"],"descripcion":"Antiescalante para aguas de alimentación con óxidos metálicos, sílice y otros minerales.","foto":"assets/img/prod/magno-scaling.webp","fotoAncho":361,"fotoAlto":471},
-    {"id":"cloro-alberca","nombre":"Cloro para alberca","linea":"Albercas","industrias":["ag"],"descripcion":"Combate los gérmenes dentro de las albercas.","foto":"assets/img/prod/cloro-alberca.webp","fotoAncho":337,"fotoAlto":441},
-    {"id":"alguicida-clarificador","nombre":"Alguicida clarificador","linea":"Albercas","industrias":["ag"],"descripcion":"Elimina y previene el crecimiento de alga verde o amarilla."},
-    {"id":"alguicida-l","nombre":"Alguicida L","linea":"Albercas","industrias":["ag"],"descripcion":"Producto multifuncional que facilita la clarificación del agua de albercas."},
-    {"id":"clarificador-l","nombre":"Clarificador L","linea":"Albercas","industrias":["ag"],"descripcion":"Quita la turbidez del agua y la deja brillante."},
-    {"id":"acido-alberca","nombre":"Ácido para alberca","linea":"Albercas","industrias":["ag"],"descripcion":"Controla el pH de las albercas."},
-    {"id":"estabilizador-ph","nombre":"Estabilizador de pH","linea":"Albercas","industrias":["ag"],"descripcion":"Controla el pH de piscinas y albercas. Para pH alcalino y ácido."}
+    {"id":"tca-3-magno","nombre":"TCA-3 Magno","linea":"Químicos para agua","industrias":[],"descripcion":"Controla corrosión, incrustación y ensuciamiento en sistemas de agua de enfriamiento de circuito abierto."},
+    {"id":"tcc-3-magno","nombre":"TCC-3 Magno","linea":"Químicos para agua","industrias":[],"descripcion":"Inhibidor de corrosión y dispersante de lodos para circuitos cerrados.","foto":"assets/img/prod/tcc-3-magno.webp","fotoAncho":218,"fotoAlto":333},
+    {"id":"magno-clean-35-al","nombre":"Magno Clean 35 AL","linea":"Químicos para agua","industrias":[],"descripcion":"Detergente alcalino para limpiar serpentines de intercambiadores de calor."},
+    {"id":"magno-clean-35-ac","nombre":"Magno Clean 35 AC","linea":"Químicos para agua","industrias":[],"descripcion":"Detergente ácido para limpiar serpentines de intercambiadores de calor."},
+    {"id":"magno-flock-1290","nombre":"Magno Flock 1290","linea":"Químicos para agua","industrias":[],"descripcion":"Producto inorgánico catiónico a base de sales férricas para separar aguas emulsificadas.","foto":"assets/img/prod/magno-flock-1290.webp","fotoAncho":337,"fotoAlto":441},
+    {"id":"magno-flock-1201","nombre":"Magno Flock 1201","linea":"Químicos para agua","industrias":[],"descripcion":"Producto de alto peso molecular y fuerte carga aniónica para tratar efluentes de aguas residuales que contienen aceites."},
+    {"id":"magno-biocida-20","nombre":"Magno Biocida 20","linea":"Químicos para agua","industrias":[],"descripcion":"Biocida no oxidante de amplio espectro para torres de enfriamiento."},
+    {"id":"magno-clean-mac","nombre":"Magno Clean MAC","linea":"Químicos para agua","industrias":[],"descripcion":"Limpiador ácido desincrustante para membranas de ósmosis inversa."},
+    {"id":"sequest-magno","nombre":"Sequest Magno","linea":"Químicos para agua","industrias":[],"descripcion":"Antiincrustante para aguas de alimentación con óxidos metálicos, sílice y otros minerales."},
+    {"id":"magno-scaling","nombre":"Magno Scaling","linea":"Químicos para agua","industrias":[],"descripcion":"Antiescalante para aguas de alimentación con óxidos metálicos, sílice y otros minerales.","foto":"assets/img/prod/magno-scaling.webp","fotoAncho":361,"fotoAlto":471},
+    {"id":"cloro-alberca","nombre":"Cloro para alberca","linea":"Albercas","industrias":[],"descripcion":"Combate los gérmenes dentro de las albercas.","foto":"assets/img/prod/cloro-alberca.webp","fotoAncho":337,"fotoAlto":441},
+    {"id":"alguicida-clarificador","nombre":"Alguicida clarificador","linea":"Albercas","industrias":[],"descripcion":"Elimina y previene el crecimiento de alga verde o amarilla."},
+    {"id":"alguicida-l","nombre":"Alguicida L","linea":"Albercas","industrias":[],"descripcion":"Producto multifuncional que facilita la clarificación del agua de albercas."},
+    {"id":"clarificador-l","nombre":"Clarificador L","linea":"Albercas","industrias":[],"descripcion":"Quita la turbidez del agua y la deja brillante."},
+    {"id":"acido-alberca","nombre":"Ácido para alberca","linea":"Albercas","industrias":[],"descripcion":"Controla el pH de las albercas."},
+    {"id":"estabilizador-ph","nombre":"Estabilizador de pH","linea":"Albercas","industrias":[],"descripcion":"Controla el pH de piscinas y albercas. Para pH alcalino y ácido."}
   ]
 }
