@@ -482,6 +482,19 @@ html[data-tema="marino"] .datos, html[data-tema="marino"] .encabezado { border-c
   .hero-pausa { right: 16px; top: 12px; }
 }
 
+/* Ver por industria: botones arriba de las categorías */
+.por-ind { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: -8px 0 36px; }
+.por-ind-t { font-weight: 600; color: var(--texto); margin-right: 8px; }
+.por-ind .btn i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.por-ind .btn[aria-current] { background: var(--btn); color: var(--btn-texto); border-color: var(--btn); }
+.por-ind .btn[aria-current] i { box-shadow: 0 0 0 2px var(--btn-texto); }
+#catalogo.buscando .por-ind { display: none; }
+@media (max-width: 600px) {
+  .por-ind { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 28px; }
+  .por-ind-t { grid-column: 1 / -1; margin: 0; }
+  .por-ind .btn { justify-content: flex-start; padding: 0 14px; }
+}
+
 /* Rutas alternas e índice del catálogo */
 .rutas { margin-top: 28px; color: var(--texto-suave); font-size: 15px; }
 .indice { margin-top: 20px; }

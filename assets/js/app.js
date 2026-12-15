@@ -77,7 +77,7 @@
     try { el.focus({ preventScroll: true }); } catch (e) { /* navegadores viejos */ }
   }
   function catalogo() {
-    var cats = $("#categorias"), res = $("#resultados"), zona = $("#catalogo");
+    var cats = $("#categorias"), res = $("#resultados"), zona = $("#catalogo"), porInd = $(".por-ind");
     if (!cats || !res) return;
     var params = new URLSearchParams(location.search);
     var f = { q: params.get("q") || "", ind: params.get("industria") || "", lin: params.get("linea") || "", todos: params.get("todos") === "1" };
@@ -139,6 +139,7 @@
     function pintar(mover) {
       var hay = f.q || f.ind || f.lin || f.todos;
       cats.querySelectorAll(".cat").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.linea === f.lin ? "true" : "false"); });
+      if (porInd) porInd.querySelectorAll("a[data-ind]").forEach(function (x) { if (x.dataset.ind === f.ind) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current"); });
       var u = new URLSearchParams();
       if (f.q) u.set("q", f.q);
       if (f.ind) u.set("industria", f.ind);
@@ -183,6 +184,14 @@
       }
       if (mover) irA($("#t-res"));
     }
+    /* Industria: botones arriba de las categorías; el mismo botón quita el filtro */
+    if (porInd) porInd.addEventListener("click", function (e) {
+      var x = e.target.closest("a[data-ind]"); if (!x || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      var k = x.dataset.ind, quitar = f.ind === k;
+      f = { q: "", ind: quitar ? "" : k, lin: "", todos: false }; q.value = "";
+      pintar(!quitar);
+    });
     cats.addEventListener("click", function (e) {
       var b = e.target.closest(".cat"); if (!b) return;
       f = { q: "", ind: "", lin: b.dataset.linea, todos: false }; q.value = "";
