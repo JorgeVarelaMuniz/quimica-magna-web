@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-15f"
+VERSION = "2026-12-15g"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -156,7 +156,7 @@ def pie(whats_url=None, whats_texto="WhatsApp"):
 <div class="pie-legal"><span>© 2026 Química Magna de México S.A. de C.V.</span><span><a href="aviso-de-privacidad.html">Aviso de privacidad</a></span></div>
 </div>
 </footer>
-<a class="whats-flotante" href="{whats_url or WHATS_HOLA}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B7A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>{whats_texto}</a>
+<a class="whats-flotante" href="{whats_url or WHATS_HOLA}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B7A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg><span>{whats_texto}</span></a>
 <script src="assets/js/datos.js?v={VERSION}"></script>
 <script src="assets/js/app.js?v={VERSION}"></script>
 </body>
@@ -168,12 +168,12 @@ def formulario(boton="btn"):
     return f"""<form class="form" data-solicitud novalidate>
 <label class="campo"><span>Nombre <span class="req" aria-hidden="true">*</span></span><input name="nombre" required autocomplete="name"></label>
 <label class="campo"><span>Empresa <span class="opc">(opcional)</span></span><input name="empresa" autocomplete="organization"></label>
-<label class="campo"><span>Correo electrónico <span class="req" aria-hidden="true">*</span></span><input name="correo" type="email" required autocomplete="email" inputmode="email"></label>
+<label class="campo"><span>Correo electrónico <span class="opc">(opcional)</span></span><input name="correo" type="email" autocomplete="email" inputmode="email"></label>
 <label class="campo"><span>Teléfono <span class="opc">(opcional)</span></span><input name="telefono" type="tel" autocomplete="tel" inputmode="tel"></label>
 <label class="campo completo">¿Qué necesita?<select name="necesidad"><option>Productos químicos</option><option>Tratamiento de superficies</option><option>Limpieza y mantenimiento industrial</option><option>Tratamiento de aguas y análisis de laboratorio</option></select></label>
 <label class="campo completo"><span>Detalles <span class="opc">(opcional)</span></span><span class="ayuda">Producto, cantidad, planta o problema a resolver</span><textarea name="detalles"></textarea></label>
 <p class="aviso-form completo">Química Magna de México usará sus datos solo para responder esta solicitud. Consulte el <a href="aviso-de-privacidad.html">aviso de privacidad</a>.</p>
-<p class="aviso-form completo"><span class="req" aria-hidden="true">*</span> Dato obligatorio.</p>
+<p class="aviso-form completo"><span class="req" aria-hidden="true">*</span> Solo su nombre es obligatorio.</p>
 <div class="completo botones"><button class="{boton}" type="submit" data-canal="whatsapp">Enviar por WhatsApp</button><button class="btn btn-sec" type="button" data-canal="correo">Enviar por correo</button></div>
 <p class="mensaje completo" data-mensaje hidden role="status" aria-live="polite"></p>
 </form>"""
@@ -245,7 +245,7 @@ PAGINAS["productos.html"] = ("Productos | Química Magna de México",
  "Catálogo de productos químicos industriales: desengrasantes, ácidos, solventes, refrigerantes de corte, sanitizantes, aerosoles y tratamiento de agua.",
  "productos.html", """
 <section class="seccion pagina">
-<div class="contenedor">
+<div class="contenedor" id="catalogo">
 <div class="cabeza col"><h1>Productos</h1><p class="texto-apoyo">Elija una categoría. Agregue a su lista lo que le interese y pida la cotización de todo junto.</p></div>
 <h2 class="sr" id="t-cat">Categorías</h2>
 <div class="cats" id="categorias"></div>
@@ -510,7 +510,8 @@ PAGINAS["aviso-de-privacidad.html"] = ("Aviso de privacidad | Química Magna de 
 """, None)
 
 PAGINAS["404.html"] = ("Página no encontrada | Química Magna de México", "Página no encontrada.", "404.html", """
-<section class="seccion"><div class="contenedor pila"><h1>No encontramos esta página.</h1><p>Busque un producto arriba o vaya al <a href="productos.html">catálogo</a>.</p></div></section>
+<section class="seccion"><div class="contenedor pila"><h1>No encontramos esta página.</h1><p>Puede que la dirección haya cambiado. Busque un producto arriba o siga por aquí:</p>
+<div class="acciones"><a class="btn" href="productos.html">Ver productos</a><a class="btn btn-sec" href="servicios.html">Ver servicios</a><a class="btn btn-sec" href="contacto.html">Contacto</a></div></div></section>
 """, None)
 
 

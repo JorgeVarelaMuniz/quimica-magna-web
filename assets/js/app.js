@@ -35,8 +35,8 @@
     clearTimeout(relojAviso);
     relojAviso = setTimeout(function () { cajaAviso.hidden = true; }, 8000);
   }
-  function avisoAgregado(p) {
-    aviso("<strong>" + esc(p.nombre) + '</strong> se agregó a su cotización. <a href="cotizacion.html">Ver mi cotización</a>');
+  function avisoAgregado(p, presentacion, cantidad) {
+    aviso("<strong>" + esc(p.nombre) + "</strong> (" + esc(presentacion) + " × " + cantidad + ') se agregó a su cotización. <a href="cotizacion.html">Ver mi cotización</a>');
   }
 
   /* ---------- Lista de cotización (se guarda solo en este navegador) ---------- */
@@ -77,7 +77,7 @@
     try { el.focus({ preventScroll: true }); } catch (e) { /* navegadores viejos */ }
   }
   function catalogo() {
-    var cats = $("#categorias"), res = $("#resultados");
+    var cats = $("#categorias"), res = $("#resultados"), zona = $("#catalogo");
     if (!cats || !res) return;
     var params = new URLSearchParams(location.search);
     var f = { q: params.get("q") || "", ind: params.get("industria") || "", lin: params.get("linea") || "", todos: params.get("todos") === "1" };
@@ -85,17 +85,34 @@
     if (!QM.industrias[f.ind]) f.ind = "";
     var q = $(".buscador input"); q.value = f.q;
     var nombres = Object.keys(QM.lineas);
-
-    function tarjeta(p, enLista) {
-      var ya = enLista.indexOf(p.id) >= 0, href = urlProducto(p.id);
-      var img = p.foto || (QM.opciones.fotoDeCategoriaEnTarjetas ? QM.lineas[p.linea].img : "");
-      return '<article class="prod">' + (img ? '<a class="prod-foto" href="' + href + '" tabindex="-1" aria-hidden="true"><img' + (p.foto ? ' class="entera"' : "") + ' src="' + esc(img) + '" alt="" loading="lazy" width="400" height="300"></a>' : "") +
-        '<div class="prod-txt"><h3><a class="nombre" href="' + href + '">' + esc(p.nombre) + "</a></h3><p>" + esc(p.descripcion) + "</p>" + etiquetas(p) +
-        '<div class="prod-acc">' + (ya ? enLaLista : '<button class="btn btn-sec btn-chico" type="button" data-agregar="' + p.id + '">Agregar<span class="sr"> ' + esc(p.nombre) + " a mi cotización</span></button>") +
-        '<a class="ver" href="' + href + '">Ver ficha<span class="sr"> de ' + esc(p.nombre) + '</span> <span aria-hidden="true">→</span></a></div></div></article>';
-    }
     var enLaLista = '<a class="btn btn-chico btn-lista" href="cotizacion.html"><span aria-hidden="true">✓</span> En su lista</a>';
 
+    /* Búsqueda: todas las palabras deben aparecer, en cualquier orden; sin acentos y aceptando plural o singular */
+    function coincide(p, consulta) {
+      var texto = norm(p.nombre + " " + p.descripcion + " " + p.linea + " " + p.industrias.map(function (k) { return QM.industrias[k].nombre; }).join(" "));
+      return norm(consulta).split(/\s+/).filter(Boolean).every(function (t) {
+        var raiz = t.length > 4 ? t.replace(/(es|s)$/, "") : t;
+        return texto.indexOf(t) >= 0 || texto.indexOf(raiz) >= 0;
+      });
+    }
+    function fila(p, enLista, h, sinEtiquetas) {
+      var ya = enLista.indexOf(p.id) >= 0, href = urlProducto(p.id);
+      var img = p.foto || (QM.opciones.fotoDeCategoriaEnTarjetas ? QM.lineas[p.linea].img : "");
+      return '<article class="prod' + (img ? " con-foto" : "") + '">' +
+        (img ? '<a class="prod-foto" href="' + href + '" tabindex="-1" aria-hidden="true"><img class="entera" src="' + esc(img) + '" alt="" loading="lazy" width="160" height="160"></a>' : '<span class="prod-foto vacia"></span>') +
+        '<div class="prod-txt"><' + h + '><a class="nombre" href="' + href + '">' + esc(p.nombre) + "</a></" + h + "><p>" + esc(p.descripcion) + "</p>" + (sinEtiquetas ? "" : etiquetas(p)) + "</div>" +
+        '<div class="prod-acc">' + (ya ? enLaLista : '<button class="btn btn-sec btn-chico" type="button" data-agregar="' + p.id + '">Agregar<span class="sr"> ' + esc(p.nombre) + " a mi cotización</span></button>") +
+        '<a class="ver" href="' + href + '">Ver detalles<span class="sr"> de ' + esc(p.nombre) + '</span> <span aria-hidden="true">→</span></a></div></article>';
+    }
+    function listaHtml(lista, enLista, h) {
+      /* Los que ya tienen foto propia van primero, para que la lista no quede salteada */
+      lista = lista.filter(function (p) { return p.foto; }).concat(lista.filter(function (p) { return !p.foto; }));
+      var conFotos = lista.some(function (p) { return p.foto; }) || QM.opciones.fotoDeCategoriaEnTarjetas;
+      /* Si todos llevan exactamente la misma etiqueta, repetirla en cada renglón no aporta nada */
+      var clave = function (p) { return p.industrias.join(",") + (p.biodegradable ? "+bio" : ""); };
+      var iguales = lista.length > 1 && lista.every(function (p) { return clave(p) === clave(lista[0]); });
+      return '<div class="prods' + (conFotos ? " fotos" : "") + '">' + lista.map(function (p) { return fila(p, enLista, h, iguales); }).join("") + "</div>";
+    }
     function pintarCategorias() {
       cats.innerHTML = nombres.map(function (n) {
         var c = QM.lineas[n], num = QM.productos.filter(function (p) { return p.linea === n; }).length;
@@ -113,26 +130,39 @@
       if (f.todos && !f.q && !f.ind && !f.lin) u.set("todos", "1");
       try { history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u : "")); } catch (e) { /* vista previa */ }
       res.hidden = !hay;
+      if (zona) { zona.classList.toggle("buscando", !!f.q); zona.classList.remove("sin-resultados"); }
       if (!hay) { res.innerHTML = ""; return; }
       var lista = QM.productos.filter(function (p) {
         if (f.ind && p.industrias.indexOf(f.ind) < 0) return false;
         if (f.lin && p.linea !== f.lin) return false;
-        if (f.q && norm(p.nombre + " " + p.descripcion + " " + p.linea).indexOf(norm(f.q)) < 0) return false;
+        if (f.q && !coincide(p, f.q)) return false;
         return true;
       });
-      /* Los que ya tienen foto propia van primero, para que la lista no quede salteada */
-      lista = lista.filter(function (p) { return p.foto; }).concat(lista.filter(function (p) { return !p.foto; }));
-      var partes = [];
-      if (f.lin) partes.push(f.lin);
-      if (f.ind) partes.push("Industria " + QM.industrias[f.ind].nombre.toLowerCase());
-      if (f.q) partes.push("Búsqueda: “" + f.q + "”");
-      var titulo = partes.join(" · ") || "Todos los productos";
       var enLista = leer().map(function (x) { return x.id; });
-      res.innerHTML = '<div class="cabeza res-cabeza"><div><h2 id="t-res">' + esc(titulo) + '</h2><p class="nota" id="conteo">' + (lista.length === 1 ? "1 producto" : lista.length + " productos") +
-        (f.lin ? ". " + esc(QM.lineas[f.lin].texto) : "") + '</p></div></div>' +
-        (lista.length ? '<div class="prods">' + lista.map(function (p) { return tarjeta(p, enLista); }).join("") + "</div>"
-          : '<p class="vacio">No encontramos productos. Pruebe con otra palabra o escríbanos por <a href="' + whats("Hola, busco un producto para: " + (f.q || "")) + '">WhatsApp</a> y le ayudamos a encontrarlo.</p>') +
-        '<a class="arriba" href="#categorias">↑ Volver a las categorías</a>';
+      var conteo = lista.length === 1 ? "1 producto" : lista.length + " productos";
+      var titulo, cuerpo;
+      if (f.q) {
+        /* Al buscar, los resultados ocupan el lugar de las categorías: se ven en cuanto se escribe */
+        titulo = "Resultados para “" + f.q + "”";
+        if (lista.length) cuerpo = listaHtml(lista, enLista, "h3");
+        else {
+          if (zona) zona.classList.add("sin-resultados");
+          cuerpo = '<p class="vacio">No encontramos productos con esas palabras. Revise la ortografía, pruebe con otra palabra o elija una categoría. También puede <a href="' + whats("Hola, busco un producto para: " + f.q) + '">preguntarnos por WhatsApp</a>.</p>';
+        }
+        res.innerHTML = '<div class="cabeza res-cabeza"><div><h2 id="t-res">' + esc(titulo) + '</h2><p class="nota" id="conteo">' + conteo + '</p></div><button type="button" class="btn btn-sec btn-chico" id="quitar-busqueda">Quitar búsqueda</button></div>' + cuerpo;
+      } else {
+        titulo = f.lin || (f.ind ? "Industria " + QM.industrias[f.ind].nombre.toLowerCase() : "Todos los productos");
+        if (f.lin) cuerpo = listaHtml(lista, enLista, "h3");
+        else {
+          /* Por industria o todos: agrupados por categoría, como en el catálogo impreso */
+          cuerpo = nombres.map(function (n) {
+            var g = lista.filter(function (p) { return p.linea === n; });
+            return g.length ? '<h3 class="grupo-t">' + esc(n) + ' <span>' + g.length + "</span></h3>" + listaHtml(g, enLista, "h4") : "";
+          }).join("");
+        }
+        res.innerHTML = '<div class="cabeza res-cabeza"><div><h2 id="t-res">' + esc(titulo) + '</h2><p class="nota" id="conteo">' + conteo +
+          (f.lin ? ". " + esc(QM.lineas[f.lin].texto) : "") + '</p></div></div>' + cuerpo + '<a class="arriba" href="#categorias">↑ Volver a las categorías</a>';
+      }
       if (mover) irA($("#t-res"));
     }
     cats.addEventListener("click", function (e) {
@@ -141,18 +171,19 @@
       pintar(true);
     });
     res.addEventListener("click", function (e) {
+      if (e.target.closest("#quitar-busqueda")) { q.value = ""; f = { q: "", ind: "", lin: "", todos: false }; pintar(false); q.focus(); return; }
       var b = e.target.closest("[data-agregar]");
-      if (b) { var p = producto(b.dataset.agregar); agregar(p.id, porDefecto(p), 1); b.outerHTML = enLaLista; avisoAgregado(p); return; }
-      /* Clic en cualquier parte de la tarjeta abre la ficha */
+      if (b) { var p = producto(b.dataset.agregar); agregar(p.id, porDefecto(p), 1); b.outerHTML = enLaLista; avisoAgregado(p, porDefecto(p), 1); return; }
+      /* Clic en cualquier parte del renglón abre el producto */
       var art = e.target.closest(".prod"), enlace = art && art.querySelector("a.nombre");
       if (enlace && !e.target.closest("a, button") && !String(window.getSelection && window.getSelection()).length) location.href = enlace.href;
     });
     function buscar(mover) { f = { q: q.value.trim(), ind: "", lin: "", todos: false }; pintar(mover); }
     q.addEventListener("input", function () { buscar(false); });
-    q.form.addEventListener("submit", function (e) { e.preventDefault(); buscar(true); if ($("#t-res")) q.blur(); });
+    q.form.addEventListener("submit", function (e) { e.preventDefault(); buscar(false); if (f.q) { window.scrollTo(0, 0); q.blur(); } });
     pintarCategorias();
     pintar(false);
-    if ((f.q || f.ind || f.lin) && $("#t-res")) setTimeout(function () { irA($("#t-res")); }, 60);
+    if ((f.ind || f.lin) && $("#t-res")) setTimeout(function () { irA($("#t-res")); }, 60);
   }
 
   /* ---------- Ficha de producto (el contenido ya viene en el HTML) ---------- */
@@ -166,8 +197,9 @@
       var pres = (raiz.querySelector("input[name=presentacion]:checked") || {}).value || porDefecto(p);
       var cant = Math.max(1, parseInt($("#f-cant").value, 10) || 1);
       agregar(p.id, pres, cant);
+      $("#f-ok").innerHTML = "Agregado: " + cant + " × " + esc(pres) + '. <a href="cotizacion.html">Ver mi cotización</a>';
       $("#f-ok").hidden = false;
-      avisoAgregado(p);
+      try { $("#f-ok").scrollIntoView({ block: "nearest" }); } catch (e2) { /* navegadores viejos */ }
     });
   }
   /* Enlaces viejos del tipo producto.html?id=... */
@@ -192,9 +224,9 @@
         var p = producto(x.id);
         var ops = p.presentaciones.indexOf(x.presentacion) < 0 ? [x.presentacion].concat(p.presentaciones) : p.presentaciones;
         return '<div class="renglon"><div><strong>' + esc(p.nombre) + '</strong><br><span class="etq">' + esc(p.linea) + "</span></div>" +
-          '<label><span class="sr">Presentación de ' + esc(p.nombre) + '</span><select data-i="' + i + '" data-campo="presentacion">' +
+          '<label><span>Presentación<span class="sr"> de ' + esc(p.nombre) + '</span></span><select data-i="' + i + '" data-campo="presentacion">' +
           ops.map(function (o) { return "<option" + (o === x.presentacion ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + "</select></label>" +
-          '<label><span class="sr">Cantidad de ' + esc(p.nombre) + '</span><input type="number" min="1" inputmode="numeric" value="' + x.cantidad + '" data-i="' + i + '" data-campo="cantidad"></label>' +
+          '<label><span>Cantidad<span class="sr"> de ' + esc(p.nombre) + '</span></span><input type="number" min="1" inputmode="numeric" value="' + x.cantidad + '" data-i="' + i + '" data-campo="cantidad"></label>' +
           '<button type="button" data-quitar="' + i + '">Quitar<span class="sr"> ' + esc(p.nombre) + "</span></button></div>";
       }).join("");
     }
@@ -224,13 +256,27 @@
           "\nCorreo: " + d.get("correo") + "\nTeléfono: " + (d.get("telefono") || "") + "\nNecesita: " + (d.get("necesidad") || "") +
           "\nDetalles: " + (d.get("detalles") || "") + (lista ? "\nProductos:\n" + lista : "");
       }
+      function limpiar(campo) {
+        var e = campo.parentNode.querySelector(".error-campo"); if (e) e.remove();
+        campo.removeAttribute("aria-invalid"); campo.removeAttribute("aria-describedby");
+      }
+      function marcar(campo, mensaje) {
+        limpiar(campo);
+        var e = document.createElement("span"); e.className = "error-campo"; e.id = "error-" + campo.name; e.textContent = mensaje;
+        campo.setAttribute("aria-invalid", "true"); campo.setAttribute("aria-describedby", e.id);
+        campo.insertAdjacentElement("afterend", e);
+      }
+      function validar() {
+        var nombre = form.querySelector("[name=nombre]"), correo = form.querySelector("[name=correo]"), malos = [];
+        limpiar(nombre); limpiar(correo);
+        if (!nombre.value.trim()) { marcar(nombre, "Escriba su nombre."); malos.push(nombre); }
+        if (correo.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo.value.trim())) { marcar(correo, "Revise el correo. Debe verse así: nombre@empresa.com"); malos.push(correo); }
+        if (malos.length) { malos[0].focus(); return false; }
+        return true;
+      }
+      form.addEventListener("input", function (e) { if (e.target.getAttribute && e.target.getAttribute("aria-invalid")) limpiar(e.target); });
       function enviar(canal) {
-        if (!form.checkValidity()) {
-          form.reportValidity();
-          msg.hidden = false; msg.className = "mensaje error completo";
-          msg.textContent = "Falta su nombre o un correo válido. Son los dos datos obligatorios.";
-          return;
-        }
+        if (!validar()) { msg.hidden = true; return; }
         var t = texto();
         if (canal === "correo") {
           location.href = "mailto:" + QM.empresa.correo + "?subject=" + encodeURIComponent("Solicitud de cotización") + "&body=" + encodeURIComponent(t);
