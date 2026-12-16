@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-15y"
+VERSION = "2026-12-15z"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -145,7 +145,7 @@ def pie(whats_url=None, whats_texto="WhatsApp"):
 <div class="pie-cols">
 <div class="pie-marca"><strong>Química Magna de México</strong><span>Por un mundo sustentable con calidad de vida.</span><a href="nosotros.html#certificados">ISO 9001:2015, certificado por TÜV NORD</a></div>
 <div><strong>Sitio</strong><a href="productos.html">Productos</a><a href="servicios.html">Servicios</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a></div>
-<div><strong>Plantas</strong><span>Saltillo: Telares #130, Col. La Aurora, C.P. 25298</span><span>Arteaga: San Isidro de las Palomas, C.P. 25354</span></div>
+<div><strong>Dirección</strong><span>Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coah.</span></div>
 <div><strong>Contacto</strong><a href="tel:+528441930105">Ventas (844) 193 01 05</a><a href="tel:+528444311127">Ventas (844) 431 11 27</a><a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a><span>Lun a vie 8:30–18:00</span><span>Sáb 9:00–14:30</span></div>
 </div>
 <div class="pie-legal"><span>© 2026 Química Magna de México S.A. de C.V.</span><span><a href="aviso-de-privacidad.html">Aviso de privacidad</a></span></div>
@@ -436,7 +436,7 @@ PAGINAS["nosotros.html"] = ("Nosotros | Química Magna de México",
 <div class="cabeza col"><h2 id="t-cert">Certificación ISO 9001:2015</h2><p class="texto-apoyo">Certificados desde 2016 por TÜV NORD CERT GmbH. Alcance: elaboración y comercialización de productos químicos y servicio de tratamiento de superficies para los sectores industrial, metalmecánico, automotriz, alimenticio e institucional.</p></div>
 <table class="specs certs"><thead><tr><th scope="col">Planta</th><th scope="col">Certificado</th><th scope="col">Vigencia</th><th scope="col"><span class="sr">Documento</span></th></tr></thead><tbody>
 <tr><th scope="row">Saltillo<span class="etq">Telares No. 130, Col. La Aurora · productos químicos y tratamiento de superficies</span></th><td data-t="Certificado">44 100 16 61 0043</td><td data-t="Vigencia">29/11/2025 al 28/11/2028</td><td><a href="assets/docs/certificado-iso-9001-saltillo.pdf">Ver certificado (PDF)</a></td></tr>
-<tr><th scope="row">Arteaga<span class="etq">San Isidro de las Palomas · tratamiento de superficies</span></th><td data-t="Certificado">44 100 16 61 0043 001</td><td data-t="Vigencia">29/11/2025 al 28/11/2028</td><td><a href="assets/docs/certificado-iso-9001-arteaga.pdf">Ver certificado (PDF)</a></td></tr>
+<tr><th scope="row">Arteaga<span class="etq">tratamiento de superficies</span></th><td data-t="Certificado">44 100 16 61 0043 001</td><td data-t="Vigencia">29/11/2025 al 28/11/2028</td><td><a href="assets/docs/certificado-iso-9001-arteaga.pdf">Ver certificado (PDF)</a></td></tr>
 </tbody></table>
 </div>
 </section>
@@ -454,14 +454,13 @@ PAGINAS["nosotros.html"] = ("Nosotros | Química Magna de México",
 """, None)
 
 PAGINAS["contacto.html"] = ("Contacto | Química Magna de México",
- "Dirección, teléfonos, WhatsApp, correo y horario de Química Magna de México en Saltillo y Arteaga.",
+ "Dirección, teléfonos, WhatsApp, correo y horario de Química Magna de México en Saltillo.",
  "contacto.html", """
 <section class="seccion pagina">
 <div class="contenedor dos-col">
 <div class="pila"><h1>Contacto</h1>
 <table class="specs"><tbody>
-<tr><th scope="row">Planta Saltillo</th><td>Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coah.<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Telares+130+La+Aurora+Saltillo+Coahuila">Abrir en Google Maps</a></td></tr>
-<tr><th scope="row">Planta Arteaga</th><td>Acceso sin nombre 320, Col. San Isidro de las Palomas, C.P. 25354, Arteaga, Coah.</td></tr>
+<tr><th scope="row">Dirección</th><td>Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coah.<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Telares+130+La+Aurora+Saltillo+Coahuila">Abrir en Google Maps</a></td></tr>
 <tr><th scope="row">Ventas</th><td><a href="tel:+528441930105">(844) 193 01 05</a><br><a href="tel:+528444311127">(844) 431 11 27</a></td></tr>
 <tr><th scope="row">WhatsApp</th><td><a href="https://wa.me/528445940545">(844) 594 05 45</a></td></tr>
 <tr><th scope="row">Correo</th><td><a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a></td></tr>
