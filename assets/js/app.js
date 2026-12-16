@@ -431,35 +431,65 @@
           .catch(function () { return false; })
           .then(fin);
       }
+      /* Qué decir después de abrir WhatsApp o el correo. No hay forma de saber si de verdad se abrieron:
+         se dice qué falta y se deja un plan B a la vista */
+      function avisar(donde, larga, otroCorreo) {
+        msg.hidden = false; msg.className = "mensaje completo";
+        var otro = otroCorreo ? ' <button type="button" class="enlace" data-elegir-correo>Elegir otro correo</button>.' : "";
+        msg.innerHTML = larga
+          ? "<p>Su solicitud es larga y no cabe ya escrita. Se abrió " + donde + ': <button type="button" class="enlace" data-copiar>copie su solicitud</button>, péguela ahí y presione Enviar.</p>' +
+            '<p class="plan-b">También puede enviarla al WhatsApp ' + esc(QM.empresa.whatsappTexto) + " o a " + esc(QM.empresa.correo) + "." + otro + "</p>"
+          : "<p>Se abrió " + donde + " con la solicitud ya escrita. Solo falta presionar Enviar ahí.</p>" +
+            '<p class="plan-b">¿No se abrió? <button type="button" class="enlace" data-copiar>Copie su solicitud</button> y envíela al WhatsApp ' +
+            esc(QM.empresa.whatsappTexto) + " o a " + esc(QM.empresa.correo) + "." + otro + "</p>";
+      }
+      /* Correo: en computadora mucha gente usa Gmail u Outlook en el navegador y no tiene un programa de correo
+         configurado (el enlace mailto abriría una ventana vacía). Por eso se pregunta con cuál quiere enviarla. */
+      function elegirCorreo() {
+        msg.hidden = false; msg.className = "mensaje completo elegir-correo";
+        msg.innerHTML = "<p>¿Con qué correo quiere enviarla?</p>" +
+          '<div class="botones"><button type="button" class="btn btn-sec" data-correo="gmail">Gmail</button>' +
+          '<button type="button" class="btn btn-sec" data-correo="outlook">Outlook o Hotmail</button>' +
+          '<button type="button" class="btn btn-sec" data-correo="app">Otro programa de correo</button></div>' +
+          '<p class="plan-b">Se abre con la solicitud ya escrita para ' + esc(QM.empresa.correo) + ". Solo falta presionar Enviar ahí.</p>";
+        var b = msg.querySelector("[data-correo]"); if (b) b.focus();
+      }
+      function abrirCorreo(cual) {
+        var t = ultimo, larga = encodeURIComponent(t).length > (cual === "app" ? 1700 : 6000);
+        var para = encodeURIComponent(QM.empresa.correo), a = encodeURIComponent(asunto()), c = larga ? "" : encodeURIComponent(t);
+        if (cual === "app") location.href = "mailto:" + QM.empresa.correo + "?subject=" + a + (larga ? "" : "&body=" + c);
+        else {
+          var url = cual === "gmail"
+            ? "https://mail.google.com/mail/?view=cm&fs=1&to=" + para + "&su=" + a + (larga ? "" : "&body=" + c)
+            : "https://outlook.live.com/mail/0/deeplink/compose?to=" + para + "&subject=" + a + (larga ? "" : "&body=" + c);
+          var w = window.open(url, "_blank");
+          if (w) { try { w.opener = null; } catch (e) { /* otro origen */ } } else { location.href = url; }
+        }
+        avisar({ gmail: "Gmail en otra pestaña", outlook: "Outlook en otra pestaña", app: "su programa de correo" }[cual], larga, !celular);
+      }
+      var celular = !!(window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches);
       function enviar(canal) {
         if (!validar()) { msg.hidden = true; return; }
         var t = texto();
         if (canal === "correo" && QM.empresa.claveFormulario && form.querySelector("[name=contacto]")) { enviarDirecto(t); return; }
-        /* Un enlace demasiado largo puede llegar cortado al correo o a WhatsApp: entonces se abre con lo básico
-           y la solicitud completa se pega a mano (el botón de copiar queda a la vista) */
-        var larga = encodeURIComponent(t).length > (canal === "correo" ? 1700 : 6000);
-        /* Si no cabe, se abre el chat o el correo en blanco para pegar ahí la solicitud completa */
-        var destino = canal === "correo"
-          ? "mailto:" + QM.empresa.correo + "?subject=" + encodeURIComponent(asunto()) + (larga ? "" : "&body=" + encodeURIComponent(t))
-          : (larga ? "https://wa.me/" + QM.empresa.whatsapp : whats(t));
-        if (canal === "correo") location.href = destino;
-        else {
-          var w = window.open(destino, "_blank");
-          if (w) { try { w.opener = null; } catch (e) { /* otro origen */ } } else { location.href = destino; }
-        }
-        /* No hay forma de saber si WhatsApp o el correo se abrieron: se dice qué falta y se deja un plan B a la vista */
         ultimo = t;
-        msg.hidden = false; msg.className = "mensaje completo";
-        var donde = canal === "correo" ? "su correo" : "WhatsApp";
-        msg.innerHTML = larga
-          ? "<p>Su solicitud es larga y no cabe ya escrita. Se abrió " + donde + ': <button type="button" class="enlace" data-copiar>copie su solicitud</button>, péguela ahí y presione Enviar.</p>' +
-            '<p class="plan-b">También puede enviarla al WhatsApp ' + esc(QM.empresa.whatsappTexto) + " o a " + esc(QM.empresa.correo) + ".</p>"
-          : "<p>Se abrió " + donde + " con la solicitud ya escrita. Solo falta presionar Enviar ahí.</p>" +
-            '<p class="plan-b">¿No se abrió? <button type="button" class="enlace" data-copiar>Copie su solicitud</button> y envíela al WhatsApp ' +
-            esc(QM.empresa.whatsappTexto) + " o a " + esc(QM.empresa.correo) + ".</p>";
+        if (canal === "correo") {
+          /* En el celular el correo ya está configurado: se abre directo. En computadora se pregunta. */
+          if (celular) abrirCorreo("app"); else elegirCorreo();
+          return;
+        }
+        /* Un enlace demasiado largo puede llegar cortado a WhatsApp: entonces se abre el chat en blanco
+           y la solicitud completa se pega a mano (el botón de copiar queda a la vista) */
+        var larga = encodeURIComponent(t).length > 6000;
+        var destino = larga ? "https://wa.me/" + QM.empresa.whatsapp : whats(t);
+        var w = window.open(destino, "_blank");
+        if (w) { try { w.opener = null; } catch (e) { /* otro origen */ } } else { location.href = destino; }
+        avisar("WhatsApp", larga, false);
       }
       var ultimo = "";
       msg.addEventListener("click", function (e) {
+        var c = e.target.closest("[data-correo]"); if (c) { abrirCorreo(c.dataset.correo); return; }
+        if (e.target.closest("[data-elegir-correo]")) { elegirCorreo(); return; }
         var b = e.target.closest("[data-copiar]"); if (!b) return;
         function aMano() {
           if (msg.querySelector("textarea")) return;
@@ -528,5 +558,9 @@
     });
   }
 
+  document.addEventListener("change", function (e) {
+    if (e.target.name !== "presentacion") return;
+    var g = e.target.closest(".grupo, #f-pres"), v = g && g.querySelector(".error-campo"); if (v) v.remove();
+  });
   contador(); buscador(); catalogo(); servicios(); ficha(); redirigir(); cotizacion(); formularios(); prellenar();  window.addEventListener("pageshow", contador);
 })();

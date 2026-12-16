@@ -249,7 +249,10 @@ a.fila:hover { background: var(--resalte); color: inherit; }
 .campo .opc { font-weight: 400; color: var(--texto-suave); }
 .campo .req { color: var(--req); }
 .campo [aria-invalid="true"] { border-color: var(--req); border-width: 2px; }
-.error-campo { font-weight: 600; font-size: 14px; color: var(--req); }
+.error-campo, .prod p.error-campo, .elegir p.error-campo { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; color: var(--req); max-width: none; }
+/* El error no depende solo del color: lleva un signo y, en las presentaciones, marca las opciones que faltan */
+.error-campo::before { content: "!"; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--req); color: #fff; font-size: 13px; font-weight: 700; line-height: 1; }
+.grupo:has(.error-campo) .presentaciones span { border-color: var(--req); }
 .oscura .campo .opc { color: #C9D6E3; }
 .oscura .campo .req { color: #FFB4A8; }
 .form .botones { display: flex; flex-wrap: wrap; gap: 12px 16px; }
@@ -561,3 +564,7 @@ a.fila:hover { background: var(--resalte); color: inherit; }
 
 /* Enlaces que se abren en otra pestaña: una flecha lo avisa antes de hacer clic */
 a[target="_blank"]:not(.btn):not(.whats-flotante)::after { content: " \2197"; content: " \2197" / ""; }
+
+/* Elegir con qué correo se envía la solicitud */
+.mensaje.elegir-correo .botones { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.mensaje.elegir-correo .btn { min-height: 46px; padding: 0 18px; font-size: 15px; }
