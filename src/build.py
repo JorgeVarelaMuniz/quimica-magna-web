@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-15r"
+VERSION = "2026-12-15s"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -42,13 +42,7 @@ def etiquetas(p):
         f'<span class="etq c-{k}"><i></i>{esc(DATOS["industrias"][k]["nombre"])}</span>' for k in p["industrias"]
     ) + bio + "</span>"
 
-AVISO_PRUEBA = (
-    '<div class="pendiente" role="note"><div class="contenedor"><span>Versión de prueba para revisión interna.</span>'
-    '<div class="temas-sel" role="group" aria-label="Versión de color"><span>Colores:</span>'
-    '<button type="button" data-tema="blanco">Blanco</button><button type="button" data-tema="hielo">Hielo</button>'
-    '<button type="button" data-tema="marino">Marino</button></div>'
-    '</div></div>'
-)
+AVISO_PRUEBA = '<div class="pendiente" role="note"><div class="contenedor">Versión de prueba para revisión interna.</div></div>'
 
 ORGANIZACION = {
     "@context": "https://schema.org",
@@ -94,7 +88,6 @@ def head(titulo, descripcion, ruta, datos=None):
 <link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/styles.css?v={VERSION}">
-<script src="assets/js/tema.js?v={VERSION}"></script>
 {ld}</head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>

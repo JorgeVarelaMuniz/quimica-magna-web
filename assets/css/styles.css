@@ -114,7 +114,7 @@ p { margin: 0; }
 .acciones.abajo { align-items: end; }
 
 /* Encabezado */
-.pendiente { background: #FFF4E5; border-bottom: 1px solid #F3D3A8; color: #6B3D07; font-size: 14px; padding: 8px 0; }
+.pendiente { background: #FFF4E5; border-bottom: 1px solid #F3D3A8; color: #6B3D07; font-size: 14px; padding: 6px 0; }
 .encabezado { position: sticky; top: 0; z-index: 50; background: var(--fondo-enc); border-bottom: 1px solid var(--regla); }
 .enc-1 { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-top: 12px; padding-bottom: 12px; }
 .marca { display: flex; align-items: center; gap: 12px; text-decoration: none; }
@@ -379,38 +379,6 @@ a.fila:hover { background: var(--resalte); color: inherit; }
 @media (max-width: 760px) { .aviso { top: 10px; } }
 .arriba { display: inline-block; margin-top: 28px; font-weight: 600; }
 
-/* ============ Versiones de color (solo para elegir; al decidir, se deja una) ============ */
-html[data-tema="hielo"] {
-  --fondo: #E9F1F6; --fondo-alt: #DBE8F0; --fondo-enc: #FFFFFF;
-  --resalte: #CFE2EC; --sec-hover: #DBE8F0; --sec-fondo: #FFFFFF;
-  --linea: #C2D1DB; --linea-2: #AFC1CD; --enlace: #0E6384; --btn: #0E6384; --foco: #0E6384;
-}
-html[data-tema="marino"] {
-  --fondo: #061F3D; --fondo-alt: #0A2A50; --fondo-enc: #061F3D;
-  --texto: #F2F6FA; --texto-medio: #D5DEE8; --texto-suave: #B4C3D3; --titulos: #FFFFFF;
-  --enlace: #7CCBEE; --enlace-hover: #FFFFFF;
-  --btn: #38A8D6; --btn-texto: #012D5B; --btn-hover: #7DCBEB; --btn-hover-texto: #012D5B;
-  --sec-fondo: transparent; --sec-texto: #FFFFFF; --sec-borde: #FFFFFF; --sec-hover: rgba(255, 255, 255, .12);
-  --buscar-btn: #38A8D6; --buscar-btn-texto: #012D5B; --sel-fondo: #38A8D6; --sel-texto: #012D5B;
-  --linea: #24446B; --linea-2: #3A5B85; --regla: #8FA6BF; --borde-campo: #FFFFFF;
-  --resalte: #123A66; --resalte-texto: #FFFFFF; --foco: #FFFFFF;
-  --oscura: #0B3A6E; --pie-fondo: #03152B; --req: #FFB4A8; --contador-fondo: #FFFFFF;
-  --aviso-fondo: #FFFFFF; --aviso-texto: #012D5B;
-  --verde-texto: #6FD8C8; --metalmecanica: #7BC67E; --automotriz: #8FB4F5; --alimenticia: #F0A65A; --institucional: #C3A4EE; --aguas: #5FD0C1;
-  --sombra-btn: none;
-}
-html[data-tema="marino"] .mensaje.error { background: #FDECEA; color: var(--error); }
-html[data-tema="marino"] .datos, html[data-tema="marino"] .encabezado { border-color: var(--linea-2); }
-
-/* Selector de versión dentro de la franja de prueba */
-.pendiente .contenedor { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; }
-.temas-sel { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.temas-sel span { font-weight: 600; margin-right: 4px; }
-.temas-sel button { min-height: 32px; padding: 0 12px; border: 1.5px solid #B98A4A; border-radius: 999px; background: #fff; color: #6B3D07; font: 600 14px var(--fuente); cursor: pointer; }
-.temas-sel button[aria-pressed="true"] { background: #6B3D07; border-color: #6B3D07; color: #fff; }
-.temas-sel button:focus-visible { outline: 3px solid #6B3D07; outline-offset: 2px; }
-@media (max-width: 760px) { .pendiente .contenedor > span { display: none; } .pendiente .contenedor { padding: 0 16px; } .temas-sel { flex-wrap: nowrap; gap: 4px; } .temas-sel button { padding: 0 10px; } }
-
 /* ============ Categorías primero, luego sus productos o tratamientos ============ */
 .cats { align-items: start; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 32px 20px; scroll-margin-top: 150px; }
 .cats-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -483,9 +451,20 @@ html[data-tema="marino"] .datos, html[data-tema="marino"] .encabezado { border-c
 .elegir .enlace { min-height: 44px; }
 .elegir .error-campo { margin-top: 8px; }
 #f-pres .error-campo { margin-top: 10px; }
-.grupo-t { margin: 40px 0 12px; font-size: 24px; display: flex; align-items: baseline; gap: 10px; }
+/* Título de cada categoría dentro de una industria: es un botón que contrae o muestra su lista */
+.grupo-t { margin: 28px 0 0; font-size: 24px; border-bottom: 2px solid var(--regla); }
 .grupo-t:first-of-type { margin-top: 8px; }
-.grupo-t span { font: 500 15px var(--fuente); color: var(--texto-suave); }
+.grupo-t button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 4px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--radio) var(--radio) 0 0; }
+.grupo-t button:hover { background: var(--fondo-alt); }
+.grupo-t button:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+.grupo-t b { font-weight: inherit; }
+.grupo-t span { font: 500 15px var(--fuente); color: var(--texto-suave); white-space: nowrap; }
+.grupo-t i { margin-left: auto; margin-right: 8px; width: 12px; height: 12px; border-right: 2.5px solid var(--enlace); border-bottom: 2.5px solid var(--enlace); transform: rotate(-135deg) translate(-3px, -3px); transition: transform .15s ease; flex: none; }
+.grupo-t button[aria-expanded="false"] i { transform: rotate(45deg) translate(-3px, -3px); }
+.grupo-c[hidden] { display: none; }
+.grupo-c .prods { border-top: 0; }
+#grupos-todo { min-height: 44px; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .grupo-t i { transition: none; } }
 @media (max-width: 700px) {
   .prod, .prods.fotos .prod { grid-template-columns: minmax(0, 1fr); row-gap: 10px; padding: 16px 0; }
   .prods.fotos .prod.con-foto { grid-template-columns: 72px minmax(0, 1fr); column-gap: 14px; align-items: start; }
@@ -521,8 +500,9 @@ html[data-tema="marino"] .datos, html[data-tema="marino"] .encabezado { border-c
 .indice { margin-top: 20px; }
 .indice summary { list-style: none; }
 .indice summary::-webkit-details-marker { display: none; }
-.indice summary::after { content: "+"; font: 400 24px/1 var(--fuente); }
-.indice[open] summary::after { content: "–"; }
+/* Misma señal que las categorías que se contraen: una flecha que apunta abajo (cerrado) o arriba (abierto) */
+.indice summary::after { content: ""; width: 9px; height: 9px; margin-left: 4px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); }
+.indice[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
 .indice summary { cursor: pointer; font-weight: 600; color: var(--enlace); min-height: 44px; display: flex; align-items: center; gap: 8px; }
 .indice ul { list-style: none; margin: 12px 0 0; padding: 0; columns: 4 220px; column-gap: 32px; }
 .indice li { padding: 5px 0; break-inside: avoid; font-size: 15px; }

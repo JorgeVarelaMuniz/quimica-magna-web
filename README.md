@@ -28,7 +28,6 @@ assets/css/styles.css      Estilos y tokens de diseño (colores, tipografía, es
 src/datos.json             ÚNICA fuente de datos: empresa, categorías y los 89 productos (catálogo 2026). Aquí se edita.
 assets/js/datos.js         Copia generada para el navegador. No se edita a mano.
 assets/js/app.js           Buscador, filtros, lista de cotización y formularios
-assets/js/tema.js          Versión de color elegida (solo mientras se decide; ver abajo)
 assets/fonts/              Tipografías Archivo e Inter (licencia SIL Open Font License), servidas desde el propio sitio
 assets/docs/               Certificados ISO 9001 (TÜV NORD)
 src/build.py               Genera los .html (encabezado y pie comunes). No se sube al hosting.
@@ -75,10 +74,9 @@ _headers                   Encabezados de seguridad para Netlify / Cloudflare Pa
 - **Certificados ISO:** los dos PDF de TÜV NORD.
 - **Redacción propia del sitio:** el titular de la portada (“Química que mantiene su planta trabajando.”) y los textos cortos de cada categoría e industria, que resumen los productos que contienen.
 
-## Versiones de color
+## Color
 
-La franja de prueba trae un selector con tres versiones: Blanco, Hielo y Marino (Arena se descartó). También se puede abrir una versión directa agregando `?tema=hielo` o `?tema=marino` a la dirección.
-Cuando la empresa elija una, se copian sus valores al bloque `:root` de `assets/css/styles.css`, se borran los bloques `html[data-tema=...]` y se quita el selector junto con la franja de prueba.
+La empresa eligió la versión Blanco: fondo blanco suave (`#F7F9FB`), con encabezado, campos y botones en blanco puro. Las versiones Hielo y Marino y el selector de colores se quitaron. La franja "Versión de prueba para revisión interna" (`AVISO_PRUEBA` en `src/build.py`) se quita al publicar en el dominio definitivo.
 
 ## Catálogo 2026
 
@@ -94,9 +92,9 @@ Los productos y servicios siguen el archivo “CATALOGO ultimo 2026”. Respecto
 
 - 98 páginas (9 generales y 89 de producto) en escritorio (1280 px) y celular (390 px): sin desbordes ni errores de JavaScript.
 - Política de seguridad de contenido estricta: 0 bloqueos.
-- Buscador, categorías, lista de cotización, formularios y enlaces internos: 95 pruebas automáticas (más 18 de casos raros en la cotización), todas aprobadas.
+- Buscador, categorías, lista de cotización, formularios y enlaces internos: 101 pruebas automáticas (más 18 de casos raros en la cotización), todas aprobadas.
 - El inicio en celular pasó de 8,840 px de alto a 4,020 px.
-- Contraste de color revisado en las tres versiones (Blanco, Hielo y Marino): cumple WCAG 2.2 AA.
+- Contraste de color revisado: cumple WCAG 2.2 AA.
 - Cada página tiene un solo título principal, textos alternativos en las imágenes y etiquetas en todos los campos.
 
 ## Antes de publicar en el dominio real
