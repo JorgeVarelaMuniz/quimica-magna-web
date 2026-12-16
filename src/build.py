@@ -10,11 +10,12 @@ import html as _html
 import json
 import os
 import re
+import unicodedata
 from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-16n"
+VERSION = "2026-12-16o"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -34,6 +35,21 @@ def esc(t):
 
 def url_producto(pid):
     return f"producto-{pid}.html"
+
+
+def slug(t):
+    t = unicodedata.normalize("NFD", str(t).lower())
+    t = "".join(c for c in t if unicodedata.category(c) != "Mn")
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+def url_linea(nombre):
+    """Cada categoría tiene su propia página (dirección limpia que Google puede guardar y mostrar)."""
+    return slug(nombre) + ".html"
+
+
+def url_industria(k):
+    return "industria-" + slug(DATOS["industrias"][k]["nombre"]) + ".html"
 
 
 def whats(texto):
@@ -141,7 +157,7 @@ def encabezado(activo):
 <button type="submit">Buscar</button>
 </form>
 <div class="enc-acciones">
-<a class="tel" href="tel:+528444311127"><span>Ventas</span><strong>(844) 431 11 27</strong></a>
+<div class="tel"><span>Ventas</span><a href="tel:+528444311127"><strong>(844) 431 11 27</strong></a><a class="tel-correo" href="mailto:{DATOS["empresa"]["correo"]}">{DATOS["empresa"]["correo"]}</a></div>
 <a class="btn btn-chico cotiz" href="cotizacion.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg><span class="contador" data-contador hidden>0</span>Mi cotización<span class="sr" data-contador-sr></span></a>
 </div>
 </div>
@@ -228,10 +244,10 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
 <div class="contenedor">
 <div class="cabeza"><h2 id="t-ind">Productos por industria</h2><a href="productos.html">Ver todas las categorías</a></div>
 <div class="industrias">
-<a class="industria c-mm" href="productos.html?industria=mm"><img src="assets/img/ind-metalmecanica.webp" alt="Corte de un tubo de acero con disco abrasivo" loading="lazy" width="800" height="600"><h3>Metalmecánica</h3><p>Desengrasantes de uso rudo, ácidos para óxido, refrigerantes de corte e inhibidores de corrosión.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
-<a class="industria c-au" href="productos.html?industria=au"><img src="assets/img/ind-automotriz.webp" alt="Motor de automóvil visto de cerca" loading="lazy" width="800" height="600"><h3>Automotriz</h3><p>Solventes dieléctricos, removedores, anticongelante y productos para la línea de transportes.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
-<a class="industria c-al" href="productos.html?industria=al"><img src="assets/img/ind-alimenticia.webp" alt="Tanques y tuberías de acero inoxidable" loading="lazy" width="800" height="600"><h3>Alimenticia</h3><p>Limpiadores y desinfectantes: yodados, clorados, detergentes y lavatrastes.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
-<a class="industria c-in" href="productos.html?industria=in"><img src="assets/img/ind-institucional.webp" alt="Pasillo de un edificio con el piso limpio" loading="lazy" width="800" height="600"><h3>Institucional</h3><p>Limpieza de oficinas e instituciones: desinfectantes, ceras, shampoos y aromas.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
+<a class="industria c-mm" href="industria-metalmecanica.html"><img src="assets/img/ind-metalmecanica.webp" alt="Corte de un tubo de acero con disco abrasivo" loading="lazy" width="800" height="600"><h3>Metalmecánica</h3><p>Desengrasantes de uso rudo, ácidos para óxido, refrigerantes de corte e inhibidores de corrosión.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
+<a class="industria c-au" href="industria-automotriz.html"><img src="assets/img/ind-automotriz.webp" alt="Motor de automóvil visto de cerca" loading="lazy" width="800" height="600"><h3>Automotriz</h3><p>Solventes dieléctricos, removedores, anticongelante y productos para la línea de transportes.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
+<a class="industria c-al" href="industria-alimenticia.html"><img src="assets/img/ind-alimenticia.webp" alt="Tanques y tuberías de acero inoxidable" loading="lazy" width="800" height="600"><h3>Alimenticia</h3><p>Limpiadores y desinfectantes: yodados, clorados, detergentes y lavatrastes.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
+<a class="industria c-in" href="industria-institucional.html"><img src="assets/img/ind-institucional.webp" alt="Pasillo de un edificio con el piso limpio" loading="lazy" width="800" height="600"><h3>Institucional</h3><p>Limpieza de oficinas e instituciones: desinfectantes, ceras, shampoos y aromas.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
 </div>
 </div>
 </section>
@@ -256,22 +272,138 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
 </section>
 """, ORGANIZACION)
 
-PAGINAS["productos.html"] = ("Productos | Química Magna de México",
- "Catálogo de productos químicos industriales: desengrasantes, ácidos y decapantes, solventes, refrigerantes de corte, desinfectantes, aerosoles y químicos para agua.",
- "productos.html", """
+# Cómo se anuncia cada categoría en el título de su página (lo que se lee en Google). El nombre en el sitio no cambia.
+TITULO_LINEA = {
+    "Desengrasantes": "Desengrasantes industriales",
+    "Refrigerantes y antioxidantes": "Refrigerantes de corte y antioxidantes",
+    "Solventes": "Solventes industriales",
+    "Línea de transportes": "Anticongelante y productos para transportes",
+    "Aerosoles": "Aerosoles industriales",
+    "Limpieza institucional": "Productos de limpieza institucional",
+    "Albercas": "Químicos para albercas",
+}
+# Texto de cada industria: el mismo de las tarjetas del inicio
+TEXTO_INDUSTRIA = {
+    "mm": "Desengrasantes de uso rudo, ácidos para óxido, refrigerantes de corte e inhibidores de corrosión.",
+    "au": "Solventes dieléctricos, removedores, anticongelante y productos para la línea de transportes.",
+    "al": "Limpiadores y desinfectantes: yodados, clorados, detergentes y lavatrastes.",
+    "in": "Limpieza de oficinas e instituciones: desinfectantes, ceras, shampoos y aromas.",
+}
+TITULO_INDUSTRIA = {"in": "Productos de limpieza para oficinas e instituciones"}
+TITULO_PRODUCTOS = "Productos | Química Magna de México"
+ENTREGA = "Entrega en Saltillo, Ramos Arizpe y Monterrey. Cotización en menos de 24 horas en días hábiles."
+
+
+def titulo_linea(n):
+    return f'{TITULO_LINEA.get(n, n)} en Saltillo | Química Magna de México'
+
+
+def titulo_industria(k):
+    nombre = DATOS["industrias"][k]["nombre"]
+    return f'{TITULO_INDUSTRIA.get(k, "Productos químicos para la industria " + nombre.lower())} en Saltillo | Química Magna de México'
+
+
+ENTERA = ' class="entera"'
+
+
+def cuantos(n):
+    return "1 producto" if n == 1 else f"{n} productos"
+
+
+def fila_html(p, h, sin_etiquetas):
+    """Un producto en la lista. Es el mismo HTML que arma assets/js/app.js (función fila), para que la página ya venga completa."""
+    href, img = url_producto(p["id"]), p.get("foto") or (DATOS["lineas"][p["linea"]]["img"] if DATOS["opciones"].get("fotoDeCategoriaEnTarjetas") else "")
+    foto = (f'<a class="prod-foto" href="{href}" tabindex="-1" aria-hidden="true"><img class="entera" src="{esc(img)}" alt="" loading="lazy" width="160" height="160"></a>'
+            if img else '<span class="prod-foto vacia"></span>')
+    return (f'<article class="prod{" con-foto" if img else ""}">{foto}<div class="prod-txt"><{h}><a class="nombre" href="{href}">{esc(p["nombre"])}</a></{h}>'
+            f'<p>{esc(p["descripcion"])}</p>{"" if sin_etiquetas else etiquetas(p)}</div>'
+            f'<div class="prod-acc"><button class="btn btn-sec btn-chico" type="button" data-agregar="{esc(p["id"])}">Agregar a cotización<span class="sr">: {esc(p["nombre"])}</span></button></div></article>')
+
+
+def lista_html(lista, h):
+    lista = [p for p in lista if p.get("foto")] + [p for p in lista if not p.get("foto")]
+    con_fotos = any(p.get("foto") for p in lista) or DATOS["opciones"].get("fotoDeCategoriaEnTarjetas")
+    clave = lambda p: (tuple(p["industrias"]), bool(p["biodegradable"]))
+    iguales = len(lista) > 1 and all(clave(p) == clave(lista[0]) for p in lista)
+    return f'<div class="prods{" fotos" if con_fotos else ""}">' + "".join(fila_html(p, h, iguales) for p in lista) + "</div>"
+
+
+def catalogo_html(linea="", industria=""):
+    """Cuerpo del catálogo. Sin argumentos es productos.html; con una categoría o industria, su página propia con la lista ya escrita."""
+    tarjetas = "".join(
+        f'<a class="cat" href="{url_linea(n)}" data-linea="{esc(n)}" aria-current="{"true" if n == linea else "false"}">'
+        f'<span class="cat-foto"><img{ENTERA if c.get("ajuste") == "entera" else ""} src="{esc(c["img"])}" alt="" loading="lazy" width="400" height="300">'
+        f'<span class="cat-cuantos">{cuantos(sum(1 for p in PRODUCTOS if p["linea"] == n))}</span></span><span class="cat-nombre">{esc(n)}</span>'
+        f'<span class="cat-texto">{esc(c["texto"])}</span><span class="cat-num">Ver categoría <span aria-hidden="true">→</span></span></a>'
+        for n, c in DATOS["lineas"].items())
+    chips = "".join(f'<a class="chip c-{k}" href="{url_industria(k)}" data-industria="{k}">{esc(v["nombre"])}</a>'
+                    for k, v in DATOS["industrias"].items() if any(k in p["industrias"] for p in PRODUCTOS))
+    resultados, marca = "", ""
+    arriba = '<a class="arriba" href="#categorias">↑ Volver a las categorías</a>'
+    if linea:
+        lista = [p for p in PRODUCTOS if p["linea"] == linea]
+        marca = f' data-linea="{esc(linea)}"'
+        tambien = DATOS["lineas"][linea].get("tambien") or []
+        vea = ('<p class="tambien vea">Vea también: ' + " · ".join(f'<a href="{url_linea(x)}">{esc(x)}</a>' for x in tambien) + "</p>") if tambien else ""
+        resultados = (f'<div class="cabeza res-cabeza"><div><h2 id="t-res">{esc(linea)}</h2><p class="nota" id="conteo">{cuantos(len(lista))}. {esc(DATOS["lineas"][linea]["texto"])}</p></div></div>'
+                      + vea + lista_html(lista, "h3") + arriba)
+    elif industria:
+        lista = [p for p in PRODUCTOS if industria in p["industrias"]]
+        marca = f' data-industria="{esc(industria)}"'
+        grupos, ng = "", 0
+        for n in DATOS["lineas"]:
+            g = [p for p in lista if p["linea"] == n]
+            if not g:
+                continue
+            ng += 1
+            grupos += (f'<h3 class="grupo-t"><button type="button" data-grupo="{esc(n)}" aria-expanded="true" aria-controls="g-{ng}"><span class="grupo-f"><b>{esc(n)}</b> <span>{cuantos(len(g))}</span>'
+                       f'<i aria-hidden="true"></i></span></button></h3><div class="grupo-c" id="g-{ng}">{lista_html(g, "h4")}</div>')
+        resultados = (f'<div class="cabeza res-cabeza"><div><h2 id="t-res">Industria {esc(DATOS["industrias"][industria]["nombre"].lower())}</h2><p class="nota" id="conteo">{cuantos(len(lista))}</p></div></div>'
+                      + grupos + arriba)
+    sin_js = "" if (linea or industria) else ('<noscript><div class="indice"><p>Lista de productos:</p>\n<ul>'
+        + "".join(f'<li><a href="{url_producto(x["id"])}">{esc(x["nombre"])}</a></li>' for x in sorted(PRODUCTOS, key=lambda x: x["nombre"].lower())) + "</ul>\n</div></noscript>\n")
+    return f"""
 <section class="seccion pagina">
-<div class="contenedor" id="catalogo">
+<div class="contenedor" id="catalogo"{marca}>
 <div class="cabeza col"><h1>Productos</h1><p class="texto-apoyo">Agregue a su lista lo que le interese y pida la cotización de todo junto.</p></div>
 <h2 class="h2-m cats-t" id="t-cat">Elija una categoría</h2>
-<div class="cats" id="categorias"></div>
-<div class="rutas por-industria"><span class="pi-rotulo">Ver por industria</span><div class="chips">""" + "".join(f'<a class="chip c-{k}" href="productos.html?industria={k}" data-industria="{k}">{esc(v["nombre"])}</a>' for k, v in DATOS["industrias"].items() if any(k in p["industrias"] for p in PRODUCTOS)) + """</div></div>
-<div class="resultados" id="resultados" aria-live="polite"></div>
-<noscript><div class="indice"><p>Lista de productos:</p>
-<ul>""" + "".join(f'<li><a href="{url_producto(x["id"])}">{esc(x["nombre"])}</a></li>' for x in sorted(PRODUCTOS, key=lambda x: x["nombre"].lower())) + """</ul>
-</div></noscript>
-</div>
+<div class="cats" id="categorias">{tarjetas}</div>
+<div class="rutas por-industria"><span class="pi-rotulo">Ver por industria</span><div class="chips">{chips}</div></div>
+<div class="resultados" id="resultados" aria-live="polite">{resultados}</div>
+{sin_js}</div>
 </section>
-""", None)
+"""
+
+
+def migas_ld(*pasos):
+    """Ruta de la página en el formato que lee Google (Inicio > Productos > …)."""
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": nombre, "item": DOMINIO + "/" + ruta} for i, (nombre, ruta) in enumerate(pasos, 1)]}
+
+
+def lista_ld(nombre, lista):
+    return {"@context": "https://schema.org", "@type": "ItemList", "name": nombre, "numberOfItems": len(lista), "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": p["nombre"], "url": DOMINIO + "/" + url_producto(p["id"])} for i, p in enumerate(lista, 1)]}
+
+
+PAGINAS["productos.html"] = (TITULO_PRODUCTOS,
+ "Catálogo de productos químicos industriales: desengrasantes, ácidos y decapantes, solventes, refrigerantes de corte, desinfectantes, aerosoles y químicos para agua.",
+ "productos.html", catalogo_html(), migas_ld(("Inicio", ""), ("Productos", "productos.html")))
+
+# Una página por categoría y una por industria: mismo catálogo, con su lista ya escrita, su título y su dirección propia
+CATALOGO = {"productos.html"}
+for _n, _c in DATOS["lineas"].items():
+    _l = [p for p in PRODUCTOS if p["linea"] == _n]
+    PAGINAS[url_linea(_n)] = (esc(titulo_linea(_n)), esc(f'{_c["texto"]} {cuantos(len(_l)).capitalize()}. {ENTREGA}'), url_linea(_n), catalogo_html(linea=_n),
+                              [migas_ld(("Inicio", ""), ("Productos", "productos.html"), (_n, url_linea(_n))), lista_ld(_n, _l)])
+    CATALOGO.add(url_linea(_n))
+for _k, _v in DATOS["industrias"].items():
+    _l = [p for p in PRODUCTOS if _k in p["industrias"]]
+    if not _l:
+        continue
+    PAGINAS[url_industria(_k)] = (esc(titulo_industria(_k)), esc(f'{TEXTO_INDUSTRIA[_k]} {cuantos(len(_l)).capitalize()}. {ENTREGA}'), url_industria(_k), catalogo_html(industria=_k),
+                                  [migas_ld(("Inicio", ""), ("Productos", "productos.html"), ("Industria " + _v["nombre"].lower(), url_industria(_k))), lista_ld("Industria " + _v["nombre"].lower(), _l)])
+    CATALOGO.add(url_industria(_k))
 
 PAGINAS["producto.html"] = ("Producto | Química Magna de México", "Ficha de producto.", "productos.html", """
 <section class="seccion"><div class="contenedor pila" id="redir-producto"><h1>Abriendo el producto…</h1><p>Si no se abre, vaya al <a href="productos.html">catálogo</a>.</p></div></section>
@@ -323,7 +455,7 @@ def pagina_producto(p):
     relacionados = "".join(
         f'<a class="fila" href="{url_producto(x["id"])}"><strong>{esc(x["nombre"])}</strong><span class="medio">{esc(x["descripcion"])}</span><span class="flecha" aria-hidden="true">→</span></a>' for x in rel
     )
-    cuerpo = f"""<nav class="migas contenedor" aria-label="Ruta"><ol><li><a href="index.html">Inicio</a></li><li><a href="productos.html">Productos</a></li><li><a href="productos.html?linea={quote(linea)}">{esc(linea)}</a></li><li aria-current="page">{esc(p["nombre"])}</li></ol></nav>
+    cuerpo = f"""<nav class="migas contenedor" aria-label="Ruta"><ol><li><a href="index.html">Inicio</a></li><li><a href="productos.html">Productos</a></li><li><a href="{url_linea(linea)}">{esc(linea)}</a></li><li aria-current="page">{esc(p["nombre"])}</li></ol></nav>
 <div class="contenedor" id="ficha" data-id="{esc(p["id"])}">
 <div class="ficha">
 {fig}
@@ -349,7 +481,7 @@ def pagina_producto(p):
 </div>
 {datos_prod}<section class="seccion suave">
 <div class="contenedor"><h2 class="mb h2-m">Otros productos de {esc(linea)}</h2><div class="filas">{relacionados}</div>
-<p class="rutas"><a href="productos.html?linea={quote(linea)}">Ver todos los de {esc(linea)}</a></p></div>
+<p class="rutas"><a href="{url_linea(linea)}">Ver todos los de {esc(linea)}</a></p></div>
 </section>
 """
     ld = {
@@ -357,6 +489,7 @@ def pagina_producto(p):
         "category": linea,
         "image": DOMINIO + "/" + (foto or foto_linea or "assets/img/presentaciones.webp"),
     }
+    ld = [ld, migas_ld(("Inicio", ""), ("Productos", "productos.html"), (linea, url_linea(linea)), (p["nombre"], url_producto(p["id"])))]
     titulo = f'{p["nombre"]} | {linea} | Química Magna de México'
     desc = p["descripcion"] + " Química Magna de México, Saltillo. Cotización en menos de 24 horas en días hábiles."
     return esc(titulo), esc(desc), url_producto(p["id"]), cuerpo, ld, whats("Hola, me interesa " + p["nombre"] + ". ¿Me pueden ayudar?")
@@ -391,7 +524,7 @@ SERVICIOS = [
     ("aguas", "Tratamiento de aguas", "assets/img/tratamiento-agua.webp", "servicios",
      "Análisis de laboratorio, equipos, pólizas de mantenimiento y agua de proceso.",
      "Tratamiento de aguas y análisis de laboratorio",
-     'Los químicos se cotizan aparte, en Productos: <a href="productos.html?linea=Qu%C3%ADmicos%20para%20tratamiento%20de%20agua">Químicos para tratamiento de agua</a> y <a href="productos.html?linea=Albercas">Albercas</a>.', [
+     'Los químicos se cotizan aparte, en Productos: <a href="quimicos-para-tratamiento-de-agua.html">Químicos para tratamiento de agua</a> y <a href="albercas.html">Albercas</a>.', [
         ("Análisis de laboratorio", "Análisis fisicoquímicos y microbiológicos de agua, con los parámetros de las normas NOM-001, NOM-002 y NOM-003 de SEMARNAT y la NOM-127-SSA1. También analizamos muestras de procesos industriales. El tiempo de entrega depende del análisis."),
         ("Equipos e instalación", "Venta e instalación de equipos para plantas tratadoras de agua. Un técnico lo acompaña durante la compra y la instalación."),
         ("Póliza integral de mantenimiento", "Asesoría técnica y visita semanal de personal calificado. Caracterizamos su agua en nuestro laboratorio."),
@@ -547,6 +680,9 @@ PAGINAS["404.html"] = ("Página no encontrada | Química Magna de México", "Pá
 
 def main():
     # 1) datos para el navegador (incluye los nombres de servicios, para que el buscador también los encuentre)
+    DATOS["paginas"] = {"": ["productos.html", TITULO_PRODUCTOS]}
+    DATOS["paginas"].update({"l:" + n: [url_linea(n), titulo_linea(n)] for n in DATOS["lineas"]})
+    DATOS["paginas"].update({"i:" + k: [url_industria(k), titulo_industria(k)] for k in DATOS["industrias"] if url_industria(k) in PAGINAS})
     DATOS["servicios"] = [{"id": sid, "nombre": nombre, "palabras": " ".join([nombre, _d] + [it[0] + " " + it[1] for it in items])} for sid, nombre, _i, _u, _d, _t, _e, items in SERVICIOS]
     # La política de seguridad solo permite conectarse al servicio de formularios cuando el envío directo está activo
     cab = RAIZ / "_headers"
@@ -565,11 +701,11 @@ def main():
         viejas = [
             (r"^empresa/?$", "nosotros.html"),
             (r"^contacto/?$", "contacto.html"),
-            (r"^productos/industria/metal-mecanica/?$", "productos.html?industria=mm"),
-            (r"^productos/industria/au[tr]+omotriz/?$", "productos.html?industria=au"),
-            (r"^productos/industria/institucional/?$", "productos.html?industria=in"),
-            (r"^productos/industria/alimenticia/?$", "productos.html?industria=al"),
-            (r"^productos/industria/aerosoles/?$", "productos.html?linea=Aerosoles"),
+            (r"^productos/industria/metal-mecanica/?$", url_industria("mm")),
+            (r"^productos/industria/au[tr]+omotriz/?$", url_industria("au")),
+            (r"^productos/industria/institucional/?$", url_industria("in")),
+            (r"^productos/industria/alimenticia/?$", url_industria("al")),
+            (r"^productos/industria/aerosoles/?$", url_linea("Aerosoles")),
             (r"^productos/?$", "productos.html"),
             (r"^tratamientos-de-agua/?$", "servicios.html#aguas"),
             (r"^tratamiento-de-superficies/", "servicios.html#superficies"),
@@ -590,7 +726,7 @@ def main():
     for p in PRODUCTOS:
         paginas[url_producto(p["id"])] = pagina_producto(p)
     for archivo, (titulo, desc, ruta, cuerpo, datos, *resto) in paginas.items():
-        activo = archivo if archivo in dict(NAV) else ("productos.html" if archivo.startswith("producto") else "")
+        activo = archivo if archivo in dict(NAV) else ("productos.html" if archivo.startswith("producto") or archivo in CATALOGO else "")
         html = head(titulo, desc, ruta, datos) + encabezado(activo) + cuerpo + pie(*resto)
         # Un solo acceso a WhatsApp por pantalla: sin botón flotante donde la página ya trae el suyo
         if archivo in ("cotizacion.html", "contacto.html") or "Preguntar por WhatsApp" in cuerpo:

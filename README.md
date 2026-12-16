@@ -124,3 +124,7 @@ Las fotos de la portada, las cuatro industrias y nueve categorías son de Unspla
 - **Envío directo al correo de ventas (preparado, apagado):** se enciende escribiendo la clave de Web3Forms en `src/datos.json` → `empresa.claveFormulario` y volviendo a generar. Con la clave, los formularios piden "Correo o teléfono" solo para el envío por correo, la política de seguridad permite únicamente `api.web3forms.com` y el aviso de privacidad menciona el servicio. Sin la clave todo queda como antes. Pruebas: `python3 qa/directo.py sitio`.
 - **Servidor de la empresa (FTP):** se suben todos los archivos de la carpeta del sitio menos `src/` y `README.md`. El archivo `.htaccess` lleva los encabezados de seguridad para Apache.
 - **Pruebas:** 134 funcionales, 18 de casos raros y 16 del envío directo.
+
+## Páginas de categoría e industria
+
+Cada categoría (`desengrasantes.html`, `albercas.html`…) y cada industria (`industria-metalmecanica.html`…) tiene su propia página, generada por `src/build.py` con la lista ya escrita en el HTML, su título y su dirección. Es el mismo catálogo de `productos.html`; al elegir una categoría la dirección cambia a la de su página. El orden de los productos dentro de cada categoría es el orden en que aparecen en `src/datos.json` (los que tienen foto van primero).

@@ -110,6 +110,8 @@
     var f = { q: params.get("q") || "", ind: params.get("industria") || "", lin: params.get("linea") || "", todos: params.get("todos") === "1" };
     /* Enlaces viejos con el nombre anterior de la categoría siguen funcionando */
     if (f.lin === "Químicos para agua") f.lin = "Químicos para tratamiento de agua";
+    /* Página propia de una categoría o industria: ya viene escrita en el HTML y aquí solo se toma su filtro */
+    if (!location.search && zona) { f.lin = zona.dataset.linea || ""; f.ind = zona.dataset.industria || ""; }
     if (!QM.lineas[f.lin]) f.lin = "";
     if (!QM.industrias[f.ind]) f.ind = "";
     var q = $(".buscador input"); q.value = f.q;
@@ -197,22 +199,20 @@
       var iguales = lista.length > 1 && lista.every(function (p) { return clave(p) === clave(lista[0]); });
       return '<div class="prods' + (conFotos ? " fotos" : "") + '">' + lista.map(function (p) { return fila(p, enLista, h, iguales); }).join("") + "</div>";
     }
-    function pintarCategorias() {
-      cats.innerHTML = nombres.map(function (n) {
-        var c = QM.lineas[n], num = QM.productos.filter(function (p) { return p.linea === n; }).length;
-        return '<button type="button" class="cat" data-linea="' + esc(n) + '" aria-pressed="' + (f.lin === n ? "true" : "false") + '">' +
-          '<span class="cat-foto"><img' + (c.ajuste === "entera" ? ' class="entera"' : "") + ' src="' + esc(c.img) + '" alt="" loading="lazy" width="400" height="300"><span class="cat-cuantos">' + num + (num === 1 ? " producto" : " productos") + '</span></span><span class="cat-nombre">' + esc(n) + '</span><span class="cat-texto">' + esc(c.texto) + '</span><span class="cat-num">Ver categoría <span aria-hidden="true">→</span></span></button>';
-      }).join("");
-    }
     function pintar(mover) {
       var hay = f.q || f.ind || f.lin || f.todos;
-      cats.querySelectorAll(".cat").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.linea === f.lin ? "true" : "false"); });
+      cats.querySelectorAll(".cat").forEach(function (b) { b.setAttribute("aria-current", b.dataset.linea === f.lin ? "true" : "false"); });
       var u = new URLSearchParams();
       if (f.q) u.set("q", f.q);
       if (f.ind) u.set("industria", f.ind);
       if (f.lin) u.set("linea", f.lin);
       if (f.todos && !f.q && !f.ind && !f.lin) u.set("todos", "1");
-      try { history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u : "")); } catch (e) { /* vista previa */ }
+      /* Una categoría o una industria sola tiene su propia dirección y su propio título; lo demás es productos.html con su filtro */
+      var pag = QM.paginas || {}, sola = !f.q && !f.todos;
+      var propia = sola && f.lin && !f.ind ? pag["l:" + f.lin] : sola && f.ind && !f.lin ? pag["i:" + f.ind] : null;
+      var base = pag[""] || ["productos.html", document.title];
+      try { history.replaceState(null, "", propia ? propia[0] : base[0] + (u.toString() ? "?" + u : "")); } catch (e) { /* vista previa */ }
+      document.title = propia ? propia[1] : base[1];
       res.hidden = !hay;
       if (zona) { zona.classList.toggle("buscando", !!f.q); zona.classList.remove("sin-resultados"); }
       if (!hay) { res.innerHTML = ""; return; }
@@ -255,7 +255,11 @@
         titulo = f.lin || (f.ind ? "Industria " + QM.industrias[f.ind].nombre.toLowerCase() : "Todos los productos");
         var ng = 0, vista = f.ind + "|" + f.todos;
         if (vista !== vistaGrupos) { vistaGrupos = vista; cerrados = {}; }
-        if (f.lin) cuerpo = listaHtml(lista, enLista, "h3");
+        if (f.lin) {
+          /* Categorías emparentadas: quien busca en una suele necesitar algo de la otra */
+          var tb = (QM.lineas[f.lin].tambien || []).filter(function (x) { return (QM.paginas || {})["l:" + x]; });
+          cuerpo = (tb.length ? '<p class="tambien vea">Vea también: ' + tb.map(function (x) { return '<a href="' + QM.paginas["l:" + x][0] + '">' + esc(x) + "</a>"; }).join(" · ") + "</p>" : "") + listaHtml(lista, enLista, "h3");
+        }
         else {
           /* Por industria o todos: agrupados por categoría, como en el catálogo impreso */
           cuerpo = nombres.map(function (n) {
@@ -281,6 +285,9 @@
     }
     cats.addEventListener("click", function (e) {
       var b = e.target.closest(".cat"); if (!b) return;
+      /* Es un enlace de verdad: con Ctrl, Mayús o el botón de en medio se abre en otra pestaña, como cualquier enlace */
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+      e.preventDefault();
       f = { q: "", ind: "", lin: b.dataset.linea, todos: false }; q.value = "";
       pintar(true);
     });
@@ -332,7 +339,6 @@
     function buscar(mover) { f = { q: q.value.trim(), ind: "", lin: "", todos: false }; pintar(mover); }
     q.addEventListener("input", function () { buscar(false); if (f.q && window.scrollY > 120) window.scrollTo(0, 0); });
     q.form.addEventListener("submit", function (e) { e.preventDefault(); buscar(false); if (f.q) { window.scrollTo(0, 0); q.blur(); } });
-    pintarCategorias();
     pintar(false);
     if ((f.ind || f.lin) && $("#t-res")) setTimeout(function () { irA($("#t-res")); }, 60);
   }
