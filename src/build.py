@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-16r"
+VERSION = "2026-12-16s"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -245,7 +245,7 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
 <div class="cabeza"><h2 id="t-ind">Productos por industria</h2><a href="productos.html">Ver todas las categorías</a></div>
 <div class="industrias">
 <a class="industria c-mm" href="industria-metalmecanica.html"><img src="assets/img/ind-metalmecanica.webp" alt="Corte de un tubo de acero con disco abrasivo" loading="lazy" width="800" height="600"><h3>Metalmecánica</h3><p>Desengrasantes de uso rudo, ácidos para óxido, refrigerantes de corte e inhibidores de corrosión.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
-<a class="industria c-au" href="industria-automotriz.html"><img src="assets/img/ind-automotriz.webp" alt="Motor de automóvil visto de cerca" loading="lazy" width="800" height="600"><h3>Automotriz</h3><p>Solventes dieléctricos, removedores, anticongelante y productos para la línea de transportes.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
+<a class="industria c-au" href="industria-automotriz.html"><img src="assets/img/ind-automotriz.webp" alt="Motor de automóvil visto de cerca" loading="lazy" width="800" height="600"><h3>Automotriz</h3><p>Solventes dieléctricos, removedores, anticongelante y productos de cuidado automotriz.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
 <a class="industria c-al" href="industria-alimenticia.html"><img src="assets/img/ind-alimenticia.webp" alt="Tanques y tuberías de acero inoxidable" loading="lazy" width="800" height="600"><h3>Alimenticia</h3><p>Limpiadores y desinfectantes: yodados, clorados, detergentes y lavatrastes.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
 <a class="industria c-in" href="industria-institucional.html"><img src="assets/img/ind-institucional.webp" alt="Pasillo de un edificio con el piso limpio" loading="lazy" width="800" height="600"><h3>Institucional</h3><p>Limpieza de oficinas e instituciones: desinfectantes, ceras, shampoos y aromas.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
 </div>
@@ -275,9 +275,9 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
 # Cómo se anuncia cada categoría en el título de su página (lo que se lee en Google). El nombre en el sitio no cambia.
 TITULO_LINEA = {
     "Desengrasantes": "Desengrasantes industriales",
-    "Refrigerantes y antioxidantes": "Refrigerantes de corte y antioxidantes",
+    "Ácidos y desoxidantes": "Ácidos y desoxidantes industriales",
     "Solventes": "Solventes industriales",
-    "Línea de transportes": "Anticongelante y productos para transportes",
+    "Cuidado automotriz": "Anticongelante y productos de cuidado automotriz",
     "Aerosoles": "Aerosoles industriales",
     "Limpieza institucional": "Productos de limpieza institucional",
     "Albercas": "Químicos para albercas",
@@ -285,7 +285,7 @@ TITULO_LINEA = {
 # Texto de cada industria: el mismo de las tarjetas del inicio
 TEXTO_INDUSTRIA = {
     "mm": "Desengrasantes de uso rudo, ácidos para óxido, refrigerantes de corte e inhibidores de corrosión.",
-    "au": "Solventes dieléctricos, removedores, anticongelante y productos para la línea de transportes.",
+    "au": "Solventes dieléctricos, removedores, anticongelante y productos de cuidado automotriz.",
     "al": "Limpiadores y desinfectantes: yodados, clorados, detergentes y lavatrastes.",
     "in": "Limpieza de oficinas e instituciones: desinfectantes, ceras, shampoos y aromas.",
 }
@@ -400,7 +400,7 @@ def lista_ld(nombre, lista):
 
 
 PAGINAS["productos.html"] = (TITULO_PRODUCTOS,
- "Catálogo de productos químicos industriales: desengrasantes, ácidos y decapantes, solventes, refrigerantes de corte, desinfectantes, aerosoles y químicos para agua.",
+ "Catálogo de productos químicos industriales: desengrasantes, ácidos y desoxidantes, solventes, refrigerantes de corte, desinfectantes, aerosoles y químicos para agua.",
  "productos.html", catalogo_html(), migas_ld(("Inicio", ""), ("Productos", "productos.html")))
 
 # Una página por categoría y una por industria: mismo catálogo, con su lista ya escrita, su título y su dirección propia
@@ -725,6 +725,9 @@ def main():
             (r"^servicios-especializados/?$", "servicios.html#mantenimiento"),
             (r"^servicios-industriales/Laboratorio", "servicios.html#aguas"),
             (r"^servicios-industriales/", "servicios.html#mantenimiento"),
+            (r"^linea-de-transportes\.html$", "cuidado-automotriz.html"),
+            (r"^refrigerantes-y-antioxidantes\.html$", "refrigerantes-de-corte-y-antioxidantes.html"),
+            (r"^acidos-y-decapantes\.html$", "acidos-y-desoxidantes.html"),
         ]
         ht += ["  RewriteRule {} /{} [R=301,L,NE]".format(a, b) for a, b in viejas]
         ht += ["</IfModule>", ""]
@@ -738,6 +741,10 @@ def main():
         viejo.unlink(missing_ok=True)
     for p in PRODUCTOS:
         paginas[url_producto(p["id"])] = pagina_producto(p)
+    # Páginas que ya no se generan (por ejemplo, una categoría que cambió de nombre): se borran para que no queden copias viejas
+    for viejo in RAIZ.glob("*.html"):
+        if viejo.name not in paginas:
+            viejo.unlink()
     for archivo, (titulo, desc, ruta, cuerpo, datos, *resto) in paginas.items():
         activo = archivo if archivo in dict(NAV) else ("productos.html" if archivo.startswith("producto") or archivo in CATALOGO else "")
         html = head(titulo, desc, ruta, datos) + encabezado(activo) + cuerpo + pie(*resto)

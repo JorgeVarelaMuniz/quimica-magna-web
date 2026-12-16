@@ -34,12 +34,12 @@
       "texto": "Para grasa mecánica, vegetal o animal en motores, maquinaria y pisos.",
       "ajuste": "llena"
     },
-    "Ácidos y decapantes": {
+    "Ácidos y desoxidantes": {
       "img": "assets/img/cat/acidos.webp",
       "texto": "Quitan óxido, escoria e incrustaciones; abrillantan aluminio y acero inoxidable.",
       "ajuste": "llena"
     },
-    "Refrigerantes y antioxidantes": {
+    "Refrigerantes de corte y antioxidantes": {
       "img": "assets/img/cat/refrigerantes.webp",
       "texto": "Fluidos de corte y estampado, y protección contra la oxidación.",
       "ajuste": "llena"
@@ -52,7 +52,7 @@
         "Aerosoles"
       ]
     },
-    "Línea de transportes": {
+    "Cuidado automotriz": {
       "img": "assets/img/cat/transportes.webp",
       "texto": "Anticongelante, limpiavidrios, limpieza de aluminio y cuidado de tableros, asientos y llantas.",
       "ajuste": "llena",
@@ -249,6 +249,57 @@
     "sanitario": [
       "sanitario",
       "tazas de bano"
+    ],
+    "transporte": [
+      "automotriz"
+    ],
+    "transportes": [
+      "automotriz"
+    ],
+    "auto": [
+      "automotriz",
+      "motor"
+    ],
+    "autos": [
+      "automotriz",
+      "motor"
+    ],
+    "carro": [
+      "automotriz",
+      "motor"
+    ],
+    "camion": [
+      "automotriz",
+      "motor",
+      "diesel"
+    ],
+    "vehiculo": [
+      "automotriz",
+      "motor"
+    ],
+    "decapante": [
+      "oxido",
+      "pintura",
+      "escoria"
+    ],
+    "decapado": [
+      "oxido",
+      "pintura",
+      "escoria"
+    ],
+    "removedor": [
+      "remov"
+    ],
+    "taladrina": [
+      "refrigerante",
+      "coolant",
+      "corte"
+    ],
+    "maquinado": [
+      "corte",
+      "esmerilado",
+      "mecanizado",
+      "maquinado"
     ]
   },
   "productos": [
@@ -367,7 +418,7 @@
     {
       "id": "remove-magno-f1",
       "nombre": "Remove Magno F1",
-      "linea": "Ácidos y decapantes",
+      "linea": "Ácidos y desoxidantes",
       "industrias": [
         "mm"
       ],
@@ -376,7 +427,7 @@
     {
       "id": "magno-clean-ox",
       "nombre": "Magno Clean OX",
-      "linea": "Ácidos y decapantes",
+      "linea": "Ácidos y desoxidantes",
       "industrias": [
         "mm"
       ],
@@ -385,7 +436,7 @@
     {
       "id": "magno-dex-5000",
       "nombre": "Magno Dex 5000",
-      "linea": "Ácidos y decapantes",
+      "linea": "Ácidos y desoxidantes",
       "industrias": [
         "mm",
         "al"
@@ -398,7 +449,7 @@
     {
       "id": "magno-dex-3000",
       "nombre": "Magno Dex 3000",
-      "linea": "Ácidos y decapantes",
+      "linea": "Ácidos y desoxidantes",
       "industrias": [
         "mm"
       ],
@@ -407,7 +458,7 @@
     {
       "id": "magno-bright-fc",
       "nombre": "Magno Bright FC",
-      "linea": "Ácidos y decapantes",
+      "linea": "Ácidos y desoxidantes",
       "industrias": [
         "mm",
         "au"
@@ -417,13 +468,13 @@
       "fotoAncho": 397,
       "fotoAlto": 535,
       "tambienEn": [
-        "Línea de transportes"
+        "Cuidado automotriz"
       ]
     },
     {
       "id": "magno-bright-fc-plus",
       "nombre": "Magno Bright FC Plus",
-      "linea": "Ácidos y decapantes",
+      "linea": "Ácidos y desoxidantes",
       "industrias": [
         "mm"
       ],
@@ -432,7 +483,7 @@
     {
       "id": "magno-clean-inox",
       "nombre": "Magno Clean Inox",
-      "linea": "Ácidos y decapantes",
+      "linea": "Ácidos y desoxidantes",
       "industrias": [
         "mm"
       ],
@@ -441,7 +492,7 @@
     {
       "id": "acido-sulfurico",
       "nombre": "Ácido sulfúrico 10% / 15%",
-      "linea": "Ácidos y decapantes",
+      "linea": "Ácidos y desoxidantes",
       "industrias": [
         "mm"
       ],
@@ -450,7 +501,7 @@
     {
       "id": "acido-baterias",
       "nombre": "Ácido para baterías",
-      "linea": "Ácidos y decapantes",
+      "linea": "Ácidos y desoxidantes",
       "industrias": [
         "mm"
       ],
@@ -459,7 +510,7 @@
     {
       "id": "nital-5",
       "nombre": "Nital 5%",
-      "linea": "Ácidos y decapantes",
+      "linea": "Ácidos y desoxidantes",
       "industrias": [
         "mm"
       ],
@@ -468,7 +519,7 @@
     {
       "id": "magno-coolant-sm",
       "nombre": "Magno Coolant SM",
-      "linea": "Refrigerantes y antioxidantes",
+      "linea": "Refrigerantes de corte y antioxidantes",
       "industrias": [
         "mm"
       ],
@@ -477,7 +528,7 @@
     {
       "id": "magno-coolant-smd02",
       "nombre": "Magno Coolant SMD02",
-      "linea": "Refrigerantes y antioxidantes",
+      "linea": "Refrigerantes de corte y antioxidantes",
       "industrias": [
         "mm"
       ],
@@ -490,7 +541,7 @@
     {
       "id": "magno-coolant-alc-1-em",
       "nombre": "Magno Coolant ALC 1 EM",
-      "linea": "Refrigerantes y antioxidantes",
+      "linea": "Refrigerantes de corte y antioxidantes",
       "industrias": [
         "mm"
       ],
@@ -499,7 +550,7 @@
     {
       "id": "magno-coolant-s",
       "nombre": "Magno Coolant S",
-      "linea": "Refrigerantes y antioxidantes",
+      "linea": "Refrigerantes de corte y antioxidantes",
       "industrias": [
         "mm"
       ],
@@ -508,7 +559,7 @@
     {
       "id": "stamp-press-magno",
       "nombre": "Stamp Press Magno",
-      "linea": "Refrigerantes y antioxidantes",
+      "linea": "Refrigerantes de corte y antioxidantes",
       "industrias": [
         "mm"
       ],
@@ -517,7 +568,7 @@
     {
       "id": "antiox-sf900",
       "nombre": "Antiox SF900",
-      "linea": "Refrigerantes y antioxidantes",
+      "linea": "Refrigerantes de corte y antioxidantes",
       "industrias": [
         "mm"
       ],
@@ -529,7 +580,7 @@
     {
       "id": "antiox-sf-pr",
       "nombre": "Antiox SF / PR",
-      "linea": "Refrigerantes y antioxidantes",
+      "linea": "Refrigerantes de corte y antioxidantes",
       "industrias": [
         "mm"
       ],
@@ -541,7 +592,7 @@
     {
       "id": "antiox-f1-magno",
       "nombre": "Antiox F1 Magno",
-      "linea": "Refrigerantes y antioxidantes",
+      "linea": "Refrigerantes de corte y antioxidantes",
       "industrias": [
         "mm"
       ],
@@ -550,7 +601,7 @@
     {
       "id": "antiox-t-ol",
       "nombre": "Antiox T-OL",
-      "linea": "Refrigerantes y antioxidantes",
+      "linea": "Refrigerantes de corte y antioxidantes",
       "industrias": [
         "mm"
       ],
@@ -559,7 +610,7 @@
     {
       "id": "antiox-lpu",
       "nombre": "Antiox LPU",
-      "linea": "Refrigerantes y antioxidantes",
+      "linea": "Refrigerantes de corte y antioxidantes",
       "industrias": [
         "mm"
       ],
@@ -568,7 +619,7 @@
     {
       "id": "antiox-t1-magno",
       "nombre": "Antiox T1 Magno",
-      "linea": "Refrigerantes y antioxidantes",
+      "linea": "Refrigerantes de corte y antioxidantes",
       "industrias": [
         "mm"
       ],
@@ -577,7 +628,7 @@
     {
       "id": "anticongelante-concentrado",
       "nombre": "Anticongelante concentrado",
-      "linea": "Refrigerantes y antioxidantes",
+      "linea": "Refrigerantes de corte y antioxidantes",
       "industrias": [
         "mm"
       ],
@@ -586,7 +637,7 @@
     {
       "id": "agua-glicol-magno",
       "nombre": "Agua Glicol Magno",
-      "linea": "Refrigerantes y antioxidantes",
+      "linea": "Refrigerantes de corte y antioxidantes",
       "industrias": [
         "mm"
       ],
@@ -643,7 +694,7 @@
     {
       "id": "anticongelante",
       "nombre": "Anticongelante",
-      "linea": "Línea de transportes",
+      "linea": "Cuidado automotriz",
       "industrias": [
         "au"
       ],
@@ -652,7 +703,7 @@
     {
       "id": "magno-roll-f1",
       "nombre": "Magno Roll F1",
-      "linea": "Línea de transportes",
+      "linea": "Cuidado automotriz",
       "industrias": [
         "au"
       ],
@@ -661,7 +712,7 @@
     {
       "id": "magno-roll-f2",
       "nombre": "Magno Roll F2",
-      "linea": "Línea de transportes",
+      "linea": "Cuidado automotriz",
       "industrias": [
         "au"
       ],
@@ -670,7 +721,7 @@
     {
       "id": "limpiavidrios-magno",
       "nombre": "Limpiavidrios Magno",
-      "linea": "Línea de transportes",
+      "linea": "Cuidado automotriz",
       "industrias": [
         "au"
       ],

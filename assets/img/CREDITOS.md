@@ -13,10 +13,10 @@ Licencia de Unsplash: uso gratuito, también comercial, sin pedir permiso y sin 
 | ind-alimenticia.webp | Industria alimenticia | Crystal Kwok | https://unsplash.com/photos/xD5SWy7hMbw |
 | ind-institucional.webp | Sector institucional | novila misastra | https://unsplash.com/photos/KPFNMyyokwk |
 | cat/desengrasantes.webp | Categoría Desengrasantes | Jonathan Borba | https://unsplash.com/photos/Hnws8oSFcgU |
-| cat/acidos.webp | Categoría Ácidos y decapantes | Олег Мороз | https://unsplash.com/photos/dCPiowNi0_I |
-| cat/refrigerantes.webp | Categoría Refrigerantes y antioxidantes | mastars MT | https://unsplash.com/photos/WETHYvfFnbg |
+| cat/acidos.webp | Categoría Ácidos y desoxidantes | Олег Мороз | https://unsplash.com/photos/dCPiowNi0_I |
+| cat/refrigerantes.webp | Categoría Refrigerantes de corte y antioxidantes | mastars MT | https://unsplash.com/photos/WETHYvfFnbg |
 | cat/solventes.webp | Categoría Solventes | Troy Winther | https://unsplash.com/photos/4qxoVuMP2kY |
-| cat/transportes.webp | Categoría Línea de transportes | Nik | https://unsplash.com/photos/phP5Qa0CauQ |
+| cat/transportes.webp | Categoría Cuidado automotriz | Nik | https://unsplash.com/photos/phP5Qa0CauQ |
 | cat/desinfectantes.webp | Categoría Desinfectantes | Towfiqu barbhuiya | https://unsplash.com/photos/ho-p7qLBewk |
 | cat/limpieza-institucional.webp | Categoría Limpieza institucional | Toon Lambrechts | https://unsplash.com/photos/0FTI9ceTUOc |
 | cat/quimicos-agua.webp | Categoría Químicos para agua | Arno Senoner | https://unsplash.com/photos/cU_hS2TlDZI |

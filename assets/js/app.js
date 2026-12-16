@@ -109,7 +109,9 @@
     var params = new URLSearchParams(location.search);
     var f = { q: params.get("q") || "", ind: params.get("industria") || "", lin: params.get("linea") || "", todos: params.get("todos") === "1" };
     /* Enlaces viejos con el nombre anterior de la categoría siguen funcionando */
-    if (f.lin === "Químicos para agua") f.lin = "Químicos para tratamiento de agua";
+    var ANTES = { "Químicos para agua": "Químicos para tratamiento de agua", "Línea de transportes": "Cuidado automotriz",
+      "Refrigerantes y antioxidantes": "Refrigerantes de corte y antioxidantes", "Ácidos y decapantes": "Ácidos y desoxidantes" };
+    if (ANTES[f.lin]) f.lin = ANTES[f.lin];
     /* Página propia de una categoría o industria: ya viene escrita en el HTML y aquí solo se toma su filtro */
     /* Vale aunque la dirección traiga otros datos (por ejemplo, los que agregan Facebook o Google al compartir un enlace) */
     var conFiltro = ["q", "industria", "linea", "todos"].some(function (k) { return params.has(k); });

@@ -25,4 +25,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^servicios-especializados/?$ /servicios.html#mantenimiento [R=301,L,NE]
   RewriteRule ^servicios-industriales/Laboratorio /servicios.html#aguas [R=301,L,NE]
   RewriteRule ^servicios-industriales/ /servicios.html#mantenimiento [R=301,L,NE]
+  RewriteRule ^linea-de-transportes\.html$ /cuidado-automotriz.html [R=301,L,NE]
+  RewriteRule ^refrigerantes-y-antioxidantes\.html$ /refrigerantes-de-corte-y-antioxidantes.html [R=301,L,NE]
+  RewriteRule ^acidos-y-decapantes\.html$ /acidos-y-desoxidantes.html [R=301,L,NE]
 </IfModule>
