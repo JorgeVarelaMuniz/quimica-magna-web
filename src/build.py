@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-15s"
+VERSION = "2026-12-15t"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -244,6 +244,7 @@ PAGINAS["productos.html"] = ("Productos | Química Magna de México",
 <h2 class="h2-m cats-t" id="t-cat">Elija una categoría</h2>
 <div class="cats" id="categorias"></div>
 <p class="rutas"><a href="productos.html?todos=1">Ver los """ + str(len(PRODUCTOS)) + """ productos juntos</a></p>
+<p class="rutas por-industria">Ver por industria: """ + " ".join(f'<span class="junto">{"· " if i else ""}<a href="productos.html?industria={k}" data-industria="{k}">{esc(v["nombre"])}</a></span>' for i, (k, v) in enumerate((k, v) for k, v in DATOS["industrias"].items() if any(k in p["industrias"] for p in PRODUCTOS))) + """</p>
 <div class="resultados" id="resultados" aria-live="polite"></div>
 <details class="indice"><summary>Lista de la A a la Z</summary>
 <ul>""" + "".join(f'<li><a href="{url_producto(x["id"])}">{esc(x["nombre"])}</a></li>' for x in sorted(PRODUCTOS, key=lambda x: x["nombre"].lower())) + """</ul>

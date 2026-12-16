@@ -173,7 +173,7 @@
         res.innerHTML = '<div class="cabeza res-cabeza"><div><h2 id="t-res">' + esc(titulo) + '</h2><p class="nota" id="conteo">' + conteo + '</p></div><button type="button" class="btn btn-sec btn-chico" id="quitar-busqueda">Quitar búsqueda</button></div>' + cuerpo;
       } else {
         titulo = f.lin || (f.ind ? "Industria " + QM.industrias[f.ind].nombre.toLowerCase() : "Todos los productos");
-        var ng = 0, todoBtn = "", vista = f.ind + "|" + f.todos;
+        var ng = 0, vista = f.ind + "|" + f.todos;
         if (vista !== vistaGrupos) { vistaGrupos = vista; cerrados = {}; }
         if (f.lin) cuerpo = listaHtml(lista, enLista, "h3");
         else {
@@ -184,23 +184,16 @@
             var id = "g-" + (++ng), cerrado = !!cerrados[n];
             /* Cada categoría se puede contraer; todas empiezan abiertas para que nada quede escondido */
             return '<h3 class="grupo-t"><button type="button" data-grupo="' + esc(n) + '" aria-expanded="' + (cerrado ? "false" : "true") + '" aria-controls="' + id + '">' +
-              "<b>" + esc(n) + "</b> <span>" + g.length + (g.length === 1 ? " producto" : " productos") + '</span><i aria-hidden="true"></i></button></h3>' +
+              '<span class="grupo-f"><b>' + esc(n) + "</b> <span>" + g.length + (g.length === 1 ? " producto" : " productos") + '</span><i aria-hidden="true"></i></span></button></h3>' +
               '<div class="grupo-c" id="' + id + '"' + (cerrado ? " hidden" : "") + ">" + listaHtml(g, enLista, "h4") + "</div>";
           }).join("");
-          if (ng > 2) todoBtn = '<button type="button" class="enlace" id="grupos-todo"></button>';
         }
         res.innerHTML = '<div class="cabeza res-cabeza"><div><h2 id="t-res">' + esc(titulo) + '</h2><p class="nota" id="conteo">' + conteo +
-          (f.lin ? ". " + esc(QM.lineas[f.lin].texto) : "") + '</p></div>' + todoBtn + '</div>' + cuerpo + '<a class="arriba" href="#categorias">↑ Volver a las categorías</a>';
+          (f.lin ? ". " + esc(QM.lineas[f.lin].texto) : "") + '</p></div></div>' + cuerpo + '<a class="arriba" href="#categorias">↑ Volver a las categorías</a>';
       }
-      rotuloGrupos();
       if (mover) irA($("#t-res"));
     }
     var cerrados = {}, vistaGrupos = "";
-    function rotuloGrupos() {
-      var t = $("#grupos-todo"); if (!t) return;
-      var abiertos = res.querySelectorAll('.grupo-t button[aria-expanded="true"]').length;
-      t.textContent = abiertos ? "Contraer todas" : "Mostrar todas";
-    }
     function ponerGrupo(b, abrir) {
       b.setAttribute("aria-expanded", abrir ? "true" : "false");
       document.getElementById(b.getAttribute("aria-controls")).hidden = !abrir;
@@ -213,11 +206,7 @@
     });
     res.addEventListener("click", function (e) {
       var gb = e.target.closest("[data-grupo]");
-      if (gb) { ponerGrupo(gb, gb.getAttribute("aria-expanded") !== "true"); rotuloGrupos(); return; }
-      if (e.target.closest("#grupos-todo")) {
-        var bs = res.querySelectorAll("[data-grupo]"), abrir = !res.querySelector('[data-grupo][aria-expanded="true"]');
-        bs.forEach(function (x) { ponerGrupo(x, abrir); }); rotuloGrupos(); return;
-      }
+      if (gb) { ponerGrupo(gb, gb.getAttribute("aria-expanded") !== "true"); return; }
       if (e.target.closest("#quitar-busqueda")) { q.value = ""; f = { q: "", ind: "", lin: "", todos: false }; pintar(false); q.focus(); return; }
       var b = e.target.closest("[data-agregar]");
       if (b) {
