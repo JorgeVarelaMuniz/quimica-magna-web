@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-16k"
+VERSION = "2026-12-16l"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -149,7 +149,7 @@ def pie(whats_url=None, whats_texto="Escríbanos por WhatsApp"):
 <div class="pie-marca"><strong>Química Magna de México</strong><span>Por un mundo sustentable con calidad de vida.</span><a href="nosotros.html#certificados">ISO 9001:2015, certificado por TÜV NORD</a></div>
 <div><strong>Sitio</strong><a href="productos.html">Productos</a><a href="servicios.html">Servicios</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a></div>
 <div><strong>Dirección</strong><span>Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coah.</span><a href="https://maps.app.goo.gl/XFxXaTPZkXpVosyT8">Abrir en Google Maps</a></div>
-<div><strong>Contacto</strong><a href="tel:+528444311127">Ventas (844) 431 11 27</a><a href="tel:+528441930105">Ventas (844) 193 01 05</a><a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a><span>Lun a vie 8:30–18:00</span><span>Sáb 9:00–14:30</span></div>
+<div><strong>Contacto</strong><a href="tel:+528444311127">Ventas (844) 431 11 27</a><a href="tel:+528441930105">Ventas (844) 193 01 05</a><a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a><a href="https://www.instagram.com/qmm_saltillo/">Instagram</a><a href="https://www.facebook.com/p/Qu%C3%ADmica-Magna-de-M%C3%A9xico-100026671777800/">Facebook</a><span>Lun a vie 8:30–18:00</span><span>Sáb 9:00–14:30</span></div>
 </div>
 <div class="pie-legal"><span>© 2026 Química Magna de México S.A. de C.V.</span><span><a href="aviso-de-privacidad.html">Aviso de privacidad</a></span></div>
 </div>
@@ -480,6 +480,7 @@ PAGINAS["contacto.html"] = ("Contacto | Química Magna de México",
 <tr><th scope="row">Ventas</th><td><a href="tel:+528444311127">(844) 431 11 27</a><br><a href="tel:+528441930105">(844) 193 01 05</a></td></tr>
 <tr><th scope="row">WhatsApp</th><td><a href="https://wa.me/528445940545">(844) 594 05 45</a></td></tr>
 <tr><th scope="row">Correo</th><td><a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a></td></tr>
+<tr><th scope="row">Redes sociales</th><td><a href="https://www.instagram.com/qmm_saltillo/">Instagram</a><br><a href="https://www.facebook.com/p/Qu%C3%ADmica-Magna-de-M%C3%A9xico-100026671777800/">Facebook</a></td></tr>
 <tr><th scope="row">Entregas</th><td>Saltillo, Ramos Arizpe y Monterrey.<br>A otras ciudades enviamos por paquetería.</td></tr>
 <tr><th scope="row">Horario</th><td>Lunes a viernes 8:30–18:00<br>Sábado 9:00–14:30</td></tr>
 </tbody></table>
