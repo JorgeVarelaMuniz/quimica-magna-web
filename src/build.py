@@ -8,11 +8,12 @@ Regla: nada de style="..." en el HTML. Todo estilo va en assets/css/styles.css (
 """
 import html as _html
 import json
+import re
 from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-15m"
+VERSION = "2026-12-15p"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -164,18 +165,18 @@ def pie(whats_url=None, whats_texto="WhatsApp"):
 """
 
 
-def formulario(boton="btn"):
-    return f"""<form class="form" data-solicitud novalidate>
+def formulario(con_necesidad=True, con_lista=False, ayuda="Producto, cantidad, planta o problema a resolver"):
+    """Solicitud por WhatsApp o correo. No pide correo ni teléfono: quien escribe ya queda identificado por el medio que usa."""
+    necesidad = ('<label class="campo completo">¿Qué necesita?<select name="necesidad"><option>Productos químicos</option><option>Tratamiento de superficies</option>'
+                 '<option>Limpieza y mantenimiento industrial</option><option>Tratamiento de aguas y análisis de laboratorio</option></select></label>') if con_necesidad else ""
+    return f"""<form class="form" data-solicitud{" data-con-lista" if con_lista else ""} novalidate>
 <label class="campo"><span>Nombre <span class="req" aria-hidden="true">*</span></span><input name="nombre" required autocomplete="name"></label>
 <label class="campo"><span>Empresa <span class="opc">(opcional)</span></span><input name="empresa" autocomplete="organization"></label>
-<label class="campo"><span>Correo electrónico <span class="opc">(opcional)</span></span><input name="correo" type="email" autocomplete="email" inputmode="email"></label>
-<label class="campo"><span>Teléfono <span class="opc">(opcional)</span></span><input name="telefono" type="tel" autocomplete="tel" inputmode="tel"></label>
-<label class="campo completo">¿Qué necesita?<select name="necesidad"><option>Productos químicos</option><option>Tratamiento de superficies</option><option>Limpieza y mantenimiento industrial</option><option>Tratamiento de aguas y análisis de laboratorio</option></select></label>
-<label class="campo completo"><span>Detalles <span class="opc">(opcional)</span></span><span class="ayuda">Producto, cantidad, planta o problema a resolver</span><textarea name="detalles"></textarea></label>
-<p class="aviso-form completo">Química Magna de México usará sus datos solo para responder esta solicitud. Consulte el <a href="aviso-de-privacidad.html">aviso de privacidad</a>.</p>
-<p class="aviso-form completo"><span class="req" aria-hidden="true">*</span> Solo su nombre es obligatorio.</p>
-<div class="completo botones"><button class="{boton}" type="submit" data-canal="whatsapp">Enviar por WhatsApp</button><button class="btn btn-sec" type="button" data-canal="correo">Enviar por correo</button></div>
-<p class="mensaje completo" data-mensaje hidden role="status" aria-live="polite"></p>
+{necesidad}
+<label class="campo completo"><span>Detalles <span class="opc">(opcional)</span></span><span class="ayuda">{ayuda}</span><textarea name="detalles"></textarea></label>
+<div class="completo botones"><button class="btn" type="submit" data-canal="whatsapp">Enviar por WhatsApp</button><button class="btn btn-sec" type="button" data-canal="correo">Enviar por correo</button></div>
+<p class="aviso-form completo">Le respondemos por el mismo medio, en menos de 24 horas. <span class="req" aria-hidden="true">*</span> Obligatorio. Usamos sus datos solo para responder esta solicitud: <a href="aviso-de-privacidad.html">aviso de privacidad</a>.</p>
+<div class="mensaje completo" data-mensaje hidden role="status" aria-live="polite"></div>
 </form>"""
 
 
@@ -247,14 +248,8 @@ PAGINAS["productos.html"] = ("Productos | Química Magna de México",
  "productos.html", """
 <section class="seccion pagina">
 <div class="contenedor" id="catalogo">
-<div class="cabeza col"><h1>Productos</h1><p class="texto-apoyo">Elija una categoría o su industria. Agregue a su lista lo que le interese y pida la cotización de todo junto.</p></div>
-<nav class="por-ind" aria-label="Ver por industria"><span class="por-ind-t" aria-hidden="true">Ver por industria</span>
-<a class="btn btn-sec btn-chico c-mm" data-ind="mm" href="productos.html?industria=mm"><i></i>Metalmecánica</a>
-<a class="btn btn-sec btn-chico c-au" data-ind="au" href="productos.html?industria=au"><i></i>Automotriz</a>
-<a class="btn btn-sec btn-chico c-al" data-ind="al" href="productos.html?industria=al"><i></i>Alimenticia</a>
-<a class="btn btn-sec btn-chico c-in" data-ind="in" href="productos.html?industria=in"><i></i>Institucional</a>
-</nav>
-<h2 class="sr" id="t-cat">Categorías</h2>
+<div class="cabeza col"><h1>Productos</h1><p class="texto-apoyo">Agregue a su lista lo que le interese y pida la cotización de todo junto.</p></div>
+<h2 class="h2-m cats-t" id="t-cat">Elija una categoría</h2>
 <div class="cats" id="categorias"></div>
 <p class="rutas"><a href="productos.html?todos=1">Ver los """ + str(len(PRODUCTOS)) + """ productos juntos</a></p>
 <div class="resultados" id="resultados" aria-live="polite"></div>
@@ -287,6 +282,8 @@ def pagina_producto(p):
     radios = "".join(
         f'<label><input type="radio" name="presentacion" value="{esc(x)}"{" checked" if x == defecto else ""}><span>{esc(x)}</span></label>' for x in pres
     )
+    eleccion = (f'<fieldset class="grupo"><legend>Elija la presentación</legend><div class="presentaciones">{radios}</div></fieldset>' if len(pres) > 1
+                else f'<p class="una-pres">Presentación: <b>{esc(pres[0])}</b></p>')
     ficha = p.get("ficha")
     doc_ficha = (
         f'<a href="{esc(ficha)}"><span><strong>Ficha técnica</strong><small>Propiedades, dilución y modo de uso</small></span><span class="accion">Ver PDF →</span></a>' if ficha else
@@ -322,7 +319,7 @@ def pagina_producto(p):
 <p class="lead">{esc(p["descripcion"])}</p>
 <p class="plazo"><b>Cotización en menos de 24 horas</b><span class="nota">El precio depende de la presentación y el volumen. Empresa con sistema de calidad <a href="nosotros.html#certificados">ISO 9001:2015</a>.</span></p>
 <form id="f-form" class="pila">
-<fieldset class="grupo"><legend>Elija la presentación</legend><div class="presentaciones">{radios}</div></fieldset>
+{eleccion}
 <div class="acciones abajo">
 <label class="campo corto">Cantidad<input id="f-cant" type="number" min="1" value="1" inputmode="numeric"></label>
 <button class="btn" type="submit">Agregar a mi cotización</button>
@@ -489,10 +486,9 @@ PAGINAS["cotizacion.html"] = ("Mi cotización | Química Magna de México",
 <section class="seccion pagina">
 <div class="contenedor dos-col">
 <div class="pila"><h1>Mi cotización</h1>
-<p class="texto-apoyo">Revise su lista, deje sus datos y envíe la solicitud. Le respondemos en menos de 24 horas.</p>
-<div class="lista-cot" id="lista-cotizacion"></div>
-<a href="productos.html">Agregar productos</a></div>
-<div class="pila"><h2 class="h2-m">Sus datos</h2>""" + formulario() + """</div>
+<p class="texto-apoyo">Revise su lista, escriba su nombre y envíe la solicitud.</p>
+<div id="lista-cotizacion"></div></div>
+<div class="pila"><h2 class="h2-m">Sus datos</h2>""" + formulario(con_necesidad=False, con_lista=True, ayuda="Uso, lugar de entrega o cualquier aclaración") + """</div>
 </div>
 </section>
 """, None)
@@ -536,6 +532,10 @@ def main():
     for archivo, (titulo, desc, ruta, cuerpo, datos, *resto) in paginas.items():
         activo = archivo if archivo in dict(NAV) else ("productos.html" if archivo.startswith("producto") else "")
         html = head(titulo, desc, ruta, datos) + encabezado(activo) + cuerpo + pie(*resto)
+        # Un solo acceso a WhatsApp por pantalla: sin botón flotante donde la página ya trae el suyo
+        if archivo in ("cotizacion.html", "contacto.html") or "Preguntar por WhatsApp" in cuerpo:
+            html = re.sub(r'<a class="whats-flotante".*?</a>\n', "", html, flags=re.S)
+            assert "whats-flotante" not in html, archivo
         assert 'style="' not in html, archivo
         (RAIZ / archivo).write_text(html, encoding="utf-8")
     # 4) mapa del sitio

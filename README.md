@@ -60,7 +60,9 @@ _headers                   Encabezados de seguridad para Netlify / Cloudflare Pa
 - **Orden de las categorías:** por uso, no alfabético: industrial (desengrasantes, ácidos, refrigerantes), automotriz (solventes, transportes) y aerosoles, higiene (desinfectantes, limpieza institucional) y agua (químicos, albercas). Dentro de cada categoría, el orden del catálogo, con los que tienen foto primero.
 - **Listas de producto en renglones** (foto chica, nombre, descripción y acciones): se leen más rápido que las tarjetas y en celular caben varios por pantalla. Por industria o “todos”, van agrupados por categoría, como en el catálogo impreso.
 - **Confirmaciones:** el aviso de “se agregó” sale arriba, dice producto, presentación y cantidad, y no tapa botones. En la página de producto la confirmación queda junto al botón.
-- **Formularios:** solo el nombre es obligatorio. El error aparece junto al campo, en español, y el cursor se coloca ahí.
+- **Formularios:** piden nombre (obligatorio), empresa y detalles. No piden correo ni teléfono: quien escribe queda identificado por el medio que usa (WhatsApp o correo). El error aparece junto al campo y el cursor se coloca ahí.
+- **Envío:** como el sitio no tiene servidor, abre WhatsApp o el correo del cliente con la solicitud escrita. Si no se abre, hay un botón para copiar la solicitud. La lista de Mi cotización solo viaja desde esa página.
+- **WhatsApp:** un solo acceso por pantalla. No hay botón flotante en Contacto, Mi cotización ni en las páginas de producto.
 - **Celular:** botón de WhatsApp redondo y chico, servicios en renglones, enlaces con área suficiente para el dedo.
 
 ## De dónde sale cada dato (para no inventar)
@@ -92,7 +94,7 @@ Los productos y servicios siguen el archivo “CATALOGO ultimo 2026”. Respecto
 
 - 98 páginas (9 generales y 89 de producto) en escritorio (1280 px) y celular (390 px): sin desbordes ni errores de JavaScript.
 - Política de seguridad de contenido estricta: 0 bloqueos.
-- Buscador, categorías, lista de cotización, formularios y enlaces internos: 68 pruebas automáticas, todas aprobadas.
+- Buscador, categorías, lista de cotización, formularios y enlaces internos: 86 pruebas automáticas, todas aprobadas.
 - El inicio en celular pasó de 8,840 px de alto a 4,020 px.
 - Contraste de color revisado en las tres versiones (Blanco, Hielo y Marino): cumple WCAG 2.2 AA.
 - Cada página tiene un solo título principal, textos alternativos en las imágenes y etiquetas en todos los campos.

@@ -66,7 +66,7 @@
     });
   }
   function textoLista() {
-    return leer().map(function (x) { return "- " + producto(x.id).nombre + " · " + x.presentacion + " · " + x.cantidad; }).join("\n");
+    return leer().map(function (x) { return "- " + x.cantidad + " × " + x.presentacion + " · " + producto(x.id).nombre; }).join("\n");
   }
 
   /* ---------- Catálogo: primero categorías, luego sus productos ---------- */
@@ -77,7 +77,7 @@
     try { el.focus({ preventScroll: true }); } catch (e) { /* navegadores viejos */ }
   }
   function catalogo() {
-    var cats = $("#categorias"), res = $("#resultados"), zona = $("#catalogo"), porInd = $(".por-ind");
+    var cats = $("#categorias"), res = $("#resultados"), zona = $("#catalogo");
     if (!cats || !res) return;
     var params = new URLSearchParams(location.search);
     var f = { q: params.get("q") || "", ind: params.get("industria") || "", lin: params.get("linea") || "", todos: params.get("todos") === "1" };
@@ -133,13 +133,12 @@
       cats.innerHTML = nombres.map(function (n) {
         var c = QM.lineas[n], num = QM.productos.filter(function (p) { return p.linea === n; }).length;
         return '<button type="button" class="cat" data-linea="' + esc(n) + '" aria-pressed="' + (f.lin === n ? "true" : "false") + '">' +
-          '<img' + (c.ajuste === "entera" ? ' class="entera"' : "") + ' src="' + esc(c.img) + '" alt="" loading="lazy" width="400" height="300"><span class="cat-nombre">' + esc(n) + '</span><span class="cat-texto">' + esc(c.texto) + '</span><span class="cat-num">' + num + (num === 1 ? " producto" : " productos") + ' <span aria-hidden="true">→</span></span></button>';
+          '<span class="cat-foto"><img' + (c.ajuste === "entera" ? ' class="entera"' : "") + ' src="' + esc(c.img) + '" alt="" loading="lazy" width="400" height="300"><span class="cat-cuantos">' + num + (num === 1 ? " producto" : " productos") + '</span></span><span class="cat-nombre">' + esc(n) + '</span><span class="cat-texto">' + esc(c.texto) + '</span><span class="cat-num">Ver categoría <span aria-hidden="true">→</span></span></button>';
       }).join("");
     }
     function pintar(mover) {
       var hay = f.q || f.ind || f.lin || f.todos;
       cats.querySelectorAll(".cat").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.linea === f.lin ? "true" : "false"); });
-      if (porInd) porInd.querySelectorAll("a[data-ind]").forEach(function (x) { if (x.dataset.ind === f.ind) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current"); });
       var u = new URLSearchParams();
       if (f.q) u.set("q", f.q);
       if (f.ind) u.set("industria", f.ind);
@@ -192,14 +191,6 @@
       }
       if (mover) irA($("#t-res"));
     }
-    /* Industria: botones arriba de las categorías; el mismo botón quita el filtro */
-    if (porInd) porInd.addEventListener("click", function (e) {
-      var x = e.target.closest("a[data-ind]"); if (!x || e.ctrlKey || e.metaKey || e.shiftKey) return;
-      e.preventDefault();
-      var k = x.dataset.ind, quitar = f.ind === k;
-      f = { q: "", ind: quitar ? "" : k, lin: "", todos: false }; q.value = "";
-      pintar(!quitar);
-    });
     cats.addEventListener("click", function (e) {
       var b = e.target.closest(".cat"); if (!b) return;
       f = { q: "", ind: "", lin: b.dataset.linea, todos: false }; q.value = "";
@@ -251,21 +242,31 @@
   function cotizacion() {
     var cont = $("#lista-cotizacion");
     if (!cont) return;
-    function pintar() {
+    function pintar(preguntar) {
       var lista = leer();
+      /* La pista de “Detalles” cambia según haya o no productos en la lista */
+      var ayuda = document.querySelector("form[data-con-lista] .ayuda");
+      if (ayuda) ayuda.textContent = lista.length ? "Uso, lugar de entrega o cualquier aclaración" : "Producto, cantidad o problema a resolver";
       if (!lista.length) {
-        cont.innerHTML = '<p class="vacio">Su lista está vacía. Puede describir lo que necesita en el formulario.</p>';
+        cont.innerHTML = '<p class="vacio">Su lista está vacía. Agregue productos desde el catálogo o describa lo que necesita en “Detalles”.</p>' +
+          '<p><a class="btn btn-sec" href="productos.html">Ver productos</a></p>';
         return;
       }
-      cont.innerHTML = lista.map(function (x, i) {
+      cont.innerHTML = '<div class="lista-cot">' + lista.map(function (x, i) {
         var p = producto(x.id);
         var ops = p.presentaciones.indexOf(x.presentacion) < 0 ? [x.presentacion].concat(p.presentaciones) : p.presentaciones;
-        return '<div class="renglon"><div><strong>' + esc(p.nombre) + '</strong><br><span class="etq">' + esc(p.linea) + "</span></div>" +
-          '<label><span>Presentación<span class="sr"> de ' + esc(p.nombre) + '</span></span><select data-i="' + i + '" data-campo="presentacion">' +
-          ops.map(function (o) { return "<option" + (o === x.presentacion ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + "</select></label>" +
+        /* Con una sola presentación no hay nada que elegir: se muestra como dato */
+        var pres = ops.length > 1
+          ? '<label><span>Presentación<span class="sr"> de ' + esc(p.nombre) + '</span></span><select data-i="' + i + '" data-campo="presentacion">' +
+            ops.map(function (o) { return "<option" + (o === x.presentacion ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + "</select></label>"
+          : '<div class="dato"><span>Presentación</span><b>' + esc(x.presentacion) + "</b></div>";
+        return '<div class="renglon"><div><strong><a href="' + urlProducto(p.id) + '">' + esc(p.nombre) + '</a></strong><br><span class="etq">' + esc(p.linea) + "</span></div>" + pres +
           '<label><span>Cantidad<span class="sr"> de ' + esc(p.nombre) + '</span></span><input type="number" min="1" inputmode="numeric" value="' + x.cantidad + '" data-i="' + i + '" data-campo="cantidad"></label>' +
           '<button type="button" data-quitar="' + i + '">Quitar<span class="sr"> ' + esc(p.nombre) + "</span></button></div>";
-      }).join("");
+      }).join("") + "</div>" +
+        (preguntar
+          ? '<p class="lista-pie"><span>¿Quitar los ' + lista.length + ' productos de la lista?</span><button type="button" class="enlace peligro" data-vaciar="si">Sí, vaciar</button><button type="button" class="enlace" data-vaciar="no">No</button></p>'
+          : '<p class="lista-pie"><a href="productos.html">Agregar más productos</a><button type="button" class="enlace" data-vaciar="preguntar">Vaciar lista</button></p>');
     }
     cont.addEventListener("change", function (e) {
       var t = e.target, i = t.dataset.i; if (i === undefined) return;
@@ -275,6 +276,8 @@
       guardar(lista);
     });
     cont.addEventListener("click", function (e) {
+      var v = e.target.closest("[data-vaciar]");
+      if (v) { if (v.dataset.vaciar === "si") guardar([]); pintar(v.dataset.vaciar === "preguntar"); return; }
       var b = e.target.closest("[data-quitar]"); if (!b) return;
       var lista = leer(); lista.splice(+b.dataset.quitar, 1); guardar(lista); pintar();
     });
@@ -288,10 +291,13 @@
     document.querySelectorAll("form[data-solicitud]").forEach(function (form) {
       var msg = form.querySelector("[data-mensaje]");
       function texto() {
-        var d = new FormData(form), lista = textoLista();
-        return "Solicitud de cotización\nNombre: " + d.get("nombre") + "\nEmpresa: " + (d.get("empresa") || "") +
-          "\nCorreo: " + d.get("correo") + "\nTeléfono: " + (d.get("telefono") || "") + "\nNecesita: " + (d.get("necesidad") || "") +
-          "\nDetalles: " + (d.get("detalles") || "") + (lista ? "\nProductos:\n" + lista : "");
+        var d = new FormData(form), lista = form.hasAttribute("data-con-lista") ? textoLista() : "", r = ["Solicitud de cotización", "Nombre: " + String(d.get("nombre")).trim()];
+        function linea(etq, v) { v = String(v || "").trim(); if (v) r.push(etq + ": " + v); }
+        linea("Empresa", d.get("empresa"));
+        linea("Necesita", d.get("necesidad"));
+        if (lista) r.push("Productos:\n" + lista);
+        linea("Detalles", d.get("detalles"));
+        return r.join("\n");
       }
       function limpiar(campo) {
         var e = campo.parentNode.querySelector(".error-campo"); if (e) e.remove();
@@ -304,11 +310,9 @@
         campo.insertAdjacentElement("afterend", e);
       }
       function validar() {
-        var nombre = form.querySelector("[name=nombre]"), correo = form.querySelector("[name=correo]"), malos = [];
-        limpiar(nombre); limpiar(correo);
-        if (!nombre.value.trim()) { marcar(nombre, "Escriba su nombre."); malos.push(nombre); }
-        if (correo.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo.value.trim())) { marcar(correo, "Revise el correo. Debe verse así: nombre@empresa.com"); malos.push(correo); }
-        if (malos.length) { malos[0].focus(); return false; }
+        var nombre = form.querySelector("[name=nombre]");
+        limpiar(nombre);
+        if (!nombre.value.trim()) { marcar(nombre, "Escriba su nombre."); nombre.focus(); return false; }
         return true;
       }
       form.addEventListener("input", function (e) { if (e.target.getAttribute && e.target.getAttribute("aria-invalid")) limpiar(e.target); });
@@ -321,11 +325,26 @@
           var w = window.open(whats(t), "_blank");
           if (w) { try { w.opener = null; } catch (e) { /* otro origen */ } } else { location.href = whats(t); }
         }
+        /* No hay forma de saber si WhatsApp o el correo se abrieron: se dice qué falta y se deja un plan B a la vista */
+        ultimo = t;
         msg.hidden = false; msg.className = "mensaje completo";
-        msg.textContent = canal === "correo"
+        msg.innerHTML = "<p>" + (canal === "correo"
           ? "Se abrió su correo con la solicitud ya escrita. Solo falta presionar Enviar ahí."
-          : "Se abrió WhatsApp con la solicitud ya escrita. Solo falta presionar Enviar ahí.";
+          : "Se abrió WhatsApp con la solicitud ya escrita. Solo falta presionar Enviar ahí.") + "</p>" +
+          '<p class="plan-b">¿No se abrió? <button type="button" class="enlace" data-copiar>Copie su solicitud</button> y envíela al WhatsApp ' +
+          esc(QM.empresa.whatsappTexto) + " o a " + esc(QM.empresa.correo) + ".</p>";
       }
+      var ultimo = "";
+      msg.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-copiar]"); if (!b) return;
+        function aMano() {
+          if (msg.querySelector("textarea")) return;
+          var ta = document.createElement("textarea"); ta.readOnly = true; ta.value = ultimo; ta.className = "copia"; ta.setAttribute("aria-label", "Su solicitud, para copiar");
+          msg.appendChild(ta); ta.focus(); ta.select();
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ultimo).then(function () { b.textContent = "Solicitud copiada"; }, aMano);
+        else aMano();
+      });
       form.addEventListener("submit", function (e) { e.preventDefault(); enviar("whatsapp"); });
       form.querySelectorAll("[data-canal]").forEach(function (b) {
         b.addEventListener("click", function (e) { e.preventDefault(); enviar(b.dataset.canal); });

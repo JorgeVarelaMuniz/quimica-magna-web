@@ -316,6 +316,22 @@ a.fila:hover { background: var(--resalte); color: inherit; }
 .renglon button { background: none; border: 0; color: var(--req); font: 600 15px var(--fuente); cursor: pointer; min-height: 44px; text-decoration: underline; }
 @media (max-width: 640px) { .renglon { grid-template-columns: 1fr 90px auto; } .renglon > div:first-child { grid-column: 1 / -1; } }
 .vacio { padding: 32px 0; color: var(--texto-suave); }
+/* Mi cotización: pie de la lista, dato fijo y plan B del envío */
+#lista-cotizacion .vacio { padding: 24px 0 16px; border-top: 2px solid var(--regla); }
+.renglon strong a { color: inherit; text-decoration: none; }
+.renglon strong a:hover { color: var(--enlace); text-decoration: underline; }
+.renglon .dato { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--texto-suave); }
+.renglon .dato b { display: flex; align-items: center; min-height: 44px; font: 400 16px var(--fuente); color: var(--texto); }
+.lista-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin-top: 16px; }
+.enlace { background: none; border: 0; padding: 0; min-height: 44px; font: 600 16px var(--fuente); color: var(--enlace); text-decoration: underline; cursor: pointer; }
+.enlace.peligro { color: var(--req); }
+.lista-pie span { color: var(--texto); font-weight: 600; margin-right: auto; }
+.mensaje p + p { margin-top: 8px; }
+.mensaje .plan-b { font-weight: 400; }
+.mensaje .enlace { color: inherit; min-height: 0; font-size: inherit; }
+.mensaje .copia { display: block; width: 100%; min-height: 150px; margin-top: 12px; padding: 10px 12px; font: 400 15px/1.5 var(--fuente); color: var(--superficie-texto); background: var(--superficie); border: 1.5px solid var(--borde-campo); border-radius: var(--radio); }
+.una-pres { color: var(--texto-medio); }
+.una-pres b { color: var(--texto); font-weight: 600; }
 
 /* Pie */
 .pie { background: var(--pie-fondo); color: #C9D6E3; font-size: 15px; padding-top: 56px; }
@@ -409,6 +425,11 @@ html[data-tema="marino"] .datos, html[data-tema="marino"] .encabezado { border-c
 .cat { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; }
 .cat img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; background: var(--resalte); }
 .cat img.entera { object-fit: contain; background: var(--fondo-foto); padding: 12px; }
+/* Las categorías se distinguen de un producto: llevan el número de productos sobre la foto y, donde hay fotos, un grupo de envases */
+.cat-foto { position: relative; display: block; }
+.cat-foto img { display: block; }
+.cat-cuantos { position: absolute; left: 10px; top: 10px; padding: 4px 10px; border-radius: 999px; background: var(--btn); color: var(--btn-texto); font: 600 13px/1.4 var(--fuente); }
+.cats-t { margin: 0 0 20px; }
 .cat span { display: block; }
 .cat span span { display: inline; }
 .cat-nombre { font: 700 20px/1.15 var(--titulo); font-stretch: 90%; color: var(--texto); margin-top: 12px; padding-top: 10px; border-top: 3px solid var(--titulos); }
@@ -484,19 +505,6 @@ html[data-tema="marino"] .datos, html[data-tema="marino"] .encabezado { border-c
   .hero::before { background: rgba(0, 24, 56, .84); }
   .hero-cont { min-height: 0; padding-top: 76px; padding-bottom: 48px; }
   .hero-pausa { right: 16px; top: 12px; }
-}
-
-/* Ver por industria: botones arriba de las categorías */
-.por-ind { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: -8px 0 36px; }
-.por-ind-t { font-weight: 600; color: var(--texto); margin-right: 8px; }
-.por-ind .btn i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
-.por-ind .btn[aria-current] { background: var(--btn); color: var(--btn-texto); border-color: var(--btn); }
-.por-ind .btn[aria-current] i { box-shadow: 0 0 0 2px var(--btn-texto); }
-#catalogo.buscando .por-ind { display: none; }
-@media (max-width: 600px) {
-  .por-ind { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 28px; }
-  .por-ind-t { grid-column: 1 / -1; margin: 0; }
-  .por-ind .btn { justify-content: flex-start; padding: 0 14px; }
 }
 
 /* Rutas alternas e índice del catálogo */

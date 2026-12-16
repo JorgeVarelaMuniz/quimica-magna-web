@@ -29,17 +29,17 @@
   },
   "lineas": {
     "Desengrasantes": {
-      "img": "assets/img/prod/magno-grass-super.webp",
+      "img": "assets/img/cat/desengrasantes.webp",
       "texto": "Para grasa mecánica, vegetal o animal en motores, maquinaria y pisos.",
       "ajuste": "entera"
     },
     "Ácidos y decapantes": {
-      "img": "assets/img/prod/magno-dex-5000.webp",
+      "img": "assets/img/cat/acidos.webp",
       "texto": "Quitan óxido, escoria e incrustaciones; abrillantan aluminio y acero inoxidable.",
       "ajuste": "entera"
     },
     "Refrigerantes y antioxidantes": {
-      "img": "assets/img/prod/antiox-sf-pr.webp",
+      "img": "assets/img/cat/refrigerantes.webp",
       "texto": "Fluidos de corte y estampado, y protección contra la oxidación.",
       "ajuste": "entera"
     },
@@ -70,7 +70,7 @@
       "ajuste": "entera"
     },
     "Químicos para agua": {
-      "img": "assets/img/prod/magno-scaling.webp",
+      "img": "assets/img/cat/quimicos-agua.webp",
       "texto": "Para torres de enfriamiento, circuitos cerrados, ósmosis inversa y aguas residuales.",
       "ajuste": "entera"
     },
