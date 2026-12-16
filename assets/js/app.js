@@ -449,8 +449,8 @@
         msg.hidden = false; msg.className = "mensaje completo elegir-correo";
         msg.innerHTML = "<p>¿Con qué correo quiere enviarla?</p>" +
           '<div class="botones"><button type="button" class="btn btn-sec" data-correo="gmail">Gmail</button>' +
-          '<button type="button" class="btn btn-sec" data-correo="outlook">Outlook o Hotmail</button>' +
-          '<button type="button" class="btn btn-sec" data-correo="empresa">Outlook de empresa (Microsoft 365)</button>' +
+          '<button type="button" class="btn btn-sec" data-correo="outlook">Outlook o Hotmail (personal)</button>' +
+          '<button type="button" class="btn btn-sec" data-correo="empresa">Outlook del trabajo (Microsoft 365)</button>' +
           '<button type="button" class="btn btn-sec" data-correo="yahoo">Yahoo</button>' +
           '<button type="button" class="btn btn-sec" data-correo="app">Otro programa de correo</button></div>' +
           '<p class="plan-b">Se abre con la solicitud ya escrita para ' + esc(QM.empresa.correo) + ". Solo falta presionar Enviar ahí.</p>";
@@ -465,10 +465,14 @@
           var base = { gmail: "https://mail.google.com/mail/?view=cm&fs=1&to=", outlook: "https://outlook.live.com/mail/0/deeplink/compose?to=",
                        empresa: "https://outlook.office.com/mail/deeplink/compose?to=", yahoo: "https://compose.mail.yahoo.com/?to=" }[cual];
           var url = base + para + (cual === "gmail" ? "&su=" : "&subject=") + a + (larga ? "" : "&body=" + c);
-          var w = window.open(url, "_blank");
+          /* Gmail y Outlook solo ofrecen su vista de "redactar" a pantalla completa para un mensaje ya escrito.
+             Para que no tape todo, se abre en una ventana chica encima del sitio, como una ventana de mensaje. */
+          var an = Math.min(760, screen.availWidth - 40), al = Math.min(720, screen.availHeight - 80);
+          var x = Math.max(0, Math.round((window.screenX || 0) + ((window.outerWidth || an) - an) / 2)), y = Math.max(0, Math.round((window.screenY || 0) + 60));
+          var w = window.open(url, "qm-correo", "popup=yes,width=" + an + ",height=" + al + ",left=" + x + ",top=" + y);
           if (w) { try { w.opener = null; } catch (e) { /* otro origen */ } } else { location.href = url; }
         }
-        avisar({ gmail: "Gmail en otra pestaña", outlook: "Outlook en otra pestaña", empresa: "Outlook en otra pestaña", yahoo: "Yahoo en otra pestaña", app: "su programa de correo" }[cual], larga, !celular);
+        avisar({ gmail: "Gmail en una ventana aparte", outlook: "Outlook en una ventana aparte", empresa: "Outlook en una ventana aparte", yahoo: "Yahoo en una ventana aparte", app: "su programa de correo" }[cual], larga, !celular);
       }
       var celular = !!(window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches);
       function enviar(canal) {
