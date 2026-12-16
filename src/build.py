@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-16q"
+VERSION = "2026-12-16r"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -306,6 +306,20 @@ def titulo_industria(k):
 ENTERA = ' class="entera"'
 
 
+def de_linea(n):
+    """Productos que se muestran en una categoría: los suyos y los que el catálogo también pone ahí ("tambienEn").
+    Si la categoría tiene "orden", ese manda; si no, el orden de datos.json."""
+    lista = [p for p in PRODUCTOS if p["linea"] == n or n in p.get("tambienEn", [])]
+    orden = DATOS["lineas"][n].get("orden")
+    if orden:
+        assert sorted(orden) == sorted(p["id"] for p in lista), f"{n}: el orden no coincide con sus productos"
+        pos = {i: k for k, i in enumerate(orden)}
+        lista.sort(key=lambda p: pos[p["id"]])
+    else:
+        assert all(p["linea"] == n for p in lista), f"{n}: tiene productos de otra categoría y le falta su orden"
+    return lista
+
+
 def cuantos(n):
     return "1 producto" if n == 1 else f"{n} productos"
 
@@ -332,7 +346,7 @@ def catalogo_html(linea="", industria=""):
     tarjetas = "".join(
         f'<a class="cat" href="{url_linea(n)}" data-linea="{esc(n)}" aria-current="{"true" if n == linea else "false"}">'
         f'<span class="cat-foto"><img{ENTERA if c.get("ajuste") == "entera" else ""} src="{esc(c["img"])}" alt="" loading="lazy" width="400" height="300">'
-        f'<span class="cat-cuantos">{cuantos(sum(1 for p in PRODUCTOS if p["linea"] == n))}</span></span><span class="cat-nombre">{esc(n)}</span>'
+        f'<span class="cat-cuantos">{cuantos(len(de_linea(n)))}</span></span><span class="cat-nombre">{esc(n)}</span>'
         f'<span class="cat-texto">{esc(c["texto"])}</span><span class="cat-num">Ver categoría <span aria-hidden="true">→</span></span></a>'
         for n, c in DATOS["lineas"].items())
     chips = "".join(f'<a class="chip c-{k}" href="{url_industria(k)}" data-industria="{k}">{esc(v["nombre"])}</a>'
@@ -340,7 +354,7 @@ def catalogo_html(linea="", industria=""):
     resultados, marca = "", ""
     arriba = '<a class="arriba" href="#categorias">↑ Volver a las categorías</a>'
     if linea:
-        lista = [p for p in PRODUCTOS if p["linea"] == linea]
+        lista = de_linea(linea)
         marca = f' data-linea="{esc(linea)}"'
         tambien = DATOS["lineas"][linea].get("tambien") or []
         vea = ('<p class="tambien vea">Vea también: ' + " · ".join(f'<a href="{url_linea(x)}">{esc(x)}</a>' for x in tambien) + "</p>") if tambien else ""
@@ -392,7 +406,7 @@ PAGINAS["productos.html"] = (TITULO_PRODUCTOS,
 # Una página por categoría y una por industria: mismo catálogo, con su lista ya escrita, su título y su dirección propia
 CATALOGO = {"productos.html"}
 for _n, _c in DATOS["lineas"].items():
-    _l = [p for p in PRODUCTOS if p["linea"] == _n]
+    _l = de_linea(_n)
     PAGINAS[url_linea(_n)] = (esc(titulo_linea(_n)), esc(f'{_c["texto"]} {cuantos(len(_l)).capitalize()}. {ENTREGA}'), url_linea(_n), catalogo_html(linea=_n),
                               [migas_ld(("Inicio", ""), ("Productos", "productos.html"), (_n, url_linea(_n))), lista_ld(_n, _l)])
     CATALOGO.add(url_linea(_n))

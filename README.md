@@ -66,7 +66,7 @@ _headers                   Encabezados de seguridad para Netlify / Cloudflare Pa
 
 ## De dónde sale cada dato (para no inventar)
 
-- **Productos, descripciones y sector de cada uno:** catálogo 2026. Un producto lleva la etiqueta de un sector solo si el catálogo lo lista en esa sección; los aerosoles no llevan sector porque en el catálogo son una línea aparte.
+- **Productos, descripciones y sector de cada uno:** catálogo 2026. Un producto lleva la etiqueta de un sector solo si el catálogo lo lista en esa sección; en el catálogo los aerosoles son una línea aparte, sin sector; cuatro llevan sector por su uso (Aflojatodo, Carboklyn y Espum Act en Automotriz, Antispatter en Metalmecánica), pendiente de confirmar por la empresa.
 - **Categorías:** los títulos del catálogo (Desengrasantes, Ácidos y decapantes, Solventes, Línea de transportes, Desinfectantes, Albercas…). Dos son agrupaciones hechas para el sitio: “Refrigerantes y antioxidantes” (dos secciones del catálogo) y “Limpieza institucional” (Aceites y ácidos, Shampoos, Aromas y Jarciería).
 - **Presentaciones:** galón, porrón, tambo y contenedor (confirmado por la empresa el 15-dic-2026). El litro no se ofrece en el sitio: solo se vende en mostrador.
 - **Política, misión, visión y valores:** texto del catálogo 2026, tal cual.
@@ -128,3 +128,9 @@ Las fotos de la portada, las cuatro industrias y nueve categorías son de Unspla
 ## Páginas de categoría e industria
 
 Cada categoría (`desengrasantes.html`, `albercas.html`…) y cada industria (`industria-metalmecanica.html`…) tiene su propia página, generada por `src/build.py` con la lista ya escrita en el HTML, su título y su dirección. Es el mismo catálogo de `productos.html`; al elegir una categoría la dirección cambia a la de su página. El orden de los productos dentro de cada categoría es el orden en que aparecen en `src/datos.json`: primero lo que más se busca (según los más vendidos de Mercado Libre México y reportes de la industria, diciembre de 2026), tenga foto o no. Cuando la empresa diga cuáles son sus más vendidos, se reordena ahí.
+
+## Productos en dos categorías
+
+Cuando el catálogo pone un producto en dos secciones, el producto tiene su categoría principal (`linea`) y aparece también en la otra (`tambienEn`). Hoy son los seis desinfectantes del sector institucional (pág. 20 del catálogo), que también salen en Limpieza institucional, y Magno Bright FC, que también sale en Línea de transportes (pág. 13). Su ficha, su ruta y las vistas por industria usan solo la categoría principal, para que nada salga repetido. Una categoría que recibe productos de otra lleva su lista `orden` en `src/datos.json`; `src/build.py` se detiene si no coincide.
+
+`python3 qa/catalogo.py sitio` compara la categoría e industrias de los 90 productos con las secciones del catálogo 2026.

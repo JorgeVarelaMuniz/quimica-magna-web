@@ -133,7 +133,7 @@
       return [t, raizDe(t)].concat(s);
     }
     function coincide(p, consulta) {
-      var texto = norm(p.nombre + " " + p.descripcion + " " + p.linea + " " + p.industrias.map(function (k) { return QM.industrias[k].nombre; }).join(" "));
+      var texto = norm(p.nombre + " " + p.descripcion + " " + p.linea + " " + (p.tambienEn || []).join(" ") + " " + p.industrias.map(function (k) { return QM.industrias[k].nombre; }).join(" "));
       return palabras(consulta).every(function (t) { return variantes(t).some(function (v) { return texto.indexOf(v) >= 0; }); });
     }
     /* Errores de dedo: si una palabra no existe en el catálogo, se busca la más parecida (una letra de diferencia
@@ -219,10 +219,13 @@
       if (!hay) { res.innerHTML = ""; return; }
       var lista = QM.productos.filter(function (p) {
         if (f.ind && p.industrias.indexOf(f.ind) < 0) return false;
-        if (f.lin && p.linea !== f.lin) return false;
+        if (f.lin && p.linea !== f.lin && (p.tambienEn || []).indexOf(f.lin) < 0) return false;
         if (f.q && !coincide(p, f.q)) return false;
         return true;
       });
+      /* Una categoría con orden propio (porque muestra productos de otra) se ordena igual que su página */
+      var ordenLinea = f.lin && !f.q && !f.ind && QM.lineas[f.lin].orden;
+      if (ordenLinea) lista.sort(function (a, b) { return ordenLinea.indexOf(a.id) - ordenLinea.indexOf(b.id); });
       /* Sin resultados: se intenta con la palabra más parecida del catálogo */
       var buscado = f.q, corregido = "";
       if (f.q && !lista.length && !serviciosDe(f.q).length) {

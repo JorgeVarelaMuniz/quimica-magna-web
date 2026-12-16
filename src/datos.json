@@ -54,8 +54,15 @@
     },
     "Línea de transportes": {
       "img": "assets/img/cat/transportes.webp",
-      "texto": "Anticongelante, limpiavidrios y cuidado de tableros, asientos y llantas.",
-      "ajuste": "llena"
+      "texto": "Anticongelante, limpiavidrios, limpieza de aluminio y cuidado de tableros, asientos y llantas.",
+      "ajuste": "llena",
+      "orden": [
+        "anticongelante",
+        "magno-roll-f1",
+        "magno-roll-f2",
+        "magno-bright-fc",
+        "limpiavidrios-magno"
+      ]
     },
     "Aerosoles": {
       "img": "assets/img/aerosoles.webp",
@@ -76,10 +83,33 @@
     },
     "Limpieza institucional": {
       "img": "assets/img/cat/limpieza-institucional.webp",
-      "texto": "Pisos, baños, alfombras, ropa, manos y aromas.",
+      "texto": "Desinfección, pisos, baños, alfombras, ropa, manos y aromas.",
       "ajuste": "llena",
       "tambien": [
         "Desinfectantes"
+      ],
+      "orden": [
+        "fabuloso-magno",
+        "magno-kloro",
+        "magno-pin-50",
+        "shampoo-minsa",
+        "magno-sarr",
+        "lavatrastes-magno",
+        "gel-antibacterial",
+        "shampoo-para-manos",
+        "magno-germ",
+        "magno-grass-iodado",
+        "cera-para-pisos",
+        "lustra-pisos",
+        "deter-h-plus-magno",
+        "deteroxi-magno",
+        "softly-magno",
+        "acido-muriatico",
+        "destapacanos",
+        "alto-brillo",
+        "magno-carpet",
+        "aceite-polish",
+        "aromas"
       ]
     },
     "Químicos para tratamiento de agua": {
@@ -385,7 +415,10 @@
       "descripcion": "Remueve la mugre de superficies de aluminio y las deja limpias, brillantes y libres de corrosión.",
       "foto": "assets/img/prod/magno-bright-fc.webp",
       "fotoAncho": 397,
-      "fotoAlto": 535
+      "fotoAlto": 535,
+      "tambienEn": [
+        "Línea de transportes"
+      ]
     },
     {
       "id": "magno-bright-fc-plus",
@@ -775,7 +808,10 @@
       "descripcion": "Desinfectante para pisos, baños y oficinas que elimina bacterias y deja un olor agradable.",
       "foto": "assets/img/prod/fabuloso-magno.webp",
       "fotoAncho": 239,
-      "fotoAlto": 288
+      "fotoAlto": 288,
+      "tambienEn": [
+        "Limpieza institucional"
+      ]
     },
     {
       "id": "magno-kloro",
@@ -785,7 +821,10 @@
         "al",
         "in"
       ],
-      "descripcion": "Solución de hipoclorito de sodio para la desinfección de áreas."
+      "descripcion": "Solución de hipoclorito de sodio para la desinfección de áreas.",
+      "tambienEn": [
+        "Limpieza institucional"
+      ]
     },
     {
       "id": "magno-pin-50",
@@ -795,7 +834,10 @@
         "al",
         "in"
       ],
-      "descripcion": "Limpiador desinfectante para pisos, paredes y muebles."
+      "descripcion": "Limpiador desinfectante para pisos, paredes y muebles.",
+      "tambienEn": [
+        "Limpieza institucional"
+      ]
     },
     {
       "id": "magno-germ",
@@ -805,7 +847,10 @@
         "al",
         "in"
       ],
-      "descripcion": "Desinfectante para pisos, paredes, mesas y cocinas."
+      "descripcion": "Desinfectante para pisos, paredes, mesas y cocinas.",
+      "tambienEn": [
+        "Limpieza institucional"
+      ]
     },
     {
       "id": "gel-antibacterial",
@@ -819,6 +864,9 @@
       "presentaciones": [
         "Galón",
         "Porrón"
+      ],
+      "tambienEn": [
+        "Limpieza institucional"
       ]
     },
     {
@@ -829,7 +877,10 @@
         "al",
         "in"
       ],
-      "descripcion": "Limpiador desinfectante a base de yodo para cualquier superficie lavable."
+      "descripcion": "Limpiador desinfectante a base de yodo para cualquier superficie lavable.",
+      "tambienEn": [
+        "Limpieza institucional"
+      ]
     },
     {
       "id": "magno-yodo",
