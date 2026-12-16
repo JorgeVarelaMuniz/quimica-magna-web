@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-15p"
+VERSION = "2026-12-15q"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -187,7 +187,7 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
  "", """
 <section class="hero oscura" aria-label="Presentación">
 <div class="hero-fotos" aria-hidden="true">
-<img class="activa" src="assets/img/maquinado.webp" alt="" width="725" height="325" fetchpriority="high">
+<img class="activa" src="assets/img/maquinado.webp" alt="" width="1600" height="800" fetchpriority="high">
 <img data-src="assets/img/presentaciones.webp" alt="" width="725" height="336">
 </div>
 <div class="contenedor hero-cont">
@@ -214,10 +214,10 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
 <div class="contenedor">
 <div class="cabeza"><h2 id="t-ind">Productos por industria</h2><a href="productos.html">Ver todas las categorías</a></div>
 <div class="industrias">
-<a class="industria c-mm" href="productos.html?industria=mm"><img src="assets/img/ind-metalmecanica.webp" alt="Corte de perfiles metálicos con disco abrasivo" loading="lazy" width="319" height="319"><h3>Metalmecánica</h3><p>Desengrasantes de uso rudo, ácidos para óxido, refrigerantes de corte e inhibidores de corrosión.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
-<a class="industria c-au" href="productos.html?industria=au"><img src="assets/img/ind-automotriz.webp" alt="Línea de ensamble automotriz con robots" loading="lazy" width="582" height="600"><h3>Automotriz</h3><p>Solventes dieléctricos, removedores, anticongelante y productos para la línea de transportes.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
-<a class="industria c-al" href="productos.html?industria=al"><img src="assets/img/ind-alimenticia.webp" alt="Cocina industrial de acero inoxidable" loading="lazy" width="800" height="600"><h3>Alimenticia</h3><p>Limpiadores y desinfectantes: yodados, clorados, detergentes y lavatrastes.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
-<a class="industria c-in" href="productos.html?industria=in"><img src="assets/img/ind-institucional.webp" alt="Pasillo de hospital" loading="lazy" width="453" height="356"><h3>Institucional</h3><p>Limpieza de oficinas e instituciones: desinfectantes, jarciería, ceras, shampoos y aromas.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
+<a class="industria c-mm" href="productos.html?industria=mm"><img src="assets/img/ind-metalmecanica.webp" alt="Corte de un tubo de acero con disco abrasivo" loading="lazy" width="800" height="600"><h3>Metalmecánica</h3><p>Desengrasantes de uso rudo, ácidos para óxido, refrigerantes de corte e inhibidores de corrosión.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
+<a class="industria c-au" href="productos.html?industria=au"><img src="assets/img/ind-automotriz.webp" alt="Motor de automóvil visto de cerca" loading="lazy" width="800" height="600"><h3>Automotriz</h3><p>Solventes dieléctricos, removedores, anticongelante y productos para la línea de transportes.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
+<a class="industria c-al" href="productos.html?industria=al"><img src="assets/img/ind-alimenticia.webp" alt="Tanques y tuberías de acero inoxidable" loading="lazy" width="800" height="600"><h3>Alimenticia</h3><p>Limpiadores y desinfectantes: yodados, clorados, detergentes y lavatrastes.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
+<a class="industria c-in" href="productos.html?industria=in"><img src="assets/img/ind-institucional.webp" alt="Pasillo de un edificio con el piso limpio" loading="lazy" width="800" height="600"><h3>Institucional</h3><p>Limpieza de oficinas e instituciones: desinfectantes, jarciería, ceras, shampoos y aromas.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
 </div>
 <p class="rutas otras-lineas">Para cualquier industria: <a href="productos.html?linea=Aerosoles">Aerosoles</a> · <a href="productos.html?linea=Qu%C3%ADmicos%20para%20agua">Químicos para agua</a> · <a href="productos.html?linea=Albercas">Albercas</a></p>
 </div>

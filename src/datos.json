@@ -31,27 +31,27 @@
     "Desengrasantes": {
       "img": "assets/img/cat/desengrasantes.webp",
       "texto": "Para grasa mecánica, vegetal o animal en motores, maquinaria y pisos.",
-      "ajuste": "entera"
+      "ajuste": "llena"
     },
     "Ácidos y decapantes": {
       "img": "assets/img/cat/acidos.webp",
       "texto": "Quitan óxido, escoria e incrustaciones; abrillantan aluminio y acero inoxidable.",
-      "ajuste": "entera"
+      "ajuste": "llena"
     },
     "Refrigerantes y antioxidantes": {
       "img": "assets/img/cat/refrigerantes.webp",
       "texto": "Fluidos de corte y estampado, y protección contra la oxidación.",
-      "ajuste": "entera"
+      "ajuste": "llena"
     },
     "Solventes": {
-      "img": "assets/img/prod/dielectrol-28.webp",
+      "img": "assets/img/cat/solventes.webp",
       "texto": "Limpieza de equipo eléctrico, aflojatodo y remoción de pintura y adhesivos.",
-      "ajuste": "entera"
+      "ajuste": "llena"
     },
     "Línea de transportes": {
-      "img": "assets/img/prod/magno-bright-fc.webp",
+      "img": "assets/img/cat/transportes.webp",
       "texto": "Anticongelante, limpiavidrios y cuidado de tableros, asientos y llantas.",
-      "ajuste": "entera"
+      "ajuste": "llena"
     },
     "Aerosoles": {
       "img": "assets/img/aerosoles.webp",
@@ -60,24 +60,24 @@
       "ajuste": "entera"
     },
     "Desinfectantes": {
-      "img": "assets/img/prod/fabuloso-magno.webp",
+      "img": "assets/img/cat/desinfectantes.webp",
       "texto": "Desinfección de pisos, superficies, áreas y manos.",
-      "ajuste": "entera"
+      "ajuste": "llena"
     },
     "Limpieza institucional": {
-      "img": "assets/img/prod/acido-muriatico.webp",
+      "img": "assets/img/cat/limpieza-institucional.webp",
       "texto": "Pisos, baños, alfombras, ropa, manos, aromas y jarciería.",
-      "ajuste": "entera"
+      "ajuste": "llena"
     },
     "Químicos para agua": {
       "img": "assets/img/cat/quimicos-agua.webp",
       "texto": "Para torres de enfriamiento, circuitos cerrados, ósmosis inversa y aguas residuales.",
-      "ajuste": "entera"
+      "ajuste": "llena"
     },
     "Albercas": {
-      "img": "assets/img/prod/cloro-alberca.webp",
+      "img": "assets/img/cat/albercas.webp",
       "texto": "Cloro, alguicidas, clarificadores y control de pH.",
-      "ajuste": "entera"
+      "ajuste": "llena"
     }
   },
   "presentacionesBase": [

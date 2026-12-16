@@ -110,3 +110,7 @@ Los productos y servicios siguen el archivo “CATALOGO ultimo 2026”. Respecto
 7. Apuntar el dominio quimicamagna.com al nuevo hosting.
 
 Guía de diseño completa: documento “Química Magna — Guía de diseño del sitio web”.
+
+## Fotos
+
+Las fotos de la portada, las cuatro industrias y nueve categorías son de Unsplash (licencia gratuita, uso comercial permitido). El autor y la página de cada una están en `assets/img/CREDITOS.md`. Las fotos de envases son de la empresa. Las de servicios vienen del catálogo y del volante en baja resolución: falta que la empresa entregue las originales.
