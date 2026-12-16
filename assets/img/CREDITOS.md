@@ -24,6 +24,8 @@ Licencia de Unsplash: uso gratuito, también comercial, sin pedir permiso y sin 
 
 ## Fotos de la empresa
 
+- fachada.webp: foto de la fachada publicada en la ficha de la empresa en Google Maps (subida por Stephanie Olivares,
+  diciembre de 2018). La empresa pidió usarla; falta confirmar con quien la tomó o cambiarla por una foto propia reciente.
 - logo-quimica-magna.png, icono.png, icono-180.png y logo-qm.png: logotipo de la portada del catálogo 2026.
 - serv/limpieza-1-antes, limpieza-1-despues, limpieza-2-antes y limpieza-2-despues: fotos de antes y después del sitio actual
   de la empresa (quimicamagna.com, sección de limpieza de maquinaria y equipos). Baja resolución; faltan las originales.

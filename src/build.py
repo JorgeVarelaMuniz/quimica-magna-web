@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-16e"
+VERSION = "2026-12-16f"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -484,7 +484,8 @@ PAGINAS["contacto.html"] = ("Contacto | Química Magna de México",
 <tr><th scope="row">Entregas</th><td>Saltillo, Ramos Arizpe y Monterrey.<br>A otras ciudades enviamos por paquetería.</td></tr>
 <tr><th scope="row">Horario</th><td>Lunes a viernes 8:30–18:00<br>Sábado 9:00–14:30</td></tr>
 </tbody></table>
-<p class="nota">Respondemos su cotización en menos de 24 horas en días hábiles.</p></div>
+<p class="nota">Respondemos su cotización en menos de 24 horas en días hábiles.</p>
+<figure class="fachada"><img src="assets/img/fachada.webp" alt="Fachada de Química Magna de México: muro de piedra con el letrero azul de la empresa sobre el portón" loading="lazy" width="1040" height="780"></figure></div>
 <div class="pila"><h2 class="h2-m">Escríbanos</h2>""" + formulario() + """</div>
 </div>
 </section>
@@ -560,6 +561,11 @@ def main():
             html = re.sub(r'<a class="whats-flotante".*?</a>\n', "", html, flags=re.S)
             assert "whats-flotante" not in html, archivo
         assert 'style="' not in html, archivo
+        # Lo que sale del sitio (Google Maps, WhatsApp) se abre en otra pestaña, para que la página de la empresa siga abierta.
+        # Se avisa a quien usa lector de pantalla, y rel=noopener evita que la otra página controle esta.
+        html = re.sub(r'<a ([^>]*href="https?://[^"]*"[^>]*)>(.*?)</a>',
+                      lambda m: m.group(0) if "target=" in m.group(1) else f'<a {m.group(1)} target="_blank" rel="noopener noreferrer">{m.group(2)}<span class="sr"> (se abre en otra pestaña)</span></a>',
+                      html, flags=re.S)
         (RAIZ / archivo).write_text(html, encoding="utf-8")
     # 4) mapa del sitio
     fuera = {"404.html", "producto.html", "cotizacion.html"}
