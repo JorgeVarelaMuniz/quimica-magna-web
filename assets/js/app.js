@@ -111,7 +111,9 @@
     /* Enlaces viejos con el nombre anterior de la categoría siguen funcionando */
     if (f.lin === "Químicos para agua") f.lin = "Químicos para tratamiento de agua";
     /* Página propia de una categoría o industria: ya viene escrita en el HTML y aquí solo se toma su filtro */
-    if (!location.search && zona) { f.lin = zona.dataset.linea || ""; f.ind = zona.dataset.industria || ""; }
+    /* Vale aunque la dirección traiga otros datos (por ejemplo, los que agregan Facebook o Google al compartir un enlace) */
+    var conFiltro = ["q", "industria", "linea", "todos"].some(function (k) { return params.has(k); });
+    if (!conFiltro && zona) { f.lin = zona.dataset.linea || ""; f.ind = zona.dataset.industria || ""; }
     if (!QM.lineas[f.lin]) f.lin = "";
     if (!QM.industrias[f.ind]) f.ind = "";
     var q = $(".buscador input"); q.value = f.q;
