@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-16f"
+VERSION = "2026-12-16g"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -249,8 +249,7 @@ PAGINAS["productos.html"] = ("Productos | Química Magna de México",
 <div class="cabeza col"><h1>Productos</h1><p class="texto-apoyo">Agregue a su lista lo que le interese y pida la cotización de todo junto.</p></div>
 <h2 class="h2-m cats-t" id="t-cat">Elija una categoría</h2>
 <div class="cats" id="categorias"></div>
-<p class="rutas por-industria"><span>Ver por industria:</span> """ + " ".join(f'<a href="productos.html?industria={k}" data-industria="{k}">{esc(v["nombre"])}</a>' for k, v in DATOS["industrias"].items() if any(k in p["industrias"] for p in PRODUCTOS)) + """</p>
-<p class="rutas"><a href="productos.html?todos=1">Ver todos los productos</a></p>
+<div class="rutas por-industria"><span class="pi-rotulo">Ver por industria</span><div class="chips">""" + "".join(f'<a class="chip c-{k}" href="productos.html?industria={k}" data-industria="{k}">{esc(v["nombre"])}</a>' for k, v in DATOS["industrias"].items() if any(k in p["industrias"] for p in PRODUCTOS)) + """</div></div>
 <div class="resultados" id="resultados" aria-live="polite"></div>
 <noscript><div class="indice"><p>Lista de productos:</p>
 <ul>""" + "".join(f'<li><a href="{url_producto(x["id"])}">{esc(x["nombre"])}</a></li>' for x in sorted(PRODUCTOS, key=lambda x: x["nombre"].lower())) + """</ul>

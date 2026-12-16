@@ -517,8 +517,13 @@ a.fila:hover { background: var(--resalte); color: inherit; }
 .rutas { margin-top: 28px; color: var(--texto-suave); font-size: 15px; }
 .rutas + .rutas { margin-top: 10px; }
 /* Enlaces separados por espacio, sin puntos que queden sueltos al cambiar de renglón */
-.rutas.por-industria { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 22px; }
-.rutas.por-industria a { display: inline-block; padding: 6px 0; white-space: nowrap; }
+/* Ver por industria: un renglón aparte, con una ficha por industria (su color la distingue) */
+.rutas.por-industria { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--linea); }
+.pi-rotulo { font-size: 16px; font-weight: 600; color: var(--texto); }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 18px 0 14px; border: 1.5px solid var(--linea-2); border-radius: 999px; background: #fff; color: var(--texto); font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: border-color .15s ease, color .15s ease, box-shadow .15s ease; }
+.chip::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--enlace)); }
+.chip:hover { border-color: var(--enlace); color: var(--enlace); box-shadow: 0 3px 10px rgba(1, 45, 91, .10); }
 .rutas.valores { margin-top: 24px; font-size: inherit; color: var(--texto-medio); }
 .indice { margin-top: 20px; }
 .indice ul { list-style: none; margin: 12px 0 0; padding: 0; columns: 4 220px; column-gap: 32px; }
