@@ -20,7 +20,7 @@ productos.html             Catálogo: primero las categorías; al elegir una apa
 producto-NOMBRE.html       Una página por producto (89), generada sola: presentaciones y ficha técnica, sin precios; la hoja de seguridad se entrega con la compra
 producto.html              Solo redirige los enlaces viejos
 servicios.html             Los 3 servicios en una sola página: superficies, limpieza y mantenimiento, y tratamiento de aguas (con laboratorio)
-nosotros.html              Empresa, certificados ISO 9001:2015 (Saltillo y Arteaga), política de calidad
+nosotros.html              Empresa, certificado ISO 9001:2015 (Saltillo), política de calidad
 contacto.html              Datos de contacto y formulario
 cotizacion.html            Lista de cotización (sin crear cuenta)
 aviso-de-privacidad.html   Borrador según art. 15 de la LFPDPPP 2025
@@ -70,9 +70,9 @@ _headers                   Encabezados de seguridad para Netlify / Cloudflare Pa
 - **Categorías:** los títulos del catálogo (Desengrasantes, Ácidos y decapantes, Solventes, Línea de transportes, Desinfectantes, Albercas…). Dos son agrupaciones hechas para el sitio: “Refrigerantes y antioxidantes” (dos secciones del catálogo) y “Limpieza institucional” (Aceites y ácidos, Shampoos, Aromas y Jarciería).
 - **Presentaciones:** galón, porrón, tambo y contenedor (confirmado por la empresa el 15-dic-2026). El litro no se ofrece en el sitio: solo se vende en mostrador.
 - **Política, misión, visión y valores:** texto del catálogo 2026, tal cual.
-- **Fundación (2005), cotización en menos de 24 horas, sin precios, hoja de seguridad con la compra:** respuestas de la dirección.
+- **Fundación (2011), cotización en menos de 24 horas, sin precios, hoja de seguridad con la compra:** respuestas de la dirección.
 - **Certificados ISO:** los dos PDF de TÜV NORD.
-- **Redacción propia del sitio:** el titular de la portada (“Química que mantiene su planta trabajando.”) y los textos cortos de cada categoría e industria, que resumen los productos que contienen.
+- **Redacción propia del sitio:** el titular de la portada (“Líder en soluciones químicas.”, elegido por la dirección) y los textos cortos de cada categoría e industria, que resumen los productos que contienen.
 
 ## Color
 
@@ -92,7 +92,7 @@ Los productos y servicios siguen el archivo “CATALOGO ultimo 2026”. Respecto
 
 - 98 páginas (9 generales y 89 de producto) en escritorio (1280 px) y celular (390 px): sin desbordes ni errores de JavaScript.
 - Política de seguridad de contenido estricta: 0 bloqueos.
-- Buscador, categorías, lista de cotización, formularios y enlaces internos: 113 pruebas automáticas (más 18 de casos raros en la cotización), todas aprobadas.
+- Buscador, categorías, lista de cotización, formularios y enlaces internos: 119 pruebas automáticas (más 18 de casos raros en la cotización), todas aprobadas.
 - El inicio en celular pasó de 8,840 px de alto a 4,020 px.
 - Contraste de color revisado: cumple WCAG 2.2 AA.
 - Cada página tiene un solo título principal, textos alternativos en las imágenes y etiquetas en todos los campos.

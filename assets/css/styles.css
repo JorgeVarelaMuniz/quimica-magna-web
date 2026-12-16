@@ -457,7 +457,7 @@ a.fila:hover { background: var(--resalte); color: inherit; }
 .elegir .presentaciones span { min-height: 52px; padding: 5px 14px; }
 .elegir .campo.corto { width: 96px; }
 .elegir.una .una-pres { flex: 1 1 200px; margin: 0; align-self: center; }
-.elegir.una .campo.corto { width: 150px; }
+.elegir.una .campo.corto { width: 160px; }
 .elegir .enlace { min-height: 44px; }
 .elegir .error-campo { margin-top: 8px; }
 #f-pres .error-campo { margin-top: 10px; }
@@ -510,12 +510,6 @@ a.fila:hover { background: var(--resalte); color: inherit; }
 .rutas.por-industria a { display: inline-block; padding: 6px 0; white-space: nowrap; }
 .rutas.valores { margin-top: 24px; font-size: inherit; color: var(--texto-medio); }
 .indice { margin-top: 20px; }
-.indice summary { list-style: none; }
-.indice summary::-webkit-details-marker { display: none; }
-/* Misma señal que las categorías que se contraen: una flecha que apunta abajo (cerrado) o arriba (abierto) */
-.indice summary::after { content: ""; width: 9px; height: 9px; margin-left: 4px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); }
-.indice[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
-.indice summary { cursor: pointer; font-weight: 600; color: var(--enlace); min-height: 44px; display: flex; align-items: center; gap: 8px; }
 .indice ul { list-style: none; margin: 12px 0 0; padding: 0; columns: 4 220px; column-gap: 32px; }
 .indice li { padding: 5px 0; break-inside: avoid; font-size: 15px; }
 /* Encabezado de un servicio: título y un solo botón */

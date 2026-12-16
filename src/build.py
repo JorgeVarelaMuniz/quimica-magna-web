@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-15z"
+VERSION = "2026-12-16b"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -50,7 +50,7 @@ ORGANIZACION = {
     "name": "Química Magna de México S.A. de C.V.",
     "url": DOMINIO + "/",
     "logo": DOMINIO + "/assets/img/logo-qm.png",
-    "foundingDate": "2005",
+    "foundingDate": "2011",
     "email": "ventas@quimicamagna.com",
     "telephone": "+52 844 193 0105",
     "address": {
@@ -169,7 +169,7 @@ def formulario(con_necesidad=True, con_lista=False, ayuda="Por ejemplo: qué pro
 {necesidad}
 <label class="campo completo"><span>{campo} <span class="opc">(opcional)</span></span><span class="ayuda">{ayuda}</span><textarea name="detalles" maxlength="1000" data-etiqueta="{campo}"></textarea></label>
 <div class="completo botones"><button class="btn" type="submit" data-canal="whatsapp">Enviar por WhatsApp</button><button class="btn btn-sec" type="button" data-canal="correo">Enviar por correo</button></div>
-<p class="aviso-form completo">Le respondemos por el mismo medio, en menos de 24 horas. <span class="req" aria-hidden="true">*</span> Obligatorio. Usamos sus datos solo para responder esta solicitud: <a href="aviso-de-privacidad.html">aviso de privacidad</a>.</p>
+<p class="aviso-form completo">Le respondemos por el mismo medio, en menos de 24 horas en días hábiles. <span class="req" aria-hidden="true">*</span> Obligatorio. Usamos sus datos solo para responder esta solicitud: <a href="aviso-de-privacidad.html">aviso de privacidad</a>.</p>
 <div class="mensaje completo" data-mensaje hidden role="status" aria-live="polite"></div>
 </form>"""
 
@@ -186,7 +186,7 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
 <div class="contenedor hero-cont">
 <div class="hero-txt">
 <p class="hero-sobre">Fabricantes de química industrial · Saltillo, Coahuila</p>
-<h1>Química que mantiene su planta trabajando.</h1>
+<h1>Líder en soluciones químicas.</h1>
 <p class="lead">Fabricamos productos químicos para mantenimiento y limpieza industrial, y damos servicio de tratamiento de superficies, limpieza industrial y tratamiento de aguas.</p>
 <div class="acciones">
 <a class="btn btn-claro" href="cotizacion.html">Solicitar cotización</a>
@@ -196,10 +196,10 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
 </div>
 </section>
 <div class="datos"><dl class="contenedor">
-<div><dt>Calidad</dt><dd>ISO 9001:2015, certificado por TÜV NORD<a href="nosotros.html#certificados">Ver certificados</a></dd></div>
-<div><dt>Trayectoria</dt><dd>Fabricando en Saltillo desde 2005</dd></div>
-<div><dt>Cotización</dt><dd>Respuesta en menos de 24 horas</dd></div>
-<div><dt>Gobierno</dt><dd>Proveedor registrado en Saltillo y Coahuila</dd></div>
+<div><dt>Calidad</dt><dd>ISO 9001:2015, certificado por TÜV NORD<a href="nosotros.html#certificados">Ver certificado</a></dd></div>
+<div><dt>Trayectoria</dt><dd>Fabricando en Saltillo desde 2011</dd></div>
+<div><dt>Cotización</dt><dd>Respuesta en menos de 24 horas en días hábiles</dd></div>
+<div><dt>Entrega</dt><dd>Saltillo, Ramos Arizpe y Monterrey; otras ciudades por paquetería</dd></div>
 </dl></div>
 
 <section class="seccion" aria-labelledby="t-ind">
@@ -209,7 +209,7 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
 <a class="industria c-mm" href="productos.html?industria=mm"><img src="assets/img/ind-metalmecanica.webp" alt="Corte de un tubo de acero con disco abrasivo" loading="lazy" width="800" height="600"><h3>Metalmecánica</h3><p>Desengrasantes de uso rudo, ácidos para óxido, refrigerantes de corte e inhibidores de corrosión.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
 <a class="industria c-au" href="productos.html?industria=au"><img src="assets/img/ind-automotriz.webp" alt="Motor de automóvil visto de cerca" loading="lazy" width="800" height="600"><h3>Automotriz</h3><p>Solventes dieléctricos, removedores, anticongelante y productos para la línea de transportes.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
 <a class="industria c-al" href="productos.html?industria=al"><img src="assets/img/ind-alimenticia.webp" alt="Tanques y tuberías de acero inoxidable" loading="lazy" width="800" height="600"><h3>Alimenticia</h3><p>Limpiadores y desinfectantes: yodados, clorados, detergentes y lavatrastes.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
-<a class="industria c-in" href="productos.html?industria=in"><img src="assets/img/ind-institucional.webp" alt="Pasillo de un edificio con el piso limpio" loading="lazy" width="800" height="600"><h3>Institucional</h3><p>Limpieza de oficinas e instituciones: desinfectantes, jarciería, ceras, shampoos y aromas.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
+<a class="industria c-in" href="productos.html?industria=in"><img src="assets/img/ind-institucional.webp" alt="Pasillo de un edificio con el piso limpio" loading="lazy" width="800" height="600"><h3>Institucional</h3><p>Limpieza de oficinas e instituciones: desinfectantes, ceras, shampoos y aromas.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
 </div>
 </div>
 </section>
@@ -228,7 +228,7 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
 <section class="cierre oscura" aria-labelledby="t-cot">
 <div class="contenedor">
 <div><h2 id="t-cot">Cuéntenos qué necesita su planta.</h2>
-<p class="lead">Le respondemos su cotización en menos de 24 horas.</p></div>
+<p class="lead">Le respondemos su cotización en menos de 24 horas en días hábiles.</p></div>
 <div class="acciones"><a class="btn btn-claro" href="cotizacion.html">Solicitar cotización</a><a class="btn btn-sec" href="tel:+528441930105">Llamar al (844) 193 01 05</a></div>
 </div>
 </section>
@@ -245,9 +245,9 @@ PAGINAS["productos.html"] = ("Productos | Química Magna de México",
 <p class="rutas por-industria"><span>Ver por industria:</span> """ + " ".join(f'<a href="productos.html?industria={k}" data-industria="{k}">{esc(v["nombre"])}</a>' for k, v in DATOS["industrias"].items() if any(k in p["industrias"] for p in PRODUCTOS)) + """</p>
 <p class="rutas"><a href="productos.html?todos=1">Ver todos los productos</a></p>
 <div class="resultados" id="resultados" aria-live="polite"></div>
-<details class="indice"><summary>Lista de la A a la Z</summary>
+<noscript><div class="indice"><p>Lista de productos:</p>
 <ul>""" + "".join(f'<li><a href="{url_producto(x["id"])}">{esc(x["nombre"])}</a></li>' for x in sorted(PRODUCTOS, key=lambda x: x["nombre"].lower())) + """</ul>
-</details>
+</div></noscript>
 </div>
 </section>
 """, None)
@@ -310,11 +310,11 @@ def pagina_producto(p):
 <div>{etiquetas(p)}</div>
 <h1>{esc(p["nombre"])}</h1>
 <p class="lead">{esc(p["descripcion"])}</p>
-<p class="plazo"><b>Cotización en menos de 24 horas</b><span class="nota">El precio depende de la presentación y el volumen. Empresa con sistema de calidad <a href="nosotros.html#certificados">ISO 9001:2015</a>.</span></p>
+<p class="plazo"><b>Cotización en menos de 24 horas en días hábiles</b><span class="nota">El precio depende de la presentación y el volumen. Entregamos en Saltillo, Ramos Arizpe y Monterrey; a otras ciudades enviamos por paquetería.</span></p>
 <form id="f-form" class="pila" novalidate>
 {eleccion}
 <div class="acciones abajo">
-<label class="campo corto{" piezas" if len(pres) == 1 else ""}">{"Cantidad (piezas)" if len(pres) == 1 else "Cantidad"}<input id="f-cant" type="number" min="1" max="9999" value="1" inputmode="numeric"></label>
+<label class="campo corto{" piezas" if len(pres) == 1 else ""}">{("Cantidad (" + DATOS["unidades"][pres[0]][-1] + ")") if len(pres) == 1 and pres[0] in DATOS["unidades"] else "Cantidad"}<input id="f-cant" type="number" min="1" max="9999" value="1" inputmode="numeric"></label>
 <button class="btn" type="submit">Agregar a mi cotización</button>
 </div>
 <p class="mensaje" id="f-ok" hidden role="status">Agregado. <a href="cotizacion.html">Ver mi cotización</a></p>
@@ -337,7 +337,7 @@ def pagina_producto(p):
         "image": DOMINIO + "/" + (foto or foto_linea or "assets/img/presentaciones.webp"),
     }
     titulo = f'{p["nombre"]} | {linea} | Química Magna de México'
-    desc = p["descripcion"] + " Química Magna de México, Saltillo. Cotización en menos de 24 horas."
+    desc = p["descripcion"] + " Química Magna de México, Saltillo. Cotización en menos de 24 horas en días hábiles."
     return esc(titulo), esc(desc), url_producto(p["id"]), cuerpo, ld, whats("Hola, me interesa " + p["nombre"] + ". ¿Me pueden ayudar?")
 
 
@@ -346,7 +346,7 @@ def pagina_producto(p):
 # Para ponerle foto propia a un tratamiento, agregue un tercer dato con la ruta de la imagen.
 SERVICIOS = [
     ("superficies", "Tratamiento de superficies", "assets/img/galvanizado.webp", "tratamientos",
-     "Protegemos y damos acabado a piezas metálicas contra la corrosión, en Saltillo y Arteaga.",
+     "Protegemos y damos acabado a piezas metálicas contra la corrosión.",
      "Tratamiento de superficies", None, [
         ("Pavonado", "Proceso termoquímico que aplica una capa de óxido abrillantado a piezas de hierro o acero al carbón. Deja un acabado negro azulado que mejora el aspecto y evita la corrosión.", "assets/img/serv/pavonado.webp"),
         ("Zincado", "Depósito de zinc de apariencia brillante que protege el acero de la corrosión.", "assets/img/serv/zincado.webp"),
@@ -365,15 +365,15 @@ SERVICIOS = [
         ("Derrames químicos", "Limpieza de derrames químicos."),
         ("Equipos industriales", "Mantenimiento y reparación de equipos, como intercambiadores de calor."),
         ("Espacios confinados", "Limpieza y mantenimiento de cisternas, fosas, hornos y tanques."),
-        ("Comedores industriales", "Mantenimiento de extractores de campana, lavalozas, conservadores calientes, cortinas de aire, planchas, hornos, estufones, baños maría, cuartos de conservación, cámaras de congelación, refrigeradores, minisplits, tinacos, pisos y máquinas de hielo."),
+        ("Comedores industriales", "Mantenimiento de extractores de campana, lavalozas, conservadores calientes, cortinas de aire, planchas, hornos, estufones, baños maría, cuartos de conservación, cámaras de congelación, refrigeradores, tinacos, pisos y máquinas de hielo."),
      ]),
     ("aguas", "Tratamiento de aguas", "assets/img/tratamiento-agua.webp", "servicios",
      "Análisis de laboratorio, equipos, pólizas de mantenimiento y agua de proceso.",
      "Tratamiento de aguas y análisis de laboratorio",
      'Los químicos se cotizan aparte, en Productos: <a href="productos.html?linea=Qu%C3%ADmicos%20para%20agua">Químicos para agua</a> y <a href="productos.html?linea=Albercas">Albercas</a>.', [
-        ("Análisis de laboratorio", "Análisis fisicoquímicos y microbiológicos de agua, con los parámetros de las normas NOM-001, NOM-002 y NOM-003 de SEMARNAT y la NOM-127-SSA1. El tiempo de entrega depende del análisis."),
+        ("Análisis de laboratorio", "Análisis fisicoquímicos y microbiológicos de agua, con los parámetros de las normas NOM-001, NOM-002 y NOM-003 de SEMARNAT y la NOM-127-SSA1. También analizamos muestras de procesos industriales. El tiempo de entrega depende del análisis."),
         ("Equipos e instalación", "Venta e instalación de equipos para plantas tratadoras de agua. Un técnico lo acompaña durante la compra y la instalación."),
-        ("Póliza integral de mantenimiento", "Personal calificado y asesoría técnica. Caracterizamos su agua en nuestro laboratorio."),
+        ("Póliza integral de mantenimiento", "Asesoría técnica y visita semanal de personal calificado. Caracterizamos su agua en nuestro laboratorio."),
         ("Agua de proceso y consumibles", "Agua de ósmosis, destilada y suavizada; sal en pellet, tiras indicadoras de pH y consumibles de ósmosis."),
      ]),
 ]
@@ -404,7 +404,7 @@ def servicios_html():
 _CATS_SERV, _PANELES_SERV = servicios_html()
 
 PAGINAS["servicios.html"] = ("Servicios industriales | Química Magna de México",
- "Tratamiento de superficies, limpieza y mantenimiento industrial (REPSE) y tratamiento de aguas con laboratorio de análisis, en Saltillo y Arteaga.",
+ "Tratamiento de superficies, limpieza y mantenimiento industrial (REPSE) y tratamiento de aguas con laboratorio de análisis, en Saltillo.",
  "servicios.html", """
 <section class="seccion pagina">
 <div class="contenedor">
@@ -418,15 +418,14 @@ PAGINAS["servicios.html"] = ("Servicios industriales | Química Magna de México
 """, None)
 
 PAGINAS["nosotros.html"] = ("Nosotros | Química Magna de México",
- "Fabricantes de productos químicos para mantenimiento y limpieza industrial en Saltillo desde 2005, con sistema de gestión de calidad ISO 9001:2015.",
+ "Fabricantes de productos químicos para mantenimiento y limpieza industrial en Saltillo desde 2011, con sistema de gestión de calidad ISO 9001:2015.",
  "nosotros.html", """
 <section class="seccion pagina">
 <div class="contenedor dos-col">
 <div class="pila"><h1>Química Magna de México</h1>
-<p class="lead">Desde 2005 fabricamos en Saltillo productos profesionales para el mantenimiento y la limpieza industrial, probados en la industria, el comercio y las instituciones.</p></div>
+<p class="lead">Desde 2011 fabricamos en Saltillo productos profesionales para el mantenimiento y la limpieza industrial, probados en la industria, el comercio y las instituciones.</p></div>
 <table class="specs arriba"><tbody>
 <tr><th scope="row">Razón social</th><td>Química Magna de México S.A. de C.V.</td></tr>
-<tr><th scope="row">Proveedor de gobierno</th><td>Padrón de proveedores del municipio de Saltillo y de la administración pública estatal</td></tr>
 <tr><th scope="row">Registro REPSE</th><td>ARR3191/2024</td></tr>
 </tbody></table>
 </div>
@@ -436,7 +435,6 @@ PAGINAS["nosotros.html"] = ("Nosotros | Química Magna de México",
 <div class="cabeza col"><h2 id="t-cert">Certificación ISO 9001:2015</h2><p class="texto-apoyo">Certificados desde 2016 por TÜV NORD CERT GmbH. Alcance: elaboración y comercialización de productos químicos y servicio de tratamiento de superficies para los sectores industrial, metalmecánico, automotriz, alimenticio e institucional.</p></div>
 <table class="specs certs"><thead><tr><th scope="col">Planta</th><th scope="col">Certificado</th><th scope="col">Vigencia</th><th scope="col"><span class="sr">Documento</span></th></tr></thead><tbody>
 <tr><th scope="row">Saltillo<span class="etq">Telares No. 130, Col. La Aurora · productos químicos y tratamiento de superficies</span></th><td data-t="Certificado">44 100 16 61 0043</td><td data-t="Vigencia">29/11/2025 al 28/11/2028</td><td><a href="assets/docs/certificado-iso-9001-saltillo.pdf">Ver certificado (PDF)</a></td></tr>
-<tr><th scope="row">Arteaga<span class="etq">tratamiento de superficies</span></th><td data-t="Certificado">44 100 16 61 0043 001</td><td data-t="Vigencia">29/11/2025 al 28/11/2028</td><td><a href="assets/docs/certificado-iso-9001-arteaga.pdf">Ver certificado (PDF)</a></td></tr>
 </tbody></table>
 </div>
 </section>
@@ -464,9 +462,10 @@ PAGINAS["contacto.html"] = ("Contacto | Química Magna de México",
 <tr><th scope="row">Ventas</th><td><a href="tel:+528441930105">(844) 193 01 05</a><br><a href="tel:+528444311127">(844) 431 11 27</a></td></tr>
 <tr><th scope="row">WhatsApp</th><td><a href="https://wa.me/528445940545">(844) 594 05 45</a></td></tr>
 <tr><th scope="row">Correo</th><td><a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a></td></tr>
+<tr><th scope="row">Entregas</th><td>Saltillo, Ramos Arizpe y Monterrey.<br>A otras ciudades enviamos por paquetería.</td></tr>
 <tr><th scope="row">Horario</th><td>Lunes a viernes 8:30–18:00<br>Sábado 9:00–14:30</td></tr>
 </tbody></table>
-<p class="nota">Respondemos su cotización en menos de 24 horas.</p></div>
+<p class="nota">Respondemos su cotización en menos de 24 horas en días hábiles.</p></div>
 <div class="pila"><h2 class="h2-m">Escríbanos</h2>""" + formulario() + """</div>
 </div>
 </section>

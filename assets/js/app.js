@@ -45,7 +45,9 @@
     return '<label><input type="radio" name="presentacion" value="' + esc(x) + '"><span><b>' + esc(x) + "</b>" + (l ? "<small>" + esc(l) + "</small>" : "") + "</span></label>";
   }
   /* Cantidad dicha como la diría una persona: "2 tambos de 200 L", "1 galón de 4 L", "12 piezas" */
-  var UNIDADES = { "Galón": ["galón", "galones"], "Porrón": ["porrón", "porrones"], "Tambo": ["tambo", "tambos"], "Contenedor": ["contenedor", "contenedores"], "Aerosol": ["pieza", "piezas"], "Por pieza": ["pieza", "piezas"] };
+  var UNIDADES = QM.unidades || {};
+  /* "Cantidad (cajas)", "Cantidad (sacos)", "Cantidad (galones)" cuando el producto tiene una sola presentación */
+  function rotuloCantidad(p) { var u = p.presentaciones.length < 2 && UNIDADES[p.presentaciones[0]]; return u ? "Cantidad (" + u[u.length - 1] + ")" : "Cantidad"; }
   function cuanto(p, pres, n) {
     var u = UNIDADES[pres], l = litros(p, pres);
     return u ? n + " " + u[n === 1 ? 0 : 1] + (l ? " de " + l : "") : n + " × " + pres;
@@ -61,7 +63,10 @@
     try { v = JSON.parse(localStorage.getItem(CLAVE) || "null"); } catch (e) { v = null; }
     if (!Array.isArray(v)) v = memoria;
     return v.filter(function (x) { return x && producto(x.id) && typeof x.presentacion === "string"; })
-      .map(function (x) { return { id: x.id, presentacion: x.presentacion, cantidad: cantidadDe(x.cantidad) }; });
+      .map(function (x) {
+        var ops = producto(x.id).presentaciones;
+        return { id: x.id, presentacion: ops.length === 1 && ops.indexOf(x.presentacion) < 0 ? ops[0] : x.presentacion, cantidad: cantidadDe(x.cantidad) };
+      });
   }
   function guardar(lista) {
     memoria = lista;
@@ -232,7 +237,7 @@
           (una ? '<p class="una-pres">Presentación: <b>' + esc(p.presentaciones[0]) + "</b></p>"
             : '<fieldset class="grupo"><legend>Elija la presentación<span class="sr"> de ' + esc(p.nombre) + '</span></legend><div class="presentaciones">' +
               p.presentaciones.map(function (x) { return opcionPres(p, x); }).join("") + "</div></fieldset>") +
-          '<label class="campo corto">' + (una ? "Cantidad (piezas)" : "Cantidad") + '<input type="number" name="cantidad" min="1" max="9999" value="1" inputmode="numeric"></label>' +
+          '<label class="campo corto">' + rotuloCantidad(p) + '<input type="number" name="cantidad" min="1" max="9999" value="1" inputmode="numeric"></label>' +
           '<button class="btn btn-chico" type="submit">Agregar</button><button class="enlace" type="button" data-cancelar>Cancelar</button></form>');
         var primero = art0.querySelector(".elegir input"); if (primero) { primero.focus(); if (una && primero.select) primero.select(); }
         return;
@@ -323,7 +328,7 @@
             ops.map(function (o) { return '<option value="' + esc(o) + '"' + (o === x.presentacion ? " selected" : "") + ">" + esc(presTxt(p, o)) + "</option>"; }).join("") + "</select></label>"
           : '<div class="dato"><span>Presentación</span><b>' + esc(presTxt(p, x.presentacion)) + "</b></div>";
         return '<div class="renglon"><div><strong><a href="' + urlProducto(p.id) + '">' + esc(p.nombre) + '</a></strong><br><span class="etq">' + esc(p.linea) + "</span></div>" + pres +
-          '<label><span>' + (p.presentaciones.length < 2 ? "Cantidad (piezas)" : "Cantidad") + '<span class="sr"> de ' + esc(p.nombre) + '</span></span><input type="number" min="1" max="9999" inputmode="numeric" value="' + x.cantidad + '" data-i="' + i + '" data-campo="cantidad"></label>' +
+          '<label><span>' + rotuloCantidad(p) + '<span class="sr"> de ' + esc(p.nombre) + '</span></span><input type="number" min="1" max="9999" inputmode="numeric" value="' + x.cantidad + '" data-i="' + i + '" data-campo="cantidad"></label>' +
           '<button type="button" data-quitar="' + i + '">Quitar<span class="sr"> ' + esc(p.nombre) + "</span></button></div>";
       }).join("") + "</div>" +
         (preguntar
