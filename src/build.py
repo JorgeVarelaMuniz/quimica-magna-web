@@ -8,12 +8,13 @@ Regla: nada de style="..." en el HTML. Todo estilo va en assets/css/styles.css (
 """
 import html as _html
 import json
+import os
 import re
 from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-16m"
+VERSION = "2026-12-16n"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -45,12 +46,26 @@ def etiquetas(p):
         f'<span class="etq c-{k}"><i></i>{esc(DATOS["industrias"][k]["nombre"])}</span>' for k in p["industrias"]
     ) + bio + "</span>"
 
-AVISO_PRUEBA = '<div class="pendiente" role="note"><div class="contenedor">Versión de prueba para revisión interna.</div></div>'
+# Versión de prueba (franja arriba y oculta para Google) o versión final (QM_FINAL=1 al generar)
+FINAL = os.environ.get("QM_FINAL") == "1"
+AVISO_PRUEBA = "" if FINAL else '<div class="pendiente" role="note"><div class="contenedor">Versión de prueba para revisión interna.</div></div>'
+# Las copias de prueba no deben aparecer en Google: competirían con la página real por el mismo contenido
+ROBOTS = "" if FINAL else '<meta name="robots" content="noindex, nofollow">\n'
 
 ORGANIZACION = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "LocalBusiness"],
     "name": "Química Magna de México S.A. de C.V.",
+    "alternateName": "Química Magna de México",
+    "description": "Fabricante de productos químicos para mantenimiento y limpieza industrial en Saltillo. Tratamiento de superficies, limpieza y mantenimiento industrial y tratamiento de aguas.",
+    "image": DOMINIO + "/assets/img/fachada.webp",
+    "hasMap": "https://maps.app.goo.gl/XFxXaTPZkXpVosyT8",
+    "sameAs": ["https://www.instagram.com/qmm_saltillo/", "https://www.facebook.com/p/Qu%C3%ADmica-Magna-de-M%C3%A9xico-100026671777800/"],
+    "areaServed": ["Saltillo", "Ramos Arizpe", "Monterrey"],
+    "openingHoursSpecification": [
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:30", "closes": "18:00"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "14:30"},
+    ],
     "url": DOMINIO + "/",
     "logo": DOMINIO + "/assets/img/logo-qm.png",
     "foundingDate": "2011",
@@ -81,7 +96,7 @@ def head(titulo, descripcion, ruta, datos=None):
 <title>{titulo}</title>
 <meta name="claude:search" content="Sitio web de Química Magna de México, fabricante de productos químicos industriales en Saltillo. Catálogo por categorías, página de cada producto, servicios industriales y lista de cotización.">
 <meta name="description" content="{descripcion}">
-<link rel="canonical" href="{DOMINIO}/{ruta}">
+{ROBOTS}<link rel="canonical" href="{DOMINIO}/{ruta}">
 <meta property="og:title" content="{titulo}">
 <meta property="og:description" content="{descripcion}">
 <meta property="og:type" content="website">
@@ -544,6 +559,25 @@ def main():
         reglas = [l.strip() for l in t.split("/assets/*")[0].splitlines() if ":" in l and not l.startswith("/")]
         ht = ["# Archivo generado por src/build.py. No lo edite a mano.", "ErrorDocument 404 /404.html", "<IfModule mod_headers.c>"]
         ht += ['  Header always set {} "{}"'.format(*[x.strip() for x in l.split(":", 1)]) for l in reglas]
+        ht += ["</IfModule>", "",
+               "# Direcciones de la página anterior: llevan a su lugar en la nueva, para no perder lo que Google ya conoce",
+               "<IfModule mod_rewrite.c>", "  RewriteEngine On"]
+        viejas = [
+            (r"^empresa/?$", "nosotros.html"),
+            (r"^contacto/?$", "contacto.html"),
+            (r"^productos/industria/metal-mecanica/?$", "productos.html?industria=mm"),
+            (r"^productos/industria/au[tr]+omotriz/?$", "productos.html?industria=au"),
+            (r"^productos/industria/institucional/?$", "productos.html?industria=in"),
+            (r"^productos/industria/alimenticia/?$", "productos.html?industria=al"),
+            (r"^productos/industria/aerosoles/?$", "productos.html?linea=Aerosoles"),
+            (r"^productos/?$", "productos.html"),
+            (r"^tratamientos-de-agua/?$", "servicios.html#aguas"),
+            (r"^tratamiento-de-superficies/", "servicios.html#superficies"),
+            (r"^servicios-especializados/?$", "servicios.html#mantenimiento"),
+            (r"^servicios-industriales/Laboratorio", "servicios.html#aguas"),
+            (r"^servicios-industriales/", "servicios.html#mantenimiento"),
+        ]
+        ht += ["  RewriteRule {} /{} [R=301,L,NE]".format(a, b) for a, b in viejas]
         ht += ["</IfModule>", ""]
         (RAIZ / ".htaccess").write_text("\n".join(ht), encoding="utf-8")
     (RAIZ / "assets" / "js" / "datos.js").write_text(

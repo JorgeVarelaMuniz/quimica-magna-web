@@ -571,3 +571,6 @@ a[target="_blank"]:not(.btn):not(.whats-flotante)::after { content: " \2197"; co
 
 /* Aclaración chica debajo de un rótulo de tabla */
 .specs th .etq { display: block; margin-top: 2px; font-weight: 400; line-height: 1.4; }
+
+/* Aviso de que el buscador corrigió una palabra mal escrita */
+.tambien.corregido { font-weight: 600; color: var(--texto); }

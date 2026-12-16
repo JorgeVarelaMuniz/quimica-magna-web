@@ -132,6 +132,45 @@
       var texto = norm(p.nombre + " " + p.descripcion + " " + p.linea + " " + p.industrias.map(function (k) { return QM.industrias[k].nombre; }).join(" "));
       return palabras(consulta).every(function (t) { return variantes(t).some(function (v) { return texto.indexOf(v) >= 0; }); });
     }
+    /* Errores de dedo: si una palabra no existe en el catálogo, se busca la más parecida (una letra de diferencia
+       en palabras cortas, dos en las largas) y se muestran esos resultados, diciendo qué se corrigió */
+    function distancia(a, b, max) {
+      if (Math.abs(a.length - b.length) > max) return max + 1;
+      var ant = [], i, j;
+      for (j = 0; j <= b.length; j++) ant[j] = j;
+      for (i = 1; i <= a.length; i++) {
+        var act = [i], minimo = i;
+        for (j = 1; j <= b.length; j++) {
+          var c = Math.min(ant[j] + 1, act[j - 1] + 1, ant[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+          if (i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) c = Math.min(c, ant2[j - 2] + 1); /* letras volteadas */
+          act[j] = c; if (c < minimo) minimo = c;
+        }
+        if (minimo > max) return max + 1;
+        var ant2 = ant; ant = act;
+      }
+      return ant[b.length];
+    }
+    var VOCABULARIO = null;
+    function vocabulario() {
+      if (VOCABULARIO) return VOCABULARIO;
+      var v = {};
+      QM.productos.forEach(function (p) { norm(p.nombre + " " + p.descripcion + " " + p.linea).split(/[^a-z0-9]+/).forEach(function (w) { if (w.length > 3) v[w] = 1; }); });
+      (QM.servicios || []).forEach(function (sv) { norm(sv.palabras).split(/[^a-z0-9]+/).forEach(function (w) { if (w.length > 3) v[w] = 1; }); });
+      Object.keys(QM.sinonimos || {}).forEach(function (w) { v[w] = 1; });
+      return (VOCABULARIO = Object.keys(v));
+    }
+    function existe(t) { return QM.productos.some(function (p) { return coincide(p, t); }) || serviciosDe(t).length > 0; }
+    function corregir(consulta) {
+      var cambio = false;
+      var salida = palabras(consulta).map(function (t) {
+        if (t.length < 4 || existe(t)) return t;
+        var limite = t.length >= 8 ? 2 : 1, mejor = null, md = limite + 1;
+        vocabulario().forEach(function (w) { var d = distancia(t, w, limite); if (d < md) { md = d; mejor = w; } });
+        if (mejor) { cambio = true; return mejor; }
+        return t;
+      });
+      return cambio ? salida.join(" ") : null;
+    }
     /* Si lo que se busca es un servicio (pavonado, galvanizado, laboratorio…), se ofrece el enlace */
     function serviciosDe(consulta) {
       var t = palabras(consulta);
@@ -183,14 +222,29 @@
         if (f.q && !coincide(p, f.q)) return false;
         return true;
       });
+      /* Sin resultados: se intenta con la palabra más parecida del catálogo */
+      var buscado = f.q, corregido = "";
+      if (f.q && !lista.length && !serviciosDe(f.q).length) {
+        var c = corregir(f.q);
+        if (c) {
+          var otra = QM.productos.filter(function (p) { return coincide(p, c); });
+          if (otra.length || serviciosDe(c).length) { lista = otra; buscado = c; corregido = c; }
+        }
+      }
+      /* Primero los productos que llevan la palabra en el nombre */
+      if (f.q) {
+        var enNombre = function (p) { var n = norm(p.nombre); return palabras(buscado).some(function (t) { return n.indexOf(raizDe(t)) >= 0; }) ? 0 : 1; };
+        lista = lista.map(function (p, i) { return [enNombre(p), i, p]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
+      }
       var enLista = leer().map(function (x) { return x.id; });
       var conteo = lista.length === 1 ? "1 producto" : lista.length + " productos";
       var titulo, cuerpo;
       if (f.q) {
         /* Al buscar, los resultados ocupan el lugar de las categorías: se ven en cuanto se escribe */
-        titulo = "Resultados para “" + f.q + "”";
-        var sv = serviciosDe(f.q);
-        var enServicios = sv.length ? '<p class="tambien">En Servicios: ' + sv.map(function (x) { return '<a href="servicios.html#' + x.id + '">' + esc(x.nombre) + "</a>"; }).join(" · ") + "</p>" : "";
+        titulo = "Resultados para “" + buscado + "”";
+        var sv = serviciosDe(buscado);
+        var aviso = corregido ? '<p class="tambien corregido">No encontramos “' + esc(f.q) + '”. Le mostramos los resultados de “' + esc(corregido) + '”.</p>' : "";
+        var enServicios = aviso + (sv.length ? '<p class="tambien">En Servicios: ' + sv.map(function (x) { return '<a href="servicios.html#' + x.id + '">' + esc(x.nombre) + "</a>"; }).join(" · ") + "</p>" : "");
         if (lista.length) cuerpo = enServicios + listaHtml(lista, enLista, "h3");
         else {
           if (zona) zona.classList.add("sin-resultados");
