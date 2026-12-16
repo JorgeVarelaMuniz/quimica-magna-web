@@ -102,6 +102,8 @@
     if (!cats || !res) return;
     var params = new URLSearchParams(location.search);
     var f = { q: params.get("q") || "", ind: params.get("industria") || "", lin: params.get("linea") || "", todos: params.get("todos") === "1" };
+    /* Enlaces viejos con el nombre anterior de la categoría siguen funcionando */
+    if (f.lin === "Químicos para agua") f.lin = "Químicos para tratamiento de agua";
     if (!QM.lineas[f.lin]) f.lin = "";
     if (!QM.industrias[f.ind]) f.ind = "";
     var q = $(".buscador input"); q.value = f.q;

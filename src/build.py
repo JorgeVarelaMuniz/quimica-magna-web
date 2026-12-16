@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-16b"
+VERSION = "2026-12-16c"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -370,7 +370,7 @@ SERVICIOS = [
     ("aguas", "Tratamiento de aguas", "assets/img/tratamiento-agua.webp", "servicios",
      "Análisis de laboratorio, equipos, pólizas de mantenimiento y agua de proceso.",
      "Tratamiento de aguas y análisis de laboratorio",
-     'Los químicos se cotizan aparte, en Productos: <a href="productos.html?linea=Qu%C3%ADmicos%20para%20agua">Químicos para agua</a> y <a href="productos.html?linea=Albercas">Albercas</a>.', [
+     'Los químicos se cotizan aparte, en Productos: <a href="productos.html?linea=Qu%C3%ADmicos%20para%20tratamiento%20de%20agua">Químicos para tratamiento de agua</a> y <a href="productos.html?linea=Albercas">Albercas</a>.', [
         ("Análisis de laboratorio", "Análisis fisicoquímicos y microbiológicos de agua, con los parámetros de las normas NOM-001, NOM-002 y NOM-003 de SEMARNAT y la NOM-127-SSA1. También analizamos muestras de procesos industriales. El tiempo de entrega depende del análisis."),
         ("Equipos e instalación", "Venta e instalación de equipos para plantas tratadoras de agua. Un técnico lo acompaña durante la compra y la instalación."),
         ("Póliza integral de mantenimiento", "Asesoría técnica y visita semanal de personal calificado. Caracterizamos su agua en nuestro laboratorio."),
