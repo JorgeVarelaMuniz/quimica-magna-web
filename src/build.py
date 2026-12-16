@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-15t"
+VERSION = "2026-12-15u"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -314,7 +314,7 @@ def pagina_producto(p):
 <form id="f-form" class="pila" novalidate>
 {eleccion}
 <div class="acciones abajo">
-<label class="campo corto">Cantidad<input id="f-cant" type="number" min="1" max="9999" value="1" inputmode="numeric"></label>
+<label class="campo corto{" piezas" if len(pres) == 1 else ""}">{"Cantidad (piezas)" if len(pres) == 1 else "Cantidad"}<input id="f-cant" type="number" min="1" max="9999" value="1" inputmode="numeric"></label>
 <button class="btn" type="submit">Agregar a mi cotización</button>
 </div>
 <p class="mensaje" id="f-ok" hidden role="status">Agregado. <a href="cotizacion.html">Ver mi cotización</a></p>

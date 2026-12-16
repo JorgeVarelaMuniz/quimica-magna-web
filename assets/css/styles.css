@@ -231,6 +231,7 @@ a.fila:hover { background: var(--resalte); color: inherit; }
 .campo { display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600; }
 .campo.completo, .form .completo { grid-column: 1 / -1; }
 .campo.corto { width: 110px; }
+.campo.corto.piezas { width: 160px; }
 .campo input, .campo select, .campo textarea { font: 400 16px var(--fuente); color: var(--superficie-texto); background: var(--superficie); border: 1.5px solid var(--borde-campo); border-radius: var(--radio); padding: 11px 14px; min-height: 48px; width: 100%; }
 .campo textarea { resize: vertical; min-height: 110px; }
 .campo .ayuda { font-weight: 400; font-size: 14px; color: var(--texto-suave); }
@@ -448,6 +449,8 @@ a.fila:hover { background: var(--resalte); color: inherit; }
 .elegir .grupo legend { font-size: 14px; margin-bottom: 8px; }
 .elegir .presentaciones span { min-height: 44px; padding: 0 14px; }
 .elegir .campo.corto { width: 96px; }
+.elegir.una .una-pres { flex: 1 1 200px; margin: 0; align-self: center; }
+.elegir.una .campo.corto { width: 150px; }
 .elegir .enlace { min-height: 44px; }
 .elegir .error-campo { margin-top: 8px; }
 #f-pres .error-campo { margin-top: 10px; }

@@ -211,15 +211,17 @@
       var b = e.target.closest("[data-agregar]");
       if (b) {
         var p = producto(b.dataset.agregar), art0 = b.closest(".prod");
-        /* Con una sola presentación no hay nada que elegir: se agrega de una vez */
-        if (p.presentaciones.length < 2) { agregar(p.id, p.presentaciones[0], 1); b.outerHTML = enLaLista; avisoAgregado(p, p.presentaciones[0], 1); return; }
+        /* Con una sola presentación (aerosol, por pieza) no se elige presentación, pero sí se pregunta la cantidad */
+        var una = p.presentaciones.length < 2;
         res.querySelectorAll(".elegir").forEach(function (x) { cerrarElegir(x); });
         b.hidden = true;
-        art0.insertAdjacentHTML("beforeend", '<form class="elegir" data-elegir="' + p.id + '" novalidate><fieldset class="grupo"><legend>Elija la presentación<span class="sr"> de ' + esc(p.nombre) + '</span></legend><div class="presentaciones">' +
-          p.presentaciones.map(function (x) { return '<label><input type="radio" name="presentacion" value="' + esc(x) + '"><span>' + esc(x) + "</span></label>"; }).join("") +
-          '</div></fieldset><label class="campo corto">Cantidad<input type="number" name="cantidad" min="1" max="9999" value="1" inputmode="numeric"></label>' +
+        art0.insertAdjacentHTML("beforeend", '<form class="elegir' + (una ? " una" : "") + '" data-elegir="' + p.id + '" novalidate>' +
+          (una ? '<p class="una-pres">Presentación: <b>' + esc(p.presentaciones[0]) + "</b></p>"
+            : '<fieldset class="grupo"><legend>Elija la presentación<span class="sr"> de ' + esc(p.nombre) + '</span></legend><div class="presentaciones">' +
+              p.presentaciones.map(function (x) { return '<label><input type="radio" name="presentacion" value="' + esc(x) + '"><span>' + esc(x) + "</span></label>"; }).join("") + "</div></fieldset>") +
+          '<label class="campo corto">' + (una ? "Cantidad (piezas)" : "Cantidad") + '<input type="number" name="cantidad" min="1" max="9999" value="1" inputmode="numeric"></label>' +
           '<button class="btn btn-chico" type="submit">Agregar a mi cotización</button><button class="enlace" type="button" data-cancelar>Cancelar</button></form>');
-        var primero = art0.querySelector(".elegir input"); if (primero) primero.focus();
+        var primero = art0.querySelector(".elegir input"); if (primero) { primero.focus(); if (una && primero.select) primero.select(); }
         return;
       }
       var c = e.target.closest("[data-cancelar]");
@@ -237,6 +239,7 @@
       e.preventDefault();
       var p = producto(form.dataset.elegir), pres = form.querySelector("input[name=presentacion]:checked"), grupo = form.querySelector(".grupo");
       var viejo = form.querySelector(".error-campo"); if (viejo) viejo.remove();
+      if (!grupo) pres = { value: p.presentaciones[0] };
       if (!pres) {
         grupo.insertAdjacentHTML("beforeend", '<p class="error-campo" role="alert">Elija una presentación.</p>');
         form.querySelector("input[name=presentacion]").focus(); return;
