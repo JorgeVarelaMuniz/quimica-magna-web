@@ -568,3 +568,6 @@ a[target="_blank"]:not(.btn):not(.whats-flotante)::after { content: " \2197"; co
 /* Elegir con qué correo se envía la solicitud */
 .mensaje.elegir-correo .botones { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
 .mensaje.elegir-correo .btn { min-height: 46px; padding: 0 18px; font-size: 15px; }
+
+/* Aclaración chica debajo de un rótulo de tabla */
+.specs th .etq { display: block; margin-top: 2px; font-weight: 400; line-height: 1.4; }

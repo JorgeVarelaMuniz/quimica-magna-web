@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-16h"
+VERSION = "2026-12-16i"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -444,7 +444,7 @@ PAGINAS["nosotros.html"] = ("Nosotros | Química Magna de México",
 <p class="lead">Desde 2011 fabricamos en Saltillo productos profesionales para el mantenimiento y la limpieza industrial, probados en la industria, el comercio y las instituciones.</p></div>
 <table class="specs arriba"><tbody>
 <tr><th scope="row">Razón social</th><td>Química Magna de México S.A. de C.V.</td></tr>
-<tr><th scope="row">Registro REPSE</th><td>ARR3191/2024</td></tr>
+<tr><th scope="row">Registro REPSE<span class="etq">Registro de la STPS para prestar servicios especializados</span></th><td>ARR3191/2024</td></tr>
 </tbody></table>
 </div>
 </section>

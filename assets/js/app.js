@@ -450,6 +450,8 @@
         msg.innerHTML = "<p>¿Con qué correo quiere enviarla?</p>" +
           '<div class="botones"><button type="button" class="btn btn-sec" data-correo="gmail">Gmail</button>' +
           '<button type="button" class="btn btn-sec" data-correo="outlook">Outlook o Hotmail</button>' +
+          '<button type="button" class="btn btn-sec" data-correo="empresa">Outlook de empresa (Microsoft 365)</button>' +
+          '<button type="button" class="btn btn-sec" data-correo="yahoo">Yahoo</button>' +
           '<button type="button" class="btn btn-sec" data-correo="app">Otro programa de correo</button></div>' +
           '<p class="plan-b">Se abre con la solicitud ya escrita para ' + esc(QM.empresa.correo) + ". Solo falta presionar Enviar ahí.</p>";
         var b = msg.querySelector("[data-correo]"); if (b) b.focus();
@@ -459,13 +461,14 @@
         var para = encodeURIComponent(QM.empresa.correo), a = encodeURIComponent(asunto()), c = larga ? "" : encodeURIComponent(t);
         if (cual === "app") location.href = "mailto:" + QM.empresa.correo + "?subject=" + a + (larga ? "" : "&body=" + c);
         else {
-          var url = cual === "gmail"
-            ? "https://mail.google.com/mail/?view=cm&fs=1&to=" + para + "&su=" + a + (larga ? "" : "&body=" + c)
-            : "https://outlook.live.com/mail/0/deeplink/compose?to=" + para + "&subject=" + a + (larga ? "" : "&body=" + c);
+          /* Direcciones de "redactar" de cada servicio; Gmail llama "su" al asunto */
+          var base = { gmail: "https://mail.google.com/mail/?view=cm&fs=1&to=", outlook: "https://outlook.live.com/mail/0/deeplink/compose?to=",
+                       empresa: "https://outlook.office.com/mail/deeplink/compose?to=", yahoo: "https://compose.mail.yahoo.com/?to=" }[cual];
+          var url = base + para + (cual === "gmail" ? "&su=" : "&subject=") + a + (larga ? "" : "&body=" + c);
           var w = window.open(url, "_blank");
           if (w) { try { w.opener = null; } catch (e) { /* otro origen */ } } else { location.href = url; }
         }
-        avisar({ gmail: "Gmail en otra pestaña", outlook: "Outlook en otra pestaña", app: "su programa de correo" }[cual], larga, !celular);
+        avisar({ gmail: "Gmail en otra pestaña", outlook: "Outlook en otra pestaña", empresa: "Outlook en otra pestaña", yahoo: "Yahoo en otra pestaña", app: "su programa de correo" }[cual], larga, !celular);
       }
       var celular = !!(window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches);
       function enviar(canal) {
