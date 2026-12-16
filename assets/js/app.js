@@ -452,8 +452,10 @@
           '<button type="button" class="btn btn-sec" data-correo="outlook">Outlook o Hotmail (personal)</button>' +
           '<button type="button" class="btn btn-sec" data-correo="empresa">Outlook del trabajo (Microsoft 365)</button>' +
           '<button type="button" class="btn btn-sec" data-correo="yahoo">Yahoo</button>' +
-          '<button type="button" class="btn btn-sec" data-correo="app">Otro programa de correo</button></div>' +
-          '<p class="plan-b">Se abre con la solicitud ya escrita para ' + esc(QM.empresa.correo) + ". Solo falta presionar Enviar ahí.</p>";
+          /* iCloud no tiene enlace para redactar en su página; en las Mac se usa la app Mail, que sí lo admite */
+          (enMac ? '<button type="button" class="btn btn-sec" data-correo="app">Mail de Apple (iCloud)</button>' : "") + "</div>" +
+          '<p class="plan-b">Se abre con la solicitud ya escrita para ' + esc(QM.empresa.correo) + ". Solo falta presionar Enviar ahí.</p>" +
+          '<p class="plan-b">¿Usa otro correo? <button type="button" class="enlace" data-copiar>Copie su solicitud</button> y envíela a ' + esc(QM.empresa.correo) + ".</p>";
         var b = msg.querySelector("[data-correo]"); if (b) b.focus();
       }
       function abrirCorreo(cual) {
@@ -465,15 +467,13 @@
           var base = { gmail: "https://mail.google.com/mail/?view=cm&fs=1&to=", outlook: "https://outlook.live.com/mail/0/deeplink/compose?to=",
                        empresa: "https://outlook.office.com/mail/deeplink/compose?to=", yahoo: "https://compose.mail.yahoo.com/?to=" }[cual];
           var url = base + para + (cual === "gmail" ? "&su=" : "&subject=") + a + (larga ? "" : "&body=" + c);
-          /* Gmail y Outlook solo ofrecen su vista de "redactar" a pantalla completa para un mensaje ya escrito.
-             Para que no tape todo, se abre en una ventana chica encima del sitio, como una ventana de mensaje. */
-          var an = Math.min(760, screen.availWidth - 40), al = Math.min(720, screen.availHeight - 80);
-          var x = Math.max(0, Math.round((window.screenX || 0) + ((window.outerWidth || an) - an) / 2)), y = Math.max(0, Math.round((window.screenY || 0) + 60));
-          var w = window.open(url, "qm-correo", "popup=yes,width=" + an + ",height=" + al + ",left=" + x + ",top=" + y);
+          /* Se abre en una pestaña normal (la ventana chica aparte se probó y confundía más) */
+          var w = window.open(url, "_blank");
           if (w) { try { w.opener = null; } catch (e) { /* otro origen */ } } else { location.href = url; }
         }
-        avisar({ gmail: "Gmail en una ventana aparte", outlook: "Outlook en una ventana aparte", empresa: "Outlook en una ventana aparte", yahoo: "Yahoo en una ventana aparte", app: "su programa de correo" }[cual], larga, !celular);
+        avisar({ gmail: "Gmail en otra pestaña", outlook: "Outlook en otra pestaña", empresa: "Outlook en otra pestaña", yahoo: "Yahoo en otra pestaña", app: "su programa de correo" }[cual], larga, !celular);
       }
+      var enMac = /Mac/i.test(navigator.platform || "") && !("ontouchend" in document);
       var celular = !!(window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches);
       function enviar(canal) {
         if (!validar()) { msg.hidden = true; return; }
