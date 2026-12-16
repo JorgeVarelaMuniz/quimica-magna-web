@@ -127,8 +127,8 @@
       return '<article class="prod' + (img ? " con-foto" : "") + '">' +
         (img ? '<a class="prod-foto" href="' + href + '" tabindex="-1" aria-hidden="true"><img class="entera" src="' + esc(img) + '" alt="" loading="lazy" width="160" height="160"></a>' : '<span class="prod-foto vacia"></span>') +
         '<div class="prod-txt"><' + h + '><a class="nombre" href="' + href + '">' + esc(p.nombre) + "</a></" + h + "><p>" + esc(p.descripcion) + "</p>" + (sinEtiquetas ? "" : etiquetas(p)) + "</div>" +
-        '<div class="prod-acc">' + (ya ? enLaLista : '<button class="btn btn-sec btn-chico" type="button" data-agregar="' + p.id + '">Agregar<span class="sr"> ' + esc(p.nombre) + " a mi cotización</span></button>") +
-        '<a class="ver" href="' + href + '">Ver detalles<span class="sr"> de ' + esc(p.nombre) + '</span> <span aria-hidden="true">→</span></a></div></article>';
+        '<div class="prod-acc">' + (ya ? enLaLista : '<button class="btn btn-sec btn-chico" type="button" data-agregar="' + p.id + '">Agregar a cotización<span class="sr">: ' + esc(p.nombre) + "</span></button>") +
+        "</div></article>";
     }
     function listaHtml(lista, enLista, h) {
       /* Los que ya tienen foto propia van primero, para que la lista no quede salteada */
@@ -227,7 +227,7 @@
             : '<fieldset class="grupo"><legend>Elija la presentación<span class="sr"> de ' + esc(p.nombre) + '</span></legend><div class="presentaciones">' +
               p.presentaciones.map(function (x) { return opcionPres(p, x); }).join("") + "</div></fieldset>") +
           '<label class="campo corto">' + (una ? "Cantidad (piezas)" : "Cantidad") + '<input type="number" name="cantidad" min="1" max="9999" value="1" inputmode="numeric"></label>' +
-          '<button class="btn btn-chico" type="submit">Agregar a mi cotización</button><button class="enlace" type="button" data-cancelar>Cancelar</button></form>');
+          '<button class="btn btn-chico" type="submit">Agregar</button><button class="enlace" type="button" data-cancelar>Cancelar</button></form>');
         var primero = art0.querySelector(".elegir input"); if (primero) { primero.focus(); if (una && primero.select) primero.select(); }
         return;
       }
@@ -300,11 +300,11 @@
     if (!cont) return;
     function pintar(preguntar) {
       var lista = leer();
-      /* La pista de “Detalles” cambia según haya o no productos en la lista */
+      /* La pista de “Comentarios” cambia según haya o no productos en la lista */
       var ayuda = document.querySelector("form[data-con-lista] .ayuda");
-      if (ayuda) ayuda.textContent = lista.length ? "Uso, lugar de entrega o cualquier aclaración" : "Producto, cantidad o problema a resolver";
+      if (ayuda) ayuda.textContent = lista.length ? "Por ejemplo: para qué lo va a usar o a qué ciudad se envía." : "Escriba qué producto busca, cuánto necesita o qué problema quiere resolver.";
       if (!lista.length) {
-        cont.innerHTML = '<p class="vacio">Su lista está vacía. Agregue productos desde el catálogo o describa lo que necesita en “Detalles”.</p>' +
+        cont.innerHTML = '<p class="vacio">Su lista está vacía. Agregue productos desde el catálogo o describa lo que necesita en “Comentarios”.</p>' +
           '<p><a class="btn btn-sec" href="productos.html">Ver productos</a></p>';
         return;
       }
@@ -317,7 +317,7 @@
             ops.map(function (o) { return '<option value="' + esc(o) + '"' + (o === x.presentacion ? " selected" : "") + ">" + esc(presTxt(p, o)) + "</option>"; }).join("") + "</select></label>"
           : '<div class="dato"><span>Presentación</span><b>' + esc(presTxt(p, x.presentacion)) + "</b></div>";
         return '<div class="renglon"><div><strong><a href="' + urlProducto(p.id) + '">' + esc(p.nombre) + '</a></strong><br><span class="etq">' + esc(p.linea) + "</span></div>" + pres +
-          '<label><span>Cantidad<span class="sr"> de ' + esc(p.nombre) + '</span></span><input type="number" min="1" max="9999" inputmode="numeric" value="' + x.cantidad + '" data-i="' + i + '" data-campo="cantidad"></label>' +
+          '<label><span>' + (p.presentaciones.length < 2 ? "Cantidad (piezas)" : "Cantidad") + '<span class="sr"> de ' + esc(p.nombre) + '</span></span><input type="number" min="1" max="9999" inputmode="numeric" value="' + x.cantidad + '" data-i="' + i + '" data-campo="cantidad"></label>' +
           '<button type="button" data-quitar="' + i + '">Quitar<span class="sr"> ' + esc(p.nombre) + "</span></button></div>";
       }).join("") + "</div>" +
         (preguntar
@@ -356,7 +356,8 @@
         if (lista) r.push("Productos:\n" + lista);
         /* Los detalles conservan sus renglones, pero sin huecos ni espacios al final */
         var det = String(d.get("detalles") || "").replace(/\r\n?/g, "\n").split("\n").map(function (x) { return x.replace(/\s+$/, ""); }).join("\n").replace(/\n{3,}/g, "\n\n").trim();
-        if (det) r.push("Detalles: " + det);
+        var campoDet = form.querySelector("[name=detalles]");
+        if (det) r.push(((campoDet && campoDet.dataset.etiqueta) || "Comentarios") + ": " + det);
         return r.join("\n");
       }
       function limpiar(campo) {
@@ -440,12 +441,21 @@
 
   /* ---------- Formulario prellenado desde un servicio ---------- */
   function prellenar() {
-    var p = new URLSearchParams(location.search), serv = p.get("servicio"), tipo = p.get("tipo");
-    if (!serv) return;
+    var p = new URLSearchParams(location.search), tipo = p.get("tipo");
+    /* La pista del mensaje dice qué conviene escribir según lo que se pide */
+    var PISTAS = {
+      "Productos químicos": "Por ejemplo: qué producto busca, cuánto necesita o qué quiere limpiar.",
+      "Tratamiento de superficies": "Por ejemplo: qué tratamiento (zincado, pavonado…), qué piezas son, de qué material y cuántas.",
+      "Limpieza y mantenimiento industrial": "Por ejemplo: qué instalación o equipo es, de qué tamaño y en qué ciudad está.",
+      "Tratamiento de aguas y análisis de laboratorio": "Por ejemplo: qué equipo o sistema tiene, o qué análisis necesita."
+    };
     document.querySelectorAll("form[data-solicitud]").forEach(function (form) {
-      var sel = form.querySelector("[name=necesidad]"), det = form.querySelector("[name=detalles]");
-      if (sel && tipo) Array.prototype.forEach.call(sel.options, function (o) { if (o.textContent === tipo) sel.value = o.value; });
-      if (det && !det.value) det.value = "Servicio: " + serv + "\n";
+      var sel = form.querySelector("[name=necesidad]"), ayuda = form.querySelector(".ayuda");
+      if (!sel) return;
+      if (tipo) Array.prototype.forEach.call(sel.options, function (o) { if (o.textContent === tipo) sel.value = o.value; });
+      function pista() { if (ayuda && PISTAS[sel.value]) ayuda.textContent = PISTAS[sel.value]; }
+      sel.addEventListener("change", pista);
+      pista();
     });
   }
 

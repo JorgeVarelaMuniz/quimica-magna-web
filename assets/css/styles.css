@@ -482,7 +482,6 @@ a.fila:hover { background: var(--resalte); color: inherit; }
   .prod-foto.vacia { display: none; }
   .prod-acc { grid-column: 1 / -1; justify-content: space-between; }
 }
-.ver { font-weight: 600; font-size: 15px; white-space: nowrap; }
 
 /* ============ Portada con fotos de fondo que cambian ============ */
 .hero { position: relative; isolation: isolate; overflow: hidden; padding: 0; background: var(--marino-2); color: #fff; }

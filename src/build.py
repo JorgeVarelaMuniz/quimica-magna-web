@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-15v"
+VERSION = "2026-12-15w"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -158,7 +158,7 @@ def pie(whats_url=None, whats_texto="WhatsApp"):
 """
 
 
-def formulario(con_necesidad=True, con_lista=False, ayuda="Producto, cantidad, planta o problema a resolver"):
+def formulario(con_necesidad=True, con_lista=False, ayuda="Por ejemplo: qué producto busca, cuánto necesita o qué quiere limpiar.", campo="Mensaje"):
     """Solicitud por WhatsApp o correo. No pide correo ni teléfono: quien escribe ya queda identificado por el medio que usa."""
     necesidad = ('<label class="campo completo">¿Qué necesita?<select name="necesidad"><option>Productos químicos</option><option>Tratamiento de superficies</option>'
                  '<option>Limpieza y mantenimiento industrial</option><option>Tratamiento de aguas y análisis de laboratorio</option></select></label>') if con_necesidad else ""
@@ -166,7 +166,7 @@ def formulario(con_necesidad=True, con_lista=False, ayuda="Producto, cantidad, p
 <label class="campo"><span>Nombre <span class="req" aria-hidden="true">*</span></span><input name="nombre" required autocomplete="name" maxlength="80"></label>
 <label class="campo"><span>Empresa <span class="opc">(opcional)</span></span><input name="empresa" autocomplete="organization" maxlength="100"></label>
 {necesidad}
-<label class="campo completo"><span>Detalles <span class="opc">(opcional)</span></span><span class="ayuda">{ayuda}</span><textarea name="detalles" maxlength="1000"></textarea></label>
+<label class="campo completo"><span>{campo} <span class="opc">(opcional)</span></span><span class="ayuda">{ayuda}</span><textarea name="detalles" maxlength="1000" data-etiqueta="{campo}"></textarea></label>
 <div class="completo botones"><button class="btn" type="submit" data-canal="whatsapp">Enviar por WhatsApp</button><button class="btn btn-sec" type="button" data-canal="correo">Enviar por correo</button></div>
 <p class="aviso-form completo">Le respondemos por el mismo medio, en menos de 24 horas. <span class="req" aria-hidden="true">*</span> Obligatorio. Usamos sus datos solo para responder esta solicitud: <a href="aviso-de-privacidad.html">aviso de privacidad</a>.</p>
 <div class="mensaje completo" data-mensaje hidden role="status" aria-live="polite"></div>
@@ -482,7 +482,7 @@ PAGINAS["cotizacion.html"] = ("Mi cotización | Química Magna de México",
 <div class="pila"><h1>Mi cotización</h1>
 <p class="texto-apoyo">Revise su lista, escriba su nombre y envíe la solicitud.</p>
 <div id="lista-cotizacion"></div></div>
-<div class="pila"><h2 class="h2-m">Sus datos</h2>""" + formulario(con_necesidad=False, con_lista=True, ayuda="Uso, lugar de entrega o cualquier aclaración") + """</div>
+<div class="pila"><h2 class="h2-m">Sus datos</h2>""" + formulario(con_necesidad=False, con_lista=True, ayuda="Por ejemplo: para qué lo va a usar o a qué ciudad se envía.", campo="Comentarios") + """</div>
 </div>
 </section>
 """, None)
