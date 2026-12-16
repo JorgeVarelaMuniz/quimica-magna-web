@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-16p"
+VERSION = "2026-12-16q"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -321,7 +321,6 @@ def fila_html(p, h, sin_etiquetas):
 
 
 def lista_html(lista, h):
-    lista = [p for p in lista if p.get("foto")] + [p for p in lista if not p.get("foto")]
     con_fotos = any(p.get("foto") for p in lista) or DATOS["opciones"].get("fotoDeCategoriaEnTarjetas")
     clave = lambda p: (tuple(p["industrias"]), bool(p["biodegradable"]))
     iguales = len(lista) > 1 and all(clave(p) == clave(lista[0]) for p in lista)

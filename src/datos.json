@@ -251,6 +251,16 @@
       "fotoAlto": 356
     },
     {
+      "id": "magno-clean-mdi",
+      "nombre": "Magno Clean MDI",
+      "linea": "Desengrasantes",
+      "industrias": [
+        "mm"
+      ],
+      "descripcion": "Detergente líquido biodegradable con efecto desengrasante que penetra las áreas sucias y remueve polvo, grasa y otros contaminantes.",
+      "biodegradable": true
+    },
+    {
       "id": "magno-solv-f4",
       "nombre": "Magno Solv F4",
       "linea": "Desengrasantes",
@@ -274,16 +284,6 @@
       "foto": "assets/img/prod/magno-solv-f3.webp",
       "fotoAncho": 361,
       "fotoAlto": 472
-    },
-    {
-      "id": "magno-clean-mdi",
-      "nombre": "Magno Clean MDI",
-      "linea": "Desengrasantes",
-      "industrias": [
-        "mm"
-      ],
-      "descripcion": "Detergente líquido biodegradable con efecto desengrasante que penetra las áreas sucias y remueve polvo, grasa y otros contaminantes.",
-      "biodegradable": true
     },
     {
       "id": "magno-sprex-i",
@@ -344,6 +344,15 @@
       "descripcion": "Limpia óxido y escoria de piezas metálicas. Desoxida en cuestión de minutos."
     },
     {
+      "id": "magno-clean-ox",
+      "nombre": "Magno Clean OX",
+      "linea": "Ácidos y decapantes",
+      "industrias": [
+        "mm"
+      ],
+      "descripcion": "Ayuda a eliminar el óxido de superficies ferrosas y acondiciona el metal para que los recubrimientos se adhieran mejor."
+    },
+    {
       "id": "magno-dex-5000",
       "nombre": "Magno Dex 5000",
       "linea": "Ácidos y decapantes",
@@ -355,15 +364,6 @@
       "foto": "assets/img/prod/magno-dex-5000.webp",
       "fotoAncho": 346,
       "fotoAlto": 450
-    },
-    {
-      "id": "magno-clean-ox",
-      "nombre": "Magno Clean OX",
-      "linea": "Ácidos y decapantes",
-      "industrias": [
-        "mm"
-      ],
-      "descripcion": "Ayuda a eliminar el óxido de superficies ferrosas y acondiciona el metal para que los recubrimientos se adhieran mejor."
     },
     {
       "id": "magno-dex-3000",
@@ -433,6 +433,15 @@
       "descripcion": "Solución para ataque de metales, compuesta de un ácido oxidante y alcohol."
     },
     {
+      "id": "magno-coolant-sm",
+      "nombre": "Magno Coolant SM",
+      "linea": "Refrigerantes y antioxidantes",
+      "industrias": [
+        "mm"
+      ],
+      "descripcion": "Aceite emulsificable en agua para corte y esmerilado de trabajo pesado. Recomendado para machueleado."
+    },
+    {
       "id": "magno-coolant-smd02",
       "nombre": "Magno Coolant SMD02",
       "linea": "Refrigerantes y antioxidantes",
@@ -446,13 +455,13 @@
       "fotoAlto": 388
     },
     {
-      "id": "magno-coolant-sm",
-      "nombre": "Magno Coolant SM",
+      "id": "magno-coolant-alc-1-em",
+      "nombre": "Magno Coolant ALC 1 EM",
       "linea": "Refrigerantes y antioxidantes",
       "industrias": [
         "mm"
       ],
-      "descripcion": "Aceite emulsificable en agua para corte y esmerilado de trabajo pesado. Recomendado para machueleado."
+      "descripcion": "Aceite semisintético emulsionable en agua para mecanizado de aluminio, bronce, latón y acero al carbón."
     },
     {
       "id": "magno-coolant-s",
@@ -462,15 +471,6 @@
         "mm"
       ],
       "descripcion": "Refrigerante sintético miscible en agua para esmerilado donde las tolerancias y el acabado son críticos."
-    },
-    {
-      "id": "magno-coolant-alc-1-em",
-      "nombre": "Magno Coolant ALC 1 EM",
-      "linea": "Refrigerantes y antioxidantes",
-      "industrias": [
-        "mm"
-      ],
-      "descripcion": "Aceite semisintético emulsionable en agua para mecanizado de aluminio, bronce, latón y acero al carbón."
     },
     {
       "id": "stamp-press-magno",
@@ -560,6 +560,15 @@
       "descripcion": "Fluido térmico a base de monoetilenglicol que controla la corrosión en metales."
     },
     {
+      "id": "aflojatodo-magno",
+      "nombre": "Aflojatodo Magno",
+      "linea": "Solventes",
+      "industrias": [
+        "au"
+      ],
+      "descripcion": "Lubricante que penetra las áreas de contacto; auxiliar para desarmar y desmontar piezas de equipos y maquinaria."
+    },
+    {
       "id": "dielectrol-28",
       "nombre": "Dielectrol 28",
       "linea": "Solventes",
@@ -570,15 +579,6 @@
       "foto": "assets/img/prod/dielectrol-28.webp",
       "fotoAncho": 396,
       "fotoAlto": 516
-    },
-    {
-      "id": "aflojatodo-magno",
-      "nombre": "Aflojatodo Magno",
-      "linea": "Solventes",
-      "industrias": [
-        "au"
-      ],
-      "descripcion": "Lubricante que penetra las áreas de contacto; auxiliar para desarmar y desmontar piezas de equipos y maquinaria."
     },
     {
       "id": "magno-tronick",
@@ -617,15 +617,6 @@
       "descripcion": "Protege el sistema de enfriamiento del motor y el metal contra el óxido y la corrosión."
     },
     {
-      "id": "limpiavidrios-magno",
-      "nombre": "Limpiavidrios Magno",
-      "linea": "Línea de transportes",
-      "industrias": [
-        "au"
-      ],
-      "descripcion": "Limpia vidrios, cristales y espejos. Elimina grasa, mugre y película aceitosa."
-    },
-    {
       "id": "magno-roll-f1",
       "nombre": "Magno Roll F1",
       "linea": "Línea de transportes",
@@ -644,6 +635,15 @@
       "descripcion": "Da brillo y protege las llantas."
     },
     {
+      "id": "limpiavidrios-magno",
+      "nombre": "Limpiavidrios Magno",
+      "linea": "Línea de transportes",
+      "industrias": [
+        "au"
+      ],
+      "descripcion": "Limpia vidrios, cristales y espejos. Elimina grasa, mugre y película aceitosa."
+    },
+    {
       "id": "aflojatodo",
       "nombre": "Aflojatodo (aerosol)",
       "linea": "Aerosoles",
@@ -656,21 +656,21 @@
       ]
     },
     {
-      "id": "dielect-nf",
-      "nombre": "Dielect NF (aerosol)",
-      "linea": "Aerosoles",
-      "industrias": [],
-      "descripcion": "Alcanza áreas inaccesibles para limpiar motores, switches y fusibles.",
-      "presentaciones": [
-        "Caja con 12 piezas"
-      ]
-    },
-    {
       "id": "electroklyn",
       "nombre": "Electroklyn (aerosol)",
       "linea": "Aerosoles",
       "industrias": [],
       "descripcion": "Solvente para limpiar controles de precisión, tableros de circuito y cajas de contacto.",
+      "presentaciones": [
+        "Caja con 12 piezas"
+      ]
+    },
+    {
+      "id": "dielect-nf",
+      "nombre": "Dielect NF (aerosol)",
+      "linea": "Aerosoles",
+      "industrias": [],
+      "descripcion": "Alcanza áreas inaccesibles para limpiar motores, switches y fusibles.",
       "presentaciones": [
         "Caja con 12 piezas"
       ]
@@ -706,6 +706,16 @@
       ]
     },
     {
+      "id": "desmosil",
+      "nombre": "Desmosil (aerosol)",
+      "linea": "Aerosoles",
+      "industrias": [],
+      "descripcion": "Desmoldante, lubricante y protector a base de silicón.",
+      "presentaciones": [
+        "Caja con 12 piezas"
+      ]
+    },
+    {
       "id": "carboklyn",
       "nombre": "Carboklyn (aerosol)",
       "linea": "Aerosoles",
@@ -725,16 +735,6 @@
         "mm"
       ],
       "descripcion": "Evita las perlas de soldadura en la pieza a tratar.",
-      "presentaciones": [
-        "Caja con 12 piezas"
-      ]
-    },
-    {
-      "id": "desmosil",
-      "nombre": "Desmosil (aerosol)",
-      "linea": "Aerosoles",
-      "industrias": [],
-      "descripcion": "Desmoldante, lubricante y protector a base de silicón.",
       "presentaciones": [
         "Caja con 12 piezas"
       ]
@@ -841,6 +841,15 @@
       "descripcion": "Compuesto yodóforo limpiador que inactiva microorganismos patógenos."
     },
     {
+      "id": "shampoo-minsa",
+      "nombre": "Shampoo Minsa",
+      "linea": "Limpieza institucional",
+      "industrias": [
+        "in"
+      ],
+      "descripcion": "Limpiador líquido para todo tipo de superficies, con efecto desinfectante."
+    },
+    {
       "id": "magno-sarr",
       "nombre": "Magno Sarr",
       "linea": "Limpieza institucional",
@@ -848,6 +857,25 @@
         "in"
       ],
       "descripcion": "Limpiador para tazas de baño, urinales, paredes, pisos y azulejos."
+    },
+    {
+      "id": "lavatrastes-magno",
+      "nombre": "Lavatrastes Magno",
+      "linea": "Limpieza institucional",
+      "industrias": [
+        "al",
+        "in"
+      ],
+      "descripcion": "Elimina grasa y suciedad de trastes, con aroma agradable."
+    },
+    {
+      "id": "shampoo-para-manos",
+      "nombre": "Shampoo para manos",
+      "linea": "Limpieza institucional",
+      "industrias": [
+        "in"
+      ],
+      "descripcion": "Líquido para manos con humectantes y emolientes, ideal para el pH de la piel."
     },
     {
       "id": "cera-para-pisos",
@@ -868,32 +896,31 @@
       "descripcion": "Líquido neutro, con o sin aroma, para limpieza en seco con trapeador."
     },
     {
-      "id": "alto-brillo",
-      "nombre": "Alto Brillo",
+      "id": "deter-h-plus-magno",
+      "nombre": "Deter H Plus Magno",
       "linea": "Limpieza institucional",
       "industrias": [
         "in"
       ],
-      "descripcion": "Deja una capa protectora y brillante. Para la limpieza de oficinas y hogar."
+      "descripcion": "Detergente líquido para el cuidado de los colores de la ropa."
     },
     {
-      "id": "lavatrastes-magno",
-      "nombre": "Lavatrastes Magno",
+      "id": "deteroxi-magno",
+      "nombre": "Deteroxi Magno",
       "linea": "Limpieza institucional",
       "industrias": [
-        "al",
         "in"
       ],
-      "descripcion": "Elimina grasa y suciedad de trastes, con aroma agradable."
+      "descripcion": "Detergente líquido para decolorar y desinfectar ropa."
     },
     {
-      "id": "shampoo-para-manos",
-      "nombre": "Shampoo para manos",
+      "id": "softly-magno",
+      "nombre": "Softly Magno",
       "linea": "Limpieza institucional",
       "industrias": [
         "in"
       ],
-      "descripcion": "Líquido para manos con humectantes y emolientes, ideal para el pH de la piel."
+      "descripcion": "Suavizante de telas que protege y elimina asperezas."
     },
     {
       "id": "acido-muriatico",
@@ -917,6 +944,15 @@
       "descripcion": "Líquido desinfectante y desincrustante que destapa tuberías, sanitarios y trampas de desagüe."
     },
     {
+      "id": "alto-brillo",
+      "nombre": "Alto Brillo",
+      "linea": "Limpieza institucional",
+      "industrias": [
+        "in"
+      ],
+      "descripcion": "Deja una capa protectora y brillante. Para la limpieza de oficinas y hogar."
+    },
+    {
       "id": "magno-carpet",
       "nombre": "Magno Carpet",
       "linea": "Limpieza institucional",
@@ -926,15 +962,6 @@
       "descripcion": "Limpia alfombras, tapetes y vestiduras sin remojar las superficies."
     },
     {
-      "id": "shampoo-minsa",
-      "nombre": "Shampoo Minsa",
-      "linea": "Limpieza institucional",
-      "industrias": [
-        "in"
-      ],
-      "descripcion": "Limpiador líquido para todo tipo de superficies, con efecto desinfectante."
-    },
-    {
       "id": "aceite-polish",
       "nombre": "Aceite Polish",
       "linea": "Limpieza institucional",
@@ -942,33 +969,6 @@
         "in"
       ],
       "descripcion": "Para las franelas o trapos con que se limpian muebles en seco."
-    },
-    {
-      "id": "deteroxi-magno",
-      "nombre": "Deteroxi Magno",
-      "linea": "Limpieza institucional",
-      "industrias": [
-        "in"
-      ],
-      "descripcion": "Detergente líquido para decolorar y desinfectar ropa."
-    },
-    {
-      "id": "deter-h-plus-magno",
-      "nombre": "Deter H Plus Magno",
-      "linea": "Limpieza institucional",
-      "industrias": [
-        "in"
-      ],
-      "descripcion": "Detergente líquido para el cuidado de los colores de la ropa."
-    },
-    {
-      "id": "softly-magno",
-      "nombre": "Softly Magno",
-      "linea": "Limpieza institucional",
-      "industrias": [
-        "in"
-      ],
-      "descripcion": "Suavizante de telas que protege y elimina asperezas."
     },
     {
       "id": "aromas",
@@ -992,6 +992,13 @@
       "descripcion": "Inhibidor de corrosión, incrustación y ensuciamiento para sistemas de agua de enfriamiento."
     },
     {
+      "id": "magno-biocida-20",
+      "nombre": "Magno Biocida 20",
+      "linea": "Químicos para tratamiento de agua",
+      "industrias": [],
+      "descripcion": "Biocida no oxidante de amplio espectro para torres de enfriamiento."
+    },
+    {
       "id": "tcc-3-magno",
       "nombre": "TCC-3 Magno",
       "linea": "Químicos para tratamiento de agua",
@@ -1000,13 +1007,6 @@
       "foto": "assets/img/prod/tcc-3-magno.webp",
       "fotoAncho": 218,
       "fotoAlto": 333
-    },
-    {
-      "id": "magno-biocida-20",
-      "nombre": "Magno Biocida 20",
-      "linea": "Químicos para tratamiento de agua",
-      "industrias": [],
-      "descripcion": "Biocida no oxidante de amplio espectro para torres de enfriamiento."
     },
     {
       "id": "magno-scaling",
@@ -1074,6 +1074,13 @@
       "fotoAlto": 441
     },
     {
+      "id": "estabilizador-ph",
+      "nombre": "Estabilizador de pH",
+      "linea": "Albercas",
+      "industrias": [],
+      "descripcion": "Controla el pH de piscinas y albercas. Para pH alcalino y ácido."
+    },
+    {
       "id": "alguicida-clarificador",
       "nombre": "Alguicida clarificador",
       "linea": "Albercas",
@@ -1093,13 +1100,6 @@
       "linea": "Albercas",
       "industrias": [],
       "descripcion": "Producto multifuncional que facilita la clarificación del agua de albercas."
-    },
-    {
-      "id": "estabilizador-ph",
-      "nombre": "Estabilizador de pH",
-      "linea": "Albercas",
-      "industrias": [],
-      "descripcion": "Controla el pH de piscinas y albercas. Para pH alcalino y ácido."
     },
     {
       "id": "acido-alberca",

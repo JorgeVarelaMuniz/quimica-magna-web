@@ -193,8 +193,7 @@
         "</div></article>";
     }
     function listaHtml(lista, enLista, h) {
-      /* Los que ya tienen foto propia van primero, para que la lista no quede salteada */
-      lista = lista.filter(function (p) { return p.foto; }).concat(lista.filter(function (p) { return !p.foto; }));
+      /* El orden es el de datos.json: primero lo que más se busca en cada categoría, tenga foto o no */
       var conFotos = lista.some(function (p) { return p.foto; }) || QM.opciones.fotoDeCategoriaEnTarjetas;
       /* Si todos llevan exactamente la misma etiqueta, repetirla en cada renglón no aporta nada */
       var clave = function (p) { return p.industrias.join(",") + (p.biodegradable ? "+bio" : ""); };
