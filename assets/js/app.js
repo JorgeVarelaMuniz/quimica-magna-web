@@ -37,8 +37,15 @@
     clearTimeout(relojAviso);
     relojAviso = setTimeout(function () { cajaAviso.hidden = true; }, 8000);
   }
+  /* Litros de cada presentación (galón 4 L, porrón 20 L…); no aplica a lo que se vende por kilo o por pieza */
+  function litros(p, pres) { return (!p.sinLitros && QM.capacidades && QM.capacidades[pres]) || ""; }
+  function presTxt(p, pres) { var l = litros(p, pres); return l ? pres + " (" + l + ")" : pres; }
+  function opcionPres(p, x) {
+    var l = litros(p, x);
+    return '<label><input type="radio" name="presentacion" value="' + esc(x) + '"><span><b>' + esc(x) + "</b>" + (l ? "<small>" + esc(l) + "</small>" : "") + "</span></label>";
+  }
   function avisoAgregado(p, presentacion, cantidad) {
-    aviso("<strong>" + esc(p.nombre) + "</strong> (" + esc(presentacion) + " × " + cantidad + ') se agregó a su cotización. <a href="cotizacion.html">Ver mi cotización</a>');
+    aviso("<strong>" + esc(p.nombre) + "</strong> (" + esc(presTxt(p, presentacion)) + " × " + cantidad + ') se agregó a su cotización. <a href="cotizacion.html">Ver mi cotización</a>');
   }
 
   /* ---------- Lista de cotización (se guarda solo en este navegador) ---------- */
@@ -69,7 +76,7 @@
     });
   }
   function textoLista() {
-    return leer().map(function (x) { return "- " + x.cantidad + " × " + x.presentacion + " · " + producto(x.id).nombre; }).join("\n");
+    return leer().map(function (x) { return "- " + x.cantidad + " × " + presTxt(producto(x.id), x.presentacion) + " · " + producto(x.id).nombre; }).join("\n");
   }
 
   /* ---------- Catálogo: primero categorías, luego sus productos ---------- */
@@ -218,7 +225,7 @@
         art0.insertAdjacentHTML("beforeend", '<form class="elegir' + (una ? " una" : "") + '" data-elegir="' + p.id + '" novalidate>' +
           (una ? '<p class="una-pres">Presentación: <b>' + esc(p.presentaciones[0]) + "</b></p>"
             : '<fieldset class="grupo"><legend>Elija la presentación<span class="sr"> de ' + esc(p.nombre) + '</span></legend><div class="presentaciones">' +
-              p.presentaciones.map(function (x) { return '<label><input type="radio" name="presentacion" value="' + esc(x) + '"><span>' + esc(x) + "</span></label>"; }).join("") + "</div></fieldset>") +
+              p.presentaciones.map(function (x) { return opcionPres(p, x); }).join("") + "</div></fieldset>") +
           '<label class="campo corto">' + (una ? "Cantidad (piezas)" : "Cantidad") + '<input type="number" name="cantidad" min="1" max="9999" value="1" inputmode="numeric"></label>' +
           '<button class="btn btn-chico" type="submit">Agregar a mi cotización</button><button class="enlace" type="button" data-cancelar>Cancelar</button></form>');
         var primero = art0.querySelector(".elegir input"); if (primero) { primero.focus(); if (una && primero.select) primero.select(); }
@@ -274,7 +281,7 @@
       var pres = marcada ? marcada.value : p.presentaciones[0];
       var cant = cantidadDe($("#f-cant").value); $("#f-cant").value = cant;
       agregar(p.id, pres, cant);
-      $("#f-ok").innerHTML = "Agregado: " + cant + " × " + esc(pres) + '. <a href="cotizacion.html">Ver mi cotización</a>';
+      $("#f-ok").innerHTML = "Agregado: " + cant + " × " + esc(presTxt(p, pres)) + '. <a href="cotizacion.html">Ver mi cotización</a>';
       $("#f-ok").hidden = false;
       try { $("#f-ok").scrollIntoView({ block: "nearest" }); } catch (e2) { /* navegadores viejos */ }
     });
@@ -307,8 +314,8 @@
         /* Con una sola presentación no hay nada que elegir: se muestra como dato */
         var pres = ops.length > 1
           ? '<label><span>Presentación<span class="sr"> de ' + esc(p.nombre) + '</span></span><select data-i="' + i + '" data-campo="presentacion">' +
-            ops.map(function (o) { return "<option" + (o === x.presentacion ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + "</select></label>"
-          : '<div class="dato"><span>Presentación</span><b>' + esc(x.presentacion) + "</b></div>";
+            ops.map(function (o) { return '<option value="' + esc(o) + '"' + (o === x.presentacion ? " selected" : "") + ">" + esc(presTxt(p, o)) + "</option>"; }).join("") + "</select></label>"
+          : '<div class="dato"><span>Presentación</span><b>' + esc(presTxt(p, x.presentacion)) + "</b></div>";
         return '<div class="renglon"><div><strong><a href="' + urlProducto(p.id) + '">' + esc(p.nombre) + '</a></strong><br><span class="etq">' + esc(p.linea) + "</span></div>" + pres +
           '<label><span>Cantidad<span class="sr"> de ' + esc(p.nombre) + '</span></span><input type="number" min="1" max="9999" inputmode="numeric" value="' + x.cantidad + '" data-i="' + i + '" data-campo="cantidad"></label>' +
           '<button type="button" data-quitar="' + i + '">Quitar<span class="sr"> ' + esc(p.nombre) + "</span></button></div>";

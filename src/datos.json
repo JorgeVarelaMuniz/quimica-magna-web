@@ -86,6 +86,7 @@
     "Tambo",
     "Contenedor"
   ],
+"capacidades":{"Galón":"4 L","Porrón":"20 L","Tambo":"200 L","Contenedor":"1,000 L"},
   "sinonimos": {
     "spray": [
       "aerosol"
@@ -171,12 +172,12 @@
   "productos": [
     {"id":"magno-grass-super","nombre":"Magno Grass Super","linea":"Desengrasantes","industrias":["mm","au","al"],"descripcion":"Desengrasante industrial biodegradable, formulado con detergentes tensoactivos, para trabajos de uso rudo y grasas difíciles de remover.","biodegradable":true,"foto":"assets/img/prod/magno-grass-super.webp","fotoAncho":373,"fotoAlto":490},
     {"id":"magno-grass-sw","nombre":"Magno Grass SW","linea":"Desengrasantes","industrias":["mm","au"],"descripcion":"Limpia pisos, motores, herramientas y maquinaria en general. Corta la grasa mecánica, vegetal o animal.","foto":"assets/img/prod/magno-grass-sw.webp","fotoAncho":264,"fotoAlto":356},
-    {"id":"magno-sprex-i","nombre":"Magno Sprex I","linea":"Desengrasantes","industrias":["mm","au"],"descripcion":"Limpiador granulado de gran alcalinidad que remueve residuos de grasa difíciles de quitar."},
+    {"id":"magno-sprex-i","sinLitros":true,"nombre":"Magno Sprex I","linea":"Desengrasantes","industrias":["mm","au"],"descripcion":"Limpiador granulado de gran alcalinidad que remueve residuos de grasa difíciles de quitar."},
     {"id":"magno-solv-f3","nombre":"Magno Solv F3","linea":"Desengrasantes","industrias":["mm","au"],"descripcion":"Emulsificante químico orgánico sintético para trabajo pesado en motores, maquinaria, herramientas y pisos.","foto":"assets/img/prod/magno-solv-f3.webp","fotoAncho":361,"fotoAlto":472},
     {"id":"magno-solv-f4","nombre":"Magno Solv F4","linea":"Desengrasantes","industrias":["mm"],"descripcion":"Desengrasante con emulsionantes y solventes activos que remueve todo tipo de grasas y aceites con agua fría.","foto":"assets/img/prod/magno-solv-f4.webp","fotoAncho":361,"fotoAlto":472},
     {"id":"magno-clean-mdi","nombre":"Magno Clean MDI","linea":"Desengrasantes","industrias":["mm"],"descripcion":"Detergente líquido biodegradable con efecto desengrasante que penetra las áreas sucias y remueve polvo, grasa y otros contaminantes.","biodegradable":true},
     {"id":"brazo-magno","nombre":"Brazo Magno","linea":"Desengrasantes","industrias":["mm"],"descripcion":"Limpia superficies metálicas, pule y da brillo, con poder desengrasante para una limpieza profunda."},
-    {"id":"crema-exfoliante","nombre":"Crema Exfoliante","linea":"Desengrasantes","industrias":["au"],"descripcion":"Desengrasante granulado para manos, con aroma agradable, que deja las manos libres de mugre."},
+    {"id":"crema-exfoliante","sinLitros":true,"nombre":"Crema Exfoliante","linea":"Desengrasantes","industrias":["au"],"descripcion":"Desengrasante granulado para manos, con aroma agradable, que deja las manos libres de mugre."},
     {"id":"limpia-manos-exfoliante","nombre":"Limpia Manos Exfoliante","linea":"Desengrasantes","industrias":["mm","au"],"descripcion":"Desengrasante para manos que las deja libres de cualquier clase de mugre."},
     {"id":"magno-dex-5000","nombre":"Magno Dex 5000","linea":"Ácidos y decapantes","industrias":["mm","al"],"descripcion":"Detergente ácido que limpia óxidos e incrustaciones en acero al carbón y acero inoxidable.","foto":"assets/img/prod/magno-dex-5000.webp","fotoAncho":346,"fotoAlto":450},
     {"id":"magno-clean-inox","nombre":"Magno Clean Inox","linea":"Ácidos y decapantes","industrias":["mm"],"descripcion":"Limpiador líquido con solventes que remueve aceite y grasa, limpia el metal y abrillanta acero, fierro, latón y aluminio."},
@@ -240,7 +241,7 @@
     {"id":"deteroxi-magno","nombre":"Deteroxi Magno","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Detergente líquido para decolorar y desinfectar ropa."},
     {"id":"deter-h-plus-magno","nombre":"Deter H Plus Magno","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Detergente líquido para el cuidado de los colores de la ropa."},
     {"id":"softly-magno","nombre":"Softly Magno","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Suavizante de telas que protege y elimina asperezas."},
-    {"id":"aromas","nombre":"Aromas","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Para aromatizar vehículos y superficies durante la limpieza: coco, manzana, manzana-canela, limón, naranja, fresa, tutifrutti, almendras y sándalo, entre otros."},
+    {"id":"aromas","sinLitros":true,"nombre":"Aromas","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Para aromatizar vehículos y superficies durante la limpieza: coco, manzana, manzana-canela, limón, naranja, fresa, tutifrutti, almendras y sándalo, entre otros."},
     {"id":"jarcieria","nombre":"Jarciería","linea":"Limpieza institucional","industrias":["in"],"descripcion":"Trapeadores, escobas, recogedores, mops, fibras, franelas, bolsas, papel higiénico, toallas, guantes, pastillas de cloro y más.","presentaciones":["Por pieza"],"sinHoja":true},
     {"id":"tca-3-magno","nombre":"TCA-3 Magno","linea":"Químicos para agua","industrias":[],"descripcion":"Inhibidor de corrosión, incrustación y ensuciamiento para sistemas de agua de enfriamiento."},
     {"id":"tcc-3-magno","nombre":"TCC-3 Magno","linea":"Químicos para agua","industrias":[],"descripcion":"Inhibidor de corrosión y dispersante de lodos para circuitos cerrados.","foto":"assets/img/prod/tcc-3-magno.webp","fotoAncho":218,"fotoAlto":333},

@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-15u"
+VERSION = "2026-12-15v"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -273,7 +273,8 @@ def pagina_producto(p):
     pres = p["presentaciones"]
     # Ninguna presentación viene marcada: el cliente la elige, para que no se vaya una que no pidió
     radios = "".join(
-        f'<label><input type="radio" name="presentacion" value="{esc(x)}"><span>{esc(x)}</span></label>' for x in pres
+        f'<label><input type="radio" name="presentacion" value="{esc(x)}"><span><b>{esc(x)}</b>'
+        + (f'<small>{esc(DATOS["capacidades"][x])}</small>' if x in DATOS["capacidades"] and not p.get("sinLitros") else "") + '</span></label>' for x in pres
     )
     eleccion = (f'<fieldset class="grupo" id="f-pres"><legend>Elija la presentación</legend><div class="presentaciones">{radios}</div></fieldset>' if len(pres) > 1
                 else f'<p class="una-pres">Presentación: <b>{esc(pres[0])}</b></p>')
