@@ -92,7 +92,7 @@ Los productos y servicios siguen el archivo “CATALOGO ultimo 2026”. Respecto
 
 - 98 páginas (9 generales y 89 de producto) en escritorio (1280 px) y celular (390 px): sin desbordes ni errores de JavaScript.
 - Política de seguridad de contenido estricta: 0 bloqueos.
-- Buscador, categorías, lista de cotización, formularios y enlaces internos: 113 pruebas automáticas (más 18 de casos raros en la cotización), todas aprobadas.
+- Buscador, categorías, lista de cotización, formularios y enlaces internos: 112 pruebas automáticas (más 18 de casos raros en la cotización), todas aprobadas.
 - El inicio en celular pasó de 8,840 px de alto a 4,020 px.
 - Contraste de color revisado: cumple WCAG 2.2 AA.
 - Cada página tiene un solo título principal, textos alternativos en las imágenes y etiquetas en todos los campos.

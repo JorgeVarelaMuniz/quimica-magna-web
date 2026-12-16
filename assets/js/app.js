@@ -472,28 +472,6 @@
     });
   }
 
-  /* ---------- Portada: fotos de fondo que cambian ----------
-     El texto no se mueve; solo cambia la foto. Se puede pausar y respeta "reducir movimiento". */
-  function portada() {
-    var fotos = document.querySelectorAll(".hero-fotos img"), boton = $("#hero-pausa");
-    if (fotos.length < 2 || !boton) return;
-    var i = 0, reloj = null, pausado = false;
-    try { pausado = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { pausado = false; }
-    function cargar() { fotos.forEach(function (f) { if (f.dataset.src) { f.src = f.dataset.src; f.removeAttribute("data-src"); } }); }
-    function siguiente() {
-      var n = (i + 1) % fotos.length;
-      if (!fotos[n].complete || !fotos[n].naturalWidth) return;
-      fotos[i].classList.remove("activa"); fotos[n].classList.add("activa"); i = n;
-    }
-    function marcha() { clearInterval(reloj); if (!pausado && !document.hidden) reloj = setInterval(siguiente, 6000); }
-    function pintar() { boton.textContent = pausado ? "Reanudar fotos" : "Pausar fotos"; boton.setAttribute("aria-pressed", pausado ? "true" : "false"); }
-    boton.hidden = false;
-    boton.addEventListener("click", function () { pausado = !pausado; pintar(); marcha(); });
-    document.addEventListener("visibilitychange", marcha);
-    if (document.readyState === "complete") cargar(); else window.addEventListener("load", cargar);
-    pintar(); marcha();
-  }
-
   /* ---------- Buscador del encabezado ---------- */
   function buscador() {
     if ($("#categorias")) return; /* en Productos el buscador filtra ahí mismo */
@@ -506,5 +484,5 @@
     });
   }
 
-  contador(); buscador(); portada(); catalogo(); servicios(); ficha(); redirigir(); cotizacion(); formularios(); prellenar();  window.addEventListener("pageshow", contador);
+  contador(); buscador(); catalogo(); servicios(); ficha(); redirigir(); cotizacion(); formularios(); prellenar();  window.addEventListener("pageshow", contador);
 })();

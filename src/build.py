@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-15x"
+VERSION = "2026-12-15y"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -181,8 +181,7 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
  "", """
 <section class="hero oscura" aria-label="Presentación">
 <div class="hero-fotos" aria-hidden="true">
-<img class="activa" src="assets/img/maquinado.webp" alt="" width="1600" height="800" fetchpriority="high">
-<img data-src="assets/img/presentaciones.webp" alt="" width="725" height="336">
+<img src="assets/img/maquinado.webp" alt="" width="1600" height="800" fetchpriority="high">
 </div>
 <div class="contenedor hero-cont">
 <div class="hero-txt">
@@ -195,7 +194,6 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
 </div>
 </div>
 </div>
-<button type="button" class="hero-pausa" id="hero-pausa" aria-pressed="false" hidden>Pausar fotos</button>
 </section>
 <div class="datos"><dl class="contenedor">
 <div><dt>Calidad</dt><dd>ISO 9001:2015, certificado por TÜV NORD<a href="nosotros.html#certificados">Ver certificados</a></dd></div>
