@@ -72,7 +72,7 @@ _headers                   Encabezados de seguridad para Netlify / Cloudflare Pa
 - **Política, misión, visión y valores:** texto del catálogo 2026, tal cual.
 - **Fundación (2011), cotización en menos de 24 horas, sin precios, hoja de seguridad con la compra:** respuestas de la dirección.
 - **Certificados ISO:** los dos PDF de TÜV NORD.
-- **Redacción propia del sitio:** el titular de la portada (“Líder en soluciones químicas.”, elegido por la dirección) y los textos cortos de cada categoría e industria, que resumen los productos que contienen.
+- **Redacción propia del sitio:** el titular de la portada (“Líder en soluciones químicas”, elegido por la dirección) y los textos cortos de cada categoría e industria, que resumen los productos que contienen.
 
 ## Color
 
@@ -112,3 +112,15 @@ Guía de diseño completa: documento “Química Magna — Guía de diseño del 
 ## Fotos
 
 Las fotos de la portada, las cuatro industrias y nueve categorías son de Unsplash (licencia gratuita, uso comercial permitido). El autor y la página de cada una están en `assets/img/CREDITOS.md`. Las fotos de envases son de la empresa. Las de servicios vienen del catálogo y del volante en baja resolución: falta que la empresa entregue las originales.
+
+## Cambios del 16 de diciembre de 2026
+
+- **Logotipo:** el encabezado usa el logotipo completo de la empresa (`assets/img/logo-quimica-magna.png`), tomado de la portada del catálogo 2026 y con fondo transparente. El icono de la pestaña (`icono.png`) es el recuadro QM recortado al marco azul, sin cuadro blanco.
+- **Teléfono principal:** (844) 431 11 27 (indicado por la empresa; coincide con su ficha de Google Maps). El (844) 193 01 05 queda como segundo.
+- **Ubicación:** Contacto y el pie enlazan la ficha de la empresa en Google Maps.
+- **Tarjetas:** al pasar el cursor o llegar con el teclado se marca la tarjeta completa (un solo destino por tarjeta).
+- **Movimiento:** solo para avisar qué cambió (panel que se abre, producto agregado, cambio de página), entre 0.15 y 0.35 s, y apagado con "reducir movimiento".
+- **Antes y después:** en Limpieza y mantenimiento industrial, con dos pares de fotos reales del sitio actual de la empresa. Son de baja resolución; falta que la empresa entregue las originales.
+- **Envío directo al correo de ventas (preparado, apagado):** se enciende escribiendo la clave de Web3Forms en `src/datos.json` → `empresa.claveFormulario` y volviendo a generar. Con la clave, los formularios piden "Correo o teléfono" solo para el envío por correo, la política de seguridad permite únicamente `api.web3forms.com` y el aviso de privacidad menciona el servicio. Sin la clave todo queda como antes. Pruebas: `python3 qa/directo.py sitio`.
+- **Servidor de la empresa (FTP):** se suben todos los archivos de la carpeta del sitio menos `src/` y `README.md`. El archivo `.htaccess` lleva los encabezados de seguridad para Apache.
+- **Pruebas:** 134 funcionales, 18 de casos raros y 16 del envío directo.

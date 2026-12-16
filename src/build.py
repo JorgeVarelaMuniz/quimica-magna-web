@@ -13,11 +13,14 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-16c"
+VERSION = "2026-12-16e"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
 DATOS = json.loads((RAIZ / "src" / "datos.json").read_text(encoding="utf-8"))
+# Envío directo al correo de ventas (servicio Web3Forms). Con la clave vacía queda apagado y el botón
+# "Enviar por correo" abre el programa de correo del cliente, como hasta ahora.
+CLAVE_FORM = DATOS["empresa"].get("claveFormulario", "").strip()
 for _p in DATOS["productos"]:
     _p.setdefault("presentaciones", DATOS["presentacionesBase"])
     _p["biodegradable"] = _p.get("biodegradable") is True
@@ -52,7 +55,7 @@ ORGANIZACION = {
     "logo": DOMINIO + "/assets/img/logo-qm.png",
     "foundingDate": "2011",
     "email": "ventas@quimicamagna.com",
-    "telephone": "+52 844 193 0105",
+    "telephone": "+52 844 431 1127",
     "address": {
         "@type": "PostalAddress",
         "streetAddress": "Telares 130, Col. La Aurora",
@@ -85,7 +88,8 @@ def head(titulo, descripcion, ruta, datos=None):
 <meta property="og:locale" content="es_MX">
 <meta property="og:image" content="{DOMINIO}/assets/img/galvanizado.webp">
 <meta name="theme-color" content="#012D5B">
-<link rel="icon" href="assets/img/logo-qm.png">
+<link rel="icon" type="image/png" href="assets/img/icono.png">
+<link rel="apple-touch-icon" href="assets/img/icono-180.png">
 <link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/styles.css?v={VERSION}">
@@ -115,15 +119,14 @@ def encabezado(activo):
 <header class="encabezado">
 <div class="contenedor enc-1">
 <a class="marca" href="index.html" aria-label="Química Magna de México, inicio">
-<img src="assets/img/logo-qm.png" alt="" width="44" height="44">
-<span>QUÍMICA MAGNA<small>de México · Saltillo</small></span>
+<img src="assets/img/logo-quimica-magna.png" alt="Química Magna de México" width="794" height="168">
 </a>
 <form class="buscador" role="search" action="productos.html">
 <label><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A5A63" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr">Buscar productos</span><input type="search" name="q" autocomplete="off" enterkeyhint="search" placeholder="Buscar un producto"></label>
 <button type="submit">Buscar</button>
 </form>
 <div class="enc-acciones">
-<a class="tel" href="tel:+528441930105"><span>Ventas</span><strong>(844) 193 01 05</strong></a>
+<a class="tel" href="tel:+528444311127"><span>Ventas</span><strong>(844) 431 11 27</strong></a>
 <a class="btn btn-chico cotiz" href="cotizacion.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg><span class="contador" data-contador hidden>0</span>Mi cotización<span class="sr" data-contador-sr></span></a>
 </div>
 </div>
@@ -137,7 +140,7 @@ def encabezado(activo):
 """
 
 
-def pie(whats_url=None, whats_texto="WhatsApp"):
+def pie(whats_url=None, whats_texto="Escríbanos por WhatsApp"):
     """Pie común. whats_url permite que el botón flotante lleve un mensaje ya escrito (por ejemplo, el producto que se está viendo)."""
     return f"""</main>
 <footer class="pie">
@@ -145,8 +148,8 @@ def pie(whats_url=None, whats_texto="WhatsApp"):
 <div class="pie-cols">
 <div class="pie-marca"><strong>Química Magna de México</strong><span>Por un mundo sustentable con calidad de vida.</span><a href="nosotros.html#certificados">ISO 9001:2015, certificado por TÜV NORD</a></div>
 <div><strong>Sitio</strong><a href="productos.html">Productos</a><a href="servicios.html">Servicios</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a></div>
-<div><strong>Dirección</strong><span>Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coah.</span></div>
-<div><strong>Contacto</strong><a href="tel:+528441930105">Ventas (844) 193 01 05</a><a href="tel:+528444311127">Ventas (844) 431 11 27</a><a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a><span>Lun a vie 8:30–18:00</span><span>Sáb 9:00–14:30</span></div>
+<div><strong>Dirección</strong><span>Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coah.</span><a href="https://maps.app.goo.gl/XFxXaTPZkXpVosyT8">Abrir en Google Maps</a></div>
+<div><strong>Contacto</strong><a href="tel:+528444311127">Ventas (844) 431 11 27</a><a href="tel:+528441930105">Ventas (844) 193 01 05</a><a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a><span>Lun a vie 8:30–18:00</span><span>Sáb 9:00–14:30</span></div>
 </div>
 <div class="pie-legal"><span>© 2026 Química Magna de México S.A. de C.V.</span><span><a href="aviso-de-privacidad.html">Aviso de privacidad</a></span></div>
 </div>
@@ -160,13 +163,17 @@ def pie(whats_url=None, whats_texto="WhatsApp"):
 
 
 def formulario(con_necesidad=True, con_lista=False, ayuda="Por ejemplo: qué producto busca, cuánto necesita o qué quiere limpiar.", campo="Mensaje"):
-    """Solicitud por WhatsApp o correo. No pide correo ni teléfono: quien escribe ya queda identificado por el medio que usa."""
+    """Solicitud por WhatsApp o correo. Sin envío directo no se pide correo ni teléfono: quien escribe ya queda
+    identificado por el medio que usa. Con envío directo (CLAVE_FORM) se pide un dato para poder responder."""
+    contacto = ('<label class="campo completo"><span>Correo o teléfono <span class="opc">(solo si envía por correo)</span></span>'
+                '<input name="contacto" autocomplete="email" maxlength="100"></label>'
+                '<input type="checkbox" name="botcheck" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">') if CLAVE_FORM else ""
     necesidad = ('<label class="campo completo">¿Qué necesita?<select name="necesidad"><option>Productos químicos</option><option>Tratamiento de superficies</option>'
                  '<option>Limpieza y mantenimiento industrial</option><option>Tratamiento de aguas y análisis de laboratorio</option></select></label>') if con_necesidad else ""
     return f"""<form class="form" data-solicitud{" data-con-lista" if con_lista else ""} novalidate>
 <label class="campo"><span>Nombre <span class="req" aria-hidden="true">*</span></span><input name="nombre" required autocomplete="name" maxlength="80"></label>
 <label class="campo"><span>Empresa <span class="opc">(opcional)</span></span><input name="empresa" autocomplete="organization" maxlength="100"></label>
-{necesidad}
+{contacto}{necesidad}
 <label class="campo completo"><span>{campo} <span class="opc">(opcional)</span></span><span class="ayuda">{ayuda}</span><textarea name="detalles" maxlength="1000" data-etiqueta="{campo}"></textarea></label>
 <div class="completo botones"><button class="btn" type="submit" data-canal="whatsapp">Enviar por WhatsApp</button><button class="btn btn-sec" type="button" data-canal="correo">Enviar por correo</button></div>
 <p class="aviso-form completo">Le respondemos por el mismo medio, en menos de 24 horas en días hábiles. <span class="req" aria-hidden="true">*</span> Obligatorio. Usamos sus datos solo para responder esta solicitud: <a href="aviso-de-privacidad.html">aviso de privacidad</a>.</p>
@@ -186,8 +193,8 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
 <div class="contenedor hero-cont">
 <div class="hero-txt">
 <p class="hero-sobre">Fabricantes de química industrial · Saltillo, Coahuila</p>
-<h1>Líder en soluciones químicas.</h1>
-<p class="lead">Fabricamos productos químicos para mantenimiento y limpieza industrial, y damos servicio de tratamiento de superficies, limpieza industrial y tratamiento de aguas.</p>
+<h1>Líder en soluciones químicas</h1>
+<p class="lead">Fabricamos productos químicos profesionales y damos servicio de tratamiento de superficies, limpieza y mantenimiento industrial, y tratamiento de aguas.</p>
 <div class="acciones">
 <a class="btn btn-claro" href="cotizacion.html">Solicitar cotización</a>
 <a class="btn btn-sec" href="productos.html">Ver productos</a>
@@ -227,9 +234,9 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
 
 <section class="cierre oscura" aria-labelledby="t-cot">
 <div class="contenedor">
-<div><h2 id="t-cot">Cuéntenos qué necesita su planta.</h2>
+<div><h2 id="t-cot">Cuéntenos qué necesita su planta</h2>
 <p class="lead">Le respondemos su cotización en menos de 24 horas en días hábiles.</p></div>
-<div class="acciones"><a class="btn btn-claro" href="cotizacion.html">Solicitar cotización</a><a class="btn btn-sec" href="tel:+528441930105">Llamar al (844) 193 01 05</a></div>
+<div class="acciones"><a class="btn btn-claro" href="cotizacion.html">Solicitar cotización</a><a class="btn btn-sec" href="tel:+528444311127">Llamar al (844) 431 11 27</a></div>
 </div>
 </section>
 """, ORGANIZACION)
@@ -379,6 +386,17 @@ SERVICIOS = [
 ]
 
 
+def _par(n, que):
+    f = lambda cuando, rot: (f'<figure><img src="assets/img/serv/limpieza-{n}-{cuando}.webp" alt="{que}, {rot.lower()} de la limpieza" loading="lazy" width="256" height="192">'
+                             f'<figcaption>{rot}</figcaption></figure>')
+    return f'<div class="ad-par">{f("antes", "Antes")}{f("despues", "Después")}</div>'
+
+
+# Fotos reales de limpiezas hechas por la empresa (de su sitio actual). Están en baja resolución: por eso se muestran chicas.
+ANTES_DESPUES = ('<div class="antes-despues"><h3>Antes y después de una limpieza</h3>'
+                 '<div class="ad-pares">' + _par(1, "Equipo industrial") + _par(2, "Intercambiador de calor") + '</div></div>')
+
+
 def servicios_html():
     cats, paneles = [], []
     for sid, nombre, img, unidad, desc, tipo, extra, items in SERVICIOS:
@@ -393,10 +411,11 @@ def servicios_html():
             return f'<div><h3>{it[0]}</h3><p>{it[1]}</p></div>'
         lista = "".join(item(it) for it in items)
         nota = f'<p class="texto-apoyo">{extra}</p>' if extra else ""
+        despues = ANTES_DESPUES if sid == "mantenimiento" else ""
         paneles.append(
             f'<section class="panel-servicio" id="{sid}" aria-labelledby="t-{sid}"><div class="panel-cab"><div class="pila"><h2 id="t-{sid}">{nombre}</h2>{nota}</div>'
             f'<a class="btn" href="contacto.html?servicio={quote(nombre)}&amp;tipo={quote(tipo)}">Pedir cotización</a></div>'
-            f'<div class="temas">{lista}</div></section>'
+            f'<div class="temas">{lista}</div>{despues}</section>'
         )
     return "\n".join(cats), "\n".join(paneles)
 
@@ -458,8 +477,8 @@ PAGINAS["contacto.html"] = ("Contacto | Química Magna de México",
 <div class="contenedor dos-col">
 <div class="pila"><h1>Contacto</h1>
 <table class="specs"><tbody>
-<tr><th scope="row">Dirección</th><td>Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coah.<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Telares+130+La+Aurora+Saltillo+Coahuila">Abrir en Google Maps</a></td></tr>
-<tr><th scope="row">Ventas</th><td><a href="tel:+528441930105">(844) 193 01 05</a><br><a href="tel:+528444311127">(844) 431 11 27</a></td></tr>
+<tr><th scope="row">Dirección</th><td>Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coah.<br><a href="https://maps.app.goo.gl/XFxXaTPZkXpVosyT8">Abrir en Google Maps</a></td></tr>
+<tr><th scope="row">Ventas</th><td><a href="tel:+528444311127">(844) 431 11 27</a><br><a href="tel:+528441930105">(844) 193 01 05</a></td></tr>
 <tr><th scope="row">WhatsApp</th><td><a href="https://wa.me/528445940545">(844) 594 05 45</a></td></tr>
 <tr><th scope="row">Correo</th><td><a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a></td></tr>
 <tr><th scope="row">Entregas</th><td>Saltillo, Ramos Arizpe y Monterrey.<br>A otras ciudades enviamos por paquetería.</td></tr>
@@ -492,7 +511,7 @@ PAGINAS["aviso-de-privacidad.html"] = ("Aviso de privacidad | Química Magna de 
 <h1>Aviso de privacidad integral</h1>
 <p class="mensaje error">Borrador estructurado según el artículo 15 de la LFPDPPP (DOF 20 de marzo de 2025). Debe revisarlo el abogado de la empresa antes de publicar.</p>
 <h2>1. Identidad y domicilio del responsable</h2><p>Química Magna de México S.A. de C.V., con domicilio en Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila.</p>
-<h2>2. Datos personales que tratamos</h2><p>Nombre, empresa, correo electrónico, teléfono y la información que usted escriba en su solicitud. No solicitamos datos personales sensibles.</p>
+<h2>2. Datos personales que tratamos</h2><p>Nombre, empresa, correo electrónico, teléfono y la información que usted escriba en su solicitud. No solicitamos datos personales sensibles.""" + (" Las solicitudes que envía por correo desde este sitio se transmiten mediante Web3Forms, un servicio externo de envío de formularios que las entrega a nuestro buzón." if CLAVE_FORM else "") + """</p>
 <h2>3. Finalidades</h2><p>Responder su solicitud de cotización o de información y darle seguimiento comercial. No usamos sus datos para otros fines.</p>
 <h2>4. Cómo limitar el uso o la divulgación</h2><p>Si quiere limitar el uso de sus datos, escriba a <a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a> con el asunto “Datos personales”.</p>
 <h2>5. Derechos de acceso, rectificación, cancelación y oposición</h2><p>Puede presentar su solicitud por escrito en nuestro domicilio, a la atención de la Dirección, o al correo <a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a> con el asunto “Datos personales”. Le responderemos en los plazos que marca la ley.</p>
@@ -503,7 +522,7 @@ PAGINAS["aviso-de-privacidad.html"] = ("Aviso de privacidad | Química Magna de 
 """, None)
 
 PAGINAS["404.html"] = ("Página no encontrada | Química Magna de México", "Página no encontrada.", "404.html", """
-<section class="seccion"><div class="contenedor pila"><h1>No encontramos esta página.</h1><p>Puede que la dirección haya cambiado. Busque un producto arriba o siga por aquí:</p>
+<section class="seccion"><div class="contenedor pila"><h1>No encontramos esta página</h1><p>Puede que la dirección haya cambiado. Busque un producto arriba o siga por aquí:</p>
 <div class="acciones"><a class="btn" href="productos.html">Ver productos</a><a class="btn btn-sec" href="servicios.html">Ver servicios</a><a class="btn btn-sec" href="contacto.html">Contacto</a></div></div></section>
 """, None)
 
@@ -511,6 +530,19 @@ PAGINAS["404.html"] = ("Página no encontrada | Química Magna de México", "Pá
 def main():
     # 1) datos para el navegador (incluye los nombres de servicios, para que el buscador también los encuentre)
     DATOS["servicios"] = [{"id": sid, "nombre": nombre, "palabras": " ".join([nombre, _d] + [it[0] + " " + it[1] for it in items])} for sid, nombre, _i, _u, _d, _t, _e, items in SERVICIOS]
+    # La política de seguridad solo permite conectarse al servicio de formularios cuando el envío directo está activo
+    cab = RAIZ / "_headers"
+    if cab.exists():
+        t = re.sub(r" connect-src [^;]*;", "", cab.read_text(encoding="utf-8"))
+        if CLAVE_FORM:
+            t = t.replace("default-src 'self';", "default-src 'self'; connect-src 'self' https://api.web3forms.com;")
+        cab.write_text(t, encoding="utf-8")
+        # Los mismos encabezados de seguridad para un servidor Apache (el hospedaje de la empresa, por FTP)
+        reglas = [l.strip() for l in t.split("/assets/*")[0].splitlines() if ":" in l and not l.startswith("/")]
+        ht = ["# Archivo generado por src/build.py. No lo edite a mano.", "ErrorDocument 404 /404.html", "<IfModule mod_headers.c>"]
+        ht += ['  Header always set {} "{}"'.format(*[x.strip() for x in l.split(":", 1)]) for l in reglas]
+        ht += ["</IfModule>", ""]
+        (RAIZ / ".htaccess").write_text("\n".join(ht), encoding="utf-8")
     (RAIZ / "assets" / "js" / "datos.js").write_text(
         "/* Archivo generado por src/build.py a partir de src/datos.json. No lo edite a mano. */\nwindow.QM = "
         + json.dumps(DATOS, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")

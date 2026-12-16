@@ -81,7 +81,13 @@
   }
   function contador() {
     var n = leer().length;
-    document.querySelectorAll("[data-contador]").forEach(function (el) { el.textContent = n; el.hidden = n === 0; });
+    document.querySelectorAll("[data-contador]").forEach(function (el) {
+      /* el número "late" una vez cuando sube: confirma que el producto sí se agregó */
+      var antes = Number(el.textContent) || 0;
+      el.textContent = n; el.hidden = n === 0;
+      if (n > antes && el.dataset.listo) { el.classList.remove("latido"); void el.offsetWidth; el.classList.add("latido"); }
+      el.dataset.listo = "1";
+    });
     document.querySelectorAll("[data-contador-sr]").forEach(function (el) {
       el.textContent = n === 0 ? "" : n === 1 ? ", 1 producto" : ", " + n + " productos";
     });
@@ -395,9 +401,40 @@
         return true;
       }
       form.addEventListener("input", function (e) { if (e.target.getAttribute && e.target.getAttribute("aria-invalid")) limpiar(e.target); });
+      /* Envío directo al correo de ventas, sin depender del programa de correo del cliente.
+         Solo existe cuando el sitio tiene la clave del servicio de formularios (QM.empresa.claveFormulario). */
+      function enviarDirecto(t) {
+        var c = form.querySelector("[name=contacto]"), trampa = form.querySelector("[name=botcheck]");
+        limpiar(c);
+        var v = c.value.replace(/\s+/g, " ").trim();
+        var esCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), digitos = v.replace(/\D/g, "").length;
+        if (!esCorreo && digitos < 10) {
+          marcar(c, v ? "Escriba un correo completo o un teléfono de 10 dígitos." : "Escriba su correo o teléfono para poder responderle.");
+          c.focus(); msg.hidden = true; return;
+        }
+        if (trampa && trampa.checked) return; /* casilla invisible: solo la marcan los programas de spam */
+        var datos = { access_key: QM.empresa.claveFormulario, subject: asunto(), name: unRenglon(new FormData(form).get("nombre")), contacto: v, message: t + "\n\nContacto: " + v, botcheck: "" };
+        if (esCorreo) datos.email = v; /* así ventas responde con "Responder" */
+        var botones = form.querySelectorAll(".botones button"), bc = form.querySelector("[data-canal=correo]"), rotulo = bc.textContent;
+        botones.forEach(function (b) { b.disabled = true; }); bc.textContent = "Enviando…";
+        function fin(ok) {
+          botones.forEach(function (b) { b.disabled = false; }); bc.textContent = rotulo;
+          ultimo = t; msg.hidden = false;
+          msg.className = "mensaje completo" + (ok ? "" : " error");
+          msg.innerHTML = ok
+            ? "<p>Su solicitud se envió a " + esc(QM.empresa.correo) + ". Le responderemos a " + esc(v) + " en menos de 24 horas en días hábiles.</p>"
+            : '<p>No pudimos enviar su solicitud desde aquí.</p><p class="plan-b"><button type="button" class="enlace" data-copiar>Copie su solicitud</button> y envíela al WhatsApp ' +
+              esc(QM.empresa.whatsappTexto) + " o a " + esc(QM.empresa.correo) + ".</p>";
+        }
+        fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(datos) })
+          .then(function (r) { return r.json().then(function (j) { return r.ok && j && j.success === true; }, function () { return false; }); })
+          .catch(function () { return false; })
+          .then(fin);
+      }
       function enviar(canal) {
         if (!validar()) { msg.hidden = true; return; }
         var t = texto();
+        if (canal === "correo" && QM.empresa.claveFormulario && form.querySelector("[name=contacto]")) { enviarDirecto(t); return; }
         /* Un enlace demasiado largo puede llegar cortado al correo o a WhatsApp: entonces se abre con lo básico
            y la solicitud completa se pega a mano (el botón de copiar queda a la vista) */
         var larga = encodeURIComponent(t).length > (canal === "correo" ? 1700 : 6000);

@@ -5,13 +5,14 @@
   "empresa": {
     "nombre": "Química Magna de México S.A. de C.V.",
     "direccion": "Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila",
-    "telVentas": "(844) 193 01 05",
-    "telVentasLink": "+528441930105",
-    "tel2": "(844) 431 11 27",
+    "telVentas": "(844) 431 11 27",
+    "telVentasLink": "+528444311127",
+    "tel2": "(844) 193 01 05",
     "whatsapp": "528445940545",
     "whatsappTexto": "(844) 594 05 45",
     "correo": "ventas@quimicamagna.com",
-    "horario": "Lunes a viernes de 8:30 a 18:00 · Sábado de 9:00 a 14:30"
+    "horario": "Lunes a viernes de 8:30 a 18:00 · Sábado de 9:00 a 14:30",
+    "claveFormulario": ""
   },
   "industrias": {
     "mm": {

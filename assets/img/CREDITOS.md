@@ -24,6 +24,9 @@ Licencia de Unsplash: uso gratuito, también comercial, sin pedir permiso y sin 
 
 ## Fotos de la empresa
 
+- logo-quimica-magna.png, icono.png, icono-180.png y logo-qm.png: logotipo de la portada del catálogo 2026.
+- serv/limpieza-1-antes, limpieza-1-despues, limpieza-2-antes y limpieza-2-despues: fotos de antes y después del sitio actual
+  de la empresa (quimicamagna.com, sección de limpieza de maquinaria y equipos). Baja resolución; faltan las originales.
 - prod/*.webp y aerosoles.webp: envases de Química Magna, recortados del catálogo 2026.
 - serv/*.webp, galvanizado.webp, servicio-campo.webp, tratamiento-agua.webp y presentaciones.webp: tomadas del catálogo
   y del volante de la empresa. Están en baja resolución; falta que la empresa entregue las originales.
