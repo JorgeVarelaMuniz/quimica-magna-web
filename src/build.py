@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-15w"
+VERSION = "2026-12-15x"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -74,6 +74,7 @@ def head(titulo, descripcion, ruta, datos=None):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
 <title>{titulo}</title>
 <meta name="claude:search" content="Sitio web de Química Magna de México, fabricante de productos químicos industriales en Saltillo. Catálogo por categorías, página de cada producto, servicios industriales y lista de cotización.">
 <meta name="description" content="{descripcion}">
@@ -243,8 +244,8 @@ PAGINAS["productos.html"] = ("Productos | Química Magna de México",
 <div class="cabeza col"><h1>Productos</h1><p class="texto-apoyo">Agregue a su lista lo que le interese y pida la cotización de todo junto.</p></div>
 <h2 class="h2-m cats-t" id="t-cat">Elija una categoría</h2>
 <div class="cats" id="categorias"></div>
-<p class="rutas"><a href="productos.html?todos=1">Ver los """ + str(len(PRODUCTOS)) + """ productos juntos</a></p>
-<p class="rutas por-industria">Ver por industria: """ + " ".join(f'<span class="junto">{"· " if i else ""}<a href="productos.html?industria={k}" data-industria="{k}">{esc(v["nombre"])}</a></span>' for i, (k, v) in enumerate((k, v) for k, v in DATOS["industrias"].items() if any(k in p["industrias"] for p in PRODUCTOS))) + """</p>
+<p class="rutas por-industria"><span>Ver por industria:</span> """ + " ".join(f'<a href="productos.html?industria={k}" data-industria="{k}">{esc(v["nombre"])}</a>' for k, v in DATOS["industrias"].items() if any(k in p["industrias"] for p in PRODUCTOS)) + """</p>
+<p class="rutas"><a href="productos.html?todos=1">Ver todos los productos</a></p>
 <div class="resultados" id="resultados" aria-live="polite"></div>
 <details class="indice"><summary>Lista de la A a la Z</summary>
 <ul>""" + "".join(f'<li><a href="{url_producto(x["id"])}">{esc(x["nombre"])}</a></li>' for x in sorted(PRODUCTOS, key=lambda x: x["nombre"].lower())) + """</ul>

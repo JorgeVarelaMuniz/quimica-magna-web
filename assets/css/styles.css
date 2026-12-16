@@ -506,8 +506,9 @@ a.fila:hover { background: var(--resalte); color: inherit; }
 /* Rutas alternas e índice del catálogo */
 .rutas { margin-top: 28px; color: var(--texto-suave); font-size: 15px; }
 .rutas + .rutas { margin-top: 10px; }
-.rutas.por-industria a { display: inline-block; padding: 6px 0; }
-.junto { white-space: nowrap; }
+/* Enlaces separados por espacio, sin puntos que queden sueltos al cambiar de renglón */
+.rutas.por-industria { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 22px; }
+.rutas.por-industria a { display: inline-block; padding: 6px 0; white-space: nowrap; }
 .rutas.valores { margin-top: 24px; font-size: inherit; color: var(--texto-medio); }
 .indice { margin-top: 20px; }
 .indice summary { list-style: none; }

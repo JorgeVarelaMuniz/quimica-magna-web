@@ -44,8 +44,14 @@
     var l = litros(p, x);
     return '<label><input type="radio" name="presentacion" value="' + esc(x) + '"><span><b>' + esc(x) + "</b>" + (l ? "<small>" + esc(l) + "</small>" : "") + "</span></label>";
   }
+  /* Cantidad dicha como la diría una persona: "2 tambos de 200 L", "1 galón de 4 L", "12 piezas" */
+  var UNIDADES = { "Galón": ["galón", "galones"], "Porrón": ["porrón", "porrones"], "Tambo": ["tambo", "tambos"], "Contenedor": ["contenedor", "contenedores"], "Aerosol": ["pieza", "piezas"], "Por pieza": ["pieza", "piezas"] };
+  function cuanto(p, pres, n) {
+    var u = UNIDADES[pres], l = litros(p, pres);
+    return u ? n + " " + u[n === 1 ? 0 : 1] + (l ? " de " + l : "") : n + " × " + pres;
+  }
   function avisoAgregado(p, presentacion, cantidad) {
-    aviso("<strong>" + esc(p.nombre) + "</strong> (" + esc(presTxt(p, presentacion)) + " × " + cantidad + ') se agregó a su cotización. <a href="cotizacion.html">Ver mi cotización</a>');
+    aviso("Se agregó a su cotización: <strong>" + esc(p.nombre) + "</strong>, " + esc(cuanto(p, presentacion, cantidad)) + '. <a href="cotizacion.html">Ver mi cotización</a>');
   }
 
   /* ---------- Lista de cotización (se guarda solo en este navegador) ---------- */
@@ -76,7 +82,7 @@
     });
   }
   function textoLista() {
-    return leer().map(function (x) { return "- " + x.cantidad + " × " + presTxt(producto(x.id), x.presentacion) + " · " + producto(x.id).nombre; }).join("\n");
+    return leer().map(function (x) { return "- " + producto(x.id).nombre + ": " + cuanto(producto(x.id), x.presentacion, x.cantidad); }).join("\n");
   }
 
   /* ---------- Catálogo: primero categorías, luego sus productos ---------- */
@@ -281,7 +287,7 @@
       var pres = marcada ? marcada.value : p.presentaciones[0];
       var cant = cantidadDe($("#f-cant").value); $("#f-cant").value = cant;
       agregar(p.id, pres, cant);
-      $("#f-ok").innerHTML = "Agregado: " + cant + " × " + esc(presTxt(p, pres)) + '. <a href="cotizacion.html">Ver mi cotización</a>';
+      $("#f-ok").innerHTML = "Agregado: " + esc(cuanto(p, pres, cant)) + '. <a href="cotizacion.html">Ver mi cotización</a>';
       $("#f-ok").hidden = false;
       try { $("#f-ok").scrollIntoView({ block: "nearest" }); } catch (e2) { /* navegadores viejos */ }
     });
@@ -346,19 +352,24 @@
   function formularios() {
     document.querySelectorAll("form[data-solicitud]").forEach(function (form) {
       var msg = form.querySelector("[data-mensaje]");
+      /* El mensaje sale escrito como lo escribiría el cliente: saludo, lo que pide, su comentario y su firma.
+         Lo manda desde su propio WhatsApp o correo, así que no debe parecer un formulario. */
+      function unRenglon(v) { return String(v || "").replace(/\s+/g, " ").trim(); }
       function texto() {
-        /* Un renglón por dato: sin espacios de sobra ni saltos de línea dentro de nombre o empresa */
-        function unRenglon(v) { return String(v || "").replace(/\s+/g, " ").trim(); }
-        var d = new FormData(form), lista = form.hasAttribute("data-con-lista") ? textoLista() : "", r = ["Solicitud de cotización", "Nombre: " + unRenglon(d.get("nombre"))];
-        function linea(etq, v) { v = unRenglon(v); if (v) r.push(etq + ": " + v); }
-        linea("Empresa", d.get("empresa"));
-        linea("Necesita", d.get("necesidad"));
-        if (lista) r.push("Productos:\n" + lista);
-        /* Los detalles conservan sus renglones, pero sin huecos ni espacios al final */
+        var d = new FormData(form), lista = form.hasAttribute("data-con-lista") ? textoLista() : "";
+        var nombre = unRenglon(d.get("nombre")), empresa = unRenglon(d.get("empresa")), necesidad = unRenglon(d.get("necesidad"));
+        /* El comentario conserva sus renglones, pero sin huecos ni espacios al final */
         var det = String(d.get("detalles") || "").replace(/\r\n?/g, "\n").split("\n").map(function (x) { return x.replace(/\s+$/, ""); }).join("\n").replace(/\n{3,}/g, "\n\n").trim();
-        var campoDet = form.querySelector("[name=detalles]");
-        if (det) r.push(((campoDet && campoDet.dataset.etiqueta) || "Comentarios") + ": " + det);
-        return r.join("\n");
+        var r = [lista ? "Hola, quiero cotizar lo siguiente:\n" + lista
+          : necesidad ? "Hola, busco información sobre " + necesidad.charAt(0).toLowerCase() + necesidad.slice(1) + "."
+          : "Hola, quiero una cotización."];
+        if (det) r.push(det);
+        r.push(nombre + (empresa ? "\n" + empresa : ""));
+        return r.join("\n\n");
+      }
+      function asunto() {
+        var d = new FormData(form), quien = unRenglon(d.get("empresa")) || unRenglon(d.get("nombre"));
+        return "Solicitud de cotización" + (quien ? " - " + quien : "");
       }
       function limpiar(campo) {
         var e = campo.parentNode.querySelector(".error-campo"); if (e) e.remove();
@@ -383,12 +394,14 @@
         /* Un enlace demasiado largo puede llegar cortado al correo o a WhatsApp: entonces se abre con lo básico
            y la solicitud completa se pega a mano (el botón de copiar queda a la vista) */
         var larga = encodeURIComponent(t).length > (canal === "correo" ? 1700 : 6000);
-        var envio = larga ? t.split("\n").slice(0, 2).join("\n") + "\n\n(Pegue aquí su solicitud.)" : t;
-        if (canal === "correo") {
-          location.href = "mailto:" + QM.empresa.correo + "?subject=" + encodeURIComponent("Solicitud de cotización") + "&body=" + encodeURIComponent(envio);
-        } else {
-          var w = window.open(whats(envio), "_blank");
-          if (w) { try { w.opener = null; } catch (e) { /* otro origen */ } } else { location.href = whats(envio); }
+        /* Si no cabe, se abre el chat o el correo en blanco para pegar ahí la solicitud completa */
+        var destino = canal === "correo"
+          ? "mailto:" + QM.empresa.correo + "?subject=" + encodeURIComponent(asunto()) + (larga ? "" : "&body=" + encodeURIComponent(t))
+          : (larga ? "https://wa.me/" + QM.empresa.whatsapp : whats(t));
+        if (canal === "correo") location.href = destino;
+        else {
+          var w = window.open(destino, "_blank");
+          if (w) { try { w.opener = null; } catch (e) { /* otro origen */ } } else { location.href = destino; }
         }
         /* No hay forma de saber si WhatsApp o el correo se abrieron: se dice qué falta y se deja un plan B a la vista */
         ultimo = t;
