@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-16l"
+VERSION = "2026-12-16m"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -510,14 +510,16 @@ PAGINAS["aviso-de-privacidad.html"] = ("Aviso de privacidad | Química Magna de 
 <section class="seccion pagina">
 <div class="contenedor"><div class="prosa">
 <h1>Aviso de privacidad integral</h1>
-<p class="mensaje error">Borrador estructurado según el artículo 15 de la LFPDPPP (DOF 20 de marzo de 2025). Debe revisarlo el abogado de la empresa antes de publicar.</p>
+<p class="lead">En resumen: usamos sus datos solo para responder su solicitud y darle seguimiento. No los vendemos ni los usamos para publicidad.</p>
 <h2>1. Identidad y domicilio del responsable</h2><p>Química Magna de México S.A. de C.V., con domicilio en Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila.</p>
-<h2>2. Datos personales que tratamos</h2><p>Nombre, empresa, correo electrónico, teléfono y la información que usted escriba en su solicitud. No solicitamos datos personales sensibles.""" + (" Las solicitudes que envía por correo desde este sitio se transmiten mediante Web3Forms, un servicio externo de envío de formularios que las entrega a nuestro buzón." if CLAVE_FORM else "") + """</p>
+<h2>2. Datos personales que tratamos</h2><p>Su nombre, su empresa y lo que usted escriba en su solicitud. Si nos escribe por WhatsApp o por correo, también recibimos su número de teléfono o su dirección de correo. No solicitamos datos personales sensibles.</p>
+<p>Este sitio no usa cookies ni guarda sus datos en un servidor: la lista de “Mi cotización” se guarda solo en su propio navegador, no en nuestros equipos.""" + (" Las solicitudes que envía por correo desde este sitio se transmiten mediante Web3Forms, un servicio externo de envío de formularios que las entrega a nuestro buzón." if CLAVE_FORM else "") + """</p>
 <h2>3. Finalidades</h2><p>Responder su solicitud de cotización o de información y darle seguimiento comercial. No usamos sus datos para otros fines.</p>
-<h2>4. Cómo limitar el uso o la divulgación</h2><p>Si quiere limitar el uso de sus datos, escriba a <a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a> con el asunto “Datos personales”.</p>
-<h2>5. Derechos de acceso, rectificación, cancelación y oposición</h2><p>Puede presentar su solicitud por escrito en nuestro domicilio, a la atención de la Dirección, o al correo <a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a> con el asunto “Datos personales”. Le responderemos en los plazos que marca la ley.</p>
-<h2>6. Cambios a este aviso</h2><p>Publicaremos cualquier cambio en esta página, con su fecha de actualización.</p>
-<p class="nota">Última actualización: 11 de diciembre de 2026.</p>
+<h2>4. Transferencias</h2><p>No transferimos sus datos a terceros, salvo que una ley o una autoridad lo exija.</p>
+<h2>5. Cómo limitar el uso o la divulgación</h2><p>Si quiere limitar el uso de sus datos, escriba a <a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a> con el asunto “Datos personales”.</p>
+<h2>6. Derechos de acceso, rectificación, cancelación y oposición</h2><p>Puede presentar su solicitud por escrito en nuestro domicilio, a la atención de la Dirección, o al correo <a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a> con el asunto “Datos personales”. Le responderemos en los plazos que marca la ley.</p>
+<h2>7. Cambios a este aviso</h2><p>Publicaremos cualquier cambio en esta página, con su fecha de actualización.</p>
+<p class="nota">Última actualización: 16 de diciembre de 2026.</p>
 </div></div>
 </section>
 """, None)
