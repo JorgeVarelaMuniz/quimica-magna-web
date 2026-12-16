@@ -16,8 +16,8 @@
 <link rel="icon" href="assets/img/logo-qm.png">
 <link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=2026-12-15q">
-<script src="assets/js/tema.js?v=2026-12-15q"></script>
+<link rel="stylesheet" href="assets/css/styles.css?v=2026-12-15r">
+<script src="assets/js/tema.js?v=2026-12-15r"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Magno Solv F3", "description": "Emulsificante químico orgánico sintético para trabajo pesado en motores, maquinaria, herramientas y pisos.", "category": "Desengrasantes", "image": "https://www.quimicamagna.com/assets/img/prod/magno-solv-f3.webp"}</script>
 </head>
 <body>
@@ -58,10 +58,10 @@
 <h1>Magno Solv F3</h1>
 <p class="lead">Emulsificante químico orgánico sintético para trabajo pesado en motores, maquinaria, herramientas y pisos.</p>
 <p class="plazo"><b>Cotización en menos de 24 horas</b><span class="nota">El precio depende de la presentación y el volumen. Empresa con sistema de calidad <a href="nosotros.html#certificados">ISO 9001:2015</a>.</span></p>
-<form id="f-form" class="pila">
-<fieldset class="grupo"><legend>Elija la presentación</legend><div class="presentaciones"><label><input type="radio" name="presentacion" value="Galón"><span>Galón</span></label><label><input type="radio" name="presentacion" value="Porrón" checked><span>Porrón</span></label><label><input type="radio" name="presentacion" value="Tambo"><span>Tambo</span></label><label><input type="radio" name="presentacion" value="Contenedor"><span>Contenedor</span></label></div></fieldset>
+<form id="f-form" class="pila" novalidate>
+<fieldset class="grupo" id="f-pres"><legend>Elija la presentación</legend><div class="presentaciones"><label><input type="radio" name="presentacion" value="Galón"><span>Galón</span></label><label><input type="radio" name="presentacion" value="Porrón"><span>Porrón</span></label><label><input type="radio" name="presentacion" value="Tambo"><span>Tambo</span></label><label><input type="radio" name="presentacion" value="Contenedor"><span>Contenedor</span></label></div></fieldset>
 <div class="acciones abajo">
-<label class="campo corto">Cantidad<input id="f-cant" type="number" min="1" value="1" inputmode="numeric"></label>
+<label class="campo corto">Cantidad<input id="f-cant" type="number" min="1" max="9999" value="1" inputmode="numeric"></label>
 <button class="btn" type="submit">Agregar a mi cotización</button>
 </div>
 <p class="mensaje" id="f-ok" hidden role="status">Agregado. <a href="cotizacion.html">Ver mi cotización</a></p>
@@ -89,7 +89,7 @@
 <div class="pie-legal"><span>© 2026 Química Magna de México S.A. de C.V.</span><span><a href="aviso-de-privacidad.html">Aviso de privacidad</a></span></div>
 </div>
 </footer>
-<script src="assets/js/datos.js?v=2026-12-15q"></script>
-<script src="assets/js/app.js?v=2026-12-15q"></script>
+<script src="assets/js/datos.js?v=2026-12-15r"></script>
+<script src="assets/js/app.js?v=2026-12-15r"></script>
 </body>
 </html>

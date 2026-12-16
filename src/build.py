@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-15q"
+VERSION = "2026-12-15r"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -170,10 +170,10 @@ def formulario(con_necesidad=True, con_lista=False, ayuda="Producto, cantidad, p
     necesidad = ('<label class="campo completo">¿Qué necesita?<select name="necesidad"><option>Productos químicos</option><option>Tratamiento de superficies</option>'
                  '<option>Limpieza y mantenimiento industrial</option><option>Tratamiento de aguas y análisis de laboratorio</option></select></label>') if con_necesidad else ""
     return f"""<form class="form" data-solicitud{" data-con-lista" if con_lista else ""} novalidate>
-<label class="campo"><span>Nombre <span class="req" aria-hidden="true">*</span></span><input name="nombre" required autocomplete="name"></label>
-<label class="campo"><span>Empresa <span class="opc">(opcional)</span></span><input name="empresa" autocomplete="organization"></label>
+<label class="campo"><span>Nombre <span class="req" aria-hidden="true">*</span></span><input name="nombre" required autocomplete="name" maxlength="80"></label>
+<label class="campo"><span>Empresa <span class="opc">(opcional)</span></span><input name="empresa" autocomplete="organization" maxlength="100"></label>
 {necesidad}
-<label class="campo completo"><span>Detalles <span class="opc">(opcional)</span></span><span class="ayuda">{ayuda}</span><textarea name="detalles"></textarea></label>
+<label class="campo completo"><span>Detalles <span class="opc">(opcional)</span></span><span class="ayuda">{ayuda}</span><textarea name="detalles" maxlength="1000"></textarea></label>
 <div class="completo botones"><button class="btn" type="submit" data-canal="whatsapp">Enviar por WhatsApp</button><button class="btn btn-sec" type="button" data-canal="correo">Enviar por correo</button></div>
 <p class="aviso-form completo">Le respondemos por el mismo medio, en menos de 24 horas. <span class="req" aria-hidden="true">*</span> Obligatorio. Usamos sus datos solo para responder esta solicitud: <a href="aviso-de-privacidad.html">aviso de privacidad</a>.</p>
 <div class="mensaje completo" data-mensaje hidden role="status" aria-live="polite"></div>
@@ -219,7 +219,6 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
 <a class="industria c-al" href="productos.html?industria=al"><img src="assets/img/ind-alimenticia.webp" alt="Tanques y tuberías de acero inoxidable" loading="lazy" width="800" height="600"><h3>Alimenticia</h3><p>Limpiadores y desinfectantes: yodados, clorados, detergentes y lavatrastes.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
 <a class="industria c-in" href="productos.html?industria=in"><img src="assets/img/ind-institucional.webp" alt="Pasillo de un edificio con el piso limpio" loading="lazy" width="800" height="600"><h3>Institucional</h3><p>Limpieza de oficinas e instituciones: desinfectantes, jarciería, ceras, shampoos y aromas.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
 </div>
-<p class="rutas otras-lineas">Para cualquier industria: <a href="productos.html?linea=Aerosoles">Aerosoles</a> · <a href="productos.html?linea=Qu%C3%ADmicos%20para%20agua">Químicos para agua</a> · <a href="productos.html?linea=Albercas">Albercas</a></p>
 </div>
 </section>
 
@@ -278,11 +277,11 @@ def pagina_producto(p):
         fig = ('<figure class="foto-prod"><img src="assets/img/presentaciones.webp" alt="Galón, porrón, tambo y contenedor en el almacén" width="725" height="336">'
                "<figcaption>Presentaciones disponibles. Imagen ilustrativa.</figcaption></figure>")
     pres = p["presentaciones"]
-    defecto = pres[min(1, len(pres) - 1)]
+    # Ninguna presentación viene marcada: el cliente la elige, para que no se vaya una que no pidió
     radios = "".join(
-        f'<label><input type="radio" name="presentacion" value="{esc(x)}"{" checked" if x == defecto else ""}><span>{esc(x)}</span></label>' for x in pres
+        f'<label><input type="radio" name="presentacion" value="{esc(x)}"><span>{esc(x)}</span></label>' for x in pres
     )
-    eleccion = (f'<fieldset class="grupo"><legend>Elija la presentación</legend><div class="presentaciones">{radios}</div></fieldset>' if len(pres) > 1
+    eleccion = (f'<fieldset class="grupo" id="f-pres"><legend>Elija la presentación</legend><div class="presentaciones">{radios}</div></fieldset>' if len(pres) > 1
                 else f'<p class="una-pres">Presentación: <b>{esc(pres[0])}</b></p>')
     ficha = p.get("ficha")
     doc_ficha = (
@@ -318,10 +317,10 @@ def pagina_producto(p):
 <h1>{esc(p["nombre"])}</h1>
 <p class="lead">{esc(p["descripcion"])}</p>
 <p class="plazo"><b>Cotización en menos de 24 horas</b><span class="nota">El precio depende de la presentación y el volumen. Empresa con sistema de calidad <a href="nosotros.html#certificados">ISO 9001:2015</a>.</span></p>
-<form id="f-form" class="pila">
+<form id="f-form" class="pila" novalidate>
 {eleccion}
 <div class="acciones abajo">
-<label class="campo corto">Cantidad<input id="f-cant" type="number" min="1" value="1" inputmode="numeric"></label>
+<label class="campo corto">Cantidad<input id="f-cant" type="number" min="1" max="9999" value="1" inputmode="numeric"></label>
 <button class="btn" type="submit">Agregar a mi cotización</button>
 </div>
 <p class="mensaje" id="f-ok" hidden role="status">Agregado. <a href="cotizacion.html">Ver mi cotización</a></p>

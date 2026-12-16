@@ -16,8 +16,8 @@
 <link rel="icon" href="assets/img/logo-qm.png">
 <link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=2026-12-15q">
-<script src="assets/js/tema.js?v=2026-12-15q"></script>
+<link rel="stylesheet" href="assets/css/styles.css?v=2026-12-15r">
+<script src="assets/js/tema.js?v=2026-12-15r"></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -55,10 +55,10 @@
 <p class="texto-apoyo">Revise su lista, escriba su nombre y envíe la solicitud.</p>
 <div id="lista-cotizacion"></div></div>
 <div class="pila"><h2 class="h2-m">Sus datos</h2><form class="form" data-solicitud data-con-lista novalidate>
-<label class="campo"><span>Nombre <span class="req" aria-hidden="true">*</span></span><input name="nombre" required autocomplete="name"></label>
-<label class="campo"><span>Empresa <span class="opc">(opcional)</span></span><input name="empresa" autocomplete="organization"></label>
+<label class="campo"><span>Nombre <span class="req" aria-hidden="true">*</span></span><input name="nombre" required autocomplete="name" maxlength="80"></label>
+<label class="campo"><span>Empresa <span class="opc">(opcional)</span></span><input name="empresa" autocomplete="organization" maxlength="100"></label>
 
-<label class="campo completo"><span>Detalles <span class="opc">(opcional)</span></span><span class="ayuda">Uso, lugar de entrega o cualquier aclaración</span><textarea name="detalles"></textarea></label>
+<label class="campo completo"><span>Detalles <span class="opc">(opcional)</span></span><span class="ayuda">Uso, lugar de entrega o cualquier aclaración</span><textarea name="detalles" maxlength="1000"></textarea></label>
 <div class="completo botones"><button class="btn" type="submit" data-canal="whatsapp">Enviar por WhatsApp</button><button class="btn btn-sec" type="button" data-canal="correo">Enviar por correo</button></div>
 <p class="aviso-form completo">Le respondemos por el mismo medio, en menos de 24 horas. <span class="req" aria-hidden="true">*</span> Obligatorio. Usamos sus datos solo para responder esta solicitud: <a href="aviso-de-privacidad.html">aviso de privacidad</a>.</p>
 <div class="mensaje completo" data-mensaje hidden role="status" aria-live="polite"></div>
@@ -77,7 +77,7 @@
 <div class="pie-legal"><span>© 2026 Química Magna de México S.A. de C.V.</span><span><a href="aviso-de-privacidad.html">Aviso de privacidad</a></span></div>
 </div>
 </footer>
-<script src="assets/js/datos.js?v=2026-12-15q"></script>
-<script src="assets/js/app.js?v=2026-12-15q"></script>
+<script src="assets/js/datos.js?v=2026-12-15r"></script>
+<script src="assets/js/app.js?v=2026-12-15r"></script>
 </body>
 </html>

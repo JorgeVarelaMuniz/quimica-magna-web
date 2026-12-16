@@ -14,6 +14,8 @@
   function producto(id) { return QM.productos.find(function (p) { return p.id === id; }); }
   function urlProducto(id) { return "producto-" + id + ".html"; }
   function porDefecto(p) { return p.presentaciones[Math.min(1, p.presentaciones.length - 1)]; }
+  /* Cantidad siempre entera, de 1 a 9999, se escriba lo que se escriba */
+  function cantidadDe(v) { return Math.min(9999, Math.max(1, parseInt(v, 10) || 1)); }
   function whats(texto) { return "https://wa.me/" + QM.empresa.whatsapp + "?text=" + encodeURIComponent(texto); }
   function etiquetas(p) {
     return '<span class="etqs">' + p.industrias.map(function (k) {
@@ -45,7 +47,8 @@
     var v;
     try { v = JSON.parse(localStorage.getItem(CLAVE) || "null"); } catch (e) { v = null; }
     if (!Array.isArray(v)) v = memoria;
-    return v.filter(function (x) { return x && producto(x.id); });
+    return v.filter(function (x) { return x && producto(x.id) && typeof x.presentacion === "string"; })
+      .map(function (x) { return { id: x.id, presentacion: x.presentacion, cantidad: cantidadDe(x.cantidad) }; });
   }
   function guardar(lista) {
     memoria = lista;
@@ -55,7 +58,7 @@
   function agregar(id, presentacion, cantidad) {
     var lista = leer();
     var item = lista.find(function (x) { return x.id === id && x.presentacion === presentacion; });
-    if (item) item.cantidad += cantidad; else lista.push({ id: id, presentacion: presentacion, cantidad: cantidad });
+    if (item) item.cantidad = cantidadDe(item.cantidad + cantidad); else lista.push({ id: id, presentacion: presentacion, cantidad: cantidadDe(cantidad) });
     guardar(lista);
   }
   function contador() {
@@ -178,16 +181,8 @@
             return g.length ? '<h3 class="grupo-t">' + esc(n) + ' <span>' + g.length + "</span></h3>" + listaHtml(g, enLista, "h4") : "";
           }).join("");
         }
-        /* Aerosoles, químicos para agua y albercas no son de una sola industria: al ver por industria se avisa dónde están */
-        var generales = "";
-        if (f.ind) {
-          var sinInd = nombres.filter(function (n) { return !QM.productos.some(function (p) { return p.linea === n && p.industrias.length; }); });
-          if (sinInd.length) generales = '<p class="tambien otras-lineas">Para cualquier industria: ' + sinInd.map(function (n) {
-            return '<a href="productos.html?linea=' + encodeURIComponent(n) + '" data-linea="' + esc(n) + '">' + esc(n) + " (" + QM.productos.filter(function (p) { return p.linea === n; }).length + ")</a>";
-          }).join(" · ") + "</p>";
-        }
         res.innerHTML = '<div class="cabeza res-cabeza"><div><h2 id="t-res">' + esc(titulo) + '</h2><p class="nota" id="conteo">' + conteo +
-          (f.lin ? ". " + esc(QM.lineas[f.lin].texto) : "") + '</p></div></div>' + generales + cuerpo + '<a class="arriba" href="#categorias">↑ Volver a las categorías</a>';
+          (f.lin ? ". " + esc(QM.lineas[f.lin].texto) : "") + '</p></div></div>' + cuerpo + '<a class="arriba" href="#categorias">↑ Volver a las categorías</a>';
       }
       if (mover) irA($("#t-res"));
     }
@@ -197,14 +192,44 @@
       pintar(true);
     });
     res.addEventListener("click", function (e) {
-      var otra = e.target.closest("a[data-linea]");
-      if (otra && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); f = { q: "", ind: "", lin: otra.dataset.linea, todos: false }; q.value = ""; pintar(true); return; }
       if (e.target.closest("#quitar-busqueda")) { q.value = ""; f = { q: "", ind: "", lin: "", todos: false }; pintar(false); q.focus(); return; }
       var b = e.target.closest("[data-agregar]");
-      if (b) { var p = producto(b.dataset.agregar); agregar(p.id, porDefecto(p), 1); b.outerHTML = enLaLista; avisoAgregado(p, porDefecto(p), 1); return; }
+      if (b) {
+        var p = producto(b.dataset.agregar), art0 = b.closest(".prod");
+        /* Con una sola presentación no hay nada que elegir: se agrega de una vez */
+        if (p.presentaciones.length < 2) { agregar(p.id, p.presentaciones[0], 1); b.outerHTML = enLaLista; avisoAgregado(p, p.presentaciones[0], 1); return; }
+        res.querySelectorAll(".elegir").forEach(function (x) { cerrarElegir(x); });
+        b.hidden = true;
+        art0.insertAdjacentHTML("beforeend", '<form class="elegir" data-elegir="' + p.id + '" novalidate><fieldset class="grupo"><legend>Elija la presentación<span class="sr"> de ' + esc(p.nombre) + '</span></legend><div class="presentaciones">' +
+          p.presentaciones.map(function (x) { return '<label><input type="radio" name="presentacion" value="' + esc(x) + '"><span>' + esc(x) + "</span></label>"; }).join("") +
+          '</div></fieldset><label class="campo corto">Cantidad<input type="number" name="cantidad" min="1" max="9999" value="1" inputmode="numeric"></label>' +
+          '<button class="btn btn-chico" type="submit">Agregar a mi cotización</button><button class="enlace" type="button" data-cancelar>Cancelar</button></form>');
+        var primero = art0.querySelector(".elegir input"); if (primero) primero.focus();
+        return;
+      }
+      var c = e.target.closest("[data-cancelar]");
+      if (c) { cerrarElegir(c.closest(".elegir")); return; }
       /* Clic en cualquier parte del renglón abre el producto */
       var art = e.target.closest(".prod"), enlace = art && art.querySelector("a.nombre");
-      if (enlace && !e.target.closest("a, button") && !String(window.getSelection && window.getSelection()).length) location.href = enlace.href;
+      if (enlace && !e.target.closest("a, button, form") && !String(window.getSelection && window.getSelection()).length) location.href = enlace.href;
+    });
+    function cerrarElegir(form) {
+      var art = form.closest(".prod"), b = art.querySelector("[data-agregar]");
+      form.remove(); if (b) { b.hidden = false; }
+    }
+    res.addEventListener("submit", function (e) {
+      var form = e.target.closest(".elegir"); if (!form) return;
+      e.preventDefault();
+      var p = producto(form.dataset.elegir), pres = form.querySelector("input[name=presentacion]:checked"), grupo = form.querySelector(".grupo");
+      var viejo = form.querySelector(".error-campo"); if (viejo) viejo.remove();
+      if (!pres) {
+        grupo.insertAdjacentHTML("beforeend", '<p class="error-campo" role="alert">Elija una presentación.</p>');
+        form.querySelector("input[name=presentacion]").focus(); return;
+      }
+      var cant = cantidadDe(form.querySelector("[name=cantidad]").value), art = form.closest(".prod"), b = art.querySelector("[data-agregar]");
+      agregar(p.id, pres.value, cant);
+      form.remove(); if (b) b.outerHTML = enLaLista;
+      avisoAgregado(p, pres.value, cant);
     });
     function buscar(mover) { f = { q: q.value.trim(), ind: "", lin: "", todos: false }; pintar(mover); }
     q.addEventListener("input", function () { buscar(false); if (f.q && window.scrollY > 120) window.scrollTo(0, 0); });
@@ -222,8 +247,14 @@
     if (!p) return;
     $("#f-form").addEventListener("submit", function (e) {
       e.preventDefault();
-      var pres = (raiz.querySelector("input[name=presentacion]:checked") || {}).value || porDefecto(p);
-      var cant = Math.max(1, parseInt($("#f-cant").value, 10) || 1);
+      var grupo = $("#f-pres"), marcada = raiz.querySelector("input[name=presentacion]:checked");
+      var viejo = grupo && grupo.querySelector(".error-campo"); if (viejo) viejo.remove();
+      if (grupo && !marcada) {
+        grupo.insertAdjacentHTML("beforeend", '<p class="error-campo" role="alert">Elija una presentación.</p>');
+        $("#f-ok").hidden = true; grupo.querySelector("input").focus(); return;
+      }
+      var pres = marcada ? marcada.value : p.presentaciones[0];
+      var cant = cantidadDe($("#f-cant").value); $("#f-cant").value = cant;
       agregar(p.id, pres, cant);
       $("#f-ok").innerHTML = "Agregado: " + cant + " × " + esc(pres) + '. <a href="cotizacion.html">Ver mi cotización</a>';
       $("#f-ok").hidden = false;
@@ -261,7 +292,7 @@
             ops.map(function (o) { return "<option" + (o === x.presentacion ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + "</select></label>"
           : '<div class="dato"><span>Presentación</span><b>' + esc(x.presentacion) + "</b></div>";
         return '<div class="renglon"><div><strong><a href="' + urlProducto(p.id) + '">' + esc(p.nombre) + '</a></strong><br><span class="etq">' + esc(p.linea) + "</span></div>" + pres +
-          '<label><span>Cantidad<span class="sr"> de ' + esc(p.nombre) + '</span></span><input type="number" min="1" inputmode="numeric" value="' + x.cantidad + '" data-i="' + i + '" data-campo="cantidad"></label>' +
+          '<label><span>Cantidad<span class="sr"> de ' + esc(p.nombre) + '</span></span><input type="number" min="1" max="9999" inputmode="numeric" value="' + x.cantidad + '" data-i="' + i + '" data-campo="cantidad"></label>' +
           '<button type="button" data-quitar="' + i + '">Quitar<span class="sr"> ' + esc(p.nombre) + "</span></button></div>";
       }).join("") + "</div>" +
         (preguntar
@@ -271,7 +302,7 @@
     cont.addEventListener("change", function (e) {
       var t = e.target, i = t.dataset.i; if (i === undefined) return;
       var lista = leer(); if (!lista[i]) return;
-      if (t.dataset.campo === "cantidad") { lista[i].cantidad = Math.max(1, parseInt(t.value, 10) || 1); t.value = lista[i].cantidad; }
+      if (t.dataset.campo === "cantidad") { lista[i].cantidad = cantidadDe(t.value); t.value = lista[i].cantidad; }
       else lista[i].presentacion = t.value;
       guardar(lista);
     });
@@ -291,12 +322,16 @@
     document.querySelectorAll("form[data-solicitud]").forEach(function (form) {
       var msg = form.querySelector("[data-mensaje]");
       function texto() {
-        var d = new FormData(form), lista = form.hasAttribute("data-con-lista") ? textoLista() : "", r = ["Solicitud de cotización", "Nombre: " + String(d.get("nombre")).trim()];
-        function linea(etq, v) { v = String(v || "").trim(); if (v) r.push(etq + ": " + v); }
+        /* Un renglón por dato: sin espacios de sobra ni saltos de línea dentro de nombre o empresa */
+        function unRenglon(v) { return String(v || "").replace(/\s+/g, " ").trim(); }
+        var d = new FormData(form), lista = form.hasAttribute("data-con-lista") ? textoLista() : "", r = ["Solicitud de cotización", "Nombre: " + unRenglon(d.get("nombre"))];
+        function linea(etq, v) { v = unRenglon(v); if (v) r.push(etq + ": " + v); }
         linea("Empresa", d.get("empresa"));
         linea("Necesita", d.get("necesidad"));
         if (lista) r.push("Productos:\n" + lista);
-        linea("Detalles", d.get("detalles"));
+        /* Los detalles conservan sus renglones, pero sin huecos ni espacios al final */
+        var det = String(d.get("detalles") || "").replace(/\r\n?/g, "\n").split("\n").map(function (x) { return x.replace(/\s+$/, ""); }).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+        if (det) r.push("Detalles: " + det);
         return r.join("\n");
       }
       function limpiar(campo) {
@@ -319,20 +354,26 @@
       function enviar(canal) {
         if (!validar()) { msg.hidden = true; return; }
         var t = texto();
+        /* Un enlace demasiado largo puede llegar cortado al correo o a WhatsApp: entonces se abre con lo básico
+           y la solicitud completa se pega a mano (el botón de copiar queda a la vista) */
+        var larga = encodeURIComponent(t).length > (canal === "correo" ? 1700 : 6000);
+        var envio = larga ? t.split("\n").slice(0, 2).join("\n") + "\n\n(Pegue aquí su solicitud.)" : t;
         if (canal === "correo") {
-          location.href = "mailto:" + QM.empresa.correo + "?subject=" + encodeURIComponent("Solicitud de cotización") + "&body=" + encodeURIComponent(t);
+          location.href = "mailto:" + QM.empresa.correo + "?subject=" + encodeURIComponent("Solicitud de cotización") + "&body=" + encodeURIComponent(envio);
         } else {
-          var w = window.open(whats(t), "_blank");
-          if (w) { try { w.opener = null; } catch (e) { /* otro origen */ } } else { location.href = whats(t); }
+          var w = window.open(whats(envio), "_blank");
+          if (w) { try { w.opener = null; } catch (e) { /* otro origen */ } } else { location.href = whats(envio); }
         }
         /* No hay forma de saber si WhatsApp o el correo se abrieron: se dice qué falta y se deja un plan B a la vista */
         ultimo = t;
         msg.hidden = false; msg.className = "mensaje completo";
-        msg.innerHTML = "<p>" + (canal === "correo"
-          ? "Se abrió su correo con la solicitud ya escrita. Solo falta presionar Enviar ahí."
-          : "Se abrió WhatsApp con la solicitud ya escrita. Solo falta presionar Enviar ahí.") + "</p>" +
-          '<p class="plan-b">¿No se abrió? <button type="button" class="enlace" data-copiar>Copie su solicitud</button> y envíela al WhatsApp ' +
-          esc(QM.empresa.whatsappTexto) + " o a " + esc(QM.empresa.correo) + ".</p>";
+        var donde = canal === "correo" ? "su correo" : "WhatsApp";
+        msg.innerHTML = larga
+          ? "<p>Su solicitud es larga y no cabe ya escrita. Se abrió " + donde + ': <button type="button" class="enlace" data-copiar>copie su solicitud</button>, péguela ahí y presione Enviar.</p>' +
+            '<p class="plan-b">También puede enviarla al WhatsApp ' + esc(QM.empresa.whatsappTexto) + " o a " + esc(QM.empresa.correo) + ".</p>"
+          : "<p>Se abrió " + donde + " con la solicitud ya escrita. Solo falta presionar Enviar ahí.</p>" +
+            '<p class="plan-b">¿No se abrió? <button type="button" class="enlace" data-copiar>Copie su solicitud</button> y envíela al WhatsApp ' +
+            esc(QM.empresa.whatsappTexto) + " o a " + esc(QM.empresa.correo) + ".</p>";
       }
       var ultimo = "";
       msg.addEventListener("click", function (e) {
