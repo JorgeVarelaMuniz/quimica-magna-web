@@ -32,3 +32,4 @@ Licencia de Unsplash: uso gratuito, también comercial, sin pedir permiso y sin 
 - prod/*.webp y aerosoles.webp: envases de Química Magna, recortados del catálogo 2026.
 - serv/*.webp, galvanizado.webp, servicio-campo.webp, tratamiento-agua.webp y presentaciones.webp: tomadas del catálogo
   y del volante de la empresa. Están en baja resolución; falta que la empresa entregue las originales.
+- compartir.jpg: imagen para la vista previa al compartir un enlace (WhatsApp, Facebook), hecha con el logotipo de la empresa y las fuentes del sitio.

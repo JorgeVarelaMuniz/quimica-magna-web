@@ -364,8 +364,8 @@ a.fila:hover { background: var(--resalte); color: inherit; }
 /* Pie */
 .pie { background: var(--pie-fondo); color: #C9D6E3; font-size: 15px; padding-top: 56px; }
 .cierre + .pie, .seccion.oscura + .pie { border-top: 1px solid #23456E; }
-.pie a { color: #C9D6E3; text-decoration: none; }
-.pie a:hover { color: #fff; text-decoration: underline; }
+.pie a:not(.whats-flotante) { color: #C9D6E3; text-decoration: none; }
+.pie a:not(.whats-flotante):hover { color: #fff; text-decoration: underline; }
 .pie-cols { display: grid; grid-template-columns: 1.3fr .7fr 1.3fr 1.1fr; gap: 32px 40px; padding-bottom: 40px; }
 @media (max-width: 900px) { .pie-cols { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .pie-cols { grid-template-columns: 1fr; gap: 28px; } }
@@ -376,7 +376,7 @@ a.fila:hover { background: var(--resalte); color: inherit; }
 .pie-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid #23456E; padding: 20px 0 32px; font-size: 14px; }
 .pie-legal a { text-decoration: underline; }
 @media (max-width: 760px) { .pie-legal { padding-bottom: 96px; } }
-.whats-flotante { position: fixed; right: 20px; bottom: 20px; z-index: 40; display: flex; align-items: center; gap: 10px; background: #fff; color: var(--marino); border: 1.5px solid var(--marino); border-radius: 999px; padding: 0 18px 0 14px; min-height: 52px; font-weight: 600; text-decoration: none; box-shadow: 0 4px 14px rgba(1, 45, 91, .2); }
+.whats-flotante { font-size: 17px; line-height: 1.6; position: fixed; right: 20px; bottom: 20px; z-index: 40; display: flex; align-items: center; gap: 10px; background: #fff; color: var(--marino); border: 1.5px solid var(--marino); border-radius: 999px; padding: 0 18px 0 14px; min-height: 52px; font-weight: 600; text-decoration: none; box-shadow: 0 4px 14px rgba(1, 45, 91, .2); }
 .whats-flotante:hover { background: var(--resalte); }
 @media (max-width: 760px) {
   .whats-flotante { right: 14px; bottom: 14px; width: 56px; height: 56px; min-height: 0; padding: 0; justify-content: center; background: var(--verde); border-color: var(--verde); }
@@ -384,7 +384,7 @@ a.fila:hover { background: var(--resalte); color: inherit; }
   .whats-flotante svg { stroke: #fff; width: 28px; height: 28px; }
   .whats-flotante span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
-.pie a, .migas a, .specs a, .certs a { display: inline-block; padding: 3px 0; }
+.pie a:not(.whats-flotante), .migas a, .specs a, .certs a { display: inline-block; padding: 3px 0; }
 
 /* Utilidades */
 .pila { display: flex; flex-direction: column; gap: 16px; }
@@ -517,6 +517,8 @@ a.fila:hover { background: var(--resalte); color: inherit; }
 .hero .hero-txt { display: flex; flex-direction: column; gap: 22px; max-width: 660px; padding: 0; }
 .hero h1 { color: #fff; font-size: clamp(40px, 6vw, 72px); }
 .hero .lead { color: #E6EDF4; }
+/* Justificado como pidió la empresa; en celular la columna es angosta y quedarían huecos grandes entre palabras */
+@media (min-width: 600px) { .hero .lead { text-align: justify; } }
 .hero-sobre { color: #C9D6E3; font-size: 16px; }
 @media (max-width: 760px) {
   .hero::before { background: rgba(0, 24, 56, .84); }

@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-16s"
+VERSION = "2026-12-17a"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -117,7 +117,13 @@ def head(titulo, descripcion, ruta, datos=None):
 <meta property="og:description" content="{descripcion}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
-<meta property="og:image" content="{DOMINIO}/assets/img/galvanizado.webp">
+<meta property="og:url" content="{DOMINIO}/{ruta}">
+<meta property="og:site_name" content="Química Magna de México">
+<meta property="og:image" content="{DOMINIO}/assets/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Química Magna de México: líder en soluciones químicas, Saltillo">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#012D5B">
 <link rel="icon" type="image/png" href="assets/img/icono.png">
 <link rel="apple-touch-icon" href="assets/img/icono-180.png">
@@ -184,8 +190,8 @@ def pie(whats_url=None, whats_texto="Escríbanos por WhatsApp"):
 </div>
 <div class="pie-legal"><span>© 2026 Química Magna de México S.A. de C.V.</span><span><a href="aviso-de-privacidad.html">Aviso de privacidad</a></span></div>
 </div>
-</footer>
 <a class="whats-flotante" href="{whats_url or WHATS_HOLA}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B7A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg><span>{whats_texto}</span></a>
+</footer>
 <script src="assets/js/datos.js?v={VERSION}"></script>
 <script src="assets/js/app.js?v={VERSION}"></script>
 </body>
@@ -225,7 +231,7 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
 <div class="hero-txt">
 <p class="hero-sobre">Fabricantes de química industrial · Saltillo, Coahuila</p>
 <h1>Líder en soluciones químicas</h1>
-<p class="lead">Fabricamos productos químicos profesionales y damos servicio de tratamiento de superficies, limpieza y mantenimiento industrial, y tratamiento de aguas.</p>
+<p class="lead">Fabricamos productos químicos y damos servicio de tratamiento de superficies, limpieza y mantenimiento industrial y tratamiento de aguas.</p>
 <div class="acciones">
 <a class="btn btn-claro" href="cotizacion.html">Solicitar cotización</a>
 <a class="btn btn-sec" href="productos.html">Ver productos</a>
