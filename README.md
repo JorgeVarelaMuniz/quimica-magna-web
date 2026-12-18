@@ -64,6 +64,9 @@ _headers                   Encabezados de seguridad para Netlify / Cloudflare Pa
 - **WhatsApp:** un solo acceso por pantalla. No hay botón flotante en Contacto, Mi cotización ni en las páginas de producto.
 - **Celular:** botón de WhatsApp redondo y chico, servicios en renglones, enlaces con área suficiente para el dedo.
 - **Celular (360 a 412 px, los tamaños más comunes):** logotipo y “Mi cotización” en un solo renglón; en un producto sin foto propia, primero van el nombre, la descripción y cómo pedirlo, y la imagen ilustrativa queda abajo; al abrir una categoría se llega directo a sus productos, sin una animación larga.
+- **Botón Atrás:** al volver de un producto, la lista queda donde la persona estaba (Baymard: el 13 % de los sitios no lo hace y estorba).
+- **Botón de WhatsApp:** se aparta solo mientras taparía la franja de datos del inicio o el aviso de privacidad; en lo demás siempre está.
+- **Sin animaciones al desplazar ni videos de fondo:** NN/g encontró que el texto que aparece animado al bajar retrasa la lectura, y los videos de fondo hacen lenta la página. Solo hay transiciones breves entre páginas, apagadas para quien pide menos movimiento. Los videos y antes/después de tratamientos se agregarán cuando la empresa mande material propio.
 - **Listas abiertas, no plegadas:** las guías de NN/g y de diseño de gobiernos (GOV.UK, Unión Europea) piden no esconder en acordeones lo que casi todos necesitan ver. Por eso los productos se muestran abiertos; solo los grupos de la vista por industria se pueden plegar, y empiezan abiertos.
 
 ## De dónde sale cada dato (para no inventar)

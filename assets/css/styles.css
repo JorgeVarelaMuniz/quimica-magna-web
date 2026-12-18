@@ -387,6 +387,8 @@ a.fila:hover { background: var(--resalte); color: inherit; }
 @media (max-width: 760px) { .pie-legal { padding-bottom: 96px; } }
 .whats-flotante { font-size: 17px; line-height: 1.6; position: fixed; right: 20px; bottom: 20px; z-index: 40; display: flex; align-items: center; gap: 10px; background: #fff; color: var(--marino); border: 1.5px solid var(--marino); border-radius: 999px; padding: 0 18px 0 14px; min-height: 52px; font-weight: 600; text-decoration: none; box-shadow: 0 4px 14px rgba(1, 45, 91, .2); }
 .whats-flotante:hover { background: var(--resalte); }
+.whats-flotante { transition: opacity .2s, visibility .2s; }
+.whats-flotante.apartado { opacity: 0; visibility: hidden; }
 @media (max-width: 760px) {
   .whats-flotante { right: 14px; bottom: 14px; width: 56px; height: 56px; min-height: 0; padding: 0; justify-content: center; background: var(--verde); border-color: var(--verde); }
   .whats-flotante:hover { background: var(--verde); }
