@@ -404,6 +404,7 @@ a.fila:hover { background: var(--resalte); color: inherit; }
 .prosa h2 { font-size: 28px; margin: 40px 0 12px; }
 .prosa h2:first-child { margin-top: 0; }
 .prosa h1 + .mensaje { margin-top: 20px; }
+.prosa h1 + .lead { margin-top: 16px; }
 .prosa p { margin: 0 0 14px; }
 .h2-m { font-size: 32px; }
 .mb { margin-bottom: 24px; }

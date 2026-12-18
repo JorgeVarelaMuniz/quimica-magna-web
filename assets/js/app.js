@@ -648,10 +648,13 @@
     if (e.target.name !== "presentacion") return;
     var g = e.target.closest(".grupo, #f-pres"), v = g && g.querySelector(".error-campo"); if (v) v.remove();
   });
-  /* El botón de WhatsApp se aparta mientras taparía la franja de datos del inicio o el pie de la página */
+  /* El botón de WhatsApp se aparta mientras taparía la franja de datos del inicio o algún texto o enlace del pie */
   function flotante() {
-    var w = $(".whats-flotante"), zonas = document.querySelectorAll(".datos dl > div, .pie-legal > span");
-    if (!w || !zonas.length) return;
+    var w = $(".whats-flotante");
+    if (!w) return;
+    /* Lo que no debe quedar tapado: la franja de datos del inicio y los textos y enlaces del pie */
+    var zonas = Array.prototype.filter.call(document.querySelectorAll(".datos dl > div, .pie a, .pie span, .pie p, .pie h2, .pie h3"), function (z) { return !w.contains(z) && z !== w; });
+    if (!zonas.length) return;
     var pendiente = false;
     function revisar() {
       pendiente = false;
