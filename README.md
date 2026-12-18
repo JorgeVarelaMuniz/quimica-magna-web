@@ -67,6 +67,7 @@ _headers                   Encabezados de seguridad para Netlify / Cloudflare Pa
 - **Botón Atrás:** al volver de un producto, la lista queda donde la persona estaba (Baymard: el 13 % de los sitios no lo hace y estorba).
 - **Botón de WhatsApp:** se aparta solo mientras taparía la franja de datos del inicio o el aviso de privacidad; en lo demás siempre está.
 - **Sin animaciones al desplazar ni videos de fondo:** NN/g encontró que el texto que aparece animado al bajar retrasa la lectura, y los videos de fondo hacen lenta la página. Solo hay transiciones breves entre páginas, apagadas para quien pide menos movimiento. Los videos y antes/después de tratamientos se agregarán cuando la empresa mande material propio.
+- **Google (18 de diciembre):** títulos cortos con "| Química Magna" al final y descripciones de 155 caracteres o menos, sin frases cortadas; nombre del sitio (WebSite) y coordenadas en los datos del negocio; sin marcado Product (Google lo pide con precio o reseñas). El .htaccess redirige las 25 direcciones viejas que Google tiene indexadas y pasa quimicamagna.com sin www a https://www.quimicamagna.com.
 - **Listas abiertas, no plegadas:** las guías de NN/g y de diseño de gobiernos (GOV.UK, Unión Europea) piden no esconder en acordeones lo que casi todos necesitan ver. Por eso los productos se muestran abiertos; solo los grupos de la vista por industria se pueden plegar, y empiezan abiertos.
 
 ## De dónde sale cada dato (para no inventar)

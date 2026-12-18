@@ -12,14 +12,23 @@ ErrorDocument 404 /404.html
 # Direcciones de la página anterior: llevan a su lugar en la nueva, para no perder lo que Google ya conoce
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Una sola dirección para Google: quimicamagna.com (sin www) pasa a https://www.quimicamagna.com
+  # (hoy las dos responden con el mismo contenido). No toca sub.quimicamagna.com ni otras.
+  RewriteCond %{HTTP_HOST} ^quimicamagna\.com$ [NC]
+  RewriteRule ^(.*)$ https://www.quimicamagna.com/$1 [R=301,L]
   RewriteRule ^empresa/?$ /nosotros.html [R=301,L,NE]
   RewriteRule ^contacto/?$ /contacto.html [R=301,L,NE]
-  RewriteRule ^productos/industria/metal-mecanica/?$ /industria-metalmecanica.html [R=301,L,NE]
-  RewriteRule ^productos/industria/au[tr]+omotriz/?$ /industria-automotriz.html [R=301,L,NE]
+  RewriteRule ^productos/industria/au[tr]+omotriz/estetica /cuidado-automotriz.html [R=301,L,NE]
+  RewriteRule ^productos/industria/au[tr]+omotriz/solventes /solventes.html [R=301,L,NE]
+  RewriteRule ^productos/industria/metal-mecanica/acidos /acidos-y-desoxidantes.html [R=301,L,NE]
+  RewriteRule ^productos/industria/institucional/.+ /limpieza-institucional.html [R=301,L,NE]
+  RewriteRule ^productos/industria/metal-mecanica(/|$) /industria-metalmecanica.html [R=301,L,NE]
+  RewriteRule ^productos/industria/au[tr]+omotriz(/|$) /industria-automotriz.html [R=301,L,NE]
   RewriteRule ^productos/industria/institucional/?$ /industria-institucional.html [R=301,L,NE]
-  RewriteRule ^productos/industria/alimenticia/?$ /industria-alimenticia.html [R=301,L,NE]
-  RewriteRule ^productos/industria/aerosoles/?$ /aerosoles.html [R=301,L,NE]
-  RewriteRule ^productos/?$ /productos.html [R=301,L,NE]
+  RewriteRule ^productos/industria/alimenticia(/|$) /industria-alimenticia.html [R=301,L,NE]
+  RewriteRule ^productos/industria/aerosoles(/|$) /aerosoles.html [R=301,L,NE]
+  RewriteRule ^productos(/|$) /productos.html [R=301,L,NE]
+  RewriteRule ^pdf/ /productos.html [R=301,L,NE]
   RewriteRule ^tratamientos-de-agua/?$ /servicios.html#aguas [R=301,L,NE]
   RewriteRule ^tratamiento-de-superficies/ /servicios.html#superficies [R=301,L,NE]
   RewriteRule ^servicios-especializados/?$ /servicios.html#mantenimiento [R=301,L,NE]

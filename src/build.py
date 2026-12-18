@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-18b"
+VERSION = "2026-12-18c"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -82,6 +82,8 @@ ORGANIZACION = {
     "description": "Fabricante de productos químicos para mantenimiento y limpieza industrial en Saltillo. Tratamiento de superficies, limpieza y mantenimiento industrial y tratamiento de aguas.",
     "image": DOMINIO + "/assets/img/fachada.webp",
     "hasMap": "https://maps.app.goo.gl/XFxXaTPZkXpVosyT8",
+    # Ubicación de la ficha de Google Maps (revisada el 18 de diciembre de 2026)
+    "geo": {"@type": "GeoCoordinates", "latitude": 25.443332, "longitude": -100.9405171},
     "sameAs": ["https://www.instagram.com/qmm_saltillo/", "https://www.facebook.com/p/Qu%C3%ADmica-Magna-de-M%C3%A9xico-100026671777800/"],
     "areaServed": ["Saltillo", "Ramos Arizpe", "Monterrey"],
     "openingHoursSpecification": [
@@ -227,7 +229,7 @@ def formulario(con_necesidad=True, con_lista=False, ayuda="Por ejemplo: qué pro
 PAGINAS = {}
 
 PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Saltillo",
- "Fabricantes en Saltillo de productos químicos para mantenimiento y limpieza industrial. Tratamiento de superficies, tratamiento de aguas y laboratorio. ISO 9001:2015.",
+ "Fabricantes en Saltillo de productos químicos para mantenimiento y limpieza industrial. Tratamiento de superficies y de aguas, con laboratorio. ISO 9001:2015.",
  "", """
 <section class="hero oscura" aria-label="Presentación">
 <div class="hero-fotos" aria-hidden="true">
@@ -282,14 +284,17 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
 <div class="acciones"><a class="btn btn-claro" href="cotizacion.html">Solicitar cotización</a><a class="btn btn-sec" href="tel:+528444311127">Llamar al (844) 431 11 27</a></div>
 </div>
 </section>
-""", ORGANIZACION)
+""", [ORGANIZACION, {
+    # Nombre del sitio que Google muestra arriba del título en los resultados
+    "@context": "https://schema.org", "@type": "WebSite", "name": "Química Magna de México",
+    "alternateName": "Química Magna", "url": DOMINIO + "/"}])
 
 # Cómo se anuncia cada categoría en el título de su página (lo que se lee en Google). El nombre en el sitio no cambia.
 TITULO_LINEA = {
     "Desengrasantes": "Desengrasantes industriales",
     "Ácidos y desoxidantes": "Ácidos y desoxidantes industriales",
     "Solventes": "Solventes industriales",
-    "Cuidado automotriz": "Anticongelante y productos de cuidado automotriz",
+    "Cuidado automotriz": "Anticongelante y cuidado automotriz",
     "Aerosoles": "Aerosoles industriales",
     "Limpieza institucional": "Productos de limpieza institucional",
     "Albercas": "Químicos para albercas",
@@ -301,18 +306,29 @@ TEXTO_INDUSTRIA = {
     "al": "Limpiadores y desinfectantes: yodados, clorados, detergentes y lavatrastes.",
     "in": "Limpieza de oficinas e instituciones: desinfectantes, ceras, shampoos y aromas.",
 }
-TITULO_INDUSTRIA = {"in": "Productos de limpieza para oficinas e instituciones"}
-TITULO_PRODUCTOS = "Productos | Química Magna de México"
+TITULO_INDUSTRIA = {"in": "Limpieza para oficinas e instituciones"}
+TITULO_PRODUCTOS = "Productos químicos industriales en Saltillo | Química Magna"
 ENTREGA = "Entrega en Saltillo, Ramos Arizpe y Monterrey. Cotización en menos de 24 horas en días hábiles."
+# Google corta la descripción a lo que cabe en pantalla (unos 155 caracteres): primero lo propio de la página,
+# luego los datos comunes mientras quepan completos, para que no quede una frase cortada a la mitad.
+CABE = 155
+
+
+def resumen(*partes):
+    texto = partes[0]
+    for x in partes[1:]:
+        if len(texto) + 1 + len(x) <= CABE:
+            texto += " " + x
+    return texto
 
 
 def titulo_linea(n):
-    return f'{TITULO_LINEA.get(n, n)} en Saltillo | Química Magna de México'
+    return f'{TITULO_LINEA.get(n, n)} en Saltillo | Química Magna'
 
 
 def titulo_industria(k):
     nombre = DATOS["industrias"][k]["nombre"]
-    return f'{TITULO_INDUSTRIA.get(k, "Productos químicos para la industria " + nombre.lower())} en Saltillo | Química Magna de México'
+    return f'{TITULO_INDUSTRIA.get(k, "Químicos para la industria " + nombre.lower())} en Saltillo | Química Magna'
 
 
 ENTERA = ' class="entera"'
@@ -411,21 +427,21 @@ def lista_ld(nombre, lista):
 
 
 PAGINAS["productos.html"] = (TITULO_PRODUCTOS,
- "Catálogo de productos químicos industriales: desengrasantes, ácidos y desoxidantes, solventes, refrigerantes de corte, desinfectantes, aerosoles y químicos para agua.",
+ "Productos químicos industriales en Saltillo: desengrasantes, ácidos, solventes, refrigerantes de corte, desinfectantes, aerosoles y químicos para agua.",
  "productos.html", catalogo_html(), migas_ld(("Inicio", ""), ("Productos", "productos.html")))
 
 # Una página por categoría y una por industria: mismo catálogo, con su lista ya escrita, su título y su dirección propia
 CATALOGO = {"productos.html"}
 for _n, _c in DATOS["lineas"].items():
     _l = de_linea(_n)
-    PAGINAS[url_linea(_n)] = (esc(titulo_linea(_n)), esc(f'{_c["texto"]} {cuantos(len(_l)).capitalize()}. {ENTREGA}'), url_linea(_n), catalogo_html(linea=_n),
+    PAGINAS[url_linea(_n)] = (esc(titulo_linea(_n)), esc(resumen(_c["texto"], cuantos(len(_l)).capitalize() + ".", "Entrega en Saltillo, Ramos Arizpe y Monterrey.", "Cotización en menos de 24 horas en días hábiles.")), url_linea(_n), catalogo_html(linea=_n),
                               [migas_ld(("Inicio", ""), ("Productos", "productos.html"), (_n, url_linea(_n))), lista_ld(_n, _l)])
     CATALOGO.add(url_linea(_n))
 for _k, _v in DATOS["industrias"].items():
     _l = [p for p in PRODUCTOS if _k in p["industrias"]]
     if not _l:
         continue
-    PAGINAS[url_industria(_k)] = (esc(titulo_industria(_k)), esc(f'{TEXTO_INDUSTRIA[_k]} {cuantos(len(_l)).capitalize()}. {ENTREGA}'), url_industria(_k), catalogo_html(industria=_k),
+    PAGINAS[url_industria(_k)] = (esc(titulo_industria(_k)), esc(resumen(TEXTO_INDUSTRIA[_k], cuantos(len(_l)).capitalize() + ".", "Entrega en Saltillo, Ramos Arizpe y Monterrey.", "Cotización en menos de 24 horas en días hábiles.")), url_industria(_k), catalogo_html(industria=_k),
                                   [migas_ld(("Inicio", ""), ("Productos", "productos.html"), ("Industria " + _v["nombre"].lower(), url_industria(_k))), lista_ld("Industria " + _v["nombre"].lower(), _l)])
     CATALOGO.add(url_industria(_k))
 
@@ -508,14 +524,18 @@ def pagina_producto(p):
 <p class="rutas"><a href="{url_linea(linea)}">Ver todos los de {esc(linea)}</a></p></div>
 </section>
 """
-    ld = {
-        "@context": "https://schema.org", "@type": "Product", "name": p["nombre"], "description": p["descripcion"],
-        "category": linea,
-        "image": DOMINIO + "/" + (foto or foto_linea or "assets/img/presentaciones.webp"),
-    }
-    ld = [ld, migas_ld(("Inicio", ""), ("Productos", "productos.html"), (linea, url_linea(linea)), (p["nombre"], url_producto(p["id"])))]
-    titulo = f'{p["nombre"]} | {linea} | Química Magna de México'
-    desc = p["descripcion"] + " Química Magna de México, Saltillo. Cotización en menos de 24 horas en días hábiles."
+    # Sin marcado "Product": Google lo pide con precio, reseñas o calificación, y aquí no se publican precios;
+    # sin eso, Search Console lo marca como error. Las migas sí le sirven para mostrar la ruta.
+    ld = [migas_ld(("Inicio", ""), ("Productos", "productos.html"), (linea, url_linea(linea)), (p["nombre"], url_producto(p["id"])))]
+    # Título corto: nombre, categoría y marca si caben en unos 60 caracteres; si no, nombre y marca
+    titulo = f'{p["nombre"]} | {linea} | Química Magna'
+    if len(titulo) > 60:
+        titulo = f'{p["nombre"]} | Química Magna'
+    # Si otro producto tiene la misma descripción (el catálogo la repite), se antepone el nombre para que Google las distinga
+    base = p["descripcion"]
+    if sum(1 for q in PRODUCTOS if q["descripcion"] == base) > 1:
+        base = f'{p["nombre"]}: {base[0].lower()}{base[1:]}'
+    desc = resumen(base, "Química Magna de México, Saltillo.", "Cotización en menos de 24 horas en días hábiles.")
     return esc(titulo), esc(desc), url_producto(p["id"]), cuerpo, ld, whats("Hola, me interesa " + p["nombre"] + ". ¿Me pueden ayudar?")
 
 
@@ -593,7 +613,7 @@ def servicios_html():
 
 _CATS_SERV, _PANELES_SERV = servicios_html()
 
-PAGINAS["servicios.html"] = ("Servicios industriales | Química Magna de México",
+PAGINAS["servicios.html"] = ("Servicios industriales en Saltillo | Química Magna",
  "Tratamiento de superficies, limpieza y mantenimiento industrial (REPSE) y tratamiento de aguas con laboratorio de análisis, en Saltillo.",
  "servicios.html", """
 <section class="seccion pagina">
@@ -607,7 +627,7 @@ PAGINAS["servicios.html"] = ("Servicios industriales | Química Magna de México
 </section>
 """, None)
 
-PAGINAS["nosotros.html"] = ("Nosotros | Química Magna de México",
+PAGINAS["nosotros.html"] = ("Nosotros: fabricantes en Saltillo desde 2011 | Química Magna",
  "Fabricantes de productos químicos para mantenimiento y limpieza industrial en Saltillo desde 2011, con sistema de gestión de calidad ISO 9001:2015.",
  "nosotros.html", """
 <section class="seccion pagina">
@@ -641,7 +661,7 @@ PAGINAS["nosotros.html"] = ("Nosotros | Química Magna de México",
 </section>
 """, None)
 
-PAGINAS["contacto.html"] = ("Contacto | Química Magna de México",
+PAGINAS["contacto.html"] = ("Contacto: teléfono, WhatsApp y dirección | Química Magna",
  "Dirección, teléfonos, WhatsApp, correo y horario de Química Magna de México en Saltillo.",
  "contacto.html", """
 <section class="seccion pagina">
@@ -721,16 +741,26 @@ def main():
         ht += ['  Header always set {} "{}"'.format(*[x.strip() for x in l.split(":", 1)]) for l in reglas]
         ht += ["</IfModule>", "",
                "# Direcciones de la página anterior: llevan a su lugar en la nueva, para no perder lo que Google ya conoce",
-               "<IfModule mod_rewrite.c>", "  RewriteEngine On"]
+               "<IfModule mod_rewrite.c>", "  RewriteEngine On",
+               "  # Una sola dirección para Google: quimicamagna.com (sin www) pasa a https://www.quimicamagna.com",
+               "  # (hoy las dos responden con el mismo contenido). No toca sub.quimicamagna.com ni otras.",
+               "  RewriteCond %{HTTP_HOST} ^quimicamagna\\.com$ [NC]",
+               "  RewriteRule ^(.*)$ https://www.quimicamagna.com/$1 [R=301,L]"]
         viejas = [
             (r"^empresa/?$", "nosotros.html"),
             (r"^contacto/?$", "contacto.html"),
-            (r"^productos/industria/metal-mecanica/?$", url_industria("mm")),
-            (r"^productos/industria/au[tr]+omotriz/?$", url_industria("au")),
+            # Subpáginas viejas que Google todavía muestra (revisado el 18 de diciembre de 2026 con site:quimicamagna.com)
+            (r"^productos/industria/au[tr]+omotriz/estetica", url_linea("Cuidado automotriz")),
+            (r"^productos/industria/au[tr]+omotriz/solventes", url_linea("Solventes")),
+            (r"^productos/industria/metal-mecanica/acidos", url_linea("Ácidos y desoxidantes")),
+            (r"^productos/industria/institucional/.+", url_linea("Limpieza institucional")),
+            (r"^productos/industria/metal-mecanica(/|$)", url_industria("mm")),
+            (r"^productos/industria/au[tr]+omotriz(/|$)", url_industria("au")),
             (r"^productos/industria/institucional/?$", url_industria("in")),
-            (r"^productos/industria/alimenticia/?$", url_industria("al")),
-            (r"^productos/industria/aerosoles/?$", url_linea("Aerosoles")),
-            (r"^productos/?$", "productos.html"),
+            (r"^productos/industria/alimenticia(/|$)", url_industria("al")),
+            (r"^productos/industria/aerosoles(/|$)", url_linea("Aerosoles")),
+            (r"^productos(/|$)", "productos.html"),
+            (r"^pdf/", "productos.html"),
             (r"^tratamientos-de-agua/?$", "servicios.html#aguas"),
             (r"^tratamiento-de-superficies/", "servicios.html#superficies"),
             (r"^servicios-especializados/?$", "servicios.html#mantenimiento"),
