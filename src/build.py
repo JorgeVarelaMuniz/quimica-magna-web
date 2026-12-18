@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-17a"
+VERSION = "2026-12-17b"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -56,11 +56,17 @@ def whats(texto):
     return "https://wa.me/" + DATOS["empresa"]["whatsapp"] + "?text=" + quote(texto)
 
 
-def etiquetas(p):
+def etiquetas(p, omitir=""):
+    """Industrias y "Biodegradable". En la página de una industria no se repite esa industria en cada renglón."""
     bio = '<span class="etq bio">Biodegradable</span>' if p["biodegradable"] else ""
-    return '<span class="etqs">' + "".join(
-        f'<span class="etq c-{k}"><i></i>{esc(DATOS["industrias"][k]["nombre"])}</span>' for k in p["industrias"]
-    ) + bio + "</span>"
+    dentro = "".join(f'<span class="etq c-{k}"><i></i>{esc(DATOS["industrias"][k]["nombre"])}</span>' for k in p["industrias"] if k != omitir) + bio
+    return f'<span class="etqs">{dentro}</span>' if dentro else ""
+
+
+def icono(p):
+    """Producto sin foto: un dibujo del envase en que se entrega (porrón, aerosol o saco), en el mismo lugar que la foto."""
+    pres = p.get("presentaciones") or []
+    return "aerosol" if p["linea"] == "Aerosoles" else "saco" if any("Saco" in x for x in pres) else "porron"
 
 # Versión de prueba (franja arriba y oculta para Google) o versión final (QM_FINAL=1 al generar)
 FINAL = os.environ.get("QM_FINAL") == "1"
@@ -330,21 +336,20 @@ def cuantos(n):
     return "1 producto" if n == 1 else f"{n} productos"
 
 
-def fila_html(p, h, sin_etiquetas):
+def fila_html(p, h, sin_etiquetas, omitir=""):
     """Un producto en la lista. Es el mismo HTML que arma assets/js/app.js (función fila), para que la página ya venga completa."""
     href, img = url_producto(p["id"]), p.get("foto") or (DATOS["lineas"][p["linea"]]["img"] if DATOS["opciones"].get("fotoDeCategoriaEnTarjetas") else "")
     foto = (f'<a class="prod-foto" href="{href}" tabindex="-1" aria-hidden="true"><img class="entera" src="{esc(img)}" alt="" loading="lazy" width="160" height="160"></a>'
-            if img else '<span class="prod-foto vacia"></span>')
-    return (f'<article class="prod{" con-foto" if img else ""}">{foto}<div class="prod-txt"><{h}><a class="nombre" href="{href}">{esc(p["nombre"])}</a></{h}>'
-            f'<p>{esc(p["descripcion"])}</p>{"" if sin_etiquetas else etiquetas(p)}</div>'
+            if img else f'<a class="prod-foto icono i-{icono(p)}" href="{href}" tabindex="-1" aria-hidden="true"></a>')
+    return (f'<article class="prod con-foto">{foto}<div class="prod-txt"><{h}><a class="nombre" href="{href}">{esc(p["nombre"])}</a></{h}>'
+            f'<p>{esc(p["descripcion"])}</p>{"" if sin_etiquetas else etiquetas(p, omitir)}</div>'
             f'<div class="prod-acc"><button class="btn btn-sec btn-chico" type="button" data-agregar="{esc(p["id"])}">Agregar a cotización<span class="sr">: {esc(p["nombre"])}</span></button></div></article>')
 
 
-def lista_html(lista, h):
-    con_fotos = any(p.get("foto") for p in lista) or DATOS["opciones"].get("fotoDeCategoriaEnTarjetas")
-    clave = lambda p: (tuple(p["industrias"]), bool(p["biodegradable"]))
+def lista_html(lista, h, omitir=""):
+    clave = lambda p: (tuple(k for k in p["industrias"] if k != omitir), bool(p["biodegradable"]))
     iguales = len(lista) > 1 and all(clave(p) == clave(lista[0]) for p in lista)
-    return f'<div class="prods{" fotos" if con_fotos else ""}">' + "".join(fila_html(p, h, iguales) for p in lista) + "</div>"
+    return '<div class="prods fotos">' + "".join(fila_html(p, h, iguales, omitir) for p in lista) + "</div>"
 
 
 def catalogo_html(linea="", industria=""):
@@ -376,7 +381,7 @@ def catalogo_html(linea="", industria=""):
                 continue
             ng += 1
             grupos += (f'<h3 class="grupo-t"><button type="button" data-grupo="{esc(n)}" aria-expanded="true" aria-controls="g-{ng}"><span class="grupo-f"><b>{esc(n)}</b> <span>{cuantos(len(g))}</span>'
-                       f'<i aria-hidden="true"></i></span></button></h3><div class="grupo-c" id="g-{ng}">{lista_html(g, "h4")}</div>')
+                       f'<i aria-hidden="true"></i></span></button></h3><div class="grupo-c" id="g-{ng}">{lista_html(g, "h4", industria)}</div>')
         resultados = (f'<div class="cabeza res-cabeza"><div><h2 id="t-res">Industria {esc(DATOS["industrias"][industria]["nombre"].lower())}</h2><p class="nota" id="conteo">{cuantos(len(lista))}</p></div></div>'
                       + grupos + arriba)
     sin_js = "" if (linea or industria) else ('<noscript><div class="indice"><p>Lista de productos:</p>\n<ul>'

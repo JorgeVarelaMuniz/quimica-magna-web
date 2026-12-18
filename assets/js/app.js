@@ -17,10 +17,17 @@
   /* Cantidad siempre entera, de 1 a 9999, se escriba lo que se escriba */
   function cantidadDe(v) { return Math.min(9999, Math.max(1, parseInt(v, 10) || 1)); }
   function whats(texto) { return "https://wa.me/" + QM.empresa.whatsapp + "?text=" + encodeURIComponent(texto); }
-  function etiquetas(p) {
-    return '<span class="etqs">' + p.industrias.map(function (k) {
+  /* En la página de una industria no se repite esa industria en cada renglón */
+  function etiquetas(p, omitir) {
+    var dentro = p.industrias.filter(function (k) { return k !== omitir; }).map(function (k) {
       return '<span class="etq c-' + k + '"><i></i>' + esc(QM.industrias[k].nombre) + "</span>";
-    }).join("") + (p.biodegradable ? '<span class="etq bio">Biodegradable</span>' : "") + "</span>";
+    }).join("") + (p.biodegradable ? '<span class="etq bio">Biodegradable</span>' : "");
+    return dentro ? '<span class="etqs">' + dentro + "</span>" : "";
+  }
+  /* Producto sin foto: dibujo del envase en que se entrega, en el mismo lugar que la foto */
+  function icono(p) {
+    var pres = p.presentaciones || [];
+    return p.linea === "Aerosoles" ? "aerosol" : pres.some(function (x) { return x.indexOf("Saco") >= 0; }) ? "saco" : "porron";
   }
 
   /* ---------- Aviso de confirmación (visible y leído por lectores de pantalla) ---------- */
@@ -185,22 +192,22 @@
         return t.every(function (x) { return x.length > 3 && (texto.indexOf(x) >= 0 || texto.indexOf(raizDe(x)) >= 0); });
       });
     }
-    function fila(p, enLista, h, sinEtiquetas) {
+    function fila(p, enLista, h, sinEtiquetas, omitir) {
       var ya = enLista.indexOf(p.id) >= 0, href = urlProducto(p.id);
       var img = p.foto || (QM.opciones.fotoDeCategoriaEnTarjetas ? QM.lineas[p.linea].img : "");
-      return '<article class="prod' + (img ? " con-foto" : "") + '">' +
-        (img ? '<a class="prod-foto" href="' + href + '" tabindex="-1" aria-hidden="true"><img class="entera" src="' + esc(img) + '" alt="" loading="lazy" width="160" height="160"></a>' : '<span class="prod-foto vacia"></span>') +
-        '<div class="prod-txt"><' + h + '><a class="nombre" href="' + href + '">' + esc(p.nombre) + "</a></" + h + "><p>" + esc(p.descripcion) + "</p>" + (sinEtiquetas ? "" : etiquetas(p)) + "</div>" +
+      return '<article class="prod con-foto">' +
+        (img ? '<a class="prod-foto" href="' + href + '" tabindex="-1" aria-hidden="true"><img class="entera" src="' + esc(img) + '" alt="" loading="lazy" width="160" height="160"></a>' : '<a class="prod-foto icono i-' + icono(p) + '" href="' + href + '" tabindex="-1" aria-hidden="true"></a>') +
+        '<div class="prod-txt"><' + h + '><a class="nombre" href="' + href + '">' + esc(p.nombre) + "</a></" + h + "><p>" + esc(p.descripcion) + "</p>" + (sinEtiquetas ? "" : etiquetas(p, omitir)) + "</div>" +
         '<div class="prod-acc">' + (ya ? enLaLista : '<button class="btn btn-sec btn-chico" type="button" data-agregar="' + p.id + '">Agregar a cotización<span class="sr">: ' + esc(p.nombre) + "</span></button>") +
         "</div></article>";
     }
-    function listaHtml(lista, enLista, h) {
-      /* El orden es el de datos.json: primero lo que más se busca en cada categoría, tenga foto o no */
-      var conFotos = lista.some(function (p) { return p.foto; }) || QM.opciones.fotoDeCategoriaEnTarjetas;
+    function listaHtml(lista, enLista, h, omitir) {
+      /* El orden es el de datos.json: primero lo que más se busca en cada categoría, tenga foto o no.
+         Todos llevan imagen: su foto o, mientras no la haya, el dibujo de su envase */
       /* Si todos llevan exactamente la misma etiqueta, repetirla en cada renglón no aporta nada */
-      var clave = function (p) { return p.industrias.join(",") + (p.biodegradable ? "+bio" : ""); };
+      var clave = function (p) { return p.industrias.filter(function (k) { return k !== omitir; }).join(",") + (p.biodegradable ? "+bio" : ""); };
       var iguales = lista.length > 1 && lista.every(function (p) { return clave(p) === clave(lista[0]); });
-      return '<div class="prods' + (conFotos ? " fotos" : "") + '">' + lista.map(function (p) { return fila(p, enLista, h, iguales); }).join("") + "</div>";
+      return '<div class="prods fotos">' + lista.map(function (p) { return fila(p, enLista, h, iguales, omitir); }).join("") + "</div>";
     }
     function pintar(mover) {
       var hay = f.q || f.ind || f.lin || f.todos;
@@ -275,7 +282,7 @@
             /* Cada categoría se puede contraer; todas empiezan abiertas para que nada quede escondido */
             return '<h3 class="grupo-t"><button type="button" data-grupo="' + esc(n) + '" aria-expanded="' + (cerrado ? "false" : "true") + '" aria-controls="' + id + '">' +
               '<span class="grupo-f"><b>' + esc(n) + "</b> <span>" + g.length + (g.length === 1 ? " producto" : " productos") + '</span><i aria-hidden="true"></i></span></button></h3>' +
-              '<div class="grupo-c" id="' + id + '"' + (cerrado ? " hidden" : "") + ">" + listaHtml(g, enLista, "h4") + "</div>";
+              '<div class="grupo-c" id="' + id + '"' + (cerrado ? " hidden" : "") + ">" + listaHtml(g, enLista, "h4", f.ind) + "</div>";
           }).join("");
         }
         res.innerHTML = '<div class="cabeza res-cabeza"><div><h2 id="t-res">' + esc(titulo) + '</h2><p class="nota" id="conteo">' + conteo +
