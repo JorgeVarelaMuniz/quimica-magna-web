@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-17b"
+VERSION = "2026-12-17c"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -442,9 +442,9 @@ def pagina_producto(p):
     if foto:
         fig = f'<figure class="foto-prod entera"><img src="{esc(foto)}" alt="Envase de {esc(p["nombre"])} con su etiqueta" width="{p.get("fotoAncho", 400)}" height="{p.get("fotoAlto", 500)}"></figure>'
     elif foto_linea:
-        fig = f'<figure class="foto-prod entera"><img src="{esc(foto_linea)}" alt="{esc(linea)}" width="1034" height="511"><figcaption>{esc(linea)}. Imagen ilustrativa.</figcaption></figure>'
+        fig = f'<figure class="foto-prod entera ilustrativa"><img src="{esc(foto_linea)}" alt="{esc(linea)}" width="1034" height="511"><figcaption>{esc(linea)}. Imagen ilustrativa.</figcaption></figure>'
     else:
-        fig = ('<figure class="foto-prod"><img src="assets/img/presentaciones.webp" alt="Galón, porrón, tambo y contenedor en el almacén" width="725" height="336">'
+        fig = ('<figure class="foto-prod ilustrativa"><img src="assets/img/presentaciones.webp" alt="Galón, porrón, tambo y contenedor en el almacén" width="725" height="336">'
                "<figcaption>Presentaciones disponibles. Imagen ilustrativa.</figcaption></figure>")
     pres = p["presentaciones"]
     # Ninguna presentación viene marcada: el cliente la elige, para que no se vaya una que no pidió

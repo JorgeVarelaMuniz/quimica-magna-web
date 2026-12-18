@@ -104,8 +104,9 @@
   }
 
   /* ---------- Catálogo: primero categorías, luego sus productos ---------- */
-  function irA(el) {
-    var suave = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  /* Al abrir la página se llega directo, sin animación; al hacer clic se desliza para que se vea a dónde fue */
+  function irA(el, directo) {
+    var suave = !directo && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     try { el.scrollIntoView({ behavior: suave ? "smooth" : "auto", block: "start" }); } catch (e) { el.scrollIntoView(); }
     el.setAttribute("tabindex", "-1");
     try { el.focus({ preventScroll: true }); } catch (e) { /* navegadores viejos */ }
@@ -353,7 +354,7 @@
     q.addEventListener("input", function () { buscar(false); if (f.q && window.scrollY > 120) window.scrollTo(0, 0); });
     q.form.addEventListener("submit", function (e) { e.preventDefault(); buscar(false); if (f.q) { window.scrollTo(0, 0); q.blur(); } });
     pintar(false);
-    if ((f.ind || f.lin) && $("#t-res")) setTimeout(function () { irA($("#t-res")); }, 60);
+    if ((f.ind || f.lin) && $("#t-res")) setTimeout(function () { irA($("#t-res"), true); }, 60);
   }
 
   /* ---------- Ficha de producto (el contenido ya viene en el HTML) ---------- */
@@ -602,7 +603,7 @@
     cats.forEach(function (b) { b.addEventListener("click", function () { abrir(b.dataset.servicio, true); }); });
     var inicial = location.hash.replace("#", "");
     abrir(inicial, false);
-    if (inicial && document.getElementById(inicial)) setTimeout(function () { irA(document.getElementById(inicial).querySelector("h2")); }, 60);
+    if (inicial && document.getElementById(inicial)) setTimeout(function () { irA(document.getElementById(inicial).querySelector("h2"), true); }, 60);
     window.addEventListener("hashchange", function () { abrir(location.hash.replace("#", ""), true); });
   }
 
