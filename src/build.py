@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-18c"
+VERSION = "2026-12-22a"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -268,7 +268,7 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
 
 <section class="seccion suave" aria-labelledby="t-serv">
 <div class="contenedor">
-<div class="cabeza"><h2 id="t-serv">Servicios industriales</h2><a href="servicios.html">Ver todos los servicios</a></div>
+<div class="cabeza"><h2 id="t-serv">Servicios industriales</h2></div>
 <div class="industrias tres">
 <a class="industria" href="servicios.html#superficies"><img src="assets/img/galvanizado.webp" alt="Línea de galvanizado" loading="lazy" width="725" height="336"><h3>Tratamiento de superficies</h3><p>Pavonado, zincado, tropicalizado, fosfatizado, decapado, pasivado, despintado y desengrasado.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
 <a class="industria" href="servicios.html#mantenimiento"><img src="assets/img/servicio-campo.webp" alt="Técnicos con equipo de protección revisando maquinaria" loading="lazy" width="192" height="268"><h3>Limpieza y mantenimiento</h3><p>Pisos, domos, ductos, intercambiadores, espacios confinados y comedores industriales.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
@@ -396,16 +396,16 @@ def catalogo_html(linea="", industria=""):
             if not g:
                 continue
             ng += 1
-            grupos += (f'<h3 class="grupo-t"><button type="button" data-grupo="{esc(n)}" aria-expanded="true" aria-controls="g-{ng}"><span class="grupo-f"><b>{esc(n)}</b> <span>{cuantos(len(g))}</span>'
-                       f'<i aria-hidden="true"></i></span></button></h3><div class="grupo-c" id="g-{ng}">{lista_html(g, "h4", industria)}</div>')
-        resultados = (f'<div class="cabeza res-cabeza"><div><h2 id="t-res">Industria {esc(DATOS["industrias"][industria]["nombre"].lower())}</h2><p class="nota" id="conteo">{cuantos(len(lista))}</p></div></div>'
+            grupos += (f'<h3 class="grupo-t"><button type="button" data-grupo="{esc(n)}" aria-expanded="false" aria-controls="g-{ng}"><span class="grupo-f"><b>{esc(n)}</b> <span>{cuantos(len(g))}</span>'
+                       f'<i aria-hidden="true"></i></span></button></h3><div class="grupo-c" id="g-{ng}" hidden="until-found">{lista_html(g, "h4", industria)}</div>')
+        resultados = (f'<div class="cabeza res-cabeza"><div><h2 id="t-res">Industria {esc(DATOS["industrias"][industria]["nombre"].lower())}</h2><p class="nota" id="conteo">{cuantos(len(lista))}</p><p class="pista-grupos">Abra una categoría para ver sus productos.</p></div></div>'
                       + grupos + arriba)
     sin_js = "" if (linea or industria) else ('<noscript><div class="indice"><p>Lista de productos:</p>\n<ul>'
         + "".join(f'<li><a href="{url_producto(x["id"])}">{esc(x["nombre"])}</a></li>' for x in sorted(PRODUCTOS, key=lambda x: x["nombre"].lower())) + "</ul>\n</div></noscript>\n")
     return f"""
 <section class="seccion pagina">
 <div class="contenedor" id="catalogo"{marca}>
-<div class="cabeza col"><h1>Productos</h1><p class="texto-apoyo">Agregue a su lista lo que le interese y pida la cotización de todo junto.</p></div>
+<div class="cabeza col"><h1>Productos</h1></div>
 <h2 class="h2-m cats-t" id="t-cat">Elija una categoría</h2>
 <div class="cats" id="categorias">{tarjetas}</div>
 <div class="rutas por-industria"><span class="pi-rotulo">Ver por industria</span><div class="chips">{chips}</div></div>

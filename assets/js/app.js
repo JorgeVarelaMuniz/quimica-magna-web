@@ -272,8 +272,8 @@
         res.innerHTML = '<div class="cabeza res-cabeza"><div><h2 id="t-res">' + esc(titulo) + '</h2><p class="nota" id="conteo">' + conteo + '</p></div><button type="button" class="btn btn-sec btn-chico" id="quitar-busqueda">Quitar búsqueda</button></div>' + cuerpo;
       } else {
         titulo = f.lin || (f.ind ? "Industria " + QM.industrias[f.ind].nombre.toLowerCase() : "Todos los productos");
-        var ng = 0, vista = f.ind + "|" + f.todos;
-        if (vista !== vistaGrupos) { vistaGrupos = vista; cerrados = {}; }
+        var ng = 0, vista = f.ind + "|" + f.todos, pista = "";
+        if (vista !== vistaGrupos) { vistaGrupos = vista; abiertos = leerAbiertos(vista); }
         if (f.lin) {
           /* Categorías emparentadas: quien busca en una suele necesitar algo de la otra */
           var tb = (QM.lineas[f.lin].tambien || []).filter(function (x) { return (QM.paginas || {})["l:" + x]; });
@@ -281,27 +281,40 @@
         }
         else {
           /* Por industria o todos: agrupados por categoría, como en el catálogo impreso */
+          var conProductos = nombres.filter(function (n) { return lista.some(function (p) { return p.linea === n; }); });
           cuerpo = nombres.map(function (n) {
             var g = lista.filter(function (p) { return p.linea === n; });
             if (!g.length) return "";
-            var id = "g-" + (++ng), cerrado = !!cerrados[n];
-            /* Cada categoría se puede contraer; todas empiezan abiertas para que nada quede escondido */
+            /* Las categorías empiezan cerradas para ver de un vistazo qué hay; con una sola, se abre sola.
+               Lo que la persona abrió se recuerda, para que al volver con Atrás lo encuentre igual. */
+            var id = "g-" + (++ng), cerrado = conProductos.length > 1 && !abiertos[n];
             return '<h3 class="grupo-t"><button type="button" data-grupo="' + esc(n) + '" aria-expanded="' + (cerrado ? "false" : "true") + '" aria-controls="' + id + '">' +
               '<span class="grupo-f"><b>' + esc(n) + "</b> <span>" + g.length + (g.length === 1 ? " producto" : " productos") + '</span><i aria-hidden="true"></i></span></button></h3>' +
-              '<div class="grupo-c" id="' + id + '"' + (cerrado ? " hidden" : "") + ">" + listaHtml(g, enLista, "h4", f.ind) + "</div>";
+              '<div class="grupo-c" id="' + id + '"' + (cerrado ? ' hidden="until-found"' : "") + ">" + listaHtml(g, enLista, "h4", f.ind) + "</div>";
           }).join("");
+          if (conProductos.length > 1) pista = '<p class="pista-grupos">Abra una categoría para ver sus productos.</p>';
         }
         res.innerHTML = '<div class="cabeza res-cabeza"><div><h2 id="t-res">' + esc(titulo) + '</h2><p class="nota" id="conteo">' + conteo +
-          (f.lin ? ". " + esc(QM.lineas[f.lin].texto) : "") + '</p></div></div>' + cuerpo + '<a class="arriba" href="#categorias">↑ Volver a las categorías</a>';
+          (f.lin ? ". " + esc(QM.lineas[f.lin].texto) : "") + '</p>' + pista + '</div></div>' + cuerpo + '<a class="arriba" href="#categorias">↑ Volver a las categorías</a>';
       }
       if (mover) irA($("#t-res"));
     }
-    var cerrados = {}, vistaGrupos = "";
+    var abiertos = {}, vistaGrupos = "";
+    function leerAbiertos(vista) {
+      try { var x = JSON.parse(sessionStorage.getItem("qm-abiertos:" + vista) || "{}"); return x && typeof x === "object" ? x : {}; } catch (e) { return {}; }
+    }
     function ponerGrupo(b, abrir) {
       b.setAttribute("aria-expanded", abrir ? "true" : "false");
-      document.getElementById(b.getAttribute("aria-controls")).hidden = !abrir;
-      if (abrir) delete cerrados[b.dataset.grupo]; else cerrados[b.dataset.grupo] = true;
+      var c = document.getElementById(b.getAttribute("aria-controls"));
+      if (abrir) c.removeAttribute("hidden"); else c.setAttribute("hidden", "until-found");
+      if (abrir) abiertos[b.dataset.grupo] = true; else delete abiertos[b.dataset.grupo];
+      try { sessionStorage.setItem("qm-abiertos:" + vistaGrupos, JSON.stringify(abiertos)); } catch (e) { /* sin almacenamiento */ }
     }
+    /* Con Ctrl+F el navegador encuentra productos de una categoría cerrada y la abre: se marca como abierta */
+    res.addEventListener("beforematch", function (e) {
+      var c = e.target.closest && e.target.closest(".grupo-c"); if (!c) return;
+      var b = res.querySelector('[aria-controls="' + c.id + '"]'); if (b) ponerGrupo(b, true);
+    });
     cats.addEventListener("click", function (e) {
       var b = e.target.closest(".cat"); if (!b) return;
       /* Es un enlace de verdad: con Ctrl, Mayús o el botón de en medio se abre en otra pestaña, como cualquier enlace */

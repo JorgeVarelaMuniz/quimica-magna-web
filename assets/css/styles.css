@@ -505,7 +505,9 @@ a.fila:hover { background: var(--resalte); color: inherit; }
 .grupo-t i { position: relative; display: block; width: 28px; height: 28px; }
 .grupo-t i::before { content: ""; position: absolute; left: 8px; top: 10px; width: 11px; height: 11px; border-right: 2.5px solid var(--enlace); border-bottom: 2.5px solid var(--enlace); transform: rotate(-135deg); transition: transform .15s ease; }
 .grupo-t button[aria-expanded="false"] i::before { top: 4px; transform: rotate(45deg); }
-.grupo-c[hidden] { display: none; }
+.grupo-c[hidden]:not([hidden="until-found"]) { display: none; }
+/* Pista para quien no sabe que las categorías se abren */
+.pista-grupos { margin: 6px 0 0; font-size: 15px; color: var(--texto-suave); }
 .grupo-c .prods { border-top: 0; }
 @media (max-width: 480px) { .grupo-t { font-size: 21px; } .grupo-f { column-gap: 10px; } }
 @media (prefers-reduced-motion: reduce) { .grupo-t i::before { transition: none; } }

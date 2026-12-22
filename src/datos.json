@@ -328,8 +328,8 @@
       ],
       "descripcion": "Limpia pisos, motores, herramientas y maquinaria en general. Corta la grasa mecánica, vegetal o animal.",
       "foto": "assets/img/prod/magno-grass-sw.webp",
-      "fotoAncho": 264,
-      "fotoAlto": 356
+      "fotoAncho": 631,
+      "fotoAlto": 720
     },
     {
       "id": "magno-clean-mdi",
@@ -339,7 +339,10 @@
         "mm"
       ],
       "descripcion": "Detergente líquido biodegradable con efecto desengrasante que penetra las áreas sucias y remueve polvo, grasa y otros contaminantes.",
-      "biodegradable": true
+      "biodegradable": true,
+      "foto": "assets/img/prod/magno-clean-mdi.webp",
+      "fotoAncho": 582,
+      "fotoAlto": 720
     },
     {
       "id": "magno-solv-f4",
@@ -443,8 +446,8 @@
       ],
       "descripcion": "Detergente ácido para remoción de incrustación y de óxidos en acero al carbón.",
       "foto": "assets/img/prod/magno-dex-5000.webp",
-      "fotoAncho": 346,
-      "fotoAlto": 450
+      "fotoAncho": 563,
+      "fotoAlto": 720
     },
     {
       "id": "magno-dex-3000",
@@ -465,8 +468,8 @@
       ],
       "descripcion": "Remueve la mugre de superficies de aluminio y las deja limpias, brillantes y libres de corrosión.",
       "foto": "assets/img/prod/magno-bright-fc.webp",
-      "fotoAncho": 397,
-      "fotoAlto": 535,
+      "fotoAncho": 524,
+      "fotoAlto": 720,
       "tambienEn": [
         "Cuidado automotriz"
       ]
@@ -505,7 +508,10 @@
       "industrias": [
         "mm"
       ],
-      "descripcion": "Ácido sulfúrico en solución, usado como electrolito en baterías."
+      "descripcion": "Ácido sulfúrico en solución, usado como electrolito en baterías.",
+      "foto": "assets/img/prod/acido-baterias.webp",
+      "fotoAncho": 525,
+      "fotoAlto": 720
     },
     {
       "id": "nital-5",
@@ -523,7 +529,10 @@
       "industrias": [
         "mm"
       ],
-      "descripcion": "Aceite emulsificable en agua para corte y esmerilado de trabajo pesado. Recomendado para machueleado."
+      "descripcion": "Aceite emulsificable en agua para corte y esmerilado de trabajo pesado. Recomendado para machueleado.",
+      "foto": "assets/img/prod/magno-coolant-sm.webp",
+      "fotoAncho": 534,
+      "fotoAlto": 720
     },
     {
       "id": "magno-coolant-smd02",
@@ -535,8 +544,8 @@
       "descripcion": "Aceite semisintético biodegradable para usarse como refrigerante en trabajo pesado de corte y esmerilado.",
       "biodegradable": true,
       "foto": "assets/img/prod/magno-coolant-smd02.webp",
-      "fotoAncho": 184,
-      "fotoAlto": 388
+      "fotoAncho": 594,
+      "fotoAlto": 720
     },
     {
       "id": "magno-coolant-alc-1-em",
@@ -554,7 +563,10 @@
       "industrias": [
         "mm"
       ],
-      "descripcion": "Refrigerante sintético miscible en agua para esmerilado donde las tolerancias y el acabado son críticos."
+      "descripcion": "Refrigerante sintético miscible en agua para esmerilado donde las tolerancias y el acabado son críticos.",
+      "foto": "assets/img/prod/magno-coolant-s.webp",
+      "fotoAncho": 560,
+      "fotoAlto": 720
     },
     {
       "id": "stamp-press-magno",
@@ -574,8 +586,8 @@
       ],
       "descripcion": "Líquido orgánico viscoso que protege los metales con una capa ligera y uniforme que evita el óxido.",
       "foto": "assets/img/prod/antiox-sf900.webp",
-      "fotoAncho": 337,
-      "fotoAlto": 441
+      "fotoAncho": 594,
+      "fotoAlto": 720
     },
     {
       "id": "antiox-sf-pr",
@@ -605,7 +617,10 @@
       "industrias": [
         "mm"
       ],
-      "descripcion": "Protege los metales de la corrosión por humedad y ambientes corrosivos con una capa ligera y uniforme."
+      "descripcion": "Protege los metales de la corrosión por humedad y ambientes corrosivos con una capa ligera y uniforme.",
+      "foto": "assets/img/prod/antiox-t-ol.webp",
+      "fotoAncho": 570,
+      "fotoAlto": 720
     },
     {
       "id": "antiox-lpu",
@@ -650,7 +665,10 @@
       "industrias": [
         "au"
       ],
-      "descripcion": "Lubricante que penetra las áreas de contacto; auxiliar para desarmar y desmontar piezas de equipos y maquinaria."
+      "descripcion": "Lubricante que penetra las áreas de contacto; auxiliar para desarmar y desmontar piezas de equipos y maquinaria.",
+      "foto": "assets/img/prod/aflojatodo-magno.webp",
+      "fotoAncho": 513,
+      "fotoAlto": 720
     },
     {
       "id": "dielectrol-28",
@@ -707,7 +725,10 @@
       "industrias": [
         "au"
       ],
-      "descripcion": "Deja una capa protectora y brillante en tableros, asientos y llantas."
+      "descripcion": "Deja una capa protectora y brillante en tableros, asientos y llantas.",
+      "foto": "assets/img/prod/magno-roll-f1.webp",
+      "fotoAncho": 592,
+      "fotoAlto": 720
     },
     {
       "id": "magno-roll-f2",
@@ -716,7 +737,10 @@
       "industrias": [
         "au"
       ],
-      "descripcion": "Da brillo y protege las llantas."
+      "descripcion": "Da brillo y protege las llantas.",
+      "foto": "assets/img/prod/magno-roll-f2.webp",
+      "fotoAncho": 600,
+      "fotoAlto": 720
     },
     {
       "id": "limpiavidrios-magno",
@@ -737,7 +761,10 @@
       "descripcion": "Acción súper penetrante y lubricante. Además protege las partes móviles.",
       "presentaciones": [
         "Caja con 12 piezas"
-      ]
+      ],
+      "foto": "assets/img/prod/aflojatodo.webp",
+      "fotoAncho": 230,
+      "fotoAlto": 720
     },
     {
       "id": "electroklyn",
@@ -747,7 +774,10 @@
       "descripcion": "Solvente para limpiar controles de precisión, tableros de circuito y cajas de contacto.",
       "presentaciones": [
         "Caja con 12 piezas"
-      ]
+      ],
+      "foto": "assets/img/prod/electroklyn.webp",
+      "fotoAncho": 243,
+      "fotoAlto": 720
     },
     {
       "id": "dielect-nf",
@@ -757,7 +787,10 @@
       "descripcion": "Alcanza áreas inaccesibles para limpiar motores, switches y fusibles.",
       "presentaciones": [
         "Caja con 12 piezas"
-      ]
+      ],
+      "foto": "assets/img/prod/dielect-nf.webp",
+      "fotoAncho": 234,
+      "fotoAlto": 720
     },
     {
       "id": "limpiador-magno",
@@ -777,7 +810,10 @@
       "descripcion": "Solvente dieléctrico de seguridad, de rápida evaporación.",
       "presentaciones": [
         "Caja con 12 piezas"
-      ]
+      ],
+      "foto": "assets/img/prod/solvetronico.webp",
+      "fotoAncho": 245,
+      "fotoAlto": 720
     },
     {
       "id": "grasa-litio",
@@ -787,7 +823,10 @@
       "descripcion": "Grasa que resiste altas presiones y evita la corrosión y el óxido sobre metales.",
       "presentaciones": [
         "Caja con 12 piezas"
-      ]
+      ],
+      "foto": "assets/img/prod/grasa-litio.webp",
+      "fotoAncho": 236,
+      "fotoAlto": 720
     },
     {
       "id": "desmosil",
@@ -797,7 +836,10 @@
       "descripcion": "Desmoldante, lubricante y protector a base de silicón.",
       "presentaciones": [
         "Caja con 12 piezas"
-      ]
+      ],
+      "foto": "assets/img/prod/desmosil.webp",
+      "fotoAncho": 238,
+      "fotoAlto": 720
     },
     {
       "id": "carboklyn",
@@ -821,7 +863,10 @@
       "descripcion": "Evita las perlas de soldadura en la pieza a tratar.",
       "presentaciones": [
         "Caja con 12 piezas"
-      ]
+      ],
+      "foto": "assets/img/prod/antispatter.webp",
+      "fotoAncho": 242,
+      "fotoAlto": 720
     },
     {
       "id": "antiadherente-ls",
@@ -845,8 +890,8 @@
         "Caja con 12 piezas"
       ],
       "foto": "assets/img/prod/espum-act.webp",
-      "fotoAncho": 221,
-      "fotoAlto": 679
+      "fotoAncho": 217,
+      "fotoAlto": 720
     },
     {
       "id": "fabuloso-magno",
@@ -875,7 +920,10 @@
       "descripcion": "Solución de hipoclorito de sodio para la desinfección de áreas.",
       "tambienEn": [
         "Limpieza institucional"
-      ]
+      ],
+      "foto": "assets/img/prod/magno-kloro.webp",
+      "fotoAncho": 502,
+      "fotoAlto": 720
     },
     {
       "id": "magno-pin-50",
@@ -888,7 +936,10 @@
       "descripcion": "Limpiador desinfectante para pisos, paredes y muebles.",
       "tambienEn": [
         "Limpieza institucional"
-      ]
+      ],
+      "foto": "assets/img/prod/magno-pin-50.webp",
+      "fotoAncho": 531,
+      "fotoAlto": 701
     },
     {
       "id": "magno-germ",
@@ -901,7 +952,10 @@
       "descripcion": "Desinfectante para pisos, paredes, mesas y cocinas.",
       "tambienEn": [
         "Limpieza institucional"
-      ]
+      ],
+      "foto": "assets/img/prod/magno-germ.webp",
+      "fotoAncho": 550,
+      "fotoAlto": 720
     },
     {
       "id": "gel-antibacterial",
@@ -958,7 +1012,10 @@
       "industrias": [
         "in"
       ],
-      "descripcion": "Limpiador para tazas de baño, urinales, paredes, pisos y azulejos."
+      "descripcion": "Limpiador para tazas de baño, urinales, paredes, pisos y azulejos.",
+      "foto": "assets/img/prod/magno-sarr.webp",
+      "fotoAncho": 631,
+      "fotoAlto": 720
     },
     {
       "id": "lavatrastes-magno",
@@ -977,7 +1034,10 @@
       "industrias": [
         "in"
       ],
-      "descripcion": "Líquido para manos con humectantes y emolientes, ideal para el pH de la piel."
+      "descripcion": "Líquido para manos con humectantes y emolientes, ideal para el pH de la piel.",
+      "foto": "assets/img/prod/shampoo-para-manos.webp",
+      "fotoAncho": 611,
+      "fotoAlto": 720
     },
     {
       "id": "cera-para-pisos",
@@ -995,7 +1055,10 @@
       "industrias": [
         "in"
       ],
-      "descripcion": "Líquido neutro, con o sin aroma, para limpieza en seco con trapeador."
+      "descripcion": "Líquido neutro, con o sin aroma, para limpieza en seco con trapeador.",
+      "foto": "assets/img/prod/lustra-pisos.webp",
+      "fotoAncho": 585,
+      "fotoAlto": 720
     },
     {
       "id": "deter-h-plus-magno",
@@ -1052,7 +1115,10 @@
       "industrias": [
         "in"
       ],
-      "descripcion": "Deja una capa protectora y brillante. Para la limpieza de oficinas y hogar."
+      "descripcion": "Deja una capa protectora y brillante. Para la limpieza de oficinas y hogar.",
+      "foto": "assets/img/prod/alto-brillo.webp",
+      "fotoAncho": 559,
+      "fotoAlto": 720
     },
     {
       "id": "magno-carpet",
@@ -1070,7 +1136,10 @@
       "industrias": [
         "in"
       ],
-      "descripcion": "Para las franelas o trapos con que se limpian muebles en seco."
+      "descripcion": "Para las franelas o trapos con que se limpian muebles en seco.",
+      "foto": "assets/img/prod/aceite-polish.webp",
+      "fotoAncho": 537,
+      "fotoAlto": 720
     },
     {
       "id": "aromas",
@@ -1098,7 +1167,10 @@
       "nombre": "Magno Biocida 20",
       "linea": "Químicos para tratamiento de agua",
       "industrias": [],
-      "descripcion": "Biocida no oxidante de amplio espectro para torres de enfriamiento."
+      "descripcion": "Biocida no oxidante de amplio espectro para torres de enfriamiento.",
+      "foto": "assets/img/prod/magno-biocida-20.webp",
+      "fotoAncho": 540,
+      "fotoAlto": 720
     },
     {
       "id": "tcc-3-magno",
@@ -1107,8 +1179,8 @@
       "industrias": [],
       "descripcion": "Inhibidor de corrosión y dispersante de lodos para circuitos cerrados.",
       "foto": "assets/img/prod/tcc-3-magno.webp",
-      "fotoAncho": 218,
-      "fotoAlto": 333
+      "fotoAncho": 525,
+      "fotoAlto": 720
     },
     {
       "id": "magno-scaling",

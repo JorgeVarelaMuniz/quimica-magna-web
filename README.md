@@ -140,3 +140,11 @@ Cada categoría (`desengrasantes.html`, `albercas.html`…) y cada industria (`i
 Cuando el catálogo pone un producto en dos secciones, el producto tiene su categoría principal (`linea`) y aparece también en la otra (`tambienEn`). Hoy son los seis desinfectantes del sector institucional (pág. 20 del catálogo), que también salen en Limpieza institucional, y Magno Bright FC, que también sale en Cuidado automotriz (Líneas de transportes, pág. 13). Su ficha, su ruta y las vistas por industria usan solo la categoría principal, para que nada salga repetido. Una categoría que recibe productos de otra lleva su lista `orden` en `src/datos.json`; `src/build.py` se detiene si no coincide.
 
 `python3 qa/catalogo.py sitio` compara la categoría e industrias de los 90 productos con las secciones del catálogo 2026.
+
+## Cambios del 21 de diciembre (versión 2026-12-21a)
+
+- Inicio: se quitó el enlace "Ver todos los servicios" porque los tres servicios ya se ven ahí.
+- Productos: se quitó la frase "Agregue a su lista lo que le interese…".
+- Páginas de industria: las categorías empiezan cerradas, con la pista "Abra una categoría para ver sus productos.". Si hay una sola categoría, se abre sola. Lo que la persona abre se recuerda al volver con Atrás, y Ctrl+F encuentra productos aunque su categoría esté cerrada (`hidden="until-found"`).
+- 22 de diciembre: 32 fotos de Drive puestas (41 productos con foto). Las que traen fondo blanco se recortan solas; para eso hace falta `pip install "rembg[cpu]"`.
+- Fotos de Drive: `python3 src/fotos_drive.py <descarga de Drive>.zip` toma la foto de cada .docx, la recorta, la reduce a 720 px y la anota en `src/datos.json`. Con `--probar` solo muestra qué haría.
