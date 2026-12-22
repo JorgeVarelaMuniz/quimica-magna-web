@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-22a"
+VERSION = "2026-12-22b"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -396,9 +396,9 @@ def catalogo_html(linea="", industria=""):
             if not g:
                 continue
             ng += 1
-            grupos += (f'<h3 class="grupo-t"><button type="button" data-grupo="{esc(n)}" aria-expanded="false" aria-controls="g-{ng}"><span class="grupo-f"><b>{esc(n)}</b> <span>{cuantos(len(g))}</span>'
+            grupos += (f'<h3 class="grupo-t"><button type="button" data-grupo="{esc(n)}" aria-expanded="false" aria-controls="g-{ng}"><span class="grupo-f"><b>{esc(n)}</b> <span class="g-ver">Ver {cuantos(len(g))}</span><span class="g-cerrar">Cerrar</span>'
                        f'<i aria-hidden="true"></i></span></button></h3><div class="grupo-c" id="g-{ng}" hidden="until-found">{lista_html(g, "h4", industria)}</div>')
-        resultados = (f'<div class="cabeza res-cabeza"><div><h2 id="t-res">Industria {esc(DATOS["industrias"][industria]["nombre"].lower())}</h2><p class="nota" id="conteo">{cuantos(len(lista))}</p><p class="pista-grupos">Abra una categoría para ver sus productos.</p></div></div>'
+        resultados = (f'<div class="cabeza res-cabeza"><div><h2 id="t-res">Industria {esc(DATOS["industrias"][industria]["nombre"].lower())}</h2><p class="nota" id="conteo">{cuantos(len(lista))}</p></div></div>'
                       + grupos + arriba)
     sin_js = "" if (linea or industria) else ('<noscript><div class="indice"><p>Lista de productos:</p>\n<ul>'
         + "".join(f'<li><a href="{url_producto(x["id"])}">{esc(x["nombre"])}</a></li>' for x in sorted(PRODUCTOS, key=lambda x: x["nombre"].lower())) + "</ul>\n</div></noscript>\n")

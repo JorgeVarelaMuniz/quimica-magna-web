@@ -145,6 +145,6 @@ Cuando el catálogo pone un producto en dos secciones, el producto tiene su cate
 
 - Inicio: se quitó el enlace "Ver todos los servicios" porque los tres servicios ya se ven ahí.
 - Productos: se quitó la frase "Agregue a su lista lo que le interese…".
-- Páginas de industria: las categorías empiezan cerradas, con la pista "Abra una categoría para ver sus productos.". Si hay una sola categoría, se abre sola. Lo que la persona abre se recuerda al volver con Atrás, y Ctrl+F encuentra productos aunque su categoría esté cerrada (`hidden="until-found"`).
+- Páginas de industria: las categorías empiezan cerradas, cada una como caja con "Ver N productos" y flecha (al abrir dice "Cerrar"). Si hay una sola categoría, se abre sola. Lo que la persona abre se recuerda al volver con Atrás, y Ctrl+F encuentra productos aunque su categoría esté cerrada (`hidden="until-found"`).
 - 22 de diciembre: 32 fotos de Drive puestas (41 productos con foto). Las que traen fondo blanco se recortan solas; para eso hace falta `pip install "rembg[cpu]"`.
 - Fotos de Drive: `python3 src/fotos_drive.py <descarga de Drive>.zip` toma la foto de cada .docx, la recorta, la reduce a 720 px y la anota en `src/datos.json`. Con `--probar` solo muestra qué haría.

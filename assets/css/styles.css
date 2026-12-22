@@ -494,23 +494,39 @@ a.fila:hover { background: var(--resalte); color: inherit; }
 #f-pres .error-campo { margin-top: 10px; }
 /* Título de cada categoría dentro de una industria: es un botón que contrae o muestra su lista.
    Tres columnas fijas (nombre | cuántos | flecha) para que nada se encime, ni con letra grande en el celular. */
-.grupo-t { margin: 28px 0 0; font-size: 24px; border-bottom: 2px solid var(--regla); }
+/* Cada categoría es una caja completa que se toca: texto de acción ("Ver 8 productos") y flecha en círculo */
+.grupo-t { margin: 10px 0 0; font-size: 22px; }
 .grupo-t:first-of-type { margin-top: 8px; }
-.grupo-t button { display: block; width: 100%; min-height: 56px; padding: 10px 4px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--radio) var(--radio) 0 0; }
-@media (hover: hover) { .grupo-t button:hover { background: var(--fondo-alt); } }
+.grupo-t button { display: block; width: 100%; min-height: 68px; padding: 14px 18px; border: 1.5px solid var(--linea-2); background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--radio); transition: border-color .15s ease, background-color .15s ease; }
+.grupo-t button[aria-expanded="true"] { border-color: var(--btn); background: var(--resalte); }
+@media (hover: hover) {
+  .grupo-t button:hover { border-color: var(--btn); background: var(--resalte); }
+  .grupo-t button:hover i { background: var(--btn); }
+  .grupo-t button:hover i::before { border-color: #fff; }
+  .grupo-t button:hover .g-ver, .grupo-t button:hover .g-cerrar { text-decoration: underline; text-underline-offset: 3px; }
+}
 .grupo-t button:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
-.grupo-f { display: grid; grid-template-columns: minmax(0, 1fr) auto 28px; align-items: center; column-gap: 12px; }
+.grupo-f { display: grid; grid-template-columns: minmax(0, 1fr) auto 36px; align-items: center; column-gap: 14px; }
 .grupo-t b { font-weight: inherit; overflow-wrap: anywhere; }
-.grupo-f > span { font: 500 15px var(--fuente); color: var(--texto-suave); white-space: nowrap; text-align: right; }
-.grupo-t i { position: relative; display: block; width: 28px; height: 28px; }
-.grupo-t i::before { content: ""; position: absolute; left: 8px; top: 10px; width: 11px; height: 11px; border-right: 2.5px solid var(--enlace); border-bottom: 2.5px solid var(--enlace); transform: rotate(-135deg); transition: transform .15s ease; }
-.grupo-t button[aria-expanded="false"] i::before { top: 4px; transform: rotate(45deg); }
+.g-ver, .g-cerrar { font: 600 16px var(--fuente); color: var(--enlace); white-space: nowrap; }
+.grupo-t button[aria-expanded="false"] .g-cerrar, .grupo-t button[aria-expanded="true"] .g-ver { display: none; }
+.grupo-t i { position: relative; display: block; width: 36px; height: 36px; border-radius: 50%; background: var(--resalte); transition: background-color .15s ease; }
+.grupo-t button[aria-expanded="true"] i { background: var(--btn); }
+.grupo-t i::before { content: ""; position: absolute; left: 12px; top: 15px; width: 10px; height: 10px; border-right: 2.5px solid var(--enlace); border-bottom: 2.5px solid var(--enlace); transform: rotate(-135deg); transition: transform .15s ease; }
+.grupo-t button[aria-expanded="true"] i::before { border-color: #fff; }
+.grupo-t button[aria-expanded="false"] i::before { top: 10px; transform: rotate(45deg); }
 .grupo-c[hidden]:not([hidden="until-found"]) { display: none; }
-/* Pista para quien no sabe que las categorías se abren */
-.pista-grupos { margin: 6px 0 0; font-size: 15px; color: var(--texto-suave); }
+.grupo-c { margin-bottom: 26px; }
+.grupo-c[hidden] { margin-bottom: 0; }
 .grupo-c .prods { border-top: 0; }
-@media (max-width: 480px) { .grupo-t { font-size: 21px; } .grupo-f { column-gap: 10px; } }
-@media (prefers-reduced-motion: reduce) { .grupo-t i::before { transition: none; } }
+@media (max-width: 560px) {
+  .grupo-t { font-size: 20px; }
+  .grupo-t button { padding: 14px; }
+  .grupo-f { grid-template-columns: minmax(0, 1fr) 36px; row-gap: 5px; }
+  .grupo-f .g-ver, .grupo-f .g-cerrar { grid-column: 1; grid-row: 2; }
+  .grupo-f i { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (prefers-reduced-motion: reduce) { .grupo-t button, .grupo-t i, .grupo-t i::before { transition: none; } }
 @media (max-width: 700px) {
   .prod, .prods.fotos .prod { grid-template-columns: minmax(0, 1fr); row-gap: 10px; padding: 16px 0; }
   .prods.fotos .prod.con-foto { grid-template-columns: 72px minmax(0, 1fr); column-gap: 14px; align-items: start; }

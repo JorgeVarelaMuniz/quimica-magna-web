@@ -272,7 +272,7 @@
         res.innerHTML = '<div class="cabeza res-cabeza"><div><h2 id="t-res">' + esc(titulo) + '</h2><p class="nota" id="conteo">' + conteo + '</p></div><button type="button" class="btn btn-sec btn-chico" id="quitar-busqueda">Quitar búsqueda</button></div>' + cuerpo;
       } else {
         titulo = f.lin || (f.ind ? "Industria " + QM.industrias[f.ind].nombre.toLowerCase() : "Todos los productos");
-        var ng = 0, vista = f.ind + "|" + f.todos, pista = "";
+        var ng = 0, vista = f.ind + "|" + f.todos;
         if (vista !== vistaGrupos) { vistaGrupos = vista; abiertos = leerAbiertos(vista); }
         if (f.lin) {
           /* Categorías emparentadas: quien busca en una suele necesitar algo de la otra */
@@ -289,13 +289,12 @@
                Lo que la persona abrió se recuerda, para que al volver con Atrás lo encuentre igual. */
             var id = "g-" + (++ng), cerrado = conProductos.length > 1 && !abiertos[n];
             return '<h3 class="grupo-t"><button type="button" data-grupo="' + esc(n) + '" aria-expanded="' + (cerrado ? "false" : "true") + '" aria-controls="' + id + '">' +
-              '<span class="grupo-f"><b>' + esc(n) + "</b> <span>" + g.length + (g.length === 1 ? " producto" : " productos") + '</span><i aria-hidden="true"></i></span></button></h3>' +
+              '<span class="grupo-f"><b>' + esc(n) + "</b> <span class=\"g-ver\">Ver " + g.length + (g.length === 1 ? " producto" : " productos") + '</span><span class="g-cerrar">Cerrar</span><i aria-hidden="true"></i></span></button></h3>' +
               '<div class="grupo-c" id="' + id + '"' + (cerrado ? ' hidden="until-found"' : "") + ">" + listaHtml(g, enLista, "h4", f.ind) + "</div>";
           }).join("");
-          if (conProductos.length > 1) pista = '<p class="pista-grupos">Abra una categoría para ver sus productos.</p>';
         }
         res.innerHTML = '<div class="cabeza res-cabeza"><div><h2 id="t-res">' + esc(titulo) + '</h2><p class="nota" id="conteo">' + conteo +
-          (f.lin ? ". " + esc(QM.lineas[f.lin].texto) : "") + '</p>' + pista + '</div></div>' + cuerpo + '<a class="arriba" href="#categorias">↑ Volver a las categorías</a>';
+          (f.lin ? ". " + esc(QM.lineas[f.lin].texto) : "") + '</p></div></div>' + cuerpo + '<a class="arriba" href="#categorias">↑ Volver a las categorías</a>';
       }
       if (mover) irA($("#t-res"));
     }
