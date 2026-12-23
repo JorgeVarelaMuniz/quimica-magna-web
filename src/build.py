@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-23a"
+VERSION = "2026-12-23b"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -118,7 +118,6 @@ def head(titulo, descripcion, ruta, datos=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
 <title>{titulo}</title>
-<meta name="claude:search" content="Sitio web de Química Magna de México, fabricante de productos químicos industriales en Saltillo. Catálogo por categorías, página de cada producto, servicios industriales y lista de cotización.">
 <meta name="description" content="{descripcion}">
 {ROBOTS}<link rel="canonical" href="{DOMINIO}/{ruta}">
 <meta property="og:title" content="{titulo}">
@@ -164,7 +163,7 @@ def encabezado(activo):
 <header class="encabezado">
 <div class="contenedor enc-1">
 <a class="marca" href="index.html" aria-label="Química Magna de México, inicio">
-<img src="assets/img/logo-quimica-magna.png" alt="Química Magna de México" width="794" height="168">
+<img src="assets/img/logo-quimica-magna.webp" alt="Química Magna de México" width="794" height="168">
 </a>
 <form class="buscador" role="search" action="productos.html">
 <label><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A5A63" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr">Buscar productos</span><input type="search" name="q" autocomplete="off" enterkeyhint="search" placeholder="Buscar un producto"></label>
@@ -270,9 +269,9 @@ PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Sal
 <div class="contenedor">
 <div class="cabeza"><h2 id="t-serv">Servicios industriales</h2></div>
 <div class="industrias tres">
-<a class="industria" href="servicios.html#superficies"><img src="assets/img/galvanizado.webp" alt="Línea de galvanizado" loading="lazy" width="725" height="336"><h3>Tratamiento de superficies</h3><p>Pavonado, zincado, tropicalizado, fosfatizado, decapado, pasivado, despintado y desengrasado.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
-<a class="industria" href="servicios.html#mantenimiento"><img src="assets/img/servicio-campo.webp" alt="Técnicos con equipo de protección revisando maquinaria" loading="lazy" width="192" height="268"><h3>Limpieza y mantenimiento</h3><p>Pisos, domos, ductos, intercambiadores, espacios confinados y comedores industriales.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
-<a class="industria c-ag" href="servicios.html#aguas"><img src="assets/img/tratamiento-agua.webp" alt="Equipo de ósmosis inversa" loading="lazy" width="401" height="267"><h3>Tratamiento de aguas</h3><p>Análisis de laboratorio, equipos, pólizas de mantenimiento y agua de proceso.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
+<a class="industria" href="tratamiento-de-superficies.html"><img src="assets/img/galvanizado.webp" alt="Línea de galvanizado" loading="lazy" width="725" height="336"><h3>Tratamiento de superficies</h3><p>Pavonado, zincado, tropicalizado, fosfatizado, decapado, pasivado, despintado y desengrasado.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
+<a class="industria" href="limpieza-y-mantenimiento-industrial.html"><img src="assets/img/servicio-campo.webp" alt="Técnicos con equipo de protección revisando maquinaria" loading="lazy" width="192" height="268"><h3>Limpieza y mantenimiento</h3><p>Pisos, domos, ductos, intercambiadores, espacios confinados y comedores industriales.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
+<a class="industria c-ag" href="tratamiento-de-aguas.html"><img src="assets/img/tratamiento-agua.webp" alt="Equipo de ósmosis inversa" loading="lazy" width="401" height="267"><h3>Tratamiento de aguas</h3><p>Análisis de laboratorio, equipos, pólizas de mantenimiento y agua de proceso.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
 </div>
 </div>
 </section>
@@ -539,7 +538,9 @@ def pagina_producto(p):
     return esc(titulo), esc(desc), url_producto(p["id"]), cuerpo, ld, whats("Hola, me interesa " + p["nombre"] + ". ¿Me pueden ayudar?")
 
 
-# Servicios y lo que incluye cada uno. Todo vive en servicios.html (no hay páginas aparte que repitan lo mismo).
+# Servicios y lo que incluye cada uno. servicios.html presenta los tres y cada uno tiene su página, sin repetir el contenido:
+# en Google, la página vieja de pavonado salía en 1.er lugar y la del laboratorio en 2.º (23 dic 2026). Una página por
+# servicio conserva esos lugares mejor que mandar todo a una página general.
 # Cada servicio: (id, nombre, foto, unidad, descripción, opción del formulario, nota extra en HTML o None, lista).
 # Para ponerle foto propia a un tratamiento, agregue un tercer dato con la ruta de la imagen.
 SERVICIOS = [
@@ -588,30 +589,54 @@ ANTES_DESPUES = ('<div class="antes-despues"><h3>Antes y después de una limpiez
                  '<div class="ad-pares">' + _par(1, "Equipo industrial") + _par(2, "Intercambiador de calor") + '</div></div>')
 
 
-def servicios_html():
-    cats, paneles = [], []
-    for sid, nombre, img, unidad, desc, tipo, extra, items in SERVICIOS:
-        cats.append(
-            f'<button type="button" class="cat" data-servicio="{sid}" aria-pressed="false">'
-            f'<img src="{img}" alt="" width="400" height="300"><span class="cat-nombre">{nombre}</span>'
-            f'<span class="cat-texto">{desc}</span><span class="cat-num">{len(items)} {unidad} <span aria-hidden="true">→</span></span></button>'
-        )
-        def item(it):
-            if len(it) > 2:  # con foto propia: miniatura a la izquierda
-                return f'<div class="con-foto"><img src="{it[2]}" alt="" loading="lazy" width="120" height="120"><div><h3>{it[0]}</h3><p>{it[1]}</p></div></div>'
-            return f'<div><h3>{it[0]}</h3><p>{it[1]}</p></div>'
-        lista = "".join(item(it) for it in items)
-        nota = f'<p class="texto-apoyo">{extra}</p>' if extra else ""
-        despues = ANTES_DESPUES if sid == "mantenimiento" else ""
-        paneles.append(
-            f'<section class="panel-servicio" id="{sid}" aria-labelledby="t-{sid}"><div class="panel-cab"><div class="pila"><h2 id="t-{sid}">{nombre}</h2>{nota}</div>'
-            f'<a class="btn" href="contacto.html?servicio={quote(nombre)}&amp;tipo={quote(tipo)}">Pedir cotización</a></div>'
-            f'<div class="temas">{lista}</div>{despues}</section>'
-        )
-    return "\n".join(cats), "\n".join(paneles)
+# Página de cada servicio: archivo, título para Google (60 caracteres o menos), h1 y descripción para Google
+PAGINA_SERVICIO = {
+    "superficies": ("tratamiento-de-superficies.html", "Pavonado y zincado en Saltillo | Química Magna", "Tratamiento de superficies en Saltillo",
+        "Pavonado, zincado, tropicalizado, fosfatizado, pasivado, decapado, despintado y desengrasado de piezas metálicas en Saltillo. Pida su cotización."),
+    "mantenimiento": ("limpieza-y-mantenimiento-industrial.html", "Limpieza industrial en Saltillo | Química Magna", "Limpieza y mantenimiento industrial en Saltillo",
+        "Limpieza de pisos, domos, ductos, derrames y espacios confinados, y mantenimiento de equipos y comedores industriales en Saltillo. Registro REPSE."),
+    "aguas": ("tratamiento-de-aguas.html", "Análisis de agua en Saltillo | Química Magna", "Tratamiento y análisis de agua en Saltillo",
+        "Laboratorio de análisis fisicoquímicos y microbiológicos de agua en Saltillo, equipos para plantas tratadoras, pólizas de mantenimiento y agua de proceso."),
+}
 
 
-_CATS_SERV, _PANELES_SERV = servicios_html()
+def url_servicio(sid):
+    return PAGINA_SERVICIO[sid][0]
+
+
+def tarjetas_servicio(sin=""):
+    return "\n".join(
+        f'<a class="cat" href="{url_servicio(sid)}" data-servicio="{sid}">'
+        f'<img src="{img}" alt="" width="400" height="300"><span class="cat-nombre">{nombre}</span>'
+        f'<span class="cat-texto">{desc}</span><span class="cat-num">{len(items)} {unidad} <span aria-hidden="true">→</span></span></a>'
+        for sid, nombre, img, unidad, desc, tipo, extra, items in SERVICIOS if sid != sin)
+
+
+def pagina_servicio(sid, nombre, img, unidad, desc, tipo, extra, items):
+    archivo, titulo, h1, meta = PAGINA_SERVICIO[sid]
+
+    def item(it):
+        ancla = slug(it[0])
+        if len(it) > 2:  # con foto propia: miniatura a la izquierda
+            return f'<div class="con-foto" id="{ancla}"><img src="{it[2]}" alt="" loading="lazy" width="120" height="120"><div><h2 class="h3">{it[0]}</h2><p>{it[1]}</p></div></div>'
+        return f'<div id="{ancla}"><h2 class="h3">{it[0]}</h2><p>{it[1]}</p></div>'
+    nota = f'<p class="texto-apoyo">{extra}</p>' if extra else ""
+    otros = "".join(f'<a class="fila" href="{url_servicio(x[0])}"><strong>{x[1]}</strong><span class="medio">{x[4]}</span><span class="flecha" aria-hidden="true">→</span></a>'
+                    for x in SERVICIOS if x[0] != sid)
+    cuerpo = f"""
+<nav class="migas contenedor" aria-label="Ruta"><ol><li><a href="index.html">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li aria-current="page">{nombre}</li></ol></nav>
+<section class="seccion pagina">
+<div class="contenedor" id="{sid}">
+<div class="panel-cab"><div class="pila"><h1>{h1}</h1><p class="texto-apoyo">{desc}</p>{nota}</div>
+<a class="btn" href="contacto.html?servicio={quote(nombre)}&amp;tipo={quote(tipo)}">Pedir cotización</a></div>
+<div class="temas">{"".join(item(it) for it in items)}</div>
+{ANTES_DESPUES if sid == "mantenimiento" else ""}
+<div class="otros-servicios"><h2 class="h2-m">Otros servicios</h2>{otros}</div>
+</div>
+</section>
+"""
+    return (titulo, meta, archivo, cuerpo, migas_ld(("Inicio", ""), ("Servicios", "servicios.html"), (nombre, archivo)))
+
 
 PAGINAS["servicios.html"] = ("Servicios industriales en Saltillo | Química Magna",
  "Tratamiento de superficies, limpieza y mantenimiento industrial (REPSE) y tratamiento de aguas con laboratorio de análisis, en Saltillo.",
@@ -620,12 +645,13 @@ PAGINAS["servicios.html"] = ("Servicios industriales en Saltillo | Química Magn
 <div class="contenedor">
 <div class="cabeza col"><h1>Servicios</h1><p class="texto-apoyo">Elija un servicio para ver lo que incluye.</p></div>
 <div class="cats cats-3" id="categorias-servicio">
-""" + _CATS_SERV + """
+""" + tarjetas_servicio() + """
 </div>
-""" + _PANELES_SERV + """
 </div>
 </section>
 """, None)
+for _s in SERVICIOS:
+    PAGINAS[url_servicio(_s[0])] = pagina_servicio(*_s)
 
 PAGINAS["nosotros.html"] = ("Nosotros: fabricantes en Saltillo desde 2011 | Química Magna",
  "Fabricantes de productos químicos para mantenimiento y limpieza industrial en Saltillo desde 2011, con sistema de gestión de calidad ISO 9001:2015.",
@@ -727,7 +753,7 @@ def main():
     DATOS["paginas"] = {"": ["productos.html", TITULO_PRODUCTOS]}
     DATOS["paginas"].update({"l:" + n: [url_linea(n), titulo_linea(n)] for n in DATOS["lineas"]})
     DATOS["paginas"].update({"i:" + k: [url_industria(k), titulo_industria(k)] for k in DATOS["industrias"] if url_industria(k) in PAGINAS})
-    DATOS["servicios"] = [{"id": sid, "nombre": nombre, "palabras": " ".join([nombre, _d] + [it[0] + " " + it[1] for it in items])} for sid, nombre, _i, _u, _d, _t, _e, items in SERVICIOS]
+    DATOS["servicios"] = [{"id": sid, "pagina": url_servicio(sid), "nombre": nombre, "palabras": " ".join([nombre, _d] + [it[0] + " " + it[1] for it in items])} for sid, nombre, _i, _u, _d, _t, _e, items in SERVICIOS]
     # La política de seguridad solo permite conectarse al servicio de formularios cuando el envío directo está activo
     cab = RAIZ / "_headers"
     if cab.exists():
@@ -753,19 +779,25 @@ def main():
             (r"^productos/industria/au[tr]+omotriz/estetica", url_linea("Cuidado automotriz")),
             (r"^productos/industria/au[tr]+omotriz/solventes", url_linea("Solventes")),
             (r"^productos/industria/metal-mecanica/acidos", url_linea("Ácidos y desoxidantes")),
+            (r"^productos/industria/institucional/acidos-aceites-desinfectantes", url_linea("Desinfectantes")),
             (r"^productos/industria/institucional/.+", url_linea("Limpieza institucional")),
             (r"^productos/industria/metal-mecanica(/|$)", url_industria("mm")),
-            (r"^productos/industria/au[tr]+omotriz(/|$)", url_industria("au")),
+            # Esta salía en 2.º lugar en Google al buscar "desengrasante industrial saltillo": va a Desengrasantes
+            (r"^productos/industria/au[tr]+omotriz(/|$)", url_linea("Desengrasantes")),
             (r"^productos/industria/institucional/?$", url_industria("in")),
             (r"^productos/industria/alimenticia(/|$)", url_industria("al")),
             (r"^productos/industria/aerosoles(/|$)", url_linea("Aerosoles")),
             (r"^productos(/|$)", "productos.html"),
             (r"^pdf/", "productos.html"),
-            (r"^tratamientos-de-agua/?$", "servicios.html#aguas"),
-            (r"^tratamiento-de-superficies/", "servicios.html#superficies"),
-            (r"^servicios-especializados/?$", "servicios.html#mantenimiento"),
-            (r"^servicios-industriales/Laboratorio", "servicios.html#aguas"),
-            (r"^servicios-industriales/", "servicios.html#mantenimiento"),
+            (r"^tratamientos-de-agua/?$", url_servicio("aguas")),
+            # Cada tratamiento viejo llega a su lugar dentro de la página nueva
+            (r"^tratamiento-de-superficies/pavonado", url_servicio("superficies") + "#pavonado"),
+            (r"^tratamiento-de-superficies/tropicalizado", url_servicio("superficies") + "#tropicalizado"),
+            (r"^tratamiento-de-superficies/pasivado", url_servicio("superficies") + "#pasivado"),
+            (r"^tratamiento-de-superficies/", url_servicio("superficies")),
+            (r"^servicios-especializados/?$", url_servicio("mantenimiento")),
+            (r"^servicios-industriales/Laboratorio", url_servicio("aguas")),
+            (r"^servicios-industriales/", url_servicio("mantenimiento")),
             (r"^linea-de-transportes\.html$", "cuidado-automotriz.html"),
             (r"^refrigerantes-y-antioxidantes\.html$", "refrigerantes-de-corte-y-antioxidantes.html"),
             (r"^acidos-y-decapantes\.html$", "acidos-y-desoxidantes.html"),
@@ -778,7 +810,7 @@ def main():
         + json.dumps(DATOS, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     # 2) páginas generales y 3) una página por producto
     paginas = dict(PAGINAS)
-    for viejo in list(RAIZ.glob("producto-*.html")) + [RAIZ / "tratamiento-de-aguas.html", RAIZ / "laboratorio.html"]:
+    for viejo in list(RAIZ.glob("producto-*.html")) + [RAIZ / "laboratorio.html"]:
         viejo.unlink(missing_ok=True)
     for p in PRODUCTOS:
         paginas[url_producto(p["id"])] = pagina_producto(p)
@@ -787,7 +819,7 @@ def main():
         if viejo.name not in paginas:
             viejo.unlink()
     for archivo, (titulo, desc, ruta, cuerpo, datos, *resto) in paginas.items():
-        activo = archivo if archivo in dict(NAV) else ("productos.html" if archivo.startswith("producto") or archivo in CATALOGO else "")
+        activo = archivo if archivo in dict(NAV) else ("productos.html" if archivo.startswith("producto") or archivo in CATALOGO else "servicios.html" if archivo in [v[0] for v in PAGINA_SERVICIO.values()] else "")
         html = head(titulo, desc, ruta, datos) + encabezado(activo) + cuerpo + pie(*resto)
         # Un solo acceso a WhatsApp por pantalla: sin botón flotante donde la página ya trae el suyo
         if archivo in ("cotizacion.html", "contacto.html") or "Preguntar por WhatsApp" in cuerpo:

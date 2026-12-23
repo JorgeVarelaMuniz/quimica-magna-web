@@ -449,7 +449,7 @@ a.fila:hover { background: var(--resalte); color: inherit; }
 .cat[aria-current="true"] .cat-nombre { color: var(--enlace); border-top-color: var(--enlace); }
 .cat[aria-current="true"] .cat-num { text-decoration: none; }
 @media (max-width: 600px) { .cat-nombre { font-size: 18px; } .cat .cat-texto { display: none; } }
-.resultados, .panel-servicio { margin-top: 48px; padding-top: 40px; border-top: 2px solid var(--regla); }
+.resultados { margin-top: 48px; padding-top: 40px; border-top: 2px solid var(--regla); }
 .resultados[hidden] { display: none; }
 #catalogo { display: flex; flex-direction: column; }
 #catalogo.buscando .cabeza.col { order: -2; }
@@ -462,7 +462,6 @@ a.fila:hover { background: var(--resalte); color: inherit; }
 
 #catalogo.buscando .cabeza.col .texto-apoyo { display: none; }
 #catalogo.buscando .cabeza.col { margin-bottom: 20px; }
-.panel-servicio[hidden] { display: none; }
 .res-cabeza { align-items: flex-start; margin-bottom: 28px; }
 .res-cabeza h2 { font-size: clamp(28px, 3.4vw, 40px); }
 .res-cabeza h2:focus { outline: none; }
@@ -570,15 +569,16 @@ a.fila:hover { background: var(--resalte); color: inherit; }
 .indice li { padding: 5px 0; break-inside: avoid; font-size: 15px; }
 /* Encabezado de un servicio: título y un solo botón */
 .panel-cab { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; margin-bottom: 28px; }
-.panel-cab h2 { font-size: clamp(28px, 3.4vw, 40px); }
-.panel-cab h2:focus { outline: none; }
+.panel-cab h1 { max-width: 18ch; }
+.temas > div { scroll-margin-top: 170px; }
+.otros-servicios { margin-top: 56px; }
 /* Celulares muy angostos: el menú completo cabe sin deslizar */
 @media (max-width: 360px) { .enc-2 .nav { gap: 0; } .enc-2 .nav a { font-size: 13px; padding-left: 0; padding-right: 0; } }
 
 /* ---------- Movimiento con propósito: avisa qué cambió, dura poco y se apaga si el usuario pidió menos movimiento ---------- */
 @keyframes aparecer { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @keyframes latido { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
-.elegir, .grupo-c, .panel-servicio, .resultados, .mensaje, #f-ok { animation: aparecer .18s ease-out; }
+.elegir, .grupo-c, .resultados, .mensaje, #f-ok { animation: aparecer .18s ease-out; }
 .cotiz .contador.latido { animation: latido .35s ease-out; }
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }

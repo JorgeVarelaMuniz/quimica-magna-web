@@ -263,7 +263,7 @@
         titulo = "Resultados para “" + buscado + "”";
         var sv = serviciosDe(buscado);
         var aviso = corregido ? '<p class="tambien corregido">No encontramos “' + esc(f.q) + '”. Le mostramos los resultados de “' + esc(corregido) + '”.</p>' : "";
-        var enServicios = aviso + (sv.length ? '<p class="tambien">En Servicios: ' + sv.map(function (x) { return '<a href="servicios.html#' + x.id + '">' + esc(x.nombre) + "</a>"; }).join(" · ") + "</p>" : "");
+        var enServicios = aviso + (sv.length ? '<p class="tambien">En Servicios: ' + sv.map(function (x) { return '<a href="' + x.pagina + '">' + esc(x.nombre) + "</a>"; }).join(" · ") + "</p>" : "");
         if (lista.length) cuerpo = enServicios + listaHtml(lista, enLista, "h3");
         else {
           if (zona) zona.classList.add("sin-resultados");
@@ -604,24 +604,10 @@
     });
   }
 
-  /* ---------- Servicios: primero categorías, luego sus tratamientos ---------- */
+  /* ---------- Servicios: enlaces viejos (servicios.html#superficies) llevan a la página de cada servicio ---------- */
   function servicios() {
-    var cats = document.querySelectorAll("[data-servicio]"), paneles = document.querySelectorAll(".panel-servicio");
-    if (!cats.length) return;
-    function abrir(id, mover) {
-      var hay = false;
-      paneles.forEach(function (p) { p.hidden = p.id !== id; if (p.id === id) hay = true; });
-      cats.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.servicio === id && hay ? "true" : "false"); });
-      if (hay) {
-        try { history.replaceState(null, "", "#" + id); } catch (e) { /* vista previa */ }
-        if (mover) irA(document.getElementById(id).querySelector("h2"));
-      }
-    }
-    cats.forEach(function (b) { b.addEventListener("click", function () { abrir(b.dataset.servicio, true); }); });
-    var inicial = location.hash.replace("#", "");
-    abrir(inicial, false);
-    if (inicial && document.getElementById(inicial) && !volvioAtras()) setTimeout(function () { irA(document.getElementById(inicial).querySelector("h2"), true); }, 60);
-    window.addEventListener("hashchange", function () { abrir(location.hash.replace("#", ""), true); });
+    var a = document.querySelector('a[data-servicio="' + location.hash.replace(/[^a-z]/g, "") + '"]');
+    if (a) location.replace(a.href);
   }
 
   /* ---------- Formulario prellenado desde un servicio ---------- */
