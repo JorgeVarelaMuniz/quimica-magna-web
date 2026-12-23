@@ -7,6 +7,16 @@ ErrorDocument 404 /404.html
   Header always set X-Frame-Options "DENY"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Las páginas se confirman con el servidor en cada visita: así los cambios se ven de inmediato
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # El sitio anterior les pedía a los navegadores guardar sus páginas 30 días. Quien entró antes del cambio puede seguir
+  # viendo la portada vieja; esa portada pide archivos que ya no existen y, con esta respuesta, el navegador borra lo guardado.
+  # Se puede quitar después de febrero de 2027.
+  <Files "404.html">
+    Header always set Clear-Site-Data '"cache"'
+  </Files>
 </IfModule>
 
 # Direcciones de la página anterior: llevan a su lugar en la nueva, para no perder lo que Google ya conoce

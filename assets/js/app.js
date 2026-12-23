@@ -609,6 +609,7 @@
     var a = document.querySelector('a[data-servicio="' + location.hash.replace(/[^a-z]/g, "") + '"]');
     if (a) location.replace(a.href);
   }
+  if (document.getElementById("categorias-servicio")) window.addEventListener("hashchange", servicios);
 
   /* ---------- Formulario prellenado desde un servicio ---------- */
   function prellenar() {

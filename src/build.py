@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-23b"
+VERSION = "2026-12-23c"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -765,6 +765,12 @@ def main():
         reglas = [l.strip() for l in t.split("/assets/*")[0].splitlines() if ":" in l and not l.startswith("/")]
         ht = ["# Archivo generado por src/build.py. No lo edite a mano.", "ErrorDocument 404 /404.html", "<IfModule mod_headers.c>"]
         ht += ['  Header always set {} "{}"'.format(*[x.strip() for x in l.split(":", 1)]) for l in reglas]
+        ht += ["  # Las páginas se confirman con el servidor en cada visita: así los cambios se ven de inmediato",
+               '  <FilesMatch "\\.html$">', '    Header set Cache-Control "no-cache"', "  </FilesMatch>",
+               "  # El sitio anterior les pedía a los navegadores guardar sus páginas 30 días. Quien entró antes del cambio puede seguir",
+               "  # viendo la portada vieja; esa portada pide archivos que ya no existen y, con esta respuesta, el navegador borra lo guardado.",
+               "  # Se puede quitar después de febrero de 2027.",
+               '  <Files "404.html">', "    Header always set Clear-Site-Data '\"cache\"'", "  </Files>"]
         ht += ["</IfModule>", "",
                "# Direcciones de la página anterior: llevan a su lugar en la nueva, para no perder lo que Google ya conoce",
                "<IfModule mod_rewrite.c>", "  RewriteEngine On",
