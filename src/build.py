@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-23c"
+VERSION = "2026-12-23d"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -70,6 +70,7 @@ def icono(p):
 
 # Versión de prueba (franja arriba y oculta para Google) o versión final (QM_FINAL=1 al generar)
 FINAL = os.environ.get("QM_FINAL") == "1"
+GOOGLE_VERIFICA = "google2b82c56303a4761b.html"
 AVISO_PRUEBA = "" if FINAL else '<div class="pendiente" role="note"><div class="contenedor">Versión de prueba para revisión interna.</div></div>'
 # Las copias de prueba no deben aparecer en Google: competirían con la página real por el mismo contenido
 ROBOTS = "" if FINAL else '<meta name="robots" content="noindex, nofollow">\n'
@@ -132,7 +133,7 @@ def head(titulo, descripcion, ruta, datos=None):
 <meta property="og:image:alt" content="Química Magna de México: líder en soluciones químicas, Saltillo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#012D5B">
-<link rel="icon" type="image/png" href="assets/img/icono.png">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/img/icono.png">
 <link rel="apple-touch-icon" href="assets/img/icono-180.png">
 <link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -184,6 +185,10 @@ def encabezado(activo):
 """
 
 
+# Icono oficial de WhatsApp (Simple Icons, licencia CC0), solo para enlaces que abren WhatsApp
+ICONO_WHATS = '<svg class="ico-whats" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="' + re.search(r' d="([^"]+)"', (RAIZ / "src" / "icono-whatsapp.svg").read_text(encoding="utf-8")).group(1) + '"/></svg>'
+
+
 def pie(whats_url=None, whats_texto="Escríbanos por WhatsApp"):
     """Pie común. whats_url permite que el botón flotante lleve un mensaje ya escrito (por ejemplo, el producto que se está viendo)."""
     return f"""</main>
@@ -197,7 +202,7 @@ def pie(whats_url=None, whats_texto="Escríbanos por WhatsApp"):
 </div>
 <div class="pie-legal"><span>© 2026 Química Magna de México S.A. de C.V.</span><span><a href="aviso-de-privacidad.html">Aviso de privacidad</a></span></div>
 </div>
-<a class="whats-flotante" href="{whats_url or WHATS_HOLA}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B7A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg><span>{whats_texto}</span></a>
+<a class="whats-flotante" href="{whats_url or WHATS_HOLA}">{ICONO_WHATS}<span>{whats_texto}</span></a>
 </footer>
 <script src="assets/js/datos.js?v={VERSION}"></script>
 <script src="assets/js/app.js?v={VERSION}"></script>
@@ -219,7 +224,7 @@ def formulario(con_necesidad=True, con_lista=False, ayuda="Por ejemplo: qué pro
 <label class="campo"><span>Empresa <span class="opc">(opcional)</span></span><input name="empresa" autocomplete="organization" maxlength="100"></label>
 {contacto}{necesidad}
 <label class="campo completo"><span>{campo} <span class="opc">(opcional)</span></span><span class="ayuda">{ayuda}</span><textarea name="detalles" maxlength="1000" data-etiqueta="{campo}"></textarea></label>
-<div class="completo botones"><button class="btn" type="submit" data-canal="whatsapp">Enviar por WhatsApp</button><button class="btn btn-sec" type="button" data-canal="correo">Enviar por correo</button></div>
+<div class="completo botones"><button class="btn" type="submit" data-canal="whatsapp">{ICONO_WHATS}Enviar por WhatsApp</button><button class="btn btn-sec" type="button" data-canal="correo">Enviar por correo</button></div>
 <p class="aviso-form completo">Le respondemos por el mismo medio, en menos de 24 horas en días hábiles. <span class="req" aria-hidden="true">*</span> Obligatorio. Usamos sus datos solo para responder esta solicitud: <a href="aviso-de-privacidad.html">aviso de privacidad</a>.</p>
 <div class="mensaje completo" data-mensaje hidden role="status" aria-live="polite"></div>
 </form>"""
@@ -472,7 +477,7 @@ def pagina_producto(p):
     ficha = p.get("ficha")
     doc_ficha = (
         f'<a href="{esc(ficha)}"><span><strong>Ficha técnica</strong><small>Propiedades, dilución y modo de uso</small></span><span class="accion">Ver PDF →</span></a>' if ficha else
-        f'<a href="{esc(whats("Hola, tengo una duda sobre " + p["nombre"] + "."))}"><span><strong>¿Dudas sobre este producto?</strong><small>Uso, dilución o compatibilidad</small></span><span class="accion">Preguntar por WhatsApp →</span></a>'
+        f'<a href="{esc(whats("Hola, tengo una duda sobre " + p["nombre"] + "."))}"><span><strong>¿Dudas sobre este producto?</strong><small>Uso, dilución o compatibilidad</small></span><span class="accion">' + ICONO_WHATS + 'Preguntar por WhatsApp →</span></a>'
     )
     hoja = "" if p.get("sinHoja") else '<p class="nota doc-info">La hoja de datos de seguridad (NOM-018-STPS-2015) se entrega con su compra.</p>'
     # Solo datos propios del producto. Línea, industrias y presentaciones ya se ven arriba; no se repiten.
@@ -838,6 +843,9 @@ def main():
                       lambda m: m.group(0) if "target=" in m.group(1) else f'<a {m.group(1)} target="_blank" rel="noopener noreferrer">{m.group(2)}<span class="sr"> (se abre en otra pestaña)</span></a>',
                       html, flags=re.S)
         (RAIZ / archivo).write_text(html, encoding="utf-8")
+    # Comprobante de Google Search Console (cuenta ventas@quimicamagna.com). Si se borra del servidor, se pierde el acceso.
+    if FINAL:
+        (RAIZ / GOOGLE_VERIFICA).write_text("google-site-verification: " + GOOGLE_VERIFICA, encoding="utf-8")
     # 4) mapa del sitio
     fuera = {"404.html", "producto.html", "cotizacion.html"}
     urls = [("" if a == "index.html" else a) for a in paginas if a not in fuera]
