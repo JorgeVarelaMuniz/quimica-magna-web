@@ -691,3 +691,4 @@ a[target="_blank"]:not(.btn):not(.whats-flotante)::after { content: " \2197"; co
 @media (prefers-reduced-motion: reduce) { .va, .temas > .toca::before { transition: none; } }
 
 @media (max-width: 340px) { .specs a[href^="mailto:"] { overflow-wrap: anywhere; } }
+.nb { white-space: nowrap; }

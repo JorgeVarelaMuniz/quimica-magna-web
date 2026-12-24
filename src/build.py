@@ -17,7 +17,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-24u"
+VERSION = "2026-12-24v"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -691,7 +691,7 @@ EN_INGLES = {"superficies": "black oxide zinc plating yellow chromate pickling p
 # Para ponerle foto propia a un tratamiento, agregue un tercer dato con la ruta de la imagen.
 SERVICIOS = [
     ("superficies", "Tratamiento de superficies", "assets/img/galvanizado.webp", "tratamientos",
-     "Protegemos y damos acabado a piezas metálicas contra la corrosión.",
+     "Recubrimientos y acabados que protegen las piezas metálicas contra la corrosión.",
      "Tratamiento de superficies",
      '¿No sabe cuál necesita? <a href="que-tratamiento-necesita-su-pieza.html">Compare los tratamientos</a>.<br>Si solo necesita el producto, vea <a href="acidos-y-desoxidantes.html">Ácidos y desoxidantes</a> y <a href="desengrasantes.html">Desengrasantes</a>.', [
         # Orden: de lo más buscado a lo menos buscado en Google México, 2016 a 2026 (Google Trends, 24 dic 2026).
@@ -710,18 +710,18 @@ SERVICIOS = [
      "Limpieza profunda y mantenimiento de fábricas, plantas industriales, bodegas y sus equipos.",
      "Limpieza y mantenimiento industrial",
      'Registro REPSE ARR3191/2024.<br>Si solo necesita el producto, vea <a href="desengrasantes.html">Desengrasantes</a> y <a href="limpieza-institucional.html">Limpieza institucional</a>.', [
-        ("Pisos de concreto", "Limpieza y descontaminación de pisos de concreto."),
+        ("Pisos industriales de concreto", "Limpieza y descontaminación de pisos de concreto."),
         ("Domos y ductos de extracción", "Limpieza de domos y de ductos de extracción."),
         ("Derrames químicos", "Limpieza de derrames químicos."),
         ("Equipos industriales", "Mantenimiento y reparación de equipos, como intercambiadores de calor."),
-        ("Espacios confinados", "Limpieza y mantenimiento de cisternas, fosas, hornos y tanques."),
-        ("Comedores industriales", "Mantenimiento de extractores de campana, lavalozas, conservadores calientes, cortinas de aire, planchas, hornos, estufones, baños maría, cuartos de conservación, cámaras de congelación, refrigeradores, tinacos, pisos y máquinas de hielo."),
+        ("Cisternas, tanques y espacios confinados", "Limpieza y mantenimiento de cisternas, fosas, hornos y tanques."),
+        ("Comedores y cocinas industriales", "Mantenimiento de extractores de campana, lavalozas, conservadores calientes, cortinas de aire, planchas, hornos, estufones, baños maría, cuartos de conservación, cámaras de congelación, refrigeradores, tinacos, pisos y máquinas de hielo."),
      ]),
     ("aguas", "Tratamiento de aguas", "assets/img/tratamiento-agua.webp", "servicios",
      "Análisis de laboratorio, equipos, pólizas de mantenimiento y agua de proceso.",
      "Tratamiento de aguas y análisis de laboratorio",
      'Si solo necesita el producto, vea <a href="quimicos-para-tratamiento-de-agua.html">Químicos para tratamiento de agua</a> y <a href="albercas.html">Albercas</a>.', [
-        ("Análisis de laboratorio", "Análisis fisicoquímicos y microbiológicos de agua, con los parámetros de las normas NOM-001, NOM-002 y NOM-003 de SEMARNAT y la NOM-127-SSA1. También analizamos muestras de procesos industriales. El tiempo de entrega depende del análisis."),
+        ("Análisis de laboratorio", "Análisis fisicoquímicos y microbiológicos de agua, con los parámetros de la NOM-001, la NOM-002 y la NOM-003 de SEMARNAT, y de la NOM-127-SSA1 para agua de uso y consumo humano. También analizamos muestras de procesos industriales. El tiempo de entrega depende del análisis."),
         ("Equipos e instalación", "Venta e instalación de equipos para plantas tratadoras de agua. Un técnico lo acompaña durante la compra y la instalación."),
         ("Póliza integral de mantenimiento", "Asesoría técnica y visita semanal de personal calificado. Caracterizamos su agua en nuestro laboratorio."),
         ("Agua de proceso y consumibles", "Agua destilada, desionizada, de ósmosis y suavizada; sal en pellet, tiras indicadoras de pH y consumibles de ósmosis."),
@@ -742,8 +742,8 @@ ANTES_DESPUES = ('<div class="antes-despues"><h2 class="h2-m">Antes y después d
 
 # Página de cada servicio: archivo, título para Google (60 caracteres o menos), h1 y descripción para Google
 PAGINA_SERVICIO = {
-    "superficies": ("tratamiento-de-superficies.html", "Tratamiento de superficies en Saltillo | Química Magna", "Tratamiento de superficies",
-        "Pavonado, zincado o galvanizado electrolítico, tropicalizado, pasivado, decapado, fosfatizado y más para piezas metálicas en Saltillo. Pida su cotización."),
+    "superficies": ("tratamiento-de-superficies.html", "Tratamiento de superficies metálicas en Saltillo | Química Magna", "Tratamiento de superficies",
+        "Recubrimientos metálicos y tratamiento de piezas en Saltillo: pavonado, zincado o galvanizado electrolítico, tropicalizado, pasivado, decapado y fosfatizado."),
     "mantenimiento": ("limpieza-y-mantenimiento-industrial.html", "Limpieza industrial en Saltillo | Química Magna", "Limpieza y mantenimiento industrial",
         "Limpieza industrial de pisos, domos, ductos, derrames y espacios confinados en Saltillo, y mantenimiento de equipos y comedores industriales. Registro REPSE."),
     "aguas": ("tratamiento-de-aguas.html", "Tratamiento de agua en Saltillo | Química Magna", "Tratamiento de aguas",
@@ -799,7 +799,7 @@ DETALLES = {
                 ("Tipo de cromo", "Trivalente."),  # confirmado por la empresa el 24 dic 2026
                 ("Función", "Es muy resistente al agua. Se usa en piezas expuestas a la intemperie."),
                 ("Nombre en inglés", "Trivalent yellow chromate.")])], _PIEZAS),
-    "pasivado.html": ("superficies", "Pasivado", "Pasivado de acero en Saltillo | Química Magna",
+    "pasivado.html": ("superficies", "Pasivado", "Pasivado de acero inoxidable y tubería en Saltillo | Química Magna",
         "Pasivado de acero inoxidable y limpieza química con pasivado de tubería de acero al carbón en Saltillo. Pida su cotización.",
         "Pasivado", "Limpieza química que elimina la contaminación de la superficie del acero.", [
             ("acero-inoxidable", "Pasivado de acero inoxidable", ("assets/img/serv/pasivado.webp", 374, 389, "Piezas de acero inoxidable pasivadas"), [
@@ -849,7 +849,7 @@ DETALLES = {
                 ("Uso habitual", "Limpiar la pieza antes de otro tratamiento."),
                 ("Nombre en inglés", "Degreasing.")])], _PIEZAS),
     "analisis-de-agua.html": ("aguas", "Análisis de agua", "Análisis de agua en Saltillo | Química Magna",
-        "Laboratorio de análisis fisicoquímicos y microbiológicos de agua en Saltillo, con los parámetros de NOM-001, NOM-002, NOM-003 y NOM-127. Pida su cotización.",
+        "Laboratorio de análisis fisicoquímicos y microbiológicos de agua en Saltillo, con los parámetros de la NOM-001, NOM-002, NOM-003 y NOM-127. Pida su cotización.",
         "Análisis de agua", "Análisis fisicoquímicos y microbiológicos de agua. También analizamos muestras de procesos industriales.", [
             ("normas", "Normas aplicables", None, [
                 ("NOM-001-SEMARNAT", "Descargas de aguas residuales en ríos, lagos y otros cuerpos de agua nacionales."),
@@ -1105,7 +1105,7 @@ PREGUNTAS = [
     ]),
     ("Servicios", [
         ("¿Qué necesitan para cotizar un pavonado, zincado u otro tratamiento?", 'El material, las medidas y el peso aproximados de la pieza, la cantidad y una foto o un plano, si lo tiene. Vea todos los <a href="tratamiento-de-superficies.html">tratamientos</a>.'),
-        ("¿Qué análisis de agua realizan?", 'Fisicoquímicos y microbiológicos, con los parámetros de NOM-001, NOM-002, NOM-003 y NOM-127. Si no sabe cuál le corresponde, vea <a href="analisis-de-agua.html">qué regula cada norma</a>.'),
+        ("¿Qué análisis de agua realizan?", 'Fisicoquímicos y microbiológicos, con los parámetros de la NOM-001, la NOM-002, la NOM-003 y la NOM-127. Si no sabe cuál le corresponde, vea <a href="analisis-de-agua.html">qué regula cada norma</a>.'),
         ("¿Realizan limpieza industrial dentro de las plantas?", 'Sí: pisos, domos, ductos, derrames, espacios confinados y equipos. Tenemos registro REPSE ARR3191/2024. Vea la <a href="limpieza-y-mantenimiento-industrial.html">lista completa</a>.'),
         ("¿Están certificados?", 'Sí, en ISO 9001:2015, por TÜV NORD. Puede ver el <a href="nosotros.html#certificados">certificado</a>.'),
     ]),
@@ -1123,7 +1123,7 @@ PAGINAS["preguntas-frecuentes.html"] = ("Preguntas frecuentes | Química Magna d
 
 # Lo que pide el área de compras para dar de alta a un proveedor, en una sola página (24 dic 2026). Solo datos confirmados.
 # Faltan: formas de pago, crédito, factura y constancia fiscal (pregunta Q95).
-PAGINAS["compras.html"] = ("Proveedor para plantas industriales en Saltillo | Química Magna",
+PAGINAS["compras.html"] = ("Proveedor de productos químicos industriales en Saltillo | Química Magna",
  "Datos para dar de alta a Química Magna como proveedor: razón social, ISO 9001:2015, REPSE, hojas de seguridad, presentaciones, entregas y contacto.",
  "compras.html", f"""
 <nav class="migas contenedor" aria-label="Ruta"><ol><li><a href="./">Inicio</a></li><li><a href="nosotros.html">Nosotros</a></li><li aria-current="page">Información para compras</li></ol></nav>
@@ -1292,6 +1292,11 @@ def main():
                       html, flags=re.S)
         # El inicio tiene una sola dirección, la misma que ve Google (sin index.html)
         html = html.replace('href="index.html"', 'href="./"')
+        # La clave de una norma no se parte en dos renglones (NOM- / 001): solo en el texto visible, no en etiquetas ni en datos
+        ini, fin = html.index("<main"), html.index("</main>")
+        html = html[:ini] + "".join(
+            t if t.startswith("<") else re.sub(r"NOM-\d{3}(?:-[A-Z0-9]+)*", r'<span class="nb">\g<0></span>', t)
+            for t in re.split(r"(<script.*?</script>|<[^>]+>)", html[ini:fin], flags=re.S)) + html[fin:]
         # La página de error se muestra en cualquier dirección (también /carpeta/algo): en el dominio, sus rutas empiezan en la raíz
         if archivo == "404.html" and FINAL:
             html = re.sub(r'((?:href|src|action)=")(?![a-z]+:|#|/)(?:\./)?', r'\1/', html)
