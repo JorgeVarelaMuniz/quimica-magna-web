@@ -17,7 +17,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-24t"
+VERSION = "2026-12-24u"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -724,7 +724,7 @@ SERVICIOS = [
         ("Análisis de laboratorio", "Análisis fisicoquímicos y microbiológicos de agua, con los parámetros de las normas NOM-001, NOM-002 y NOM-003 de SEMARNAT y la NOM-127-SSA1. También analizamos muestras de procesos industriales. El tiempo de entrega depende del análisis."),
         ("Equipos e instalación", "Venta e instalación de equipos para plantas tratadoras de agua. Un técnico lo acompaña durante la compra y la instalación."),
         ("Póliza integral de mantenimiento", "Asesoría técnica y visita semanal de personal calificado. Caracterizamos su agua en nuestro laboratorio."),
-        ("Agua de proceso y consumibles", "Agua de ósmosis, destilada y suavizada; sal en pellet, tiras indicadoras de pH y consumibles de ósmosis."),
+        ("Agua de proceso y consumibles", "Agua destilada, desionizada, de ósmosis y suavizada; sal en pellet, tiras indicadoras de pH y consumibles de ósmosis."),
      ]),
 ]
 
@@ -858,11 +858,13 @@ DETALLES = {
                 ("NOM-127-SSA1", "Agua para uso y consumo humano.")])],
         ["Origen del agua: pozo, red, descarga o proceso.", "Norma o parámetros requeridos. Si no los conoce, indíquenos el motivo del análisis.", "Número de muestras.", "Fecha en que necesita los resultados. El tiempo de entrega depende del análisis."]),
     # En el rendimiento de la ficha de Google (jul-dic 2026) hay quien llega buscando dónde comprar este tipo de agua
-    "agua-destilada-osmosis-suavizada.html": ("aguas", "Agua destilada, de ósmosis y suavizada", "Agua destilada y de ósmosis en Saltillo | Química Magna",
-        "Venta de agua destilada, agua de ósmosis y agua suavizada en Saltillo, además de sal en pellet y tiras indicadoras de pH. Pida su cotización.",
-        "Agua destilada, de ósmosis y suavizada", "Agua para procesos industriales, además de sal en pellet, tiras indicadoras de pH y consumibles de ósmosis.", [
+    "agua-destilada-osmosis-suavizada.html": ("aguas", "Agua destilada, desionizada, de ósmosis y suavizada", "Agua destilada, desionizada y de ósmosis en Saltillo | Química Magna",
+        "Venta de agua destilada, desionizada, de ósmosis y suavizada en Saltillo, además de sal en pellet y tiras indicadoras de pH. Pida su cotización.",
+        "Agua destilada, desionizada, de ósmosis y suavizada", "Agua para procesos industriales, además de sal en pellet, tiras indicadoras de pH y consumibles de ósmosis.", [
             ("tipos-de-agua", "Tipos de agua", None, [
                 ("Agua destilada", "Se obtiene al evaporar el agua y volver a condensarla, lo que la separa de sus sales y minerales."),
+                # Confirmado por la empresa el 24 dic 2026 (no viene en el catálogo 2026), con sus cuatro presentaciones
+                ("Agua desionizada", "Pasa por resinas de intercambio iónico que retienen las sales disueltas. En galón de 4 L, porrón de 20 L, tambo de 200 L y contenedor de 1,000 L."),
                 ("Agua de ósmosis", "Pasa a presión por una membrana que retiene la mayor parte de las sales disueltas."),
                 ("Agua suavizada", "Se le retiran el calcio y el magnesio, los minerales que forman el sarro.")]),
             ("consumibles", "Consumibles", None, [
@@ -1203,7 +1205,7 @@ def main():
         ("pavonado.html", "Pavonado", "pavonado pavonar pavon oxide blackening"), ("zincado-galvanizado.html", "Zincado y tropicalizado", "zincado galvanizado galvanizar galvanizada zinc tropicalizado tropicalizar cincado plating chromate trivalente trivalent"),
         ("pasivado.html", "Pasivado", "pasivado pasivar pasivacion passivation passivated"), ("decapado.html", "Decapado", "decapado decapar pickling"), ("fosfatizado.html", "Fosfatizado", "fosfatizado fosfatado fosfatizar phosphating phosphate"),
         ("despintado.html", "Despintado", "despintado despintar stripping"), ("desengrasado.html", "Desengrasado", "desengrasado desengrasar degreasing"), ("analisis-de-agua.html", "Análisis de agua", "analisis laboratorio fisicoquimico microbiologico norma nom nom001 nom002 nom003 nom127"),
-        ("agua-destilada-osmosis-suavizada.html", "Agua destilada, de ósmosis y suavizada", "destilada osmosis suavizada suavizador pellet desmineralizada tiras indicadoras"))]
+        ("agua-destilada-osmosis-suavizada.html", "Agua destilada, desionizada, de ósmosis y suavizada", "destilada desionizada osmosis suavizada suavizador pellet desmineralizada tiras indicadoras"))]
     # La política de seguridad solo permite conectarse al servicio de formularios cuando el envío directo está activo
     cab = RAIZ / "_headers"
     if cab.exists():
