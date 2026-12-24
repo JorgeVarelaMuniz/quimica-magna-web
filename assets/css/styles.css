@@ -439,6 +439,7 @@ h1 + .texto-apoyo { font-size: var(--t-entrada); color: var(--texto-medio); max-
 .cat-cuantos { position: absolute; left: 10px; top: 10px; padding: 4px 10px; border-radius: 999px; background: var(--btn); color: var(--btn-texto); font: 600 var(--t-chica)/1.4 var(--fuente); }
 .cats-t { margin: 0 0 var(--e-titulo); }
 .propia .cats-t { margin-top: var(--e-bloque); }
+#t-entrega { margin-top: 24px; max-width: none; }
 /* En la página de una categoría o industria no se repite la que ya se está viendo */
 .propia .cat[aria-current="true"] { display: none; }
 .cat span { display: block; }

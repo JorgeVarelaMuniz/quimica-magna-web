@@ -17,7 +17,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-24l"
+VERSION = "2026-12-24m"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -455,12 +455,16 @@ def catalogo_html(linea="", industria=""):
 <section class="seccion pagina">
 <div class="contenedor{" propia" if propia else ""}" id="catalogo"{marca}>
 <div class="cabeza col"><h1 id="t-pagina">{esc(h1)}</h1>{f'<p class="lead" id="t-entrada">{esc(entrada)}</p>' if propia else ""}{f'<p class="texto-apoyo" id="t-afin">{SERVICIO_AFIN[linea or industria]}</p>' if (linea or industria) in SERVICIO_AFIN else ""}</div>
-{resultados_div if propia else ""}<h2 class="h2-m cats-t" id="t-cat">{"Otras categorías" if linea else "Elija una categoría"}</h2>
+{resultados_div + ENTREGA if propia else ""}<h2 class="h2-m cats-t" id="t-cat">{"Otras categorías" if linea else "Elija una categoría"}</h2>
 <div class="cats" id="categorias">{tarjetas}</div>
 <div class="rutas por-industria"><h2 class="h2-m" id="t-inds">{"Otras industrias" if industria else "Elija una industria"}</h2><div class="cats inds" id="industrias">{chips}</div></div>
 {"" if propia else resultados_div}{sin_js}</div>
 </section>
 """
+
+
+# Zona de entrega, en cada página de categoría e industria (dato confirmado por la empresa)
+ENTREGA = '<p class="texto-apoyo entrega" id="t-entrega">Hacemos la entrega en Saltillo, Ramos Arizpe y Monterrey. A otras ciudades enviamos por paquetería.</p>\n'
 
 
 def migas_ld(*pasos):
