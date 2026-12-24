@@ -17,7 +17,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-24i"
+VERSION = "2026-12-24j"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -178,7 +178,7 @@ def encabezado(activo):
 <button type="submit">Buscar</button>
 </form>
 <div class="enc-acciones">
-<div class="tel"><span>Ventas</span><a href="tel:+528444311127"><strong>(844) 431 11 27</strong></a><a class="tel-correo" href="mailto:{DATOS["empresa"]["correo"]}">{DATOS["empresa"]["correo"]}</a></div>
+<div class="tel"><span>Ventas</span><a href="tel:+528444311127"><strong>(844) 431 11 27</strong></a><span class="tel-correo">{DATOS["empresa"]["correo"]}</span></div>
 <a class="btn btn-chico cotiz" href="cotizacion.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg><span class="contador" data-contador hidden>0</span>Mi cotización<span class="sr" data-contador-sr></span></a>
 </div>
 </div>
@@ -778,6 +778,7 @@ DETALLES = {
         "Zincado (galvanizado) y tropicalizado", "Protección contra la corrosión para piezas de acero. El tropicalizado agrega un sellado para piezas expuestas en exteriores.", [
             ("zincado", "Zincado (galvanizado)", ("assets/img/serv/zincado.webp", 240, 232, "Piezas de acero zincadas"), [
                 ("Descripción", "Depósito de zinc sobre la superficie de la pieza."),
+                ("Tipo de proceso", "Electrolítico. No es galvanizado en caliente."),  # confirmado por la empresa el 24 dic 2026
                 ("Acabado", "Apariencia brillante."),
                 ("Función", "Protege el acero de la corrosión."),
                 ("Nombre en inglés", "Zinc plating.")]),
@@ -1078,7 +1079,7 @@ PAGINAS["compras.html"] = ("Proveedor para plantas industriales en Saltillo | Qu
 <nav class="migas contenedor" aria-label="Ruta"><ol><li><a href="./">Inicio</a></li><li><a href="nosotros.html">Nosotros</a></li><li aria-current="page">Información para compras</li></ol></nav>
 <section class="seccion pagina">
 <div class="contenedor">
-<div class="panel-cab"><div class="pila"><h1>Información para compras</h1><p class="lead">Lo que su planta necesita saber para darnos de alta como proveedor.</p></div>
+<div class="panel-cab"><div class="pila"><h1>Información para compras</h1><p class="lead">Datos de la empresa y condiciones de suministro para su área de compras.</p></div>
 <a class="btn" href="contacto.html">Pedir cotización</a></div>
 <div class="dos-col detalle-pie">
 <div><h2 class="h2-m">Datos de la empresa</h2><table class="specs"><tbody>
@@ -1087,6 +1088,7 @@ PAGINAS["compras.html"] = ("Proveedor para plantas industriales en Saltillo | Qu
 <tr><th scope="row">Fabricante desde</th><td>2011</td></tr>
 <tr><th scope="row">Certificación</th><td>ISO 9001:2015, por TÜV NORD. <a href="assets/docs/certificado-iso-9001-saltillo.pdf">Ver certificado (PDF)</a></td></tr>
 <tr><th scope="row">Registro REPSE</th><td>ARR3191/2024, para servicios especializados dentro de su planta.</td></tr>
+<tr><th scope="row">Documentos para alta</th><td>Constancia de situación fiscal y opinión de cumplimiento, a solicitud en <a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a></td></tr>
 <tr><th scope="row">Ventas</th><td><a href="tel:+528444311127">(844) 431 11 27</a><br><a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a></td></tr>
 </tbody></table></div>
 <div><h2 class="h2-m">Condiciones de suministro</h2><table class="specs"><tbody>
