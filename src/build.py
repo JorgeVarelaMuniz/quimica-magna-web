@@ -1142,6 +1142,11 @@ def main():
         html = re.sub(r'<a ([^>]*href="https?://[^"]*"[^>]*)>(.*?)</a>',
                       lambda m: m.group(0) if "target=" in m.group(1) else f'<a {m.group(1)} target="_blank" rel="noopener noreferrer">{m.group(2)}<span class="sr"> (se abre en otra pestaña)</span></a>',
                       html, flags=re.S)
+        # El inicio tiene una sola dirección, la misma que ve Google (sin index.html)
+        html = html.replace('href="index.html"', 'href="./"')
+        # La página de error se muestra en cualquier dirección (también /carpeta/algo): en el dominio, sus rutas empiezan en la raíz
+        if archivo == "404.html" and FINAL:
+            html = re.sub(r'((?:href|src|action)=")(?![a-z]+:|#|/)(?:\./)?', r'\1/', html)
         (RAIZ / archivo).write_text(html, encoding="utf-8")
     # Comprobante de Google Search Console (cuenta ventas@quimicamagna.com). Si se borra del servidor, se pierde el acceso.
     if FINAL:

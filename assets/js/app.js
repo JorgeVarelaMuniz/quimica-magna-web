@@ -665,7 +665,7 @@
       f.addEventListener("submit", function (e) {
         e.preventDefault();
         var v = f.querySelector("input").value.trim();
-        location.href = "productos.html" + (v ? "?q=" + encodeURIComponent(v) : "");
+        location.href = ($(".buscador").getAttribute("action") || "productos.html") + (v ? "?q=" + encodeURIComponent(v) : "");
       });
     });
   }
