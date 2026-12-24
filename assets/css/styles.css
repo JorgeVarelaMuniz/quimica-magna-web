@@ -196,7 +196,7 @@ h1 + .texto-apoyo { font-size: 19px; color: var(--texto-medio); max-width: 34em;
 .migas { font-size: 15px; color: var(--texto-suave); padding-top: 20px; }
 .migas a { color: var(--texto-suave); }
 .migas ol { list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 0; padding: 0; }
-.migas li + li::before { content: "/"; margin-right: 6px; }
+.migas li:not(:last-child)::after { content: "/"; content: "/" / ""; margin-left: 6px; }
 
 /* Portada */
 .datos { border-top: 1px solid var(--regla); border-bottom: 1px solid var(--regla); }
@@ -406,6 +406,10 @@ a.fila:hover { background: var(--resalte); box-shadow: -12px 0 0 var(--resalte),
 .accion .ico-whats { width: 20px; height: 20px; margin-right: 8px; vertical-align: -4px; }
 .whats-flotante { transition: opacity .2s, visibility .2s; }
 .whats-flotante.apartado { opacity: 0; visibility: hidden; }
+@media (min-width: 761px) {
+  .whats-flotante.corto:not(:hover):not(:focus-visible) { width: 56px; height: 56px; padding: 0; justify-content: center; gap: 0; }
+  .whats-flotante.corto:not(:hover):not(:focus-visible) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 @media (max-width: 760px) {
   .whats-flotante { right: 14px; bottom: 14px; width: 56px; height: 56px; min-height: 0; padding: 0; justify-content: center; color: #fff; background: var(--whats); border: 2px solid #fff; }
   .whats-flotante:hover { background: var(--whats); }
@@ -550,7 +554,9 @@ a.fila:hover { background: var(--resalte); box-shadow: -12px 0 0 var(--resalte),
   .prods.fotos .prod.con-foto { grid-template-columns: 72px minmax(0, 1fr); column-gap: 14px; align-items: start; }
   .prod-foto { width: 72px; height: 72px; }
   .prod-acc { grid-column: 1 / -1; justify-content: space-between; }
+  .prods.fotos .prod.con-foto .prod-acc { grid-column: 2; }
 }
+@media (max-width: 380px) { .prods.fotos .prod.con-foto .prod-acc .btn { padding-inline: 12px; } }
 
 /* ============ Portada con fotos de fondo que cambian ============ */
 .hero { position: relative; isolation: isolate; overflow: hidden; padding: 0; background: var(--marino-2); color: #fff; }

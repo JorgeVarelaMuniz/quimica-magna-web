@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-23q"
+VERSION = "2026-12-24a"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -956,7 +956,7 @@ PAGINAS["nosotros.html"] = ("Nosotros: fabricantes en Saltillo desde 2011 | Quí
 """, None)
 
 PAGINAS["contacto.html"] = ("Contacto: teléfono, WhatsApp y dirección | Química Magna",
- "Dirección, teléfonos, WhatsApp, correo y horario de Química Magna de México en Saltillo.",
+ "Teléfono (844) 431 11 27 y WhatsApp (844) 594 05 45. Telares #130, Col. La Aurora, Saltillo. Lunes a viernes de 8:30 a 18:00 y sábado de 9:00 a 14:30.",
  "contacto.html", """
 <section class="seccion pagina">
 <div class="contenedor dos-col">

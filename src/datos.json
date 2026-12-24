@@ -37,7 +37,20 @@
     "Ácidos y desoxidantes": {
       "img": "assets/img/cat/acidos.webp",
       "texto": "Quitan óxido, escoria e incrustaciones; abrillantan aluminio y acero inoxidable.",
-      "ajuste": "llena"
+      "ajuste": "llena",
+      "orden": [
+        "remove-magno-f1",
+        "magno-clean-ox",
+        "magno-dex-5000",
+        "magno-dex-3000",
+        "magno-bright-fc",
+        "magno-bright-fc-plus",
+        "magno-clean-inox",
+        "acido-muriatico",
+        "acido-sulfurico",
+        "acido-baterias",
+        "nital-5"
+      ]
     },
     "Refrigerantes de corte y antioxidantes": {
       "img": "assets/img/cat/refrigerantes.webp",
@@ -1390,6 +1403,9 @@
       "id": "acido-muriatico",
       "nombre": "Ácido muriático",
       "linea": "Limpieza institucional",
+      "tambienEn": [
+        "Ácidos y desoxidantes"
+      ],
       "industrias": [
         "in"
       ],
