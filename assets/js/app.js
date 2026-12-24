@@ -175,6 +175,9 @@
     /* Preguntas que no son un producto (precio, envío, hoja de seguridad…): se contestan en Preguntas frecuentes */
     var DUDAS = /^(precios?|costos?|cuanto|envios?|paqueteria|entregas?|horarios?|hds|msds|seguridad|presentacion(es)?|tambos?|porron(es)?|contenedor(es)?|galon(es)?|garrafas?|cubetas?|totes?|litros?|certificado|iso|repse)$/;
     function esDuda(consulta) { return palabras(consulta).some(function (t) { return DUDAS.test(t); }); }
+    /* Datos de la empresa (teléfono, dirección, factura…): están en Contacto */
+    var DATOS = /^(telefonos?|celular|whatsapp|correos?|email|mail|contacto|ubicacion|direccion|domicilio|mapa|sucursal(es)?|facturas?|facturacion|creditos?|pagos?|cotizar|cotizacion(es)?|presupuestos?)$/;
+    function esDato(consulta) { var t = palabras(consulta); return t.length > 0 && t.some(function (x) { return DATOS.test(x); }); }
     /* Errores de dedo: si una palabra no existe en el catálogo, se busca la más parecida (una letra de diferencia
        en palabras cortas, dos en las largas) y se muestran esos resultados, diciendo qué se corrigió */
     function distancia(a, b, max) {
@@ -207,6 +210,12 @@
       Object.keys(QM.sinonimos || {}).forEach(function (w) { v[w] = 1; });
       return (VOCABULARIO = Object.keys(v));
     }
+    /* En palabras cortas, cambiar una letra por otra suele dar otra palabra ("casa" no es "capa"): ahí solo valen
+       una letra de más, una de menos o dos volteadas */
+    function cerca(a, b, max) {
+      var d = distancia(a, b, max);
+      return d === 1 && a.length === b.length && a.length <= 5 && a.split("").sort().join("") !== b.split("").sort().join("") ? max + 1 : d;
+    }
     function existe(t) { return buscarEn(t).length > 0 || serviciosDe(t).length > 0; }
     function corregir(consulta) {
       var cambio = false;
@@ -214,7 +223,7 @@
         if (t.length < 4 || existe(t)) return t;
         var limite = t.length >= 8 ? 2 : 1, mejor = null, md = limite + 1;
         var ts = suena(t);
-        vocabulario().forEach(function (w) { var ws = suena(w); if (ws.charAt(0) !== ts.charAt(0)) return; var d = ts === ws ? 0 : Math.max(1, Math.min(distancia(t, w, limite), distancia(ts, ws, limite))); if (d < md) { md = d; mejor = w; } });
+        vocabulario().forEach(function (w) { if (VACIAS.indexOf(w) >= 0) return; var ws = suena(w); if (ws.charAt(0) !== ts.charAt(0)) return; var d = ts === ws ? 0 : Math.max(1, Math.min(cerca(t, w, limite), t.length > 5 ? distancia(ts, ws, limite) : limite + 1)); if (d < md) { md = d; mejor = w; } });
         if (mejor) { cambio = true; return mejor; }
         return t;
       });
@@ -282,7 +291,8 @@
       var ordenLinea = f.lin && !f.q && !f.ind && QM.lineas[f.lin].orden;
       if (ordenLinea) lista.sort(function (a, b) { return ordenLinea.indexOf(a.id) - ordenLinea.indexOf(b.id); });
       /* Sin resultados: se intenta con la palabra más parecida del catálogo */
-      var buscado = f.q, corregido = "", soloParecidos = false, duda = f.q && esDuda(f.q);
+      var buscado = f.q, corregido = "", soloParecidos = false, dato = f.q && esDato(f.q), duda = f.q && (dato || esDuda(f.q));
+      if (dato && palabras(f.q).every(function (t) { return DATOS.test(t); })) lista = [];
       if (f.q && !lista.length && !duda && !serviciosDe(f.q).length) {
         var c = corregir(f.q);
         if (c) {
@@ -305,7 +315,8 @@
         var sv = serviciosDe(buscado);
         var aviso = corregido ? '<p class="tambien corregido">No encontramos “' + esc(f.q) + '”. Le mostramos los resultados de “' + esc(corregido) + '”.</p>' : "";
         if (soloParecidos) aviso = '<p class="tambien corregido">Ningún producto tiene todas esas palabras. Estos son los más parecidos.</p>';
-        if (duda) aviso += '<p class="tambien">Vea <a href="preguntas-frecuentes.html">Preguntas frecuentes</a>: precios, presentaciones, envíos, hojas de seguridad y horario.</p>';
+        if (dato) aviso += '<p class="tambien">Vea <a href="contacto.html">Contacto</a>: teléfonos, WhatsApp, correo, dirección y horario.</p>';
+        else if (duda) aviso += '<p class="tambien">Vea <a href="preguntas-frecuentes.html">Preguntas frecuentes</a>: precios, presentaciones, envíos, hojas de seguridad y horario.</p>';
         var enServicios = aviso + (sv.length ? '<p class="tambien">En Servicios: ' + sv.map(function (x) { return '<a href="' + x.pagina + '">' + esc(x.nombre) + "</a>"; }).join(" · ") + "</p>" : "");
         if (lista.length) cuerpo = enServicios + listaHtml(lista, enLista, "h3");
         else {
