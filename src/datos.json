@@ -210,6 +210,7 @@
     "sarro": [
       "sarr",
       "incrust",
+      "desincrust",
       "descalcific"
     ],
     "soluble": [
@@ -308,6 +309,285 @@
       "esmerilado",
       "mecanizado",
       "maquinado"
+    ],
+    "incrustacion": [
+      "incrust",
+      "desincrust",
+      "antiincrust"
+    ],
+    "incrustante": [
+      "incrust",
+      "desincrust",
+      "antiincrust"
+    ],
+    "antiincrustante": [
+      "antiincrust",
+      "antiescal"
+    ],
+    "antiescalante": [
+      "antiescal",
+      "antiincrust"
+    ],
+    "antisarro": [
+      "antiescal",
+      "antiincrust",
+      "sarr"
+    ],
+    "cocina": [
+      "cocina",
+      "trastes",
+      "alimenticia"
+    ],
+    "alimentos": [
+      "alimenticia"
+    ],
+    "alimento": [
+      "alimenticia"
+    ],
+    "restaurante": [
+      "alimenticia"
+    ],
+    "comedor": [
+      "alimenticia"
+    ],
+    "hospital": [
+      "institucional"
+    ],
+    "escuela": [
+      "institucional"
+    ],
+    "hotel": [
+      "institucional"
+    ],
+    "taller": [
+      "automotriz"
+    ],
+    "mecanico": [
+      "automotriz"
+    ],
+    "clorhidrico": [
+      "muriatico"
+    ],
+    "yodado": [
+      "yod",
+      "iodado"
+    ],
+    "yodo": [
+      "yod",
+      "iodado"
+    ],
+    "inoxidable": [
+      "inox"
+    ],
+    "inox": [
+      "inox"
+    ],
+    "cnc": [
+      "corte"
+    ],
+    "torno": [
+      "corte"
+    ],
+    "fresadora": [
+      "corte"
+    ],
+    "fresa": [
+      "corte",
+      "fresa"
+    ],
+    "mecanizado": [
+      "mecanizado",
+      "corte"
+    ],
+    "rectificado": [
+      "esmerilado"
+    ],
+    "rectificar": [
+      "esmerilado"
+    ],
+    "machuelo": [
+      "machuelead"
+    ],
+    "estampado": [
+      "stamp"
+    ],
+    "troquelado": [
+      "stamp"
+    ],
+    "troquel": [
+      "stamp"
+    ],
+    "prensa": [
+      "stamp"
+    ],
+    "thinner": [
+      "solvente"
+    ],
+    "tiner": [
+      "solvente"
+    ],
+    "dielectrico": [
+      "dielectric",
+      "dielect"
+    ],
+    "electrico": [
+      "electric",
+      "electronic"
+    ],
+    "electronico": [
+      "electronic",
+      "electric",
+      "circuito"
+    ],
+    "wd40": [
+      "aflojatodo"
+    ],
+    "penetrante": [
+      "penetra"
+    ],
+    "carburador": [
+      "carburacion"
+    ],
+    "antisalpicaduras": [
+      "soldadura"
+    ],
+    "antichisporroteo": [
+      "soldadura"
+    ],
+    "salpicaduras": [
+      "soldadura"
+    ],
+    "soldar": [
+      "soldadura"
+    ],
+    "pegamento": [
+      "adhesivo"
+    ],
+    "pulir": [
+      "pule",
+      "brillo",
+      "lustra"
+    ],
+    "abrillantador": [
+      "brillant",
+      "brillo",
+      "abrillanta"
+    ],
+    "abrillantar": [
+      "brillant",
+      "brillo",
+      "abrillanta"
+    ],
+    "almorol": [
+      "tableros"
+    ],
+    "armorall": [
+      "tableros"
+    ],
+    "windex": [
+      "vidrios"
+    ],
+    "suavitel": [
+      "suavizante"
+    ],
+    "fabuloso": [
+      "multiusos"
+    ],
+    "pinol": [
+      "pin 50"
+    ],
+    "cristal": [
+      "cristales",
+      "vidrios"
+    ],
+    "floculante": [
+      "flock"
+    ],
+    "coagulante": [
+      "flock"
+    ],
+    "polimero": [
+      "flock"
+    ],
+    "torre": [
+      "torres",
+      "agua de enfriamiento"
+    ],
+    "torres": [
+      "torres",
+      "agua de enfriamiento"
+    ],
+    "chiller": [
+      "circuitos cerrados",
+      "agua de enfriamiento"
+    ],
+    "radiador": [
+      "anticongelante"
+    ],
+    "etilenglicol": [
+      "monoetilenglicol"
+    ],
+    "inyeccion": [
+      "plasticos"
+    ],
+    "silicona": [
+      "silicon"
+    ],
+    "tapiceria": [
+      "tapiceria",
+      "vestiduras"
+    ],
+    "vestiduras": [
+      "tapiceria",
+      "vestiduras"
+    ],
+    "tapete": [
+      "tapetes"
+    ],
+    "tejido": [
+      "telas"
+    ],
+    "bacterias": [
+      "bacterias",
+      "desinfect"
+    ],
+    "germicida": [
+      "desinfect",
+      "germ"
+    ],
+    "bactericida": [
+      "desinfect",
+      "bacterias"
+    ],
+    "piso": [
+      "pisos"
+    ],
+    "trapeador": [
+      "trapeador",
+      "pisos"
+    ],
+    "detergente": [
+      "detergente"
+    ],
+    "lodos": [
+      "lodos"
+    ],
+    "oxidacion": [
+      "oxido",
+      "oxidacion",
+      "antiox"
+    ],
+    "antioxidante": [
+      "antiox",
+      "oxidacion"
+    ],
+    "desincrustante": [
+      "desincrust",
+      "incrust"
+    ],
+    "desincrustar": [
+      "desincrust",
+      "incrust"
     ]
   },
   "productos": [

@@ -129,10 +129,13 @@
     var enLaLista = '<a class="btn btn-chico btn-lista" href="cotizacion.html"><span aria-hidden="true">✓</span> En su lista</a>';
 
     /* Búsqueda: todas las palabras deben aparecer, en cualquier orden; sin acentos y aceptando plural o singular */
-    var VACIAS = ["de", "del", "la", "el", "los", "las", "para", "con", "en", "y", "o", "un", "una", "que", "por"];
+    /* No cuentan las que no distinguen a un producto de otro ("quita óxido", "químicos para alberca") */
+    var VACIAS = ["de", "del", "la", "el", "los", "las", "para", "con", "en", "y", "o", "un", "una", "que", "por", "quita", "quitar", "eliminar", "producto", "productos", "quimico", "quimicos", "industrial", "industriales"];
+    /* Solo letras y números, para que "TCA-3" y "tca 3", o "WD-40" y "wd40", sean lo mismo */
+    function limpio(t) { return norm(t).replace(/\bwd[\s-]*40\b/g, "wd40").replace(/\bnom[\s-]*(\d{3})/g, "nom$1").replace(/[^a-z0-9]+/g, " ").trim(); }
     function palabras(consulta) {
-      var t = norm(consulta).split(/\s+/).filter(function (x) { return x && VACIAS.indexOf(x) < 0; });
-      return t.length ? t : norm(consulta).split(/\s+/).filter(Boolean);
+      var t = limpio(consulta).split(/\s+/).filter(function (x) { return x && VACIAS.indexOf(x) < 0; });
+      return t.length ? t : limpio(consulta).split(/\s+/).filter(Boolean);
     }
     function raizDe(t) { return t.length > 4 ? t.replace(/(es|s)$/, "") : t; }
     /* Cada palabra puede aparecer tal cual, en singular, o como alguno de sus sinónimos (datos.json → sinonimos) */
@@ -140,10 +143,38 @@
       var s = (QM.sinonimos || {})[t] || (QM.sinonimos || {})[raizDe(t)] || [];
       return [t, raizDe(t)].concat(s);
     }
-    function coincide(p, consulta) {
-      var texto = norm(p.nombre + " " + p.descripcion + " " + p.linea + " " + (p.tambienEn || []).join(" ") + " " + p.industrias.map(function (k) { return QM.industrias[k].nombre; }).join(" "));
-      return palabras(consulta).every(function (t) { return variantes(t).some(function (v) { return texto.indexOf(v) >= 0; }); });
+    var TEXTOS = {};
+    function textoDe(p) {
+      return TEXTOS[p.id] || (TEXTOS[p.id] = " " + limpio(p.nombre + " " + p.descripcion + " " + p.linea + " " + (p.tambienEn || []).join(" ") + " " + p.industrias.map(function (k) { return QM.industrias[k].nombre; }).join(" ")) + " ");
     }
+    /* La palabra vale si empieza igual que una del producto: "gel" no es "anticongelante" ni "ductos" es "productos".
+       Las de tres letras o menos deben ser la palabra completa. Con "dentro" también vale a media palabra. */
+    function tiene(texto, v, dentro) {
+      return dentro ? texto.indexOf(v) >= 0 : texto.indexOf(" " + v + (v.length <= 3 ? " " : "")) >= 0;
+    }
+    function cuantasTiene(p, consulta, dentro) {
+      var texto = textoDe(p);
+      return palabras(consulta).filter(function (t) { return variantes(t).some(function (v) { return tiene(texto, v, dentro && v.length > 4); }); }).length;
+    }
+    function buscarEn(consulta) {
+      var n = palabras(consulta).length, junto = limpio(consulta).replace(/ /g, "");
+      var con = function (dentro) { return QM.productos.filter(function (p) { return cuantasTiene(p, consulta, dentro) === n || (junto.length > 3 && limpio(p.nombre).replace(/ /g, "").indexOf(junto) === 0); }); };
+      var a = con(false);
+      return a.length || serviciosDe(consulta).length ? a : con(true);
+    }
+    /* Ningún producto tiene todas las palabras: los que tienen más de ellas */
+    function parecidos(consulta) {
+      var t = palabras(consulta).filter(function (x) { return x !== "agua" && x !== "aguas"; }), c = t.join(" ");
+      if (palabras(consulta).length < 2 || !t.length) return [];
+      var x = QM.productos.map(function (p) { return [cuantasTiene(p, c, false), p]; }), max = Math.max.apply(null, x.map(function (y) { return y[0]; }));
+      if (!max) return [];
+      var l = x.filter(function (y) { return y[0] === max; }).map(function (y) { return y[1]; });
+      /* Si son demasiados no ayudan: solo los que llevan la palabra en el nombre */
+      return l.length <= 15 ? l : l.filter(function (p) { var n = " " + limpio(p.nombre) + " "; return t.some(function (w) { return n.indexOf(" " + raizDe(w)) >= 0; }); });
+    }
+    /* Preguntas que no son un producto (precio, envío, hoja de seguridad…): se contestan en Preguntas frecuentes */
+    var DUDAS = /^(precios?|costos?|cuanto|envios?|paqueteria|entregas?|horarios?|hds|msds|seguridad|presentacion(es)?|tambos?|porron(es)?|contenedor(es)?|galon(es)?|garrafas?|cubetas?|totes?|litros?|certificado|iso|repse)$/;
+    function esDuda(consulta) { return palabras(consulta).some(function (t) { return DUDAS.test(t); }); }
     /* Errores de dedo: si una palabra no existe en el catálogo, se busca la más parecida (una letra de diferencia
        en palabras cortas, dos en las largas) y se muestran esos resultados, diciendo qué se corrigió */
     function distancia(a, b, max) {
@@ -171,13 +202,13 @@
       Object.keys(QM.sinonimos || {}).forEach(function (w) { v[w] = 1; });
       return (VOCABULARIO = Object.keys(v));
     }
-    function existe(t) { return QM.productos.some(function (p) { return coincide(p, t); }) || serviciosDe(t).length > 0; }
+    function existe(t) { return buscarEn(t).length > 0 || serviciosDe(t).length > 0; }
     function corregir(consulta) {
       var cambio = false;
       var salida = palabras(consulta).map(function (t) {
         if (t.length < 4 || existe(t)) return t;
         var limite = t.length >= 8 ? 2 : 1, mejor = null, md = limite + 1;
-        vocabulario().forEach(function (w) { var d = distancia(t, w, limite); if (d < md) { md = d; mejor = w; } });
+        vocabulario().forEach(function (w) { if (w.charAt(0) !== t.charAt(0)) return; var d = distancia(t, w, limite); if (d < md) { md = d; mejor = w; } });
         if (mejor) { cambio = true; return mejor; }
         return t;
       });
@@ -194,7 +225,7 @@
       if (propios.length) return propios;
       return (QM.servicios || []).filter(function (sv) {
         var texto = norm(sv.palabras);
-        return t.every(function (x) { return x.length > 3 && (texto.indexOf(x) >= 0 || texto.indexOf(raizDe(x)) >= 0); });
+        return t.every(function (x) { return x.length > 3 && (" " + texto).indexOf(" " + raizDe(x)) >= 0; });
       });
     }
     function fila(p, enLista, h, sinEtiquetas, omitir) {
@@ -236,27 +267,27 @@
       res.hidden = !hay;
       if (zona) { zona.classList.toggle("buscando", !!f.q); zona.classList.remove("sin-resultados"); }
       if (!hay) { res.innerHTML = ""; return; }
-      var lista = QM.productos.filter(function (p) {
+      var lista = (f.q ? buscarEn(f.q) : QM.productos).filter(function (p) {
         if (f.ind && p.industrias.indexOf(f.ind) < 0) return false;
         if (f.lin && p.linea !== f.lin && (p.tambienEn || []).indexOf(f.lin) < 0) return false;
-        if (f.q && !coincide(p, f.q)) return false;
         return true;
       });
       /* Una categoría con orden propio (porque muestra productos de otra) se ordena igual que su página */
       var ordenLinea = f.lin && !f.q && !f.ind && QM.lineas[f.lin].orden;
       if (ordenLinea) lista.sort(function (a, b) { return ordenLinea.indexOf(a.id) - ordenLinea.indexOf(b.id); });
       /* Sin resultados: se intenta con la palabra más parecida del catálogo */
-      var buscado = f.q, corregido = "";
-      if (f.q && !lista.length && !serviciosDe(f.q).length) {
+      var buscado = f.q, corregido = "", soloParecidos = false, duda = f.q && esDuda(f.q);
+      if (f.q && !lista.length && !duda && !serviciosDe(f.q).length) {
         var c = corregir(f.q);
         if (c) {
-          var otra = QM.productos.filter(function (p) { return coincide(p, c); });
+          var otra = buscarEn(c);
           if (otra.length || serviciosDe(c).length) { lista = otra; buscado = c; corregido = c; }
         }
+        if (!lista.length && !corregido) { lista = parecidos(f.q); soloParecidos = lista.length > 0; }
       }
       /* Primero los productos que llevan la palabra en el nombre */
       if (f.q) {
-        var enNombre = function (p) { var n = norm(p.nombre); return palabras(buscado).some(function (t) { return n.indexOf(raizDe(t)) >= 0; }) ? 0 : 1; };
+        var enNombre = function (p) { var n = norm(p.nombre); return palabras(buscado).some(function (t) { return (" " + n).indexOf(" " + raizDe(t)) >= 0; }) ? 0 : 1; };
         lista = lista.map(function (p, i) { return [enNombre(p), i, p]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
       }
       var enLista = leer().map(function (x) { return x.id; });
@@ -267,13 +298,15 @@
         titulo = "Resultados para “" + buscado + "”";
         var sv = serviciosDe(buscado);
         var aviso = corregido ? '<p class="tambien corregido">No encontramos “' + esc(f.q) + '”. Le mostramos los resultados de “' + esc(corregido) + '”.</p>' : "";
+        if (soloParecidos) aviso = '<p class="tambien corregido">Ningún producto tiene todas esas palabras. Estos son los más parecidos.</p>';
+        if (duda) aviso += '<p class="tambien">Vea <a href="preguntas-frecuentes.html">Preguntas frecuentes</a>: precios, presentaciones, envíos, hojas de seguridad y horario.</p>';
         var enServicios = aviso + (sv.length ? '<p class="tambien">En Servicios: ' + sv.map(function (x) { return '<a href="' + x.pagina + '">' + esc(x.nombre) + "</a>"; }).join(" · ") + "</p>" : "");
         if (lista.length) cuerpo = enServicios + listaHtml(lista, enLista, "h3");
         else {
           if (zona) zona.classList.add("sin-resultados");
-          cuerpo = enServicios + '<p class="vacio">No encontramos productos con esas palabras. Revise la ortografía, pruebe con otra palabra o elija una categoría. También puede <a href="' + whats("Hola, busco un producto para: " + f.q) + '">preguntarnos por WhatsApp</a>.</p>';
+          cuerpo = enServicios + (duda ? "" : '<p class="vacio">No encontramos productos con esas palabras. Revise la ortografía, pruebe con otra palabra o elija una categoría. También puede <a href="' + whats("Hola, busco un producto para: " + f.q) + '">preguntarnos por WhatsApp</a>.</p>');
         }
-        res.innerHTML = '<div class="cabeza res-cabeza"><div><h2 id="t-res">' + esc(titulo) + '</h2><p class="nota" id="conteo">' + conteo + '</p></div><button type="button" class="btn btn-sec btn-chico" id="quitar-busqueda">Quitar búsqueda</button></div>' + cuerpo;
+        res.innerHTML = '<div class="cabeza res-cabeza"><div><h2 id="t-res">' + esc(titulo) + '</h2>' + (duda && !lista.length ? "" : '<p class="nota" id="conteo">' + conteo + "</p>") + '</div><button type="button" class="btn btn-sec btn-chico" id="quitar-busqueda">Quitar búsqueda</button></div>' + cuerpo;
       } else {
         titulo = f.lin || (f.ind ? "Industria " + QM.industrias[f.ind].nombre.toLowerCase() : "Todos los productos");
         var ng = 0, vista = f.ind + "|" + f.todos;

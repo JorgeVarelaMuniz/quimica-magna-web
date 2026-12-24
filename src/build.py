@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-23n"
+VERSION = "2026-12-23o"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -168,7 +168,7 @@ def encabezado(activo):
     return f"""{AVISO_PRUEBA}
 <header class="encabezado">
 <div class="contenedor enc-1">
-<a class="marca" href="index.html" aria-label="Química Magna de México, inicio">
+<a class="marca" href="./" aria-label="Química Magna de México, inicio">
 <img src="assets/img/logo-quimica-magna.webp" alt="Química Magna de México" width="794" height="168">
 </a>
 <form class="buscador" role="search" action="productos.html">
@@ -406,7 +406,7 @@ def catalogo_html(linea="", industria=""):
     nombre = linea or ("Industria " + DATOS["industrias"][industria]["nombre"].lower() if industria else "")
     entrada = DATOS["lineas"][linea]["texto"] if linea else TEXTO_INDUSTRIA[industria] if industria else ""
     ruta = f"""
-<nav class="migas contenedor" id="ruta" aria-label="Ruta"><ol><li><a href="index.html">Inicio</a></li><li><a href="productos.html">Productos</a></li><li aria-current="page">{esc(nombre)}</li></ol></nav>""" if propia else ""
+<nav class="migas contenedor" id="ruta" aria-label="Ruta"><ol><li><a href="./">Inicio</a></li><li><a href="productos.html">Productos</a></li><li aria-current="page">{esc(nombre)}</li></ol></nav>""" if propia else ""
     if linea:
         lista = de_linea(linea)
         marca = f' data-linea="{esc(linea)}"'
@@ -609,7 +609,7 @@ def pagina_producto(p):
     relacionados = "".join(
         f'<a class="fila" href="{url_producto(x["id"])}"><strong>{esc(x["nombre"])}</strong><span class="medio">{esc(x["descripcion"])}</span><span class="flecha" aria-hidden="true">→</span></a>' for x in rel
     )
-    cuerpo = f"""<nav class="migas contenedor" aria-label="Ruta"><ol><li><a href="index.html">Inicio</a></li><li><a href="productos.html">Productos</a></li><li><a href="{url_linea(linea)}">{esc(linea)}</a></li><li aria-current="page">{esc(p["nombre"])}</li></ol></nav>
+    cuerpo = f"""<nav class="migas contenedor" aria-label="Ruta"><ol><li><a href="./">Inicio</a></li><li><a href="productos.html">Productos</a></li><li><a href="{url_linea(linea)}">{esc(linea)}</a></li><li aria-current="page">{esc(p["nombre"])}</li></ol></nav>
 <div class="contenedor" id="ficha" data-id="{esc(p["id"])}">
 <div class="ficha">
 {fig}
@@ -853,7 +853,7 @@ def pagina_detalle(archivo):
             f'<a href="{ENLACE_DETALLE[a][0]}"><img src="{it[2]}" alt="" loading="lazy" width="120" height="120"><span>{it[0]}</span></a>'
             for it in general[7] for a in [slug(it[0].split(" (")[0])] if a not in propios) + "</div>"
     cuerpo = f"""
-<nav class="migas contenedor" aria-label="Ruta"><ol><li><a href="index.html">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="{url_servicio(sid)}">{general[1]}</a></li><li aria-current="page">{nombre}</li></ol></nav>
+<nav class="migas contenedor" aria-label="Ruta"><ol><li><a href="./">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="{url_servicio(sid)}">{general[1]}</a></li><li aria-current="page">{nombre}</li></ol></nav>
 <section class="seccion pagina">
 <div class="contenedor">
 <div class="panel-cab"><div class="pila"><h1>{h1}</h1><p class="lead">{entrada}</p></div>
@@ -889,7 +889,7 @@ def pagina_servicio(sid, nombre, img, unidad, desc, tipo, extra, items):
     otros = "".join(f'<a class="fila con-img" href="{url_servicio(x[0])}"><img src="{x[2]}" alt="" loading="lazy" width="96" height="96"><strong>{x[1]}</strong><span class="medio">{x[4]}</span><span class="flecha" aria-hidden="true">→</span></a>'
                     for x in SERVICIOS if x[0] != sid)
     cuerpo = f"""
-<nav class="migas contenedor" aria-label="Ruta"><ol><li><a href="index.html">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li aria-current="page">{nombre}</li></ol></nav>
+<nav class="migas contenedor" aria-label="Ruta"><ol><li><a href="./">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li aria-current="page">{nombre}</li></ol></nav>
 <section class="seccion pagina">
 <div class="contenedor" id="{sid}">
 <div class="panel-cab"><div class="pila"><h1>{h1}</h1><p class="texto-apoyo">{desc}</p>{nota}</div>
@@ -1056,8 +1056,8 @@ def main():
     DATOS["detalles"] = [{"pagina": a, "nombre": n, "palabras": w} for a, n, w in (
         ("pavonado.html", "Pavonado", "pavonado pavonar pavon"), ("zincado-galvanizado.html", "Zincado (galvanizado) y tropicalizado", "zincado galvanizado galvanizar galvanizada zinc tropicalizado tropicalizar cincado"),
         ("pasivado.html", "Pasivado", "pasivado pasivar pasivacion"), ("decapado.html", "Decapado", "decapado decapar"), ("fosfatizado.html", "Fosfatizado", "fosfatizado fosfatado fosfatizar"),
-        ("despintado.html", "Despintado", "despintado despintar"), ("desengrasado.html", "Desengrasado", "desengrasado desengrasar"), ("analisis-de-agua.html", "Análisis de agua", "analisis laboratorio fisicoquimico microbiologico norma"),
-        ("agua-destilada-osmosis-suavizada.html", "Agua destilada, de ósmosis y suavizada", "destilada suavizada pellet desmineralizada"))]
+        ("despintado.html", "Despintado", "despintado despintar"), ("desengrasado.html", "Desengrasado", "desengrasado desengrasar"), ("analisis-de-agua.html", "Análisis de agua", "analisis laboratorio fisicoquimico microbiologico norma nom nom001 nom002 nom003 nom127"),
+        ("agua-destilada-osmosis-suavizada.html", "Agua destilada, de ósmosis y suavizada", "destilada suavizada suavizador pellet desmineralizada tiras indicadoras"))]
     # La política de seguridad solo permite conectarse al servicio de formularios cuando el envío directo está activo
     cab = RAIZ / "_headers"
     if cab.exists():
