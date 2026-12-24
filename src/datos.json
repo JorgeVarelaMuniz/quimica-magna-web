@@ -588,6 +588,17 @@
     "desincrustar": [
       "desincrust",
       "incrust"
+    ],
+    "champu": [
+      "shampoo"
+    ],
+    "gavon": [
+      "jabon",
+      "shampoo"
+    ],
+    "javon": [
+      "jabon",
+      "shampoo"
     ]
   },
   "productos": [

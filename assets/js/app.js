@@ -193,6 +193,11 @@
       }
       return ant[b.length];
     }
+    /* Como suena: para quien escribe "zera", "ocsido", "champu" o "quimica" con k. Se compara el sonido, no las letras */
+    function suena(t) {
+      return t.replace(/sh/g, "ch").replace(/oo/g, "u").replace(/ph/g, "f").replace(/qu/g, "k").replace(/cs|cc/g, "x").replace(/c([ei])/g, "s$1").replace(/c(?!h)/g, "k").replace(/z/g, "s").replace(/v/g, "b")
+        .replace(/g([ei])/g, "j$1").replace(/ll/g, "y").replace(/(^|[^c])h/g, "$1").replace(/(.)\1/g, "$1");
+    }
     var VOCABULARIO = null;
     function vocabulario() {
       if (VOCABULARIO) return VOCABULARIO;
@@ -208,7 +213,8 @@
       var salida = palabras(consulta).map(function (t) {
         if (t.length < 4 || existe(t)) return t;
         var limite = t.length >= 8 ? 2 : 1, mejor = null, md = limite + 1;
-        vocabulario().forEach(function (w) { if (w.charAt(0) !== t.charAt(0)) return; var d = distancia(t, w, limite); if (d < md) { md = d; mejor = w; } });
+        var ts = suena(t);
+        vocabulario().forEach(function (w) { var ws = suena(w); if (ws.charAt(0) !== ts.charAt(0)) return; var d = ts === ws ? 0 : Math.max(1, Math.min(distancia(t, w, limite), distancia(ts, ws, limite))); if (d < md) { md = d; mejor = w; } });
         if (mejor) { cambio = true; return mejor; }
         return t;
       });
