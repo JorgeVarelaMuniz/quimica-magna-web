@@ -17,7 +17,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-24k"
+VERSION = "2026-12-24l"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -687,7 +687,7 @@ SERVICIOS = [
      "Tratamiento de superficies",
      'Si solo necesita el producto, vea <a href="acidos-y-desoxidantes.html">Ácidos y desoxidantes</a> y <a href="desengrasantes.html">Desengrasantes</a>.', [
         ("Pavonado", "Proceso termoquímico que aplica una capa de óxido abrillantado a piezas de hierro o acero al carbón. Deja un acabado negro azulado que mejora el aspecto y evita la corrosión.", "assets/img/serv/pavonado.webp"),
-        ("Zincado electrolítico", "Depósito de zinc de apariencia brillante que protege el acero de la corrosión. También se conoce como galvanizado electrolítico.", "assets/img/serv/zincado.webp"),
+        ("Zincado", "Depósito de zinc de apariencia brillante que protege el acero de la corrosión.", "assets/img/serv/zincado.webp"),
         ("Tropicalizado", "Sellado final sobre el zincado, muy resistente al agua, para piezas expuestas en exteriores.", "assets/img/serv/tropicalizado.webp"),
         ("Decapado", "Elimina impurezas o recubrimientos de las piezas metálicas.", "assets/img/serv/decapado.webp"),
         ("Fosfatizado", "Barrera química contra la corrosión que además aumenta la adherencia de la pintura.", "assets/img/serv/fosfatizado.webp"),
@@ -775,8 +775,8 @@ DETALLES = {
                 ("Nombre en inglés", "Black oxide.")])], _PIEZAS),
     "zincado-galvanizado.html": ("superficies", "Zincado y tropicalizado", "Galvanizado electrolítico y tropicalizado en Saltillo | Química Magna",
         "Zincado o galvanizado electrolítico y tropicalizado de piezas metálicas en Saltillo para protegerlas de la corrosión, también en exteriores. Pida su cotización.",
-        "Zincado electrolítico y tropicalizado", "Protección contra la corrosión para piezas de acero. El tropicalizado agrega un sellado para piezas expuestas en exteriores.", [
-            ("zincado", "Zincado electrolítico", ("assets/img/serv/zincado.webp", 240, 232, "Piezas de acero zincadas"), [
+        "Zincado y tropicalizado", "Protección contra la corrosión para piezas de acero. El tropicalizado agrega un sellado para piezas expuestas en exteriores.", [
+            ("zincado", "Zincado", ("assets/img/serv/zincado.webp", 240, 232, "Piezas de acero zincadas"), [
                 ("Descripción", "Depósito de zinc sobre la superficie de la pieza."),
                 ("Tipo de proceso", "Electrolítico. También se conoce como galvanizado electrolítico."),  # confirmado por la empresa el 24 dic 2026
                 ("Acabado", "Apariencia brillante."),
@@ -911,7 +911,7 @@ def pagina_detalle(archivo):
         f'<a class="cat" href="{destino(a)}">'
         + (f'<span class="cat-foto"><img class="entera" src="{it[2]}" alt="" loading="lazy" width="400" height="300"></span>' if len(it) > 2 else "")
         + f'<span class="cat-nombre">{it[0]}</span><span class="cat-texto">{it[1]}</span><span class="cat-num">Ver detalles<span class="va" aria-hidden="true">→</span></span></a>'
-        for it in general[7] for a in [slug(it[0].split(" electrolítico")[0])] if a not in propios) + "</div>"
+        for it in general[7] for a in [slug(it[0])] if a not in propios) + "</div>"
     afin = ""
     if archivo in PRODUCTO_AFIN:
         u, t = PRODUCTO_AFIN[archivo]
@@ -937,7 +937,7 @@ def pagina_servicio(sid, nombre, img, unidad, desc, tipo, extra, items):
     archivo, titulo, h1, meta = PAGINA_SERVICIO[sid]
 
     def item(it):
-        ancla = slug(it[0].split(" electrolítico")[0])  # "Zincado electrolítico" → #zincado
+        ancla = slug(it[0])
         toca = " toca" if ancla in ENLACE_DETALLE else ""  # con página propia: toda la caja lleva a ella, no solo "Ver detalles"
         if ancla in ENLACE_DETALLE:
             a, texto = ENLACE_DETALLE[ancla]
@@ -1151,7 +1151,7 @@ def main():
     DATOS["paginas"].update({"i:" + k: [url_industria(k), titulo_industria(k), h1_industria(k)] for k in DATOS["industrias"] if url_industria(k) in PAGINAS})
     DATOS["servicios"] = [{"id": sid, "pagina": url_servicio(sid), "nombre": nombre, "palabras": " ".join([nombre, _d, EN_INGLES.get(sid, "")] + [it[0] + " " + it[1] for it in items])} for sid, nombre, _i, _u, _d, _t, _e, items in SERVICIOS]
     DATOS["detalles"] = [{"pagina": a, "nombre": n, "palabras": w} for a, n, w in (
-        ("pavonado.html", "Pavonado", "pavonado pavonar pavon oxide blackening"), ("zincado-galvanizado.html", "Zincado electrolítico y tropicalizado", "zincado galvanizado galvanizar galvanizada zinc tropicalizado tropicalizar cincado plating chromate"),
+        ("pavonado.html", "Pavonado", "pavonado pavonar pavon oxide blackening"), ("zincado-galvanizado.html", "Zincado y tropicalizado", "zincado galvanizado galvanizar galvanizada zinc tropicalizado tropicalizar cincado plating chromate"),
         ("pasivado.html", "Pasivado", "pasivado pasivar pasivacion passivation passivated"), ("decapado.html", "Decapado", "decapado decapar pickling"), ("fosfatizado.html", "Fosfatizado", "fosfatizado fosfatado fosfatizar phosphating phosphate"),
         ("despintado.html", "Despintado", "despintado despintar stripping"), ("desengrasado.html", "Desengrasado", "desengrasado desengrasar degreasing"), ("analisis-de-agua.html", "Análisis de agua", "analisis laboratorio fisicoquimico microbiologico norma nom nom001 nom002 nom003 nom127"),
         ("agua-destilada-osmosis-suavizada.html", "Agua destilada, de ósmosis y suavizada", "destilada suavizada suavizador pellet desmineralizada tiras indicadoras"))]
