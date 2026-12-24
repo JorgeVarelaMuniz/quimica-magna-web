@@ -6,11 +6,13 @@ Las plantillas comunes (encabezado y pie) viven aquí; cada página es un bloque
 El resultado son archivos .html planos en la raíz del proyecto, listos para cualquier hosting.
 Regla: nada de style="..." en el HTML. Todo estilo va en assets/css/styles.css (lo exige la política de seguridad).
 """
+import hashlib
 import html as _html
 import json
 import os
 import re
 import unicodedata
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote
 
@@ -1154,9 +1156,20 @@ def main():
     # 4) mapa del sitio
     fuera = {"404.html", "producto.html", "cotizacion.html"}
     urls = [("" if a == "index.html" else a) for a in paginas if a not in fuera]
+    # Fecha del último cambio de cada página: solo se mueve cuando cambia su título, su descripción o su contenido.
+    # Google la usa para saber cuáles volver a visitar; una fecha que se mueve sin cambios deja de tomarla en cuenta.
+    libro = Path(__file__).with_name("fechas.json")
+    fechas = json.loads(libro.read_text(encoding="utf-8")) if libro.exists() else {}
+    hoy = datetime.now(timezone(timedelta(hours=-6))).strftime("%Y-%m-%d")
+    for a in paginas:
+        huella = hashlib.sha1("|".join(str(x) for x in paginas[a][:4]).encode("utf-8")).hexdigest()[:12]
+        if fechas.get(a, [None])[0] != huella:
+            fechas[a] = [huella, hoy]
+    fechas = {a: fechas[a] for a in paginas}
+    libro.write_text(json.dumps(fechas, ensure_ascii=False, indent=1), encoding="utf-8")
     (RAIZ / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{DOMINIO}/{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+        + "".join(f"  <url><loc>{DOMINIO}/{u}</loc><lastmod>{fechas[u or 'index.html'][1]}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     print("ok:", len(paginas), "páginas,", len(PRODUCTOS), "productos")
 
 

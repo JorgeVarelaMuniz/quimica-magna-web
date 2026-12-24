@@ -1,0 +1,506 @@
+{
+ "index.html": [
+  "3e63b7e25918",
+  "2026-12-24"
+ ],
+ "productos.html": [
+  "a98b1f281dc2",
+  "2026-12-24"
+ ],
+ "desengrasantes.html": [
+  "a9beca980a1a",
+  "2026-12-24"
+ ],
+ "acidos-y-desoxidantes.html": [
+  "b43daa118cc4",
+  "2026-12-24"
+ ],
+ "refrigerantes-de-corte-y-antioxidantes.html": [
+  "7b605b17ac42",
+  "2026-12-24"
+ ],
+ "solventes.html": [
+  "206c98f25ed2",
+  "2026-12-24"
+ ],
+ "cuidado-automotriz.html": [
+  "43223f1641b3",
+  "2026-12-24"
+ ],
+ "aerosoles.html": [
+  "20a23fdf2013",
+  "2026-12-24"
+ ],
+ "desinfectantes.html": [
+  "6bbcdec7432d",
+  "2026-12-24"
+ ],
+ "limpieza-institucional.html": [
+  "54b815305b12",
+  "2026-12-24"
+ ],
+ "quimicos-para-tratamiento-de-agua.html": [
+  "25bc849ee103",
+  "2026-12-24"
+ ],
+ "albercas.html": [
+  "112ac7047ef9",
+  "2026-12-24"
+ ],
+ "industria-metalmecanica.html": [
+  "fe2f51d45804",
+  "2026-12-24"
+ ],
+ "industria-automotriz.html": [
+  "732b43d89eca",
+  "2026-12-24"
+ ],
+ "industria-alimenticia.html": [
+  "630d18b99592",
+  "2026-12-24"
+ ],
+ "industria-institucional.html": [
+  "c051ab941f32",
+  "2026-12-24"
+ ],
+ "producto.html": [
+  "03d6458392bd",
+  "2026-12-24"
+ ],
+ "servicios.html": [
+  "18e867ed2466",
+  "2026-12-24"
+ ],
+ "tratamiento-de-superficies.html": [
+  "e81c3fee8a37",
+  "2026-12-24"
+ ],
+ "limpieza-y-mantenimiento-industrial.html": [
+  "53cbbe40aeef",
+  "2026-12-24"
+ ],
+ "tratamiento-de-aguas.html": [
+  "0955ee3735e6",
+  "2026-12-24"
+ ],
+ "pavonado.html": [
+  "78d8ded7f0b2",
+  "2026-12-24"
+ ],
+ "zincado-galvanizado.html": [
+  "28fb842a4d92",
+  "2026-12-24"
+ ],
+ "pasivado.html": [
+  "b10cfb89fd70",
+  "2026-12-24"
+ ],
+ "decapado.html": [
+  "905ea7c9a131",
+  "2026-12-24"
+ ],
+ "fosfatizado.html": [
+  "8f0aeb5e3685",
+  "2026-12-24"
+ ],
+ "despintado.html": [
+  "210682f8781b",
+  "2026-12-24"
+ ],
+ "desengrasado.html": [
+  "7099861d939a",
+  "2026-12-24"
+ ],
+ "analisis-de-agua.html": [
+  "c70ef644818c",
+  "2026-12-24"
+ ],
+ "agua-destilada-osmosis-suavizada.html": [
+  "5b6b46acc15d",
+  "2026-12-24"
+ ],
+ "nosotros.html": [
+  "bfbd4143fc3b",
+  "2026-12-24"
+ ],
+ "contacto.html": [
+  "2d98586b8ccb",
+  "2026-12-24"
+ ],
+ "preguntas-frecuentes.html": [
+  "71b04dc72948",
+  "2026-12-24"
+ ],
+ "cotizacion.html": [
+  "69477aea09d6",
+  "2026-12-24"
+ ],
+ "aviso-de-privacidad.html": [
+  "45710818da9b",
+  "2026-12-24"
+ ],
+ "404.html": [
+  "2510bb7347bd",
+  "2026-12-24"
+ ],
+ "producto-magno-grass-super.html": [
+  "1343df5c92c4",
+  "2026-12-24"
+ ],
+ "producto-magno-grass-sw.html": [
+  "2c0bc70ab2e9",
+  "2026-12-24"
+ ],
+ "producto-magno-clean-mdi.html": [
+  "466338788e51",
+  "2026-12-24"
+ ],
+ "producto-magno-solv-f4.html": [
+  "335aea8c7eaa",
+  "2026-12-24"
+ ],
+ "producto-magno-solv-f3.html": [
+  "769a1dc07d13",
+  "2026-12-24"
+ ],
+ "producto-magno-sprex-i.html": [
+  "0788a8cc7bdf",
+  "2026-12-24"
+ ],
+ "producto-brazo-magno.html": [
+  "7010d57d69d2",
+  "2026-12-24"
+ ],
+ "producto-limpia-manos-exfoliante.html": [
+  "f0ac2b779b2d",
+  "2026-12-24"
+ ],
+ "producto-crema-exfoliante.html": [
+  "9c05512d245a",
+  "2026-12-24"
+ ],
+ "producto-remove-magno-f1.html": [
+  "e4178031e758",
+  "2026-12-24"
+ ],
+ "producto-magno-clean-ox.html": [
+  "993b2e4ec609",
+  "2026-12-24"
+ ],
+ "producto-magno-dex-5000.html": [
+  "ea753008bac7",
+  "2026-12-24"
+ ],
+ "producto-magno-dex-3000.html": [
+  "bb41cc481a35",
+  "2026-12-24"
+ ],
+ "producto-magno-bright-fc.html": [
+  "4df1169d22f8",
+  "2026-12-24"
+ ],
+ "producto-magno-bright-fc-plus.html": [
+  "d71969076a02",
+  "2026-12-24"
+ ],
+ "producto-magno-clean-inox.html": [
+  "02136c290c25",
+  "2026-12-24"
+ ],
+ "producto-acido-sulfurico.html": [
+  "0ff41c163c3b",
+  "2026-12-24"
+ ],
+ "producto-acido-baterias.html": [
+  "9b49d0b9e171",
+  "2026-12-24"
+ ],
+ "producto-nital-5.html": [
+  "a4928aae06be",
+  "2026-12-24"
+ ],
+ "producto-magno-coolant-sm.html": [
+  "e11da6bf23b9",
+  "2026-12-24"
+ ],
+ "producto-magno-coolant-smd02.html": [
+  "d5df7b8a227e",
+  "2026-12-24"
+ ],
+ "producto-magno-coolant-alc-1-em.html": [
+  "39ee4edc727a",
+  "2026-12-24"
+ ],
+ "producto-magno-coolant-s.html": [
+  "9a600bbb501a",
+  "2026-12-24"
+ ],
+ "producto-stamp-press-magno.html": [
+  "7a020d492263",
+  "2026-12-24"
+ ],
+ "producto-antiox-sf900.html": [
+  "e121d73b142a",
+  "2026-12-24"
+ ],
+ "producto-antiox-sf-pr.html": [
+  "467232d6490f",
+  "2026-12-24"
+ ],
+ "producto-antiox-f1-magno.html": [
+  "d1252a6550bd",
+  "2026-12-24"
+ ],
+ "producto-antiox-t-ol.html": [
+  "7d2e59e9f6a8",
+  "2026-12-24"
+ ],
+ "producto-antiox-lpu.html": [
+  "28ba3849a786",
+  "2026-12-24"
+ ],
+ "producto-antiox-t1-magno.html": [
+  "dac9251b7bb6",
+  "2026-12-24"
+ ],
+ "producto-anticongelante-concentrado.html": [
+  "2a8da0d9b94a",
+  "2026-12-24"
+ ],
+ "producto-agua-glicol-magno.html": [
+  "5f34131d0ee2",
+  "2026-12-24"
+ ],
+ "producto-aflojatodo-magno.html": [
+  "ef48d6019733",
+  "2026-12-24"
+ ],
+ "producto-dielectrol-28.html": [
+  "cfe95586be60",
+  "2026-12-24"
+ ],
+ "producto-magno-tronick.html": [
+  "a846d8b49952",
+  "2026-12-24"
+ ],
+ "producto-removedor-pintura.html": [
+  "d7838727f5fd",
+  "2026-12-24"
+ ],
+ "producto-removedor-mk3.html": [
+  "2842aa672b06",
+  "2026-12-24"
+ ],
+ "producto-anticongelante.html": [
+  "351165198ae2",
+  "2026-12-24"
+ ],
+ "producto-magno-roll-f1.html": [
+  "c2e0273321e8",
+  "2026-12-24"
+ ],
+ "producto-magno-roll-f2.html": [
+  "04d8b72be0da",
+  "2026-12-24"
+ ],
+ "producto-limpiavidrios-magno.html": [
+  "b386db439e42",
+  "2026-12-24"
+ ],
+ "producto-aflojatodo.html": [
+  "a6e0142f643c",
+  "2026-12-24"
+ ],
+ "producto-electroklyn.html": [
+  "6a0d1e53b50c",
+  "2026-12-24"
+ ],
+ "producto-dielect-nf.html": [
+  "98ca511b2fb9",
+  "2026-12-24"
+ ],
+ "producto-limpiador-magno.html": [
+  "376063b34040",
+  "2026-12-24"
+ ],
+ "producto-solvetronico.html": [
+  "084a689d865f",
+  "2026-12-24"
+ ],
+ "producto-grasa-litio.html": [
+  "8a9f44cae36d",
+  "2026-12-24"
+ ],
+ "producto-desmosil.html": [
+  "41c6ef9d1fe8",
+  "2026-12-24"
+ ],
+ "producto-carboklyn.html": [
+  "28a79ab8e748",
+  "2026-12-24"
+ ],
+ "producto-antispatter.html": [
+  "9061629587c7",
+  "2026-12-24"
+ ],
+ "producto-antiadherente-ls.html": [
+  "d4b99fd3fd30",
+  "2026-12-24"
+ ],
+ "producto-espum-act.html": [
+  "80c9cd218d5d",
+  "2026-12-24"
+ ],
+ "producto-fabuloso-magno.html": [
+  "8dacf1789002",
+  "2026-12-24"
+ ],
+ "producto-magno-kloro.html": [
+  "567f096ef7db",
+  "2026-12-24"
+ ],
+ "producto-magno-pin-50.html": [
+  "c4b89eba9529",
+  "2026-12-24"
+ ],
+ "producto-magno-germ.html": [
+  "e864b16809d9",
+  "2026-12-24"
+ ],
+ "producto-gel-antibacterial.html": [
+  "e0e00b3e6b72",
+  "2026-12-24"
+ ],
+ "producto-magno-grass-iodado.html": [
+  "643c0f78080b",
+  "2026-12-24"
+ ],
+ "producto-magno-yodo.html": [
+  "70f2ca9a46df",
+  "2026-12-24"
+ ],
+ "producto-shampoo-minsa.html": [
+  "3d6ad92abd4b",
+  "2026-12-24"
+ ],
+ "producto-magno-sarr.html": [
+  "b34fc17a3655",
+  "2026-12-24"
+ ],
+ "producto-lavatrastes-magno.html": [
+  "26ea1766e862",
+  "2026-12-24"
+ ],
+ "producto-shampoo-para-manos.html": [
+  "7ec3daaf6e4c",
+  "2026-12-24"
+ ],
+ "producto-cera-para-pisos.html": [
+  "e8ce49d1ba90",
+  "2026-12-24"
+ ],
+ "producto-lustra-pisos.html": [
+  "a96d5e153f81",
+  "2026-12-24"
+ ],
+ "producto-deter-h-plus-magno.html": [
+  "ac57d2a61c8a",
+  "2026-12-24"
+ ],
+ "producto-deteroxi-magno.html": [
+  "48d1d73e5d53",
+  "2026-12-24"
+ ],
+ "producto-softly-magno.html": [
+  "138fa8226406",
+  "2026-12-24"
+ ],
+ "producto-acido-muriatico.html": [
+  "9c12072ea40e",
+  "2026-12-24"
+ ],
+ "producto-destapacanos.html": [
+  "4480cbb5fe16",
+  "2026-12-24"
+ ],
+ "producto-alto-brillo.html": [
+  "5307af221aef",
+  "2026-12-24"
+ ],
+ "producto-magno-carpet.html": [
+  "a620887c28ed",
+  "2026-12-24"
+ ],
+ "producto-aceite-polish.html": [
+  "f6c91bc64aed",
+  "2026-12-24"
+ ],
+ "producto-aromas.html": [
+  "6a8e060aa99a",
+  "2026-12-24"
+ ],
+ "producto-tca-3-magno.html": [
+  "96b8b36d8bba",
+  "2026-12-24"
+ ],
+ "producto-magno-biocida-20.html": [
+  "b18b59e70efb",
+  "2026-12-24"
+ ],
+ "producto-tcc-3-magno.html": [
+  "5868fd8271a5",
+  "2026-12-24"
+ ],
+ "producto-magno-scaling.html": [
+  "663148a95070",
+  "2026-12-24"
+ ],
+ "producto-sequest-magno.html": [
+  "167d5692a9a5",
+  "2026-12-24"
+ ],
+ "producto-magno-flock-1290.html": [
+  "fc6df91a3a1e",
+  "2026-12-24"
+ ],
+ "producto-magno-flock-1201.html": [
+  "a6b1c4b73204",
+  "2026-12-24"
+ ],
+ "producto-magno-clean-mac.html": [
+  "481591e0189e",
+  "2026-12-24"
+ ],
+ "producto-magno-clean-35-al.html": [
+  "726095def7fc",
+  "2026-12-24"
+ ],
+ "producto-magno-clean-35-ac.html": [
+  "5b893effd86c",
+  "2026-12-24"
+ ],
+ "producto-cloro-alberca.html": [
+  "6a0324a7edaa",
+  "2026-12-24"
+ ],
+ "producto-estabilizador-ph.html": [
+  "e9b688798c12",
+  "2026-12-24"
+ ],
+ "producto-alguicida-clarificador.html": [
+  "d3bcd6363319",
+  "2026-12-24"
+ ],
+ "producto-clarificador-l.html": [
+  "468f48a922d1",
+  "2026-12-24"
+ ],
+ "producto-alguicida-l.html": [
+  "68097307d0cf",
+  "2026-12-24"
+ ],
+ "producto-acido-alberca.html": [
+  "2e4cc8ab8119",
+  "2026-12-24"
+ ]
+}
