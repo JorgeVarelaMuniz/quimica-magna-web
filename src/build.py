@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-23j"
+VERSION = "2026-12-23k"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -260,13 +260,14 @@ PAGINAS["index.html"] = ("Fábrica de productos químicos en Saltillo | Química
 
 <section class="seccion" aria-labelledby="t-ind">
 <div class="contenedor">
-<div class="cabeza"><h2 id="t-ind">Productos químicos por industria</h2><a href="productos.html">Ver todas las categorías</a></div>
+<div class="cabeza"><h2 id="t-ind">Productos químicos por industria</h2><a href="productos.html">Ver el catálogo completo</a></div>
 <div class="industrias">
 <a class="industria c-mm" href="industria-metalmecanica.html"><img src="assets/img/ind-metalmecanica.webp" alt="Corte de un tubo de acero con disco abrasivo" loading="lazy" width="800" height="600"><h3>Metalmecánica</h3><p>Desengrasantes de uso rudo, ácidos para óxido, refrigerantes de corte e inhibidores de corrosión.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
 <a class="industria c-au" href="industria-automotriz.html"><img src="assets/img/ind-automotriz.webp" alt="Motor de automóvil visto de cerca" loading="lazy" width="800" height="600"><h3>Automotriz</h3><p>Solventes dieléctricos, removedores, anticongelante y productos de cuidado automotriz.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
 <a class="industria c-al" href="industria-alimenticia.html"><img src="assets/img/ind-alimenticia.webp" alt="Tanques y tuberías de acero inoxidable" loading="lazy" width="800" height="600"><h3>Alimenticia</h3><p>Limpiadores y desinfectantes: yodados, clorados, detergentes y lavatrastes.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
 <a class="industria c-in" href="industria-institucional.html"><img src="assets/img/ind-institucional.webp" alt="Pasillo de un edificio con el piso limpio" loading="lazy" width="800" height="600"><h3>Institucional</h3><p>Limpieza de oficinas e instituciones: desinfectantes, ceras, shampoos y aromas.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
 </div>
+<div class="por-categoria"><h3>Productos por categoría</h3><div class="chips">@@LISTA@@</div></div>
 </div>
 </section>
 
@@ -278,14 +279,6 @@ PAGINAS["index.html"] = ("Fábrica de productos químicos en Saltillo | Química
 <a class="industria" href="limpieza-y-mantenimiento-industrial.html"><img src="assets/img/servicio-campo.webp" alt="Técnicos con equipo de protección revisando maquinaria" loading="lazy" width="192" height="268"><h3>Limpieza y mantenimiento</h3><p>Pisos, domos, ductos, intercambiadores, espacios confinados y comedores industriales.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
 <a class="industria c-ag" href="tratamiento-de-aguas.html"><img src="assets/img/tratamiento-agua.webp" alt="Equipo de ósmosis inversa" loading="lazy" width="401" height="267"><h3>Tratamiento de aguas</h3><p>Análisis de laboratorio, equipos, pólizas de mantenimiento y agua de proceso.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
 </div>
-</div>
-</section>
-
-<section class="seccion fabrica" aria-labelledby="t-fab">
-<div class="contenedor">
-<div class="cabeza col"><h2 id="t-fab">Fábrica de productos químicos</h2>
-<p class="texto-apoyo">Productos químicos para la industria, el mantenimiento y la limpieza: @@NUM@@ productos en @@CATS@@ categorías.</p></div>
-<div class="indice"><ul>@@LISTA@@</ul></div>
 </div>
 </section>
 
@@ -453,7 +446,7 @@ def lista_ld(nombre, lista):
 # La portada enlaza a las categorías por su nombre completo
 _i = list(PAGINAS["index.html"])
 _i[3] = (_i[3].replace("@@NUM@@", str(len(PRODUCTOS))).replace("@@CATS@@", str(len(DATOS["lineas"])))
-         .replace("@@LISTA@@", "".join(f'<li><a href="{url_linea(n)}">{esc(TITULO_LINEA.get(n, n))}</a></li>' for n in DATOS["lineas"])))
+         .replace("@@LISTA@@", "".join(f'<a class="chip" href="{url_linea(n)}">{esc(n)}</a>' for n in DATOS["lineas"])))
 PAGINAS["index.html"] = tuple(_i)
 
 PAGINAS["productos.html"] = (TITULO_PRODUCTOS,
@@ -635,11 +628,15 @@ def url_servicio(sid):
     return PAGINA_SERVICIO[sid][0]
 
 
+# En la lista de servicios conviene nombrar los tratamientos: es lo que la gente busca
+TEXTO_TARJETA = {"superficies": "Pavonado, zincado, tropicalizado, decapado, fosfatizado, pasivado, despintado y desengrasado."}
+
+
 def tarjetas_servicio(sin=""):
     return "\n".join(
         f'<a class="cat" href="{url_servicio(sid)}" data-servicio="{sid}">'
         f'<img src="{img}" alt="" width="400" height="300"><span class="cat-nombre">{nombre}</span>'
-        f'<span class="cat-texto">{desc}</span><span class="cat-num">{len(items)} {unidad} <span aria-hidden="true">→</span></span></a>'
+        f'<span class="cat-texto">{TEXTO_TARJETA.get(sid, desc)}</span><span class="cat-num">{len(items)} {unidad} <span aria-hidden="true">→</span></span></a>'
         for sid, nombre, img, unidad, desc, tipo, extra, items in SERVICIOS if sid != sin)
 
 
@@ -648,53 +645,86 @@ def tarjetas_servicio(sin=""):
 # lo que falta (tamaño máximo, tiempos, toma de muestras) está en las preguntas Q88 a Q91.
 # archivo: (servicio general, nombre, título, descripción para Google, h1, entrada, bloques, qué enviar)
 # Cada bloque: (ancla, encabezado, foto o None, renglones)
-_PIEZAS = ["Qué pieza es y de qué material.", "Medidas y peso aproximados.", "Cuántas piezas son.", "Una foto o un plano, si lo tiene. Puede mandarlo por WhatsApp."]
+_PIEZAS = ["Tipo de pieza y material.", "Medidas y peso aproximados.", "Cantidad de piezas.", "Fotografía o plano, si lo tiene. Puede enviarlo por WhatsApp."]
 DETALLES = {
     "pavonado.html": ("superficies", "Pavonado", "Pavonado de acero en Saltillo | Química Magna",
         "Pavonado de piezas de hierro y acero al carbón en Saltillo: acabado negro azulado que mejora el aspecto y evita la corrosión. Pida su cotización.",
         "Pavonado", "Acabado negro azulado para piezas de hierro o acero al carbón. Mejora el aspecto y evita la corrosión.", [
-            ("proceso", "Cómo es el pavonado", ("assets/img/serv/pavonado.webp", 267, 231, "Piezas de acero pavonadas"), [
+            ("proceso", "Características del pavonado", ("assets/img/serv/pavonado.webp", 267, 231, "Piezas de acero pavonadas"), [
                 ("Tipo de proceso", "Termoquímico."),
-                ("Cómo se hace", "Las piezas se ponen en contacto con sales a temperaturas elevadas. Así se forma una capa superficial de óxido abrillantado."),
-                ("Para qué material", "Hierro o acero al carbón."),
-                ("Cómo queda", "Negro azulado, con acabado decorativo."),
-                ("Para qué sirve", "Mejora el aspecto de la pieza y evita la corrosión.")])], _PIEZAS),
+                ("Proceso", "Las piezas se ponen en contacto con sales a temperaturas elevadas. Así se forma una capa superficial de óxido abrillantado."),
+                ("Material", "Hierro o acero al carbón."),
+                ("Acabado", "Negro azulado, con acabado decorativo."),
+                ("Función", "Mejora el aspecto de la pieza y evita la corrosión.")])], _PIEZAS),
     "zincado-galvanizado.html": ("superficies", "Zincado y tropicalizado", "Galvanizado y tropicalizado en Saltillo | Química Magna",
         "Zincado (galvanizado) y tropicalizado de piezas metálicas en Saltillo para protegerlas de la corrosión, también en exteriores. Pida su cotización.",
         "Zincado (galvanizado) y tropicalizado", "Protección contra la corrosión para piezas de acero. El tropicalizado agrega un sellado para piezas expuestas en exteriores.", [
             ("zincado", "Zincado (galvanizado)", ("assets/img/serv/zincado.webp", 240, 232, "Piezas de acero zincadas"), [
-                ("Qué es", "Un depósito de zinc sobre la pieza."),
-                ("Cómo queda", "Con apariencia brillante."),
-                ("Para qué sirve", "Protege el acero de la corrosión.")]),
+                ("Descripción", "Depósito de zinc sobre la superficie de la pieza."),
+                ("Acabado", "Apariencia brillante."),
+                ("Función", "Protege el acero de la corrosión.")]),
             ("tropicalizado", "Tropicalizado", ("assets/img/serv/tropicalizado.webp", 247, 427, "Piezas tropicalizadas"), [
-                ("Qué es", "Un sellado final sobre la base de galvanizado."),
-                ("Cómo se hace", "Por inmersión, en un proceso de electrolitos con composición química controlada."),
-                ("Para qué sirve", "Es muy resistente al agua. Se usa en piezas expuestas en exteriores.")])], _PIEZAS),
+                ("Descripción", "Sellado final sobre una base de galvanizado."),
+                ("Proceso", "Por inmersión, en un proceso de electrolitos con composición química controlada."),
+                ("Función", "Es muy resistente al agua. Se usa en piezas expuestas en exteriores.")])], _PIEZAS),
     "pasivado.html": ("superficies", "Pasivado", "Pasivado de acero en Saltillo | Química Magna",
         "Pasivado de acero inoxidable y limpieza química con pasivado de tubería de acero al carbón en Saltillo. Pida su cotización.",
-        "Pasivado", "Limpieza química que quita la contaminación de la superficie del acero.", [
+        "Pasivado", "Limpieza química que elimina la contaminación de la superficie del acero.", [
             ("acero-inoxidable", "Pasivado de acero inoxidable", ("assets/img/serv/pasivado.webp", 374, 389, "Piezas de acero inoxidable pasivadas"), [
-                ("Qué quita", "La contaminación metálica de la superficie."),
-                ("Para qué sirve", "Regenera la capa pasiva del acero inoxidable.")]),
+                ("Contaminantes que elimina", "La contaminación metálica que dejan la fabricación y el manejo de las piezas."),
+                ("Función", "Regenera la capa pasiva del acero inoxidable.")]),
             ("tuberia", "Pasivado de tubería de acero al carbón", None, [
-                ("Qué quita", "Residuos orgánicos e inorgánicos, viruta, productos de corrosión, incrustaciones y aceites."),
-                ("Cómo se hace", "Con sustancias químicas, como inhibidores de corrosión, inhibidores de incrustaciones y soluciones decapantes, sobre la superficie o a través del fluido."),
-                ("Para qué sirve", "Evita que esos residuos contaminen el producto final o afecten el desempeño de tuberías y equipos.")])],
-        ["Qué pieza, equipo o tubería es y de qué material.", "Medidas aproximadas: largo y diámetro, si es tubería.", "Cuántas piezas o metros son.", "Una foto o un plano, si lo tiene. Puede mandarlo por WhatsApp."]),
+                ("Contaminantes que elimina", "Residuos orgánicos e inorgánicos, viruta, productos de corrosión, incrustaciones y aceites."),
+                ("Proceso", "Con sustancias químicas, como inhibidores de corrosión, inhibidores de incrustaciones y soluciones decapantes, sobre la superficie o a través del fluido."),
+                ("Función", "Evita que esos residuos contaminen el producto final o afecten el desempeño de tuberías y equipos.")])],
+        ["Tipo de pieza, equipo o tubería, y material.", "Medidas aproximadas. En tubería, largo y diámetro.", "Cantidad de piezas o de metros.", "Fotografía o plano, si lo tiene. Puede enviarlo por WhatsApp."]),
+    # Catálogo 2026, págs. 33 y 34. En decapado, además, el texto que la empresa tenía en su sitio anterior (limpieza de piezas
+    # metálicas). El renglón "Uso habitual" es conocimiento general del proceso: falta que la empresa lo confirme (Q96).
+    "decapado.html": ("superficies", "Decapado", "Decapado de piezas metálicas en Saltillo | Química Magna",
+        "Decapado químico en Saltillo para eliminar óxido, escoria, impurezas o recubrimientos de piezas metálicas. Pida su cotización.",
+        "Decapado", "Tratamiento químico que elimina impurezas o recubrimientos de las piezas metálicas.", [
+            ("proceso", "Características del decapado", ("assets/img/serv/decapado.webp", 335, 313, "Disco metálico, mitad con óxido y mitad decapado"), [
+                ("Contaminantes que elimina", "Manchas, contaminantes inorgánicos, óxido y escoria."),
+                ("Proceso", "Depende de la pieza. Puede iniciar con un desengrasado y continuar con una solución química llamada decapante."),
+                ("Uso habitual", "Preparar la superficie antes de un recubrimiento, como el zincado o la pintura.")])], _PIEZAS),
+    "fosfatizado.html": ("superficies", "Fosfatizado", "Fosfatizado de piezas metálicas en Saltillo | Química Magna",
+        "Fosfatizado de piezas metálicas en Saltillo: barrera química contra la corrosión que aumenta la adherencia de la pintura. Pida su cotización.",
+        "Fosfatizado", "Barrera química contra la corrosión que además aumenta la adherencia de la pintura.", [
+            ("proceso", "Características del fosfatizado", ("assets/img/serv/fosfatizado.webp", 470, 470, "Pieza metálica fosfatizada"), [
+                ("Descripción", "Forma de pasivación de una superficie metálica."),
+                ("Proceso", "Los productos químicos reaccionan con el metal base y forman la barrera."),
+                ("Función", "Protege contra la corrosión."),
+                ("Beneficio adicional", "Aumenta la adherencia de la pintura."),
+                ("Uso habitual", "Preparar piezas que se van a pintar.")])], _PIEZAS),
+    "despintado.html": ("superficies", "Despintado", "Despintado de piezas metálicas en Saltillo | Química Magna",
+        "Despintado de piezas metálicas en Saltillo: elimina la pintura superficial sin afectar las propiedades de la pieza. Pida su cotización.",
+        "Despintado", "Elimina la pintura superficial de las piezas sin afectar sus propiedades.", [
+            ("proceso", "Características del despintado", ("assets/img/serv/despintado.webp", 407, 295, "Piezas metálicas en proceso de despintado"), [
+                ("Función", "Elimina la pintura superficial de la pieza."),
+                ("Efecto en el material", "No afecta las propiedades de la pieza."),
+                ("Uso habitual", "Recuperar piezas para volver a pintarlas o darles otro acabado.")])], _PIEZAS),
+    "desengrasado.html": ("superficies", "Desengrasado", "Desengrasado de piezas metálicas en Saltillo | Química Magna",
+        "Desengrasado de piezas metálicas en Saltillo con desengrasante alcalino que remueve grasas y aceites sin afectar el material. Pida su cotización.",
+        "Desengrasado", "Remueve grasas y aceites de la superficie de las piezas metálicas.", [
+            ("proceso", "Características del desengrasado", ("assets/img/serv/desengrasado.webp", 627, 561, "Pieza metálica antes del desengrasado"), [
+                ("Contaminantes que elimina", "Grasas y aceites."),
+                ("Producto utilizado", "Desengrasante alcalino."),
+                ("Efecto en el material", "No afecta sus propiedades."),
+                ("Uso habitual", "Limpiar la pieza antes de otro tratamiento.")])], _PIEZAS),
     "analisis-de-agua.html": ("aguas", "Análisis de agua", "Análisis de agua en Saltillo | Química Magna",
         "Laboratorio de análisis fisicoquímicos y microbiológicos de agua en Saltillo, con los parámetros de NOM-001, NOM-002, NOM-003 y NOM-127. Pida su cotización.",
         "Análisis de agua", "Análisis fisicoquímicos y microbiológicos de agua. También analizamos muestras de procesos industriales.", [
-            ("normas", "Qué norma necesita", None, [
+            ("normas", "Normas aplicables", None, [
                 ("NOM-001-SEMARNAT", "Descargas de aguas residuales en ríos, lagos y otros cuerpos de agua nacionales."),
                 ("NOM-002-SEMARNAT", "Descargas de aguas residuales al alcantarillado urbano o municipal."),
                 ("NOM-003-SEMARNAT", "Aguas residuales tratadas que se reúsan en servicios al público."),
                 ("NOM-127-SSA1", "Agua para uso y consumo humano.")])],
-        ["De dónde viene el agua: pozo, red, descarga o proceso.", "Qué norma o qué parámetros necesita. Si no lo sabe, díganos para qué es el análisis.", "Cuántas muestras son.", "Para cuándo lo necesita. El tiempo de entrega depende del análisis."]),
+        ["Origen del agua: pozo, red, descarga o proceso.", "Norma o parámetros requeridos. Si no los conoce, indíquenos el motivo del análisis.", "Número de muestras.", "Fecha en que necesita los resultados. El tiempo de entrega depende del análisis."]),
     # En el rendimiento de la ficha de Google (jul-dic 2026) hay quien llega buscando dónde comprar este tipo de agua
     "agua-destilada-osmosis-suavizada.html": ("aguas", "Agua destilada, de ósmosis y suavizada", "Agua destilada y de ósmosis en Saltillo | Química Magna",
         "Venta de agua destilada, agua de ósmosis y agua suavizada en Saltillo, además de sal en pellet y tiras indicadoras de pH. Pida su cotización.",
         "Agua destilada, de ósmosis y suavizada", "Agua para procesos industriales, además de sal en pellet, tiras indicadoras de pH y consumibles de ósmosis.", [
-            ("tipos-de-agua", "Qué diferencia hay", None, [
+            ("tipos-de-agua", "Tipos de agua", None, [
                 ("Agua destilada", "Se obtiene al evaporar el agua y volverla a condensar. Así se separa de las sales y minerales que traía."),
                 ("Agua de ósmosis", "Pasa a presión por una membrana que retiene la mayor parte de las sales disueltas."),
                 ("Agua suavizada", "Se le quitan el calcio y el magnesio, que son los que forman el sarro.")]),
@@ -702,16 +732,15 @@ DETALLES = {
                 ("Sal en pellet", "Para regenerar suavizadores de agua."),
                 ("Tiras indicadoras de pH", "Para medir el pH del agua."),
                 ("Consumibles de ósmosis", "Para equipos de ósmosis inversa.")])],
-        ["Qué tipo de agua o consumible necesita.", "Para qué proceso o equipo es.", "Cuántos litros o piezas, y cada cuánto.", "En qué ciudad está."]),
+        ["Tipo de agua o consumible.", "Proceso o equipo en el que se usará.", "Cantidad y frecuencia de compra.", "Ciudad de entrega."]),
 }
-ENLACE_DETALLE = {"pavonado": ("pavonado.html", "Más sobre el pavonado"), "zincado": ("zincado-galvanizado.html#zincado", "Más sobre el zincado"),
-                  "tropicalizado": ("zincado-galvanizado.html#tropicalizado", "Más sobre el tropicalizado"), "pasivado": ("pasivado.html", "Más sobre el pasivado"),
-                  "analisis-de-laboratorio": ("analisis-de-agua.html", "Más sobre el análisis de agua"),
-                  "agua-de-proceso-y-consumibles": ("agua-destilada-osmosis-suavizada.html", "Más sobre el agua de proceso")}
-
-
-DIRECTOS = [("Pavonado", "pavonado.html"), ("Zincado (galvanizado)", "zincado-galvanizado.html"), ("Tropicalizado", "zincado-galvanizado.html#tropicalizado"),
-            ("Pasivado", "pasivado.html"), ("Análisis de agua", "analisis-de-agua.html"), ("Agua destilada y de ósmosis", "agua-destilada-osmosis-suavizada.html")]
+# ancla del servicio: (página propia, texto del enlace)
+ENLACE_DETALLE = {"pavonado": ("pavonado.html", "Ver detalles<span class=\"sr\"> del pavonado</span>"), "zincado": ("zincado-galvanizado.html#zincado", "Ver detalles<span class=\"sr\"> del zincado</span>"),
+                  "tropicalizado": ("zincado-galvanizado.html#tropicalizado", "Ver detalles<span class=\"sr\"> del tropicalizado</span>"), "decapado": ("decapado.html", "Ver detalles<span class=\"sr\"> del decapado</span>"),
+                  "fosfatizado": ("fosfatizado.html", "Ver detalles<span class=\"sr\"> del fosfatizado</span>"), "pasivado": ("pasivado.html", "Ver detalles<span class=\"sr\"> del pasivado</span>"),
+                  "despintado": ("despintado.html", "Ver detalles<span class=\"sr\"> del despintado</span>"), "desengrasado": ("desengrasado.html", "Ver detalles<span class=\"sr\"> del desengrasado</span>"),
+                  "analisis-de-laboratorio": ("analisis-de-agua.html", "Ver detalles<span class=\"sr\"> del análisis de agua</span>"),
+                  "agua-de-proceso-y-consumibles": ("agua-destilada-osmosis-suavizada.html", "Ver detalles<span class=\"sr\"> del agua de proceso</span>")}
 
 
 def pagina_detalle(archivo):
@@ -729,6 +758,10 @@ def pagina_detalle(archivo):
     otros = "".join(
         f'<a class="fila" href="{ENLACE_DETALLE.get(a, (url_servicio(sid) + "#" + a,))[0]}"><strong>{it[0]}</strong><span class="medio">{it[1]}</span><span class="flecha" aria-hidden="true">→</span></a>'
         for it in general[7] for a in [slug(it[0].split(" (")[0])] if a not in propios)
+    if sid == "superficies":
+        otros = '<div class="mini">' + "".join(
+            f'<a href="{ENLACE_DETALLE[a][0]}"><img src="{it[2]}" alt="" loading="lazy" width="120" height="120"><span>{it[0]}</span></a>'
+            for it in general[7] for a in [slug(it[0].split(" (")[0])] if a not in propios) + "</div>"
     cuerpo = f"""
 <nav class="migas contenedor" aria-label="Ruta"><ol><li><a href="index.html">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="{url_servicio(sid)}">{general[1]}</a></li><li aria-current="page">{nombre}</li></ol></nav>
 <section class="seccion pagina">
@@ -737,8 +770,8 @@ def pagina_detalle(archivo):
 <a class="btn" href="contacto.html?servicio={quote(nombre)}&amp;tipo={quote(general[5])}">Pedir cotización</a></div>
 {"".join(bloque(b) for b in bloques)}
 <div class="dos-col detalle-pie">
-<div><h2 class="h2-m">Qué enviar para cotizar</h2><ul class="lista-datos">{"".join(f"<li>{x}</li>" for x in enviar)}</ul><p class="texto-apoyo">Cotización en menos de 24 horas en días hábiles.</p></div>
-<div><h2 class="h2-m">Dónde estamos</h2><p>Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila.<br>Lunes a viernes de 8:30 a 18:00 y sábado de 9:00 a 14:30.</p><p class="rutas"><a href="https://maps.app.goo.gl/XFxXaTPZkXpVosyT8">Cómo llegar</a></p></div>
+<div><h2 class="h2-m">Información para cotizar</h2><ul class="lista-datos">{"".join(f"<li>{x}</li>" for x in enviar)}</ul><p class="texto-apoyo">Cotización en menos de 24 horas en días hábiles.</p></div>
+<div><h2 class="h2-m">Ubicación y horario</h2><p>Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila.<br>Lunes a viernes de 8:30 a 18:00 y sábado de 9:00 a 14:30.</p><p class="rutas"><a href="https://maps.app.goo.gl/XFxXaTPZkXpVosyT8">Cómo llegar</a></p></div>
 </div>
 <div class="otros-servicios"><h2 class="h2-m">{"Otros tratamientos de superficies" if sid == "superficies" else "Otros servicios de agua"}</h2>{otros}</div>
 </div>
@@ -762,7 +795,7 @@ def pagina_servicio(sid, nombre, img, unidad, desc, tipo, extra, items):
             return f'<div class="con-foto" id="{ancla}"><img src="{it[2]}" alt="" loading="lazy" width="120" height="120"><div><h2 class="h3">{it[0]}</h2><p>{it[1]}</p></div></div>'
         return f'<div id="{ancla}"><h2 class="h3">{it[0]}</h2><p>{it[1]}</p></div>'
     nota = f'<p class="texto-apoyo">{extra}</p>' if extra else ""
-    otros = "".join(f'<a class="fila" href="{url_servicio(x[0])}"><strong>{x[1]}</strong><span class="medio">{x[4]}</span><span class="flecha" aria-hidden="true">→</span></a>'
+    otros = "".join(f'<a class="fila con-img" href="{url_servicio(x[0])}"><img src="{x[2]}" alt="" loading="lazy" width="96" height="96"><strong>{x[1]}</strong><span class="medio">{x[4]}</span><span class="flecha" aria-hidden="true">→</span></a>'
                     for x in SERVICIOS if x[0] != sid)
     cuerpo = f"""
 <nav class="migas contenedor" aria-label="Ruta"><ol><li><a href="index.html">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li aria-current="page">{nombre}</li></ol></nav>
@@ -788,7 +821,6 @@ PAGINAS["servicios.html"] = ("Servicios industriales en Saltillo | Química Magn
 <div class="cats cats-3" id="categorias-servicio">
 """ + tarjetas_servicio() + """
 </div>
-<div class="directo"><h2 class="h3">Ir directo a</h2><ul>""" + "".join(f'<li><a href="{a}">{t}</a></li>' for t, a in DIRECTOS) + """</ul></div>
 </div>
 </section>
 """, None)
@@ -931,7 +963,8 @@ def main():
     DATOS["servicios"] = [{"id": sid, "pagina": url_servicio(sid), "nombre": nombre, "palabras": " ".join([nombre, _d] + [it[0] + " " + it[1] for it in items])} for sid, nombre, _i, _u, _d, _t, _e, items in SERVICIOS]
     DATOS["detalles"] = [{"pagina": a, "nombre": n, "palabras": w} for a, n, w in (
         ("pavonado.html", "Pavonado", "pavonado pavonar pavon"), ("zincado-galvanizado.html", "Zincado (galvanizado) y tropicalizado", "zincado galvanizado galvanizar galvanizada zinc tropicalizado tropicalizar cincado"),
-        ("pasivado.html", "Pasivado", "pasivado pasivar pasivacion"), ("analisis-de-agua.html", "Análisis de agua", "analisis laboratorio fisicoquimico microbiologico norma"),
+        ("pasivado.html", "Pasivado", "pasivado pasivar pasivacion"), ("decapado.html", "Decapado", "decapado decapar"), ("fosfatizado.html", "Fosfatizado", "fosfatizado fosfatado fosfatizar"),
+        ("despintado.html", "Despintado", "despintado despintar"), ("desengrasado.html", "Desengrasado", "desengrasado desengrasar"), ("analisis-de-agua.html", "Análisis de agua", "analisis laboratorio fisicoquimico microbiologico norma"),
         ("agua-destilada-osmosis-suavizada.html", "Agua destilada, de ósmosis y suavizada", "destilada suavizada pellet desmineralizada"))]
     # La política de seguridad solo permite conectarse al servicio de formularios cuando el envío directo está activo
     cab = RAIZ / "_headers"
