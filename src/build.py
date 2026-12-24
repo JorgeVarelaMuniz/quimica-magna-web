@@ -17,7 +17,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-24d"
+VERSION = "2026-12-24e"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -276,11 +276,7 @@ PAGINAS["index.html"] = ("Fábrica de productos químicos en Saltillo | Química
 <section class="seccion suave" aria-labelledby="t-serv">
 <div class="contenedor">
 <div class="cabeza"><h2 id="t-serv">Servicios industriales</h2></div>
-<div class="industrias tres">
-<a class="industria" href="tratamiento-de-superficies.html"><img src="assets/img/galvanizado.webp" alt="Línea de galvanizado" loading="lazy" width="725" height="336"><h3>Tratamiento de superficies</h3><p>Pavonado, zincado, tropicalizado, fosfatizado, decapado, pasivado, despintado y desengrasado.</p><span class="ir">Ver servicio<span class="va" aria-hidden="true">→</span></span></a>
-<a class="industria" href="limpieza-y-mantenimiento-industrial.html"><img src="assets/img/servicio-campo.webp" alt="Técnicos con equipo de protección revisando maquinaria" loading="lazy" width="192" height="268"><h3>Limpieza y mantenimiento</h3><p>Pisos, domos, ductos, intercambiadores, espacios confinados y comedores industriales.</p><span class="ir">Ver servicio<span class="va" aria-hidden="true">→</span></span></a>
-<a class="industria c-ag" href="tratamiento-de-aguas.html"><img src="assets/img/tratamiento-agua.webp" alt="Equipo de ósmosis inversa" loading="lazy" width="401" height="267"><h3>Tratamiento de aguas</h3><p>Análisis de laboratorio, equipos, pólizas de mantenimiento y agua de proceso.</p><span class="ir">Ver servicio<span class="va" aria-hidden="true">→</span></span></a>
-</div>
+<div class="cats cats-3">@@SERVICIOS@@</div>
 </div>
 </section>
 
@@ -619,9 +615,9 @@ def pagina_producto(p):
 </section>
 """ if specs else ""
     rel = [x for x in PRODUCTOS if x["linea"] == linea and x["id"] != p["id"]][:4]
-    relacionados = "".join(
-        f'<a class="fila" href="{url_producto(x["id"])}"><strong>{esc(x["nombre"])}</strong><span class="medio">{esc(x["descripcion"])}</span><span class="flecha" aria-hidden="true">→</span></a>' for x in rel
-    )
+    # El mismo renglón del catálogo, con "Ver producto" en vez de "Agregar" para no competir con el botón de esta página
+    relacionados = re.sub(r'<button class="btn btn-sec btn-chico"[^>]*data-agregar="([^"]+)">Agregar a cotización(<span class="sr">.*?</span>)</button>',
+                          lambda m: f'<a class="btn btn-sec btn-chico" href="{url_producto(m[1])}">Ver producto{m[2]}</a>', '<div class="prods fotos">' + "".join(fila_html(x, "h3", True) for x in rel) + "</div>")
     cuerpo = f"""<nav class="migas contenedor" aria-label="Ruta"><ol><li><a href="./">Inicio</a></li><li><a href="productos.html">Productos</a></li><li><a href="{url_linea(linea)}">{esc(linea)}</a></li><li aria-current="page">{esc(p["nombre"])}</li></ol></nav>
 <div class="contenedor" id="ficha" data-id="{esc(p["id"])}">
 <div class="ficha">
@@ -647,7 +643,7 @@ def pagina_producto(p):
 </div>
 </div>
 {datos_prod}<section class="seccion suave">
-<div class="contenedor"><h2 class="mb h2-m">Otros productos de {esc(linea)}</h2><div class="filas">{relacionados}</div>
+<div class="contenedor"><h2 class="mb h2-m">Otros productos de {esc(linea)}</h2><div class="resultados simple">{relacionados}</div>
 <p class="rutas"><a href="{url_linea(linea)}">Ver todos los de {esc(linea)}</a></p></div>
 </section>
 """
@@ -738,7 +734,7 @@ TEXTO_TARJETA = {"superficies": "Pavonado, zincado, tropicalizado, decapado, fos
 def tarjetas_servicio(sin=""):
     return "\n".join(
         f'<a class="cat" href="{url_servicio(sid)}" data-servicio="{sid}">'
-        f'<img src="{img}" alt="" width="400" height="300"><span class="cat-nombre">{nombre}</span>'
+        f'<span class="cat-foto"><img src="{img}" alt="" loading="lazy" width="400" height="300"></span><span class="cat-nombre">{nombre}</span>'
         f'<span class="cat-texto">{TEXTO_TARJETA.get(sid, desc)}</span><span class="cat-num">Ver {len(items)} {unidad}<span class="va" aria-hidden="true">→</span></span></a>'
         for sid, nombre, img, unidad, desc, tipo, extra, items in SERVICIOS if sid != sin)
 
@@ -858,13 +854,13 @@ def pagina_detalle(archivo):
                 f'<div><h2 class="h2-m" id="t-{ancla}">{enc}</h2><table class="specs"><tbody>{tabla}</tbody></table></div></section>')
     # Los demás servicios del mismo grupo, sin repetir los que ya se explican aquí
     propios = {b[0] for b in bloques} | {slug(nombre)} | {a for a, d in ENLACE_DETALLE.items() if d[0] == archivo}
-    otros = "".join(
-        f'<a class="fila" href="{ENLACE_DETALLE.get(a, (url_servicio(sid) + "#" + a,))[0]}"><strong>{it[0]}</strong><span class="medio">{it[1]}</span><span class="flecha" aria-hidden="true">→</span></a>'
-        for it in general[7] for a in [slug(it[0].split(" (")[0])] if a not in propios)
-    if sid == "superficies":
-        otros = '<div class="mini">' + "".join(
-            f'<a href="{ENLACE_DETALLE[a][0]}"><img src="{it[2]}" alt="" loading="lazy" width="120" height="120"><span>{it[0]}</span></a>'
-            for it in general[7] for a in [slug(it[0].split(" (")[0])] if a not in propios) + "</div>"
+    def destino(a):
+        return ENLACE_DETALLE.get(a, (url_servicio(sid) + "#" + a,))[0]
+    otros = '<div class="cats">' + "".join(
+        f'<a class="cat" href="{destino(a)}">'
+        + (f'<span class="cat-foto"><img class="entera" src="{it[2]}" alt="" loading="lazy" width="400" height="300"></span>' if len(it) > 2 else "")
+        + f'<span class="cat-nombre">{it[0]}</span><span class="cat-texto">{it[1]}</span><span class="cat-num">Ver detalles<span class="va" aria-hidden="true">→</span></span></a>'
+        for it in general[7] for a in [slug(it[0].split(" (")[0])] if a not in propios) + "</div>"
     cuerpo = f"""
 <nav class="migas contenedor" aria-label="Ruta"><ol><li><a href="./">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="{url_servicio(sid)}">{general[1]}</a></li><li aria-current="page">{nombre}</li></ol></nav>
 <section class="seccion pagina">
@@ -899,8 +895,7 @@ def pagina_servicio(sid, nombre, img, unidad, desc, tipo, extra, items):
             return f'<div class="con-foto{toca}" id="{ancla}"><img src="{it[2]}" alt="" loading="lazy" width="120" height="120"><div><h2 class="h3">{it[0]}</h2><p>{it[1]}</p></div></div>'
         return f'<div{(chr(32) + "class=" + chr(34) + "toca" + chr(34)) if toca else ""} id="{ancla}"><h2 class="h3">{it[0]}</h2><p>{it[1]}</p></div>'
     nota = f'<p class="texto-apoyo">{extra}</p>' if extra else ""
-    otros = "".join(f'<a class="fila con-img" href="{url_servicio(x[0])}"><img src="{x[2]}" alt="" loading="lazy" width="96" height="96"><strong>{x[1]}</strong><span class="medio">{x[4]}</span><span class="flecha" aria-hidden="true">→</span></a>'
-                    for x in SERVICIOS if x[0] != sid)
+    otros = f'<div class="cats cats-3">{tarjetas_servicio(sid)}</div>'
     cuerpo = f"""
 <nav class="migas contenedor" aria-label="Ruta"><ol><li><a href="./">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li aria-current="page">{nombre}</li></ol></nav>
 <section class="seccion pagina">
@@ -929,6 +924,9 @@ PAGINAS["servicios.html"] = ("Servicios industriales en Saltillo | Química Magn
 </div>
 </section>
 """, None)
+_i = list(PAGINAS["index.html"])
+_i[3] = _i[3].replace("@@SERVICIOS@@", tarjetas_servicio())
+PAGINAS["index.html"] = tuple(_i)
 for _s in SERVICIOS:
     PAGINAS[url_servicio(_s[0])] = pagina_servicio(*_s)
 for _a in DETALLES:
