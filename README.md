@@ -76,7 +76,7 @@ _headers                   Encabezados de seguridad para Netlify / Cloudflare Pa
 - **Categorías:** salen de las secciones del catálogo, con el nombre que usa el cliente al buscar (16 dic 2026): “Ácidos” del catálogo es **Ácidos y desoxidantes** (“decapante” también se entiende como quitar pintura, que está en Solventes); “Líneas de transportes” es **Cuidado automotriz** (el nombre que usa Mercado Libre México); **Refrigerantes de corte y antioxidantes** junta Refrigerantes de maquinado y Antioxidantes (“refrigerante” solo se confunde con el anticongelante o el gas del aire acondicionado); **Limpieza institucional** junta Aceites y ácidos, Shampoos, Aromas y Desinfectantes del sector institucional. Desengrasantes, Solventes, Aerosoles, Desinfectantes, Albercas y Químicos para tratamiento de agua (en el catálogo, “Productos industriales”) conservan su nombre. Los enlaces y direcciones con los nombres anteriores siguen funcionando.
 - **Presentaciones:** galón, porrón, tambo y contenedor (confirmado por la empresa el 15-dic-2026). El litro no se ofrece en el sitio: solo se vende en mostrador.
 - **Política, misión, visión y valores:** texto del catálogo 2026, tal cual.
-- **Fundación (2011), cotización en menos de 24 horas, sin precios, hoja de seguridad con la compra:** respuestas de la dirección.
+- **El año de fundación no se publica. Cotización en menos de 24 horas, sin precios, hoja de seguridad con la compra:** respuestas de la dirección.
 - **Certificados ISO:** los dos PDF de TÜV NORD.
 - **Redacción propia del sitio:** el titular de la portada (“Líder en soluciones químicas”, elegido por la dirección) y los textos cortos de cada categoría e industria, que resumen los productos que contienen.
 

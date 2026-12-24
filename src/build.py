@@ -17,7 +17,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-24n"
+VERSION = "2026-12-24o"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -100,7 +100,6 @@ ORGANIZACION = {
     ],
     "url": DOMINIO + "/",
     "logo": DOMINIO + "/assets/img/logo-qm.png",
-    "foundingDate": "2011",
     "email": "ventas@quimicamagna.com",
     "telephone": "+52 844 431 1127",
     "address": {
@@ -240,7 +239,7 @@ def formulario(con_necesidad=True, con_lista=False, ayuda="Por ejemplo: qué pro
 PAGINAS = {}
 
 PAGINAS["index.html"] = ("Fábrica de productos químicos en Saltillo | Química Magna",
- "Fábrica de productos químicos en Saltillo: desengrasantes, ácidos, solventes, desinfectantes y químicos para agua. Desde 2011, con ISO 9001:2015.",
+ "Fábrica de productos químicos en Saltillo: desengrasantes, ácidos, solventes, desinfectantes y químicos para agua. Con certificación ISO 9001:2015.",
  "", """
 <section class="hero oscura" aria-label="Presentación">
 <div class="hero-fotos" aria-hidden="true">
@@ -260,7 +259,7 @@ PAGINAS["index.html"] = ("Fábrica de productos químicos en Saltillo | Química
 </section>
 <div class="datos"><dl class="contenedor">
 <div><dt>Calidad</dt><dd>ISO 9001:2015, certificado por TÜV NORD<a href="nosotros.html#certificados">Ver certificado</a></dd></div>
-<div><dt>Trayectoria</dt><dd>Fabricando desde 2011</dd></div>
+<div><dt>Trayectoria</dt><dd>Certificados desde 2016</dd></div>
 <div><dt>Cotización</dt><dd>Respuesta en menos de 24 horas en días hábiles</dd></div>
 <div><dt>Entrega</dt><dd>Envíos por paquetería a otras ciudades; entrega en Saltillo, Ramos Arizpe y Monterrey</dd></div>
 </dl></div>
@@ -988,13 +987,13 @@ for _s in SERVICIOS:
 for _a in DETALLES:
     PAGINAS[_a] = pagina_detalle(_a)
 
-PAGINAS["nosotros.html"] = ("Nosotros: fabricantes en Saltillo desde 2011 | Química Magna",
- "Fabricantes de productos químicos para mantenimiento y limpieza industrial en Saltillo desde 2011, con sistema de gestión de calidad ISO 9001:2015.",
+PAGINAS["nosotros.html"] = ("Nosotros: fabricantes de químicos en Saltillo | Química Magna",
+ "Fabricantes de productos químicos para mantenimiento y limpieza industrial en Saltillo, con sistema de gestión de calidad ISO 9001:2015.",
  "nosotros.html", """
 <section class="seccion pagina">
 <div class="contenedor dos-col">
 <div class="pila"><h1>Química Magna de México</h1>
-<p class="lead">Desde 2011 fabricamos en Saltillo productos profesionales para el mantenimiento y la limpieza industrial, probados en la industria, el comercio y las instituciones.</p></div>
+<p class="lead">Fabricamos en Saltillo productos profesionales para el mantenimiento y la limpieza industrial, probados en la industria, el comercio y las instituciones.</p></div>
 <table class="specs arriba"><tbody>
 <tr><th scope="row">Razón social</th><td>Química Magna de México S.A. de C.V.</td></tr>
 <tr><th scope="row">Registro REPSE<span class="etq">Registro de la STPS para prestar servicios especializados</span></th><td>ARR3191/2024</td></tr>
@@ -1089,7 +1088,6 @@ PAGINAS["compras.html"] = ("Proveedor para plantas industriales en Saltillo | Qu
 <div><h2 class="h2-m">Datos de la empresa</h2><table class="specs"><tbody>
 <tr><th scope="row">Razón social</th><td>Química Magna de México S.A. de C.V.</td></tr>
 <tr><th scope="row">Planta</th><td>Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila.</td></tr>
-<tr><th scope="row">Fabricante desde</th><td>2011</td></tr>
 <tr><th scope="row">Certificación</th><td>ISO 9001:2015, por TÜV NORD. <a href="assets/docs/certificado-iso-9001-saltillo.pdf">Ver certificado (PDF)</a></td></tr>
 <tr><th scope="row">Registro REPSE</th><td>ARR3191/2024, para servicios especializados dentro de su planta.</td></tr>
 <tr><th scope="row">Documentos para alta</th><td>Constancia de situación fiscal y opinión de cumplimiento, a solicitud en <a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a></td></tr>
