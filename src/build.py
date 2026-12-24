@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-23f"
+VERSION = "2026-12-23g"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -620,12 +620,12 @@ ANTES_DESPUES = ('<div class="antes-despues"><h3>Antes y después de una limpiez
 
 # Página de cada servicio: archivo, título para Google (60 caracteres o menos), h1 y descripción para Google
 PAGINA_SERVICIO = {
-    "superficies": ("tratamiento-de-superficies.html", "Pavonado, zincado y galvanizado en Saltillo | Química Magna", "Tratamiento de superficies en Saltillo",
+    "superficies": ("tratamiento-de-superficies.html", "Tratamiento de superficies en Saltillo | Química Magna", "Tratamiento de superficies en Saltillo",
         "Pavonado, zincado (galvanizado), tropicalizado, fosfatizado, pasivado, decapado y más tratamientos para piezas metálicas en Saltillo. Pida su cotización."),
     "mantenimiento": ("limpieza-y-mantenimiento-industrial.html", "Limpieza industrial en Saltillo | Química Magna", "Limpieza y mantenimiento industrial en Saltillo",
         "Limpieza de pisos, domos, ductos, derrames y espacios confinados, y mantenimiento de equipos y comedores industriales en Saltillo. Registro REPSE."),
-    "aguas": ("tratamiento-de-aguas.html", "Análisis de agua en Saltillo | Química Magna", "Tratamiento y análisis de agua en Saltillo",
-        "Laboratorio de análisis fisicoquímicos y microbiológicos de agua en Saltillo, equipos para plantas tratadoras, pólizas de mantenimiento y agua de proceso."),
+    "aguas": ("tratamiento-de-aguas.html", "Tratamiento de agua en Saltillo | Química Magna", "Tratamiento de aguas en Saltillo",
+        "Equipos e instalación para plantas tratadoras de agua, pólizas de mantenimiento, análisis de laboratorio y agua de proceso en Saltillo. Pida su cotización."),
 }
 
 
@@ -641,11 +641,103 @@ def tarjetas_servicio(sin=""):
         for sid, nombre, img, unidad, desc, tipo, extra, items in SERVICIOS if sid != sin)
 
 
+# Página propia para los servicios que más se buscan (23 dic 2026). En el estudio de Whitespark 2026, tener una página por
+# servicio es el factor n.º 1 en los resultados locales de Google. Todo sale del catálogo 2026 y de los textos ya aprobados;
+# lo que falta (tamaño máximo, tiempos, toma de muestras) está en las preguntas Q88 a Q91.
+# archivo: (servicio general, nombre, título, descripción para Google, h1, entrada, bloques, qué enviar)
+# Cada bloque: (ancla, encabezado, foto o None, renglones)
+_PIEZAS = ["Qué pieza es y de qué material.", "Medidas y peso aproximados.", "Cuántas piezas son.", "Una foto o un plano, si lo tiene. Puede mandarlo por WhatsApp."]
+DETALLES = {
+    "pavonado.html": ("superficies", "Pavonado", "Pavonado de acero en Saltillo | Química Magna",
+        "Pavonado de piezas de hierro y acero al carbón en Saltillo: acabado negro azulado que mejora el aspecto y evita la corrosión. Pida su cotización.",
+        "Pavonado en Saltillo", "Acabado negro azulado para piezas de hierro o acero al carbón. Mejora el aspecto y evita la corrosión.", [
+            ("proceso", "Cómo es el pavonado", ("assets/img/serv/pavonado.webp", 267, 231, "Piezas de acero pavonadas"), [
+                ("Tipo de proceso", "Termoquímico."),
+                ("Cómo se hace", "Las piezas se ponen en contacto con sales a temperaturas elevadas. Así se forma una capa superficial de óxido abrillantado."),
+                ("Para qué material", "Hierro o acero al carbón."),
+                ("Cómo queda", "Negro azulado, con acabado decorativo."),
+                ("Para qué sirve", "Mejora el aspecto de la pieza y evita la corrosión.")])], _PIEZAS),
+    "zincado-galvanizado.html": ("superficies", "Zincado y tropicalizado", "Galvanizado y tropicalizado en Saltillo | Química Magna",
+        "Zincado (galvanizado) y tropicalizado de piezas metálicas en Saltillo para protegerlas de la corrosión, también en exteriores. Pida su cotización.",
+        "Zincado (galvanizado) y tropicalizado en Saltillo", "Protección contra la corrosión para piezas de acero. El tropicalizado agrega un sellado para piezas expuestas en exteriores.", [
+            ("zincado", "Zincado (galvanizado)", ("assets/img/serv/zincado.webp", 240, 232, "Piezas de acero zincadas"), [
+                ("Qué es", "Un depósito de zinc sobre la pieza."),
+                ("Cómo queda", "Con apariencia brillante."),
+                ("Para qué sirve", "Protege el acero de la corrosión.")]),
+            ("tropicalizado", "Tropicalizado", ("assets/img/serv/tropicalizado.webp", 247, 427, "Piezas tropicalizadas"), [
+                ("Qué es", "Un sellado final sobre la base de galvanizado."),
+                ("Cómo se hace", "Por inmersión, en un proceso de electrolitos con composición química controlada."),
+                ("Para qué sirve", "Es muy resistente al agua. Se usa en piezas expuestas en exteriores.")])], _PIEZAS),
+    "pasivado.html": ("superficies", "Pasivado", "Pasivado de acero en Saltillo | Química Magna",
+        "Pasivado de acero inoxidable y limpieza química con pasivado de tubería de acero al carbón en Saltillo. Pida su cotización.",
+        "Pasivado en Saltillo", "Limpieza química que quita la contaminación de la superficie del acero.", [
+            ("acero-inoxidable", "Pasivado de acero inoxidable", ("assets/img/serv/pasivado.webp", 374, 389, "Piezas de acero inoxidable pasivadas"), [
+                ("Qué quita", "La contaminación metálica de la superficie."),
+                ("Para qué sirve", "Regenera la capa pasiva del acero inoxidable.")]),
+            ("tuberia", "Pasivado de tubería de acero al carbón", None, [
+                ("Qué quita", "Residuos orgánicos e inorgánicos, viruta, productos de corrosión, incrustaciones y aceites."),
+                ("Cómo se hace", "Con sustancias químicas, como inhibidores de corrosión, inhibidores de incrustaciones y soluciones decapantes, sobre la superficie o a través del fluido."),
+                ("Para qué sirve", "Evita que esos residuos contaminen el producto final o afecten el desempeño de tuberías y equipos.")])],
+        ["Qué pieza, equipo o tubería es y de qué material.", "Medidas aproximadas: largo y diámetro, si es tubería.", "Cuántas piezas o metros son.", "Una foto o un plano, si lo tiene. Puede mandarlo por WhatsApp."]),
+    "analisis-de-agua.html": ("aguas", "Análisis de agua", "Análisis de agua en Saltillo | Química Magna",
+        "Laboratorio de análisis fisicoquímicos y microbiológicos de agua en Saltillo, con los parámetros de NOM-001, NOM-002, NOM-003 y NOM-127. Pida su cotización.",
+        "Análisis de agua en Saltillo", "Análisis fisicoquímicos y microbiológicos de agua. También analizamos muestras de procesos industriales.", [
+            ("normas", "Qué norma necesita", None, [
+                ("NOM-001-SEMARNAT", "Descargas de aguas residuales en ríos, lagos y otros cuerpos de agua nacionales."),
+                ("NOM-002-SEMARNAT", "Descargas de aguas residuales al alcantarillado urbano o municipal."),
+                ("NOM-003-SEMARNAT", "Aguas residuales tratadas que se reúsan en servicios al público."),
+                ("NOM-127-SSA1", "Agua para uso y consumo humano.")])],
+        ["De dónde viene el agua: pozo, red, descarga o proceso.", "Qué norma o qué parámetros necesita. Si no lo sabe, díganos para qué es el análisis.", "Cuántas muestras son.", "Para cuándo lo necesita. El tiempo de entrega depende del análisis."]),
+}
+ENLACE_DETALLE = {"pavonado": ("pavonado.html", "Más sobre el pavonado"), "zincado": ("zincado-galvanizado.html#zincado", "Más sobre el zincado"),
+                  "tropicalizado": ("zincado-galvanizado.html#tropicalizado", "Más sobre el tropicalizado"), "pasivado": ("pasivado.html", "Más sobre el pasivado"),
+                  "analisis-de-laboratorio": ("analisis-de-agua.html", "Más sobre el análisis de agua")}
+
+
+def pagina_detalle(archivo):
+    sid, nombre, titulo, meta, h1, entrada, bloques, enviar = DETALLES[archivo]
+    general = next(x for x in SERVICIOS if x[0] == sid)
+
+    def bloque(b):
+        ancla, enc, foto, filas = b
+        fig = (f'<figure class="foto-serv"><img src="{foto[0]}" alt="{foto[3]}" width="{foto[1]}" height="{foto[2]}"></figure>' if foto else "")
+        tabla = "".join(f'<tr><th scope="row">{a}</th><td>{t}</td></tr>' for a, t in filas)
+        return (f'<section class="detalle{" con-foto" if foto else ""}" id="{ancla}" aria-labelledby="t-{ancla}">{fig}'
+                f'<div><h2 class="h2-m" id="t-{ancla}">{enc}</h2><table class="specs"><tbody>{tabla}</tbody></table></div></section>')
+    # Los demás servicios del mismo grupo, sin repetir los que ya se explican aquí
+    propios = {b[0] for b in bloques} | {slug(nombre)} | ({"analisis-de-laboratorio"} if sid == "aguas" else set())
+    otros = "".join(
+        f'<a class="fila" href="{ENLACE_DETALLE.get(a, (url_servicio(sid) + "#" + a,))[0]}"><strong>{it[0]}</strong><span class="medio">{it[1]}</span><span class="flecha" aria-hidden="true">→</span></a>'
+        for it in general[7] for a in [slug(it[0].split(" (")[0])] if a not in propios)
+    cuerpo = f"""
+<nav class="migas contenedor" aria-label="Ruta"><ol><li><a href="index.html">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="{url_servicio(sid)}">{general[1]}</a></li><li aria-current="page">{nombre}</li></ol></nav>
+<section class="seccion pagina">
+<div class="contenedor">
+<div class="panel-cab"><div class="pila"><h1>{h1}</h1><p class="lead">{entrada}</p></div>
+<a class="btn" href="contacto.html?servicio={quote(nombre)}&amp;tipo={quote(general[5])}">Pedir cotización</a></div>
+{"".join(bloque(b) for b in bloques)}
+<div class="dos-col detalle-pie">
+<div><h2 class="h2-m">Qué enviar para cotizar</h2><ul class="lista-datos">{"".join(f"<li>{x}</li>" for x in enviar)}</ul><p class="texto-apoyo">Cotización en menos de 24 horas en días hábiles.</p></div>
+<div><h2 class="h2-m">Dónde estamos</h2><p>Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila.<br>Lunes a viernes de 8:30 a 18:00 y sábado de 9:00 a 14:30.</p><p class="rutas"><a href="https://maps.app.goo.gl/XFxXaTPZkXpVosyT8">Cómo llegar</a></p></div>
+</div>
+<div class="otros-servicios"><h2 class="h2-m">{"Otros tratamientos de superficies" if sid == "superficies" else "Otros servicios de agua"}</h2>{otros}</div>
+</div>
+</section>
+"""
+    ld = [migas_ld(("Inicio", ""), ("Servicios", "servicios.html"), (general[1], url_servicio(sid)), (nombre, archivo)),
+          {"@context": "https://schema.org", "@type": "Service", "name": nombre, "description": entrada, "url": DOMINIO + "/" + archivo,
+           "areaServed": {"@type": "City", "name": "Saltillo"}, "provider": {"@id": ORGANIZACION["@id"]} if "@id" in ORGANIZACION else {"@type": "LocalBusiness", "name": ORGANIZACION["name"], "url": DOMINIO + "/"}}]
+    return (titulo, meta, archivo, cuerpo, ld)
+
+
 def pagina_servicio(sid, nombre, img, unidad, desc, tipo, extra, items):
     archivo, titulo, h1, meta = PAGINA_SERVICIO[sid]
 
     def item(it):
         ancla = slug(it[0].split(" (")[0])  # "Zincado (galvanizado)" → #zincado
+        if ancla in ENLACE_DETALLE:
+            a, texto = ENLACE_DETALLE[ancla]
+            it = (it[0], it[1] + f'</p><p class="mas"><a href="{a}">{texto} <span aria-hidden="true">→</span></a>') + tuple(it[2:])
         if len(it) > 2:  # con foto propia: miniatura a la izquierda
             return f'<div class="con-foto" id="{ancla}"><img src="{it[2]}" alt="" loading="lazy" width="120" height="120"><div><h2 class="h3">{it[0]}</h2><p>{it[1]}</p></div></div>'
         return f'<div id="{ancla}"><h2 class="h3">{it[0]}</h2><p>{it[1]}</p></div>'
@@ -681,6 +773,8 @@ PAGINAS["servicios.html"] = ("Servicios industriales en Saltillo | Química Magn
 """, None)
 for _s in SERVICIOS:
     PAGINAS[url_servicio(_s[0])] = pagina_servicio(*_s)
+for _a in DETALLES:
+    PAGINAS[_a] = pagina_detalle(_a)
 
 PAGINAS["nosotros.html"] = ("Nosotros: fabricantes en Saltillo desde 2011 | Química Magna",
  "Fabricantes de productos químicos para mantenimiento y limpieza industrial en Saltillo desde 2011, con sistema de gestión de calidad ISO 9001:2015.",
@@ -826,13 +920,13 @@ def main():
             (r"^pdf/", "productos.html"),
             (r"^tratamientos-de-agua/?$", url_servicio("aguas")),
             # Cada tratamiento viejo llega a su lugar dentro de la página nueva
-            (r"^tratamiento-de-superficies/pavonado", url_servicio("superficies") + "#pavonado"),
-            (r"^tratamiento-de-superficies/galvanizado", url_servicio("superficies") + "#zincado"),
-            (r"^tratamiento-de-superficies/tropicalizado", url_servicio("superficies") + "#tropicalizado"),
-            (r"^tratamiento-de-superficies/pasivado", url_servicio("superficies") + "#pasivado"),
+            (r"^tratamiento-de-superficies/pavonado", "pavonado.html"),
+            (r"^tratamiento-de-superficies/galvanizado", "zincado-galvanizado.html"),
+            (r"^tratamiento-de-superficies/tropicalizado", "zincado-galvanizado.html#tropicalizado"),
+            (r"^tratamiento-de-superficies/pasivado", "pasivado.html"),
             (r"^tratamiento-de-superficies/", url_servicio("superficies")),
             (r"^servicios-especializados/?$", url_servicio("mantenimiento")),
-            (r"^servicios-industriales/Laboratorio", url_servicio("aguas")),
+            (r"^servicios-industriales/Laboratorio", "analisis-de-agua.html"),
             (r"^servicios-industriales/", url_servicio("mantenimiento")),
             (r"^linea-de-transportes\.html$", "cuidado-automotriz.html"),
             (r"^refrigerantes-y-antioxidantes\.html$", "refrigerantes-de-corte-y-antioxidantes.html"),
@@ -855,7 +949,7 @@ def main():
         if viejo.name not in paginas:
             viejo.unlink()
     for archivo, (titulo, desc, ruta, cuerpo, datos, *resto) in paginas.items():
-        activo = archivo if archivo in dict(NAV) else ("productos.html" if archivo.startswith("producto") or archivo in CATALOGO else "servicios.html" if archivo in [v[0] for v in PAGINA_SERVICIO.values()] else "")
+        activo = archivo if archivo in dict(NAV) else ("productos.html" if archivo.startswith("producto") or archivo in CATALOGO else "servicios.html" if archivo in DETALLES or archivo in [v[0] for v in PAGINA_SERVICIO.values()] else "")
         html = head(titulo, desc, ruta, datos) + encabezado(activo) + cuerpo + pie(*resto)
         # Un solo acceso a WhatsApp por pantalla: sin botón flotante donde la página ya trae el suyo
         if archivo in ("cotizacion.html", "contacto.html") or "Preguntar por WhatsApp" in cuerpo:

@@ -633,3 +633,19 @@ a[target="_blank"]:not(.btn):not(.whats-flotante)::after { content: " \2197"; co
   .fabrica .indice { margin-top: 4px; }
   .fabrica .indice ul { columns: auto; display: flex; flex-wrap: wrap; gap: 2px 18px; }
 }
+
+/* Página propia de un servicio (pavonado, zincado, pasivado, análisis de agua) */
+.detalle { padding: 32px 0; border-top: 2px solid var(--regla); scroll-margin-top: 170px; }
+.detalle .h2-m { margin-bottom: 14px; }
+.detalle .specs { max-width: 820px; }
+.detalle .specs tr:first-child th, .detalle .specs tr:first-child td { border-top: 1px solid var(--linea-2); }
+@media (min-width: 760px) { .detalle.con-foto { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 0 56px; align-items: start; } }
+.foto-serv { margin: 0 0 20px; background: var(--fondo-foto); border-radius: var(--radio); display: grid; place-items: center; padding: 20px; }
+/* Las fotos son chicas: no se agrandan más allá de su tamaño real */
+.foto-serv img { display: block; width: auto; height: auto; max-width: 100%; max-height: 240px; object-fit: contain; }
+.detalle-pie { padding-top: 32px; border-top: 2px solid var(--regla); }
+.detalle-pie .h2-m { margin-bottom: 14px; }
+.detalle-pie .rutas { margin-top: 12px; }
+.lista-datos { margin: 0 0 16px; padding-left: 20px; }
+.lista-datos li { padding: 4px 0; }
+.temas .mas { font-size: 15px; font-weight: 600; }
