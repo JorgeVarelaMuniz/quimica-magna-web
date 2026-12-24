@@ -17,7 +17,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-24s"
+VERSION = "2026-12-24t"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -331,8 +331,13 @@ def h1_linea(n):
     return TITULO_LINEA.get(n, n)
 
 
+# Título solo para Google cuando la gente busca el producto con otra palabra (sugerencias de Google México, 24 dic 2026):
+# "aceite soluble para maquinado / torno / corte" se busca más que "refrigerante soluble". Es el mismo producto: aceite que se emulsiona en agua.
+TITULO_GOOGLE = {"Refrigerantes de corte y antioxidantes": "Refrigerantes de corte y aceite soluble"}
+
+
 def titulo_linea(n):
-    return f'{h1_linea(n)} en Saltillo | Química Magna'
+    return f'{TITULO_GOOGLE.get(n, h1_linea(n))} en Saltillo | Química Magna'
 
 
 def h1_industria(k):
@@ -528,7 +533,7 @@ TIPO_PRODUCTO = {
     "magno-bright-fc-plus": "limpiador de aluminio",
     "magno-clean-inox": "abrillantador de metales",
     "nital-5": "solución para ataque de metales",
-    "magno-coolant-sm": "aceite emulsificable de corte",
+    "magno-coolant-sm": "aceite soluble para corte",
     "magno-coolant-smd02": "refrigerante semisintético",
     "magno-coolant-alc-1-em": "aceite para mecanizado",
     "magno-coolant-s": "refrigerante para esmerilado",
@@ -541,7 +546,7 @@ TIPO_PRODUCTO = {
     "antiox-t1-magno": "inhibidor de corrosión",
     "agua-glicol-magno": "fluido térmico",
     "aflojatodo-magno": "lubricante penetrante",
-    "dielectrol-28": "solvente para equipo eléctrico",
+    "dielectrol-28": "solvente dieléctrico industrial",
     "magno-tronick": "solvente para electrónica",
     "removedor-mk3": "quita adhesivos y barniz",
     "magno-roll-f1": "brillo para tableros y llantas",
@@ -808,7 +813,7 @@ DETALLES = {
         ["Tipo de pieza, equipo o tubería, y material.", "Medidas aproximadas. En tubería, largo y diámetro.", "Cantidad de piezas o de metros.", "Fotografía o plano, si lo tiene. Puede enviarlo por WhatsApp."]),
     # Catálogo 2026, págs. 33 y 34. En decapado, además, el texto que la empresa tenía en su sitio anterior (limpieza de piezas
     # metálicas). El renglón "Uso habitual" es conocimiento general del proceso: falta que la empresa lo confirme (Q96).
-    "decapado.html": ("superficies", "Decapado", "Decapado de piezas metálicas en Saltillo | Química Magna",
+    "decapado.html": ("superficies", "Decapado", "Decapado de metales en Saltillo | Química Magna",
         "Decapado químico en Saltillo para eliminar óxido, escoria, impurezas o recubrimientos de piezas metálicas. Pida su cotización.",
         "Decapado", "Tratamiento químico que elimina impurezas o recubrimientos de las piezas metálicas.", [
             ("proceso", "Características del decapado", ("assets/img/serv/decapado.webp", 335, 313, "Disco metálico, mitad con óxido y mitad decapado"), [
@@ -816,7 +821,7 @@ DETALLES = {
                 ("Proceso", "Depende de la pieza. Puede iniciar con un desengrasado y continuar con una solución química llamada decapante."),
                 ("Uso habitual", "Preparar la superficie antes de un recubrimiento, como el zincado o la pintura."),
                 ("Nombre en inglés", "Pickling.")])], _PIEZAS),
-    "fosfatizado.html": ("superficies", "Fosfatizado", "Fosfatizado de piezas metálicas en Saltillo | Química Magna",
+    "fosfatizado.html": ("superficies", "Fosfatizado", "Fosfatizado de metales en Saltillo | Química Magna",
         "Fosfatizado de piezas metálicas en Saltillo: barrera química contra la corrosión que aumenta la adherencia de la pintura. Pida su cotización.",
         "Fosfatizado", "Barrera química contra la corrosión que además aumenta la adherencia de la pintura.", [
             ("proceso", "Características del fosfatizado", ("assets/img/serv/fosfatizado.webp", 470, 470, "Pieza metálica fosfatizada"), [
