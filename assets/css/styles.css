@@ -460,10 +460,11 @@ a.fila:hover { background: var(--resalte); box-shadow: -12px 0 0 var(--resalte),
 .cats-t { margin: 0 0 var(--e-titulo); }
 .propia .cats-t { margin-top: var(--e-bloque); }
 /* En la página de una categoría o industria no se repite la que ya se está viendo */
-.propia .cat[aria-current="true"], .propia .chip[aria-current="page"] { display: none; }
+.propia .cat[aria-current="true"] { display: none; }
 .cat span { display: block; }
 .cat span span { display: inline; }
-.cat-nombre { font: 700 var(--t3)/1.15 var(--titulo); font-stretch: 90%; color: var(--texto); margin-top: 12px; padding-top: 10px; border-top: 3px solid var(--titulos); }
+.cat-nombre { font: 700 var(--t3)/1.15 var(--titulo); font-stretch: 90%; color: var(--texto); margin-top: 12px; padding-top: 10px; border-top: 3px solid var(--c, var(--titulos)); }
+@media (min-width: 900px) { .cats.inds { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .cat-texto { font-size: 14px; line-height: 1.45; color: var(--texto-suave); margin-top: 6px; }
 .cat-num { margin-top: 8px; color: var(--enlace); font-weight: 600; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
 .cat:hover { color: inherit; }
@@ -690,9 +691,7 @@ a.fila:active { background: var(--resalte); box-shadow: -12px 0 0 var(--resalte)
 /* Portada: categorías como botones, debajo de las industrias */
 .por-categoria { margin-top: var(--e-bloque); }
 .por-categoria h2 { margin-bottom: var(--e-titulo); }
-.por-categoria .chip { padding: 0 18px; }
-.por-categoria .chip::before { display: none; }
-@media (max-width: 600px) { .por-categoria .chips { gap: 8px; } .por-categoria .chip { padding: 0 14px; font-size: 14px; } }
+
 /* Otros servicios, con su foto */
 .fila.con-img { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 2px 20px; padding: 14px 0; }
 .fila.con-img img { grid-row: 1 / span 2; width: 96px; height: 72px; object-fit: cover; border-radius: var(--radio); background: var(--resalte); }

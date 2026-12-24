@@ -17,7 +17,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-24b"
+VERSION = "2026-12-24c"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -274,7 +274,7 @@ PAGINAS["index.html"] = ("Fábrica de productos químicos en Saltillo | Química
 <a class="industria c-al" href="industria-alimenticia.html"><img src="assets/img/ind-alimenticia.webp" alt="Tanques y tuberías de acero inoxidable" loading="lazy" width="800" height="600"><h3>Alimenticia</h3><p>Limpiadores y desinfectantes: yodados, clorados, detergentes y lavatrastes.</p><span class="ir">Ver productos<span class="va" aria-hidden="true">→</span></span></a>
 <a class="industria c-in" href="industria-institucional.html"><img src="assets/img/ind-institucional.webp" alt="Pasillo de un edificio con el piso limpio" loading="lazy" width="800" height="600"><h3>Institucional</h3><p>Limpieza de oficinas e instituciones: desinfectantes, ceras, shampoos y aromas.</p><span class="ir">Ver productos<span class="va" aria-hidden="true">→</span></span></a>
 </div>
-<div class="por-categoria"><h2>Productos por categoría</h2><div class="chips">@@LISTA@@</div></div>
+<div class="por-categoria"><h2>Productos por categoría</h2><div class="cats">@@LISTA@@</div></div>
 </div>
 </section>
 
@@ -391,16 +391,31 @@ def lista_html(lista, h, omitir=""):
     return '<div class="prods fotos">' + "".join(fila_html(p, h, iguales, omitir) for p in lista) + "</div>"
 
 
+def tarjeta_linea(n, actual=""):
+    """Una categoría con su foto. La misma tarjeta en Inicio, en Productos y al final de cada categoría o industria."""
+    c = DATOS["lineas"][n]
+    return (f'<a class="cat" href="{url_linea(n)}" data-linea="{esc(n)}" aria-current="{"true" if n == actual else "false"}">'
+            f'<span class="cat-foto"><img{ENTERA if c.get("ajuste") == "entera" else ""} src="{esc(c["img"])}" alt="" loading="lazy" width="400" height="300">'
+            f'<span class="cat-cuantos">{cuantos(len(de_linea(n)))}</span></span><span class="cat-nombre">{esc(n)}</span>'
+            f'<span class="cat-texto">{esc(c["texto"])}</span><span class="cat-num">Ver categoría<span class="va" aria-hidden="true">→</span></span></a>')
+
+
+FOTO_INDUSTRIA = {"mm": "ind-metalmecanica", "au": "ind-automotriz", "al": "ind-alimenticia", "in": "ind-institucional"}
+
+
+def tarjeta_industria(k, actual=""):
+    """Una industria con su foto: igual que una categoría, con la línea del color de la industria."""
+    n = sum(1 for p in PRODUCTOS if k in p["industrias"])
+    return (f'<a class="cat c-{k}" href="{url_industria(k)}" data-industria="{k}" aria-current="{"true" if k == actual else "false"}">'
+            f'<span class="cat-foto"><img src="assets/img/{FOTO_INDUSTRIA[k]}.webp" alt="" loading="lazy" width="400" height="300">'
+            f'<span class="cat-cuantos">{cuantos(n)}</span></span><span class="cat-nombre">{esc(DATOS["industrias"][k]["nombre"])}</span>'
+            f'<span class="cat-texto">{esc(TEXTO_INDUSTRIA[k])}</span><span class="cat-num">Ver productos<span class="va" aria-hidden="true">→</span></span></a>')
+
+
 def catalogo_html(linea="", industria=""):
     """Cuerpo del catálogo. Sin argumentos es productos.html; con una categoría o industria, su página propia con la lista ya escrita."""
-    tarjetas = "".join(
-        f'<a class="cat" href="{url_linea(n)}" data-linea="{esc(n)}" aria-current="{"true" if n == linea else "false"}">'
-        f'<span class="cat-foto"><img{ENTERA if c.get("ajuste") == "entera" else ""} src="{esc(c["img"])}" alt="" loading="lazy" width="400" height="300">'
-        f'<span class="cat-cuantos">{cuantos(len(de_linea(n)))}</span></span><span class="cat-nombre">{esc(n)}</span>'
-        f'<span class="cat-texto">{esc(c["texto"])}</span><span class="cat-num">Ver categoría<span class="va" aria-hidden="true">→</span></span></a>'
-        for n, c in DATOS["lineas"].items())
-    chips = "".join(f'<a class="chip c-{k}" href="{url_industria(k)}" data-industria="{k}"{" aria-current=" + chr(34) + "page" + chr(34) if k == industria else ""}>{esc(v["nombre"])}</a>'
-                    for k, v in DATOS["industrias"].items() if any(k in p["industrias"] for p in PRODUCTOS))
+    tarjetas = "".join(tarjeta_linea(n, linea) for n in DATOS["lineas"])
+    chips = "".join(tarjeta_industria(k, industria) for k in DATOS["industrias"] if any(k in p["industrias"] for p in PRODUCTOS))
     resultados, marca = "", ""
     h1 = h1_linea(linea) if linea else h1_industria(industria) if industria else H1_PRODUCTOS
     # Página de una categoría o industria: mismo acomodo que la de un servicio (ruta, título, entrada, contenido y, al final, lo demás)
@@ -439,7 +454,7 @@ def catalogo_html(linea="", industria=""):
 <div class="cabeza col"><h1 id="t-pagina">{esc(h1)}</h1>{f'<p class="lead" id="t-entrada">{esc(entrada)}</p>' if propia else ""}</div>
 {resultados_div if propia else ""}<h2 class="h2-m cats-t" id="t-cat">{"Otras categorías" if linea else "Elija una categoría"}</h2>
 <div class="cats" id="categorias">{tarjetas}</div>
-<div class="rutas por-industria"><h2 class="h2-m" id="t-inds">{"Otras industrias" if industria else "Elija una industria"}</h2><div class="chips">{chips}</div></div>
+<div class="rutas por-industria"><h2 class="h2-m" id="t-inds">{"Otras industrias" if industria else "Elija una industria"}</h2><div class="cats inds" id="industrias">{chips}</div></div>
 {"" if propia else resultados_div}{sin_js}</div>
 </section>
 """
@@ -459,7 +474,7 @@ def lista_ld(nombre, lista):
 # La portada enlaza a las categorías por su nombre completo
 _i = list(PAGINAS["index.html"])
 _i[3] = (_i[3].replace("@@NUM@@", str(len(PRODUCTOS))).replace("@@CATS@@", str(len(DATOS["lineas"])))
-         .replace("@@LISTA@@", "".join(f'<a class="chip" href="{url_linea(n)}">{esc(n)}</a>' for n in DATOS["lineas"])))
+         .replace("@@LISTA@@", "".join(tarjeta_linea(n) for n in DATOS["lineas"])))
 PAGINAS["index.html"] = tuple(_i)
 
 PAGINAS["productos.html"] = (TITULO_PRODUCTOS,
