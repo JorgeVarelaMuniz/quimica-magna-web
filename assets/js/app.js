@@ -699,14 +699,14 @@
     var zonas = Array.prototype.filter.call(document.querySelectorAll(".datos dl > div, .pie a, .pie span, .pie p, .pie h2, .pie h3"), function (z) { return !w.contains(z) && z !== w; });
     if (!zonas.length) return;
     /* En computadora el letrero completo solo se ve al llegar; al bajar, o si taparía texto, queda el puro círculo en la orilla */
-    var textos = document.querySelectorAll("main p, main h2, main h3, main h4, main a, main button, main li");
+    function textos() { return document.querySelectorAll("main p, main h1, main h2, main h3, main h4, main a, main button, main li, main dt, main dd, main th, main td, main input, main select, main textarea"); }
     function encima(r, l) { return Array.prototype.some.call(l, function (z) { var q = z.getBoundingClientRect(); return q.width && r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top; }); }
     var pendiente = false;
     function revisar() {
       pendiente = false;
       w.classList.remove("apartado");
       if (window.scrollY > 120) w.classList.add("corto");
-      else { w.classList.remove("corto"); if (encima(w.getBoundingClientRect(), textos)) w.classList.add("corto"); }
+      else { w.classList.remove("corto"); if (encima(w.getBoundingClientRect(), textos())) w.classList.add("corto"); }
       if (encima(w.getBoundingClientRect(), zonas) && document.activeElement !== w) w.classList.add("apartado");
     }
     function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(revisar); } }
