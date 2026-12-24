@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-23k"
+VERSION = "2026-12-23l"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -90,6 +90,11 @@ ORGANIZACION = {
     "openingHoursSpecification": [
         {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:30", "closes": "18:00"},
         {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "14:30"},
+    ],
+    # Días cerrados, iguales a los de la ficha de Google (23 dic 2026). Abre y cierra 00:00 = cerrado todo el día
+    "specialOpeningHoursSpecification": [
+        {"@type": "OpeningHoursSpecification", "validFrom": d, "validThrough": d, "opens": "00:00", "closes": "00:00"}
+        for d in ("2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01", "2027-02-01", "2027-03-15", "2027-05-01", "2027-09-16", "2027-11-15")
     ],
     "url": DOMINIO + "/",
     "logo": DOMINIO + "/assets/img/logo-qm.png",
@@ -876,7 +881,7 @@ PAGINAS["contacto.html"] = ("Contacto: teléfono, WhatsApp y dirección | Quími
 <tr><th scope="row">Correo</th><td><a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a></td></tr>
 <tr><th scope="row">Redes sociales</th><td><a href="https://www.instagram.com/qmm_saltillo/">Instagram</a><br><a href="https://www.facebook.com/p/Qu%C3%ADmica-Magna-de-M%C3%A9xico-100026671777800/">Facebook</a></td></tr>
 <tr><th scope="row">Entregas</th><td>Enviamos por paquetería a otras ciudades.<br>En Saltillo, Ramos Arizpe y Monterrey hacemos la entrega.</td></tr>
-<tr><th scope="row">Horario</th><td>Lunes a viernes 8:30–18:00<br>Sábado 9:00–14:30</td></tr>
+<tr><th scope="row">Horario</th><td>Lunes a viernes 8:30–18:00<br>Sábado 9:00–14:30<br>Cerrado el 24 y 31 de diciembre y los días de descanso obligatorio por ley</td></tr>
 </tbody></table>
 <p class="nota">Respondemos su cotización en menos de 24 horas en días hábiles. <a href="preguntas-frecuentes.html">Preguntas frecuentes</a></p>
 <figure class="fachada"><img src="assets/img/fachada.webp" alt="Fachada de Química Magna de México: muro de piedra con el letrero azul de la empresa sobre el portón" loading="lazy" width="1040" height="780"></figure></div>
@@ -896,7 +901,7 @@ PREGUNTAS = [
     ]),
     ("Envíos y ubicación", [
         ("¿Envían a otras ciudades?", "Sí, por paquetería. En Saltillo, Ramos Arizpe y Monterrey hacemos la entrega."),
-        ("¿Dónde están y a qué hora abren?", 'En Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila. Abrimos de lunes a viernes de 8:30 a 18:00 y el sábado de 9:00 a 14:30. <a href="https://maps.app.goo.gl/XFxXaTPZkXpVosyT8">Cómo llegar</a>'),
+        ("¿Dónde están y a qué hora abren?", 'En Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila. Abrimos de lunes a viernes de 8:30 a 18:00 y el sábado de 9:00 a 14:30. Cerramos el 24 y 31 de diciembre y los días de descanso obligatorio por ley. <a href="https://maps.app.goo.gl/XFxXaTPZkXpVosyT8">Cómo llegar</a>'),
     ]),
     ("Servicios", [
         ("¿Qué necesitan para cotizar un pavonado, zincado u otro tratamiento?", 'El material de la pieza, las medidas y el peso aproximados, cuántas son y una foto o un plano, si lo tiene. Vea todos los <a href="tratamiento-de-superficies.html">tratamientos</a>.'),
