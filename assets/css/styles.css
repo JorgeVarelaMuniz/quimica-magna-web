@@ -642,6 +642,7 @@ a[target="_blank"]:not(.btn):not(.whats-flotante)::after { content: " \2197"; co
 .temas + .detalle-pie, .antes-despues + .detalle-pie { margin-top: 32px; }
 .detalle-pie .h2-m { margin-bottom: var(--e-titulo); }
 .detalle-pie .rutas { margin-top: 12px; }
+.mt-8 { margin-top: 8px; }
 .lista-datos { margin: 0 0 16px; padding-left: 20px; }
 .lista-datos li { padding: 4px 0; }
 .temas .mas { font-size: var(--t-texto); }

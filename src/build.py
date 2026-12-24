@@ -17,7 +17,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-24g"
+VERSION = "2026-12-24h"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -875,11 +875,15 @@ ENVIAR = {
 }
 
 
-def pie_servicio(enviar):
+# Confirmado por la empresa el 24 dic 2026: las piezas se reciben y se recogen en la planta principal
+RECEPCION = '<p class="mt-8">Aquí recibimos sus piezas y aquí las recoge cuando están listas. Para lotes grandes, consúltenos el lugar de entrega.</p>'
+
+
+def pie_servicio(enviar, piezas=False):
     """Información para cotizar, ubicación y horario: igual al final de todas las páginas de servicio."""
     return f"""<div class="dos-col detalle-pie">
 <div><h2 class="h2-m">Información para cotizar</h2><ul class="lista-datos">{"".join(f"<li>{x}</li>" for x in enviar)}</ul><p class="texto-apoyo">Cotización en menos de 24 horas en días hábiles.</p></div>
-<div><h2 class="h2-m">Ubicación y horario</h2><p>Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila.<br>Lunes a viernes de 8:30 a 18:00 y sábado de 9:00 a 14:30.</p><p class="rutas"><a href="https://maps.app.goo.gl/XFxXaTPZkXpVosyT8">Cómo llegar</a></p></div>
+<div><h2 class="h2-m">Ubicación y horario</h2><p>Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila.<br>Lunes a viernes de 8:30 a 18:00 y sábado de 9:00 a 14:30.</p>{RECEPCION if piezas else ""}<p class="rutas"><a href="https://maps.app.goo.gl/XFxXaTPZkXpVosyT8">Cómo llegar</a></p></div>
 </div>"""
 
 
@@ -922,7 +926,7 @@ def pagina_detalle(archivo):
 <div class="panel-cab"><div class="pila"><h1>{h1}</h1><p class="lead">{entrada}</p>{afin}</div>
 <a class="btn" href="contacto.html?servicio={quote(nombre)}&amp;tipo={quote(general[5])}">Pedir cotización</a></div>
 {"".join(bloque(b) for b in bloques)}
-{pie_servicio(enviar)}
+{pie_servicio(enviar, sid == "superficies")}
 <div class="otros-servicios"><h2 class="h2-m">{"Otros tratamientos de superficies" if sid == "superficies" else "Otros servicios de agua"}</h2>{otros}</div>
 </div>
 </section>
@@ -954,7 +958,7 @@ def pagina_servicio(sid, nombre, img, unidad, desc, tipo, extra, items):
 <a class="btn" href="contacto.html?servicio={quote(nombre)}&amp;tipo={quote(tipo)}">Pedir cotización</a></div>
 <div class="temas">{"".join(item(it) for it in items)}</div>
 {ANTES_DESPUES if sid == "mantenimiento" else ""}
-{pie_servicio(ENVIAR[sid])}
+{pie_servicio(ENVIAR[sid], sid == "superficies")}
 <div class="otros-servicios"><h2 class="h2-m">Otros servicios</h2>{otros}</div>
 </div>
 </section>
@@ -1054,6 +1058,7 @@ PREGUNTAS = [
     ]),
     ("Servicios", [
         ("¿Qué necesitan para cotizar un pavonado, zincado u otro tratamiento?", 'El material de la pieza, las medidas y el peso aproximados, cuántas son y una foto o un plano, si lo tiene. Vea todos los <a href="tratamiento-de-superficies.html">tratamientos</a>.'),
+        ("¿Dónde entrego y recojo mis piezas?", 'En nuestra planta principal: Telares #130, Col. La Aurora, Saltillo. Si es un lote grande, <a href="contacto.html">escríbanos</a> antes y le indicamos dónde entregarlo.'),
         ("¿Qué análisis de agua hacen?", 'Fisicoquímicos y microbiológicos, con los parámetros de NOM-001, NOM-002, NOM-003 y NOM-127. Si no sabe cuál le toca, vea <a href="analisis-de-agua.html">qué regula cada norma</a>.'),
         ("¿Hacen limpieza industrial dentro de la planta?", 'Sí: pisos, domos, ductos, derrames, espacios confinados y equipos. Tenemos registro REPSE ARR3191/2024. Vea la <a href="limpieza-y-mantenimiento-industrial.html">lista completa</a>.'),
         ("¿Están certificados?", 'Sí, en ISO 9001:2015 por TÜV NORD. Puede ver el <a href="nosotros.html#certificados">certificado</a>.'),
@@ -1083,7 +1088,7 @@ PAGINAS["compras.html"] = ("Proveedor para plantas industriales en Saltillo | Qu
 <div class="dos-col detalle-pie">
 <div><h2 class="h2-m">Datos de la empresa</h2><table class="specs"><tbody>
 <tr><th scope="row">Razón social</th><td>Química Magna de México S.A. de C.V.</td></tr>
-<tr><th scope="row">Planta</th><td>Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila.</td></tr>
+<tr><th scope="row">Planta principal</th><td>Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila.</td></tr>
 <tr><th scope="row">Fabricante desde</th><td>2011</td></tr>
 <tr><th scope="row">Certificación</th><td>ISO 9001:2015, por TÜV NORD. <a href="assets/docs/certificado-iso-9001-saltillo.pdf">Ver certificado (PDF)</a></td></tr>
 <tr><th scope="row">Registro REPSE</th><td>ARR3191/2024, para servicios especializados dentro de su planta.</td></tr>
@@ -1093,6 +1098,7 @@ PAGINAS["compras.html"] = ("Proveedor para plantas industriales en Saltillo | Qu
 <tr><th scope="row">Cotización</th><td>En menos de 24 horas en días hábiles.</td></tr>
 <tr><th scope="row">Presentaciones</th><td>Galón de 4 L, porrón de 20 L, tambo de 200 L y contenedor de 1,000 L, según el producto. Aerosoles por caja de 12.</td></tr>
 <tr><th scope="row">Entrega</th><td>Hacemos la entrega en Saltillo, Ramos Arizpe y Monterrey. A otras ciudades enviamos por paquetería.</td></tr>
+<tr><th scope="row">Piezas para tratamiento</th><td>Las recibimos y las entregamos en nuestra planta principal. Para lotes grandes, consúltenos el lugar de entrega.</td></tr>
 <tr><th scope="row">Hoja de seguridad</th><td>Se entrega con su compra (NOM-018-STPS-2015).</td></tr>
 <tr><th scope="row">Horario</th><td>Lunes a viernes de 8:30 a 18:00 y sábado de 9:00 a 14:30.</td></tr>
 </tbody></table></div>
