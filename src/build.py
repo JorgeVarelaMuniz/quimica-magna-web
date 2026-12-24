@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-23e"
+VERSION = "2026-12-23f"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -232,8 +232,8 @@ def formulario(con_necesidad=True, con_lista=False, ayuda="Por ejemplo: qué pro
 
 PAGINAS = {}
 
-PAGINAS["index.html"] = ("Química Magna de México | Productos químicos en Saltillo",
- "Fabricantes en Saltillo de productos químicos para mantenimiento y limpieza industrial. Tratamiento de superficies y de aguas, con laboratorio. ISO 9001:2015.",
+PAGINAS["index.html"] = ("Fábrica de productos químicos en Saltillo | Química Magna",
+ "Fábrica de productos químicos en Saltillo: desengrasantes, ácidos, solventes, desinfectantes y químicos para agua. Desde 2011, con ISO 9001:2015.",
  "", """
 <section class="hero oscura" aria-label="Presentación">
 <div class="hero-fotos" aria-hidden="true">
@@ -241,7 +241,7 @@ PAGINAS["index.html"] = ("Química Magna de México | Productos químicos en Sal
 </div>
 <div class="contenedor hero-cont">
 <div class="hero-txt">
-<p class="hero-sobre">Fabricantes de química industrial · Saltillo, Coahuila</p>
+<p class="hero-sobre">Fábrica de productos químicos industriales · Saltillo, Coahuila</p>
 <h1>Líder en soluciones químicas</h1>
 <p class="lead">Fabricamos productos químicos y damos servicio de tratamiento de superficies, limpieza y mantenimiento industrial y tratamiento de aguas.</p>
 <div class="acciones">
@@ -260,7 +260,7 @@ PAGINAS["index.html"] = ("Química Magna de México | Productos químicos en Sal
 
 <section class="seccion" aria-labelledby="t-ind">
 <div class="contenedor">
-<div class="cabeza"><h2 id="t-ind">Productos por industria</h2><a href="productos.html">Ver todas las categorías</a></div>
+<div class="cabeza"><h2 id="t-ind">Productos químicos por industria</h2><a href="productos.html">Ver todas las categorías</a></div>
 <div class="industrias">
 <a class="industria c-mm" href="industria-metalmecanica.html"><img src="assets/img/ind-metalmecanica.webp" alt="Corte de un tubo de acero con disco abrasivo" loading="lazy" width="800" height="600"><h3>Metalmecánica</h3><p>Desengrasantes de uso rudo, ácidos para óxido, refrigerantes de corte e inhibidores de corrosión.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
 <a class="industria c-au" href="industria-automotriz.html"><img src="assets/img/ind-automotriz.webp" alt="Motor de automóvil visto de cerca" loading="lazy" width="800" height="600"><h3>Automotriz</h3><p>Solventes dieléctricos, removedores, anticongelante y productos de cuidado automotriz.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
@@ -278,6 +278,14 @@ PAGINAS["index.html"] = ("Química Magna de México | Productos químicos en Sal
 <a class="industria" href="limpieza-y-mantenimiento-industrial.html"><img src="assets/img/servicio-campo.webp" alt="Técnicos con equipo de protección revisando maquinaria" loading="lazy" width="192" height="268"><h3>Limpieza y mantenimiento</h3><p>Pisos, domos, ductos, intercambiadores, espacios confinados y comedores industriales.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
 <a class="industria c-ag" href="tratamiento-de-aguas.html"><img src="assets/img/tratamiento-agua.webp" alt="Equipo de ósmosis inversa" loading="lazy" width="401" height="267"><h3>Tratamiento de aguas</h3><p>Análisis de laboratorio, equipos, pólizas de mantenimiento y agua de proceso.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
 </div>
+</div>
+</section>
+
+<section class="seccion fabrica" aria-labelledby="t-fab">
+<div class="contenedor">
+<div class="cabeza col"><h2 id="t-fab">Fábrica de productos químicos en Saltillo</h2>
+<p class="texto-apoyo">Productos químicos para la industria, el mantenimiento y la limpieza: @@NUM@@ productos en @@CATS@@ categorías.</p></div>
+<div class="indice"><ul>@@LISTA@@</ul></div>
 </div>
 </section>
 
@@ -439,6 +447,12 @@ def lista_ld(nombre, lista):
     return {"@context": "https://schema.org", "@type": "ItemList", "name": nombre, "numberOfItems": len(lista), "itemListElement": [
         {"@type": "ListItem", "position": i, "name": p["nombre"], "url": DOMINIO + "/" + url_producto(p["id"])} for i, p in enumerate(lista, 1)]}
 
+
+# La portada enlaza a las categorías por su nombre completo
+_i = list(PAGINAS["index.html"])
+_i[3] = (_i[3].replace("@@NUM@@", str(len(PRODUCTOS))).replace("@@CATS@@", str(len(DATOS["lineas"])))
+         .replace("@@LISTA@@", "".join(f'<li><a href="{url_linea(n)}">{esc(TITULO_LINEA.get(n, n))}</a></li>' for n in DATOS["lineas"])))
+PAGINAS["index.html"] = tuple(_i)
 
 PAGINAS["productos.html"] = (TITULO_PRODUCTOS,
  "Productos químicos industriales en Saltillo: desengrasantes, ácidos, solventes, refrigerantes de corte, desinfectantes, aerosoles y químicos para agua.",

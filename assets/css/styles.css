@@ -624,3 +624,12 @@ a[target="_blank"]:not(.btn):not(.whats-flotante)::after { content: " \2197"; co
 .prod-foto.i-porron { background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%237D90A3%22 stroke-width=%222%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M14 13h10l4-4h8v6l2 3v22a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3V17a4 4 0 0 1 4-4z%22/%3E%3Cpath d=%22M30 5h6v4h-6z%22/%3E%3Cpath d=%22M15 13V9a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v4%22/%3E%3Crect x=%2215%22 y=%2222%22 width=%2216%22 height=%2212%22 rx=%221.5%22/%3E%3C/svg%3E") center / 46% no-repeat, var(--fondo-foto); }
 .prod-foto.i-aerosol { background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%237D90A3%22 stroke-width=%222%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M17 15h14v26a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2z%22/%3E%3Cpath d=%22M19 15c0-3 2-5 5-5s5 2 5 5%22/%3E%3Cpath d=%22M22 10V6h5l3 2%22/%3E%3Crect x=%2220%22 y=%2222%22 width=%228%22 height=%2212%22 rx=%221%22/%3E%3C/svg%3E") center / 46% no-repeat, var(--fondo-foto); }
 .prod-foto.i-saco { background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%237D90A3%22 stroke-width=%222%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M13 9h22l-2 4 3 26a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3l3-26z%22/%3E%3Cpath d=%22M15 13h18%22/%3E%3Crect x=%2218%22 y=%2222%22 width=%2212%22 height=%2211%22 rx=%221.5%22/%3E%3C/svg%3E") center / 46% no-repeat, var(--fondo-foto); }
+
+/* Inicio: lista de categorías con su nombre completo, compacta */
+.fabrica .cabeza { margin-bottom: 0; }
+@media (max-width: 600px) {
+  .fabrica { padding-block: 28px; }
+  .fabrica .indice li { padding: 2px 0; }
+  .fabrica .indice { margin-top: 4px; }
+  .fabrica .indice ul { columns: auto; display: flex; flex-wrap: wrap; gap: 2px 18px; }
+}
