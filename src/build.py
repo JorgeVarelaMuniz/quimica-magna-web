@@ -17,7 +17,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-24m"
+VERSION = "2026-12-24n"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -782,7 +782,7 @@ DETALLES = {
         "Zincado y tropicalizado", "Protección contra la corrosión para piezas de acero. El tropicalizado agrega un sellado para piezas expuestas en exteriores.", [
             ("zincado", "Zincado", ("assets/img/serv/zincado.webp", 240, 232, "Piezas de acero zincadas"), [
                 ("Descripción", "Depósito de zinc sobre la superficie de la pieza."),
-                ("Tipo de proceso", "Electrolítico. También se conoce como galvanizado electrolítico."),  # confirmado por la empresa el 24 dic 2026
+                ("Tipo de proceso", "Electrolítico."),  # confirmado por la empresa el 24 dic 2026
                 ("Acabado", "Apariencia brillante."),
                 ("Función", "Protege el acero de la corrosión."),
                 ("Nombre en inglés", "Zinc plating.")]),
