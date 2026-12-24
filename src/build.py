@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-23h"
+VERSION = "2026-12-23i"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -690,10 +690,28 @@ DETALLES = {
                 ("NOM-003-SEMARNAT", "Aguas residuales tratadas que se reúsan en servicios al público."),
                 ("NOM-127-SSA1", "Agua para uso y consumo humano.")])],
         ["De dónde viene el agua: pozo, red, descarga o proceso.", "Qué norma o qué parámetros necesita. Si no lo sabe, díganos para qué es el análisis.", "Cuántas muestras son.", "Para cuándo lo necesita. El tiempo de entrega depende del análisis."]),
+    # En el rendimiento de la ficha de Google (jul-dic 2026) hay quien llega buscando dónde comprar este tipo de agua
+    "agua-destilada-osmosis-suavizada.html": ("aguas", "Agua destilada, de ósmosis y suavizada", "Agua destilada y de ósmosis en Saltillo | Química Magna",
+        "Venta de agua destilada, agua de ósmosis y agua suavizada en Saltillo, además de sal en pellet y tiras indicadoras de pH. Pida su cotización.",
+        "Agua destilada, de ósmosis y suavizada", "Agua para procesos industriales, además de sal en pellet, tiras indicadoras de pH y consumibles de ósmosis.", [
+            ("tipos-de-agua", "Qué diferencia hay", None, [
+                ("Agua destilada", "Se obtiene al evaporar el agua y volverla a condensar. Así se separa de las sales y minerales que traía."),
+                ("Agua de ósmosis", "Pasa a presión por una membrana que retiene la mayor parte de las sales disueltas."),
+                ("Agua suavizada", "Se le quitan el calcio y el magnesio, que son los que forman el sarro.")]),
+            ("consumibles", "Consumibles", None, [
+                ("Sal en pellet", "Para regenerar suavizadores de agua."),
+                ("Tiras indicadoras de pH", "Para medir el pH del agua."),
+                ("Consumibles de ósmosis", "Para equipos de ósmosis inversa.")])],
+        ["Qué tipo de agua o consumible necesita.", "Para qué proceso o equipo es.", "Cuántos litros o piezas, y cada cuánto.", "En qué ciudad está."]),
 }
 ENLACE_DETALLE = {"pavonado": ("pavonado.html", "Más sobre el pavonado"), "zincado": ("zincado-galvanizado.html#zincado", "Más sobre el zincado"),
                   "tropicalizado": ("zincado-galvanizado.html#tropicalizado", "Más sobre el tropicalizado"), "pasivado": ("pasivado.html", "Más sobre el pasivado"),
-                  "analisis-de-laboratorio": ("analisis-de-agua.html", "Más sobre el análisis de agua")}
+                  "analisis-de-laboratorio": ("analisis-de-agua.html", "Más sobre el análisis de agua"),
+                  "agua-de-proceso-y-consumibles": ("agua-destilada-osmosis-suavizada.html", "Más sobre el agua de proceso")}
+
+
+DIRECTOS = [("Pavonado", "pavonado.html"), ("Zincado (galvanizado)", "zincado-galvanizado.html"), ("Tropicalizado", "zincado-galvanizado.html#tropicalizado"),
+            ("Pasivado", "pasivado.html"), ("Análisis de agua", "analisis-de-agua.html"), ("Agua destilada y de ósmosis", "agua-destilada-osmosis-suavizada.html")]
 
 
 def pagina_detalle(archivo):
@@ -707,7 +725,7 @@ def pagina_detalle(archivo):
         return (f'<section class="detalle{" con-foto" if foto else ""}" id="{ancla}" aria-labelledby="t-{ancla}">{fig}'
                 f'<div><h2 class="h2-m" id="t-{ancla}">{enc}</h2><table class="specs"><tbody>{tabla}</tbody></table></div></section>')
     # Los demás servicios del mismo grupo, sin repetir los que ya se explican aquí
-    propios = {b[0] for b in bloques} | {slug(nombre)} | ({"analisis-de-laboratorio"} if sid == "aguas" else set())
+    propios = {b[0] for b in bloques} | {slug(nombre)} | {a for a, d in ENLACE_DETALLE.items() if d[0] == archivo}
     otros = "".join(
         f'<a class="fila" href="{ENLACE_DETALLE.get(a, (url_servicio(sid) + "#" + a,))[0]}"><strong>{it[0]}</strong><span class="medio">{it[1]}</span><span class="flecha" aria-hidden="true">→</span></a>'
         for it in general[7] for a in [slug(it[0].split(" (")[0])] if a not in propios)
@@ -770,6 +788,7 @@ PAGINAS["servicios.html"] = ("Servicios industriales en Saltillo | Química Magn
 <div class="cats cats-3" id="categorias-servicio">
 """ + tarjetas_servicio() + """
 </div>
+<div class="directo"><h2 class="h3">Ir directo a</h2><ul>""" + "".join(f'<li><a href="{a}">{t}</a></li>' for t, a in DIRECTOS) + """</ul></div>
 </div>
 </section>
 """, None)
@@ -879,6 +898,10 @@ def main():
     DATOS["paginas"].update({"l:" + n: [url_linea(n), titulo_linea(n), h1_linea(n)] for n in DATOS["lineas"]})
     DATOS["paginas"].update({"i:" + k: [url_industria(k), titulo_industria(k), h1_industria(k)] for k in DATOS["industrias"] if url_industria(k) in PAGINAS})
     DATOS["servicios"] = [{"id": sid, "pagina": url_servicio(sid), "nombre": nombre, "palabras": " ".join([nombre, _d] + [it[0] + " " + it[1] for it in items])} for sid, nombre, _i, _u, _d, _t, _e, items in SERVICIOS]
+    DATOS["detalles"] = [{"pagina": a, "nombre": n, "palabras": w} for a, n, w in (
+        ("pavonado.html", "Pavonado", "pavonado pavonar pavon"), ("zincado-galvanizado.html", "Zincado (galvanizado) y tropicalizado", "zincado galvanizado galvanizar galvanizada zinc tropicalizado tropicalizar cincado"),
+        ("pasivado.html", "Pasivado", "pasivado pasivar pasivacion"), ("analisis-de-agua.html", "Análisis de agua", "analisis laboratorio fisicoquimico microbiologico norma"),
+        ("agua-destilada-osmosis-suavizada.html", "Agua destilada, de ósmosis y suavizada", "destilada suavizada pellet desmineralizada"))]
     # La política de seguridad solo permite conectarse al servicio de formularios cuando el envío directo está activo
     cab = RAIZ / "_headers"
     if cab.exists():

@@ -193,6 +193,12 @@
     /* Si lo que se busca es un servicio (pavonado, galvanizado, laboratorio…), se ofrece el enlace */
     function serviciosDe(consulta) {
       var t = palabras(consulta);
+      /* Si el servicio tiene página propia (pavonado, galvanizado, análisis de agua…), se manda directo a ella */
+      var propios = (QM.detalles || []).filter(function (d) {
+        var w = norm(d.palabras).split(" ");
+        return t.some(function (x) { return x.length > 3 && w.some(function (y) { return y.indexOf(x) === 0 || y === x; }); });
+      });
+      if (propios.length) return propios;
       return (QM.servicios || []).filter(function (sv) {
         var texto = norm(sv.palabras);
         return t.every(function (x) { return x.length > 3 && (texto.indexOf(x) >= 0 || texto.indexOf(raizDe(x)) >= 0); });
