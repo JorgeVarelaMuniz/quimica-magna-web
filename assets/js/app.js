@@ -207,6 +207,7 @@
       var v = {};
       QM.productos.forEach(function (p) { norm(p.nombre + " " + p.descripcion + " " + p.linea).split(/[^a-z0-9]+/).forEach(function (w) { if (w.length > 3) v[w] = 1; }); });
       (QM.servicios || []).forEach(function (sv) { norm(sv.palabras).split(/[^a-z0-9]+/).forEach(function (w) { if (w.length > 3) v[w] = 1; }); });
+      (QM.detalles || []).forEach(function (d) { norm(d.palabras).split(" ").forEach(function (w) { if (w.length > 4) v[w] = 1; }); });
       Object.keys(QM.sinonimos || {}).forEach(function (w) { v[w] = 1; });
       return (VOCABULARIO = Object.keys(v));
     }
@@ -238,10 +239,18 @@
         return t.some(function (x) { return x.length > 3 && w.some(function (y) { return y.indexOf(x) === 0 || y === x; }); });
       });
       if (propios.length) return propios;
-      return (QM.servicios || []).filter(function (sv) {
-        var texto = norm(sv.palabras);
-        return t.every(function (x) { return x.length > 3 && (" " + texto).indexOf(" " + raizDe(x)) >= 0; });
-      });
+      var tiene = function (texto) { return t.every(function (x) { return x.length > 3 && (" " + norm(texto)).indexOf(" " + raizDe(x)) >= 0; }); };
+      var todos = (QM.servicios || []).filter(function (sv) { return tiene(sv.palabras); });
+      /* Si las palabras están en el nombre de un servicio, ese es el que se busca */
+      var porNombre = todos.filter(function (sv) { return tiene(sv.nombre); });
+      return porNombre.length ? porNombre : todos;
+    }
+    /* Quien busca un servicio (zincado, pavonado, análisis de agua…) lo ve como resultado, con su foto y su texto */
+    function filaServicio(x) {
+      var pieza = x.img.indexOf("/serv/") >= 0;
+      return '<article class="prod con-foto"><a class="prod-foto" href="' + x.pagina + '" tabindex="-1" aria-hidden="true"><img class="' + (pieza ? "entera" : "escena") + '" src="' + esc(x.img) + '" alt="" width="160" height="160"></a>' +
+        '<div class="prod-txt"><h3><a class="nombre" href="' + x.pagina + '">' + esc(x.nombre) + "</a></h3><p>" + esc(x.texto) + "</p></div>" +
+        '<div class="prod-acc"><a class="btn btn-sec btn-chico" href="' + x.pagina + '">Ver servicio<span class="sr">: ' + esc(x.nombre) + "</span></a></div></article>";
     }
     function fila(p, enLista, h, sinEtiquetas, omitir) {
       var ya = enLista.indexOf(p.id) >= 0, href = urlProducto(p.id);
@@ -260,7 +269,12 @@
       var iguales = lista.length > 1 && lista.every(function (p) { return clave(p) === clave(lista[0]); });
       return '<div class="prods fotos">' + lista.map(function (p) { return fila(p, enLista, h, iguales, omitir); }).join("") + "</div>";
     }
+    /* El menú marca Productos o Servicios según lo que se esté mostrando */
+    function marcarMenu(cual) {
+      document.querySelectorAll('.nav a[href="productos.html"], .nav a[href="servicios.html"]').forEach(function (a) { if (a.getAttribute("href") === cual) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    }
     function pintar() {
+      marcarMenu("productos.html");
       var hay = f.q || f.ind || f.lin || f.todos;
       cats.querySelectorAll(".cat").forEach(function (b) { b.setAttribute("aria-current", b.dataset.linea === f.lin ? "true" : "false"); });
       var u = new URLSearchParams();
@@ -317,8 +331,12 @@
         if (soloParecidos) aviso = '<p class="tambien corregido">Ningún producto tiene todas esas palabras. Estos son los más parecidos.</p>';
         if (dato) aviso += '<p class="tambien">Vea <a href="contacto.html">Contacto</a>: teléfonos, WhatsApp, correo, dirección y horario.</p>';
         else if (duda) aviso += '<p class="tambien">Vea <a href="preguntas-frecuentes.html">Preguntas frecuentes</a>: precios, presentaciones, envíos, hojas de seguridad y horario.</p>';
+        /* Solo hay servicio: se muestra como resultado, sin decir "0 productos" ni "No encontramos" */
+        var soloServicio = !lista.length && !duda && sv.length > 0;
+        if (soloServicio) { conteo = sv.length === 1 ? "1 servicio" : sv.length + " servicios"; if (h1) h1.textContent = "Servicios"; marcarMenu("servicios.html"); }
         var enServicios = aviso + (sv.length ? '<p class="tambien">En Servicios: ' + sv.map(function (x) { return '<a href="' + x.pagina + '">' + esc(x.nombre) + "</a>"; }).join(" · ") + "</p>" : "");
         if (lista.length) cuerpo = enServicios + listaHtml(lista, enLista, "h3");
+        else if (soloServicio) cuerpo = aviso + '<div class="prods fotos servs">' + sv.map(filaServicio).join("") + "</div>";
         else {
           if (zona) zona.classList.add("sin-resultados");
           cuerpo = enServicios + (duda ? "" : '<p class="vacio">No encontramos productos con esas palabras. Revise la ortografía, pruebe con otra palabra o elija una categoría. También puede <a href="' + whats("Hola, busco un producto para: " + f.q) + '">preguntarnos por WhatsApp</a>.</p>');
@@ -557,7 +575,7 @@
           ultimo = t; msg.hidden = false;
           msg.className = "mensaje completo" + (ok ? "" : " error");
           msg.innerHTML = ok
-            ? "<p>Su solicitud se envió a " + esc(QM.empresa.correo) + ". Le responderemos a " + esc(v) + " en menos de 24 horas en días hábiles.</p>"
+            ? "<p>Su solicitud se envió a " + esc(QM.empresa.correo) + ". Le responderemos a " + esc(v) + " en menos de 24 horas, en días hábiles.</p>"
             : '<p>No pudimos enviar su solicitud desde aquí.</p><p class="plan-b"><button type="button" class="enlace" data-copiar>Copie su solicitud</button> y envíela al WhatsApp ' +
               esc(QM.empresa.whatsappTexto) + " o a " + esc(QM.empresa.correo) + ".</p>";
         }

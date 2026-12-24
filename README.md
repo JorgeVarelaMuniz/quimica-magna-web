@@ -137,7 +137,7 @@ Cada categoría (`desengrasantes.html`, `albercas.html`…) y cada industria (`i
 
 ## Productos en dos categorías
 
-Cuando el catálogo pone un producto en dos secciones, el producto tiene su categoría principal (`linea`) y aparece también en la otra (`tambienEn`). Hoy son los seis desinfectantes del sector institucional (pág. 20 del catálogo), que también salen en Limpieza institucional, y Magno Bright FC, que también sale en Cuidado automotriz (Líneas de transportes, pág. 13). Su ficha, su ruta y las vistas por industria usan solo la categoría principal, para que nada salga repetido. Una categoría que recibe productos de otra lleva su lista `orden` en `src/datos.json`; `src/build.py` se detiene si no coincide.
+Cuando el catálogo pone un producto en dos secciones, el producto tiene su categoría principal (`linea`) y aparece también en la otra (`tambienEn`). Hoy son los seis desinfectantes del sector institucional (pág. 20 del catálogo), que también salen en Limpieza institucional. Magno Bright FC sale solo en Ácidos y desoxidantes: la empresa pidió quitarlo de Cuidado automotriz el 24 de diciembre de 2026, aunque el catálogo lo pone en las dos (pág. 13). Su ficha, su ruta y las vistas por industria usan solo la categoría principal, para que nada salga repetido. Una categoría que recibe productos de otra lleva su lista `orden` en `src/datos.json`; `src/build.py` se detiene si no coincide.
 
 `python3 qa/catalogo.py sitio` compara la categoría e industrias de los 90 productos con las secciones del catálogo 2026.
 

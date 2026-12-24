@@ -31,12 +31,12 @@
   "lineas": {
     "Desengrasantes": {
       "img": "assets/img/cat/desengrasantes.webp",
-      "texto": "Para grasa mecánica, vegetal o animal en motores, maquinaria y pisos.",
+      "texto": "Eliminan grasa mecánica, vegetal y animal de motores, maquinaria y pisos.",
       "ajuste": "llena"
     },
     "Ácidos y desoxidantes": {
       "img": "assets/img/cat/acidos.webp",
-      "texto": "Quitan óxido, escoria e incrustaciones; abrillantan aluminio y acero inoxidable.",
+      "texto": "Eliminan óxido, escoria e incrustaciones, y abrillantan aluminio y acero inoxidable.",
       "ajuste": "llena",
       "orden": [
         "remove-magno-f1",
@@ -54,12 +54,12 @@
     },
     "Refrigerantes de corte y antioxidantes": {
       "img": "assets/img/cat/refrigerantes.webp",
-      "texto": "Solubles, semisintéticos y sintéticos, compuesto de estampado y antioxidantes para metal.",
+      "texto": "Refrigerantes solubles, semisintéticos y sintéticos, compuesto para estampado y antioxidantes para metal.",
       "ajuste": "llena"
     },
     "Solventes": {
       "img": "assets/img/cat/solventes.webp",
-      "texto": "Limpieza de equipo eléctrico, aflojatodo y remoción de pintura y adhesivos.",
+      "texto": "Solventes para equipo eléctrico, aflojatodo y removedores de pintura y adhesivos.",
       "ajuste": "llena",
       "tambien": [
         "Aerosoles"
@@ -67,13 +67,12 @@
     },
     "Cuidado automotriz": {
       "img": "assets/img/cat/transportes.webp",
-      "texto": "Anticongelante, limpiavidrios, limpieza de aluminio y cuidado de tableros, asientos y llantas.",
+      "texto": "Anticongelante, limpiavidrios y protectores para tableros, asientos y llantas.",
       "ajuste": "llena",
       "orden": [
         "anticongelante",
         "magno-roll-f1",
         "magno-roll-f2",
-        "magno-bright-fc",
         "limpiavidrios-magno"
       ]
     },
@@ -88,7 +87,7 @@
     },
     "Desinfectantes": {
       "img": "assets/img/cat/desinfectantes.webp",
-      "texto": "Desinfección de pisos, superficies, áreas y manos.",
+      "texto": "Para desinfectar pisos, superficies, áreas y manos.",
       "ajuste": "llena",
       "tambien": [
         "Limpieza institucional"
@@ -96,7 +95,7 @@
     },
     "Limpieza institucional": {
       "img": "assets/img/cat/limpieza-institucional.webp",
-      "texto": "Desinfección, pisos, baños, alfombras, ropa, manos y aromas.",
+      "texto": "Productos para pisos, baños, alfombras, ropa y manos, además de desinfectantes y aromatizantes.",
       "ajuste": "llena",
       "tambien": [
         "Desinfectantes"
@@ -756,7 +755,7 @@
         "mm",
         "al"
       ],
-      "descripcion": "Detergente ácido para remoción de incrustación y de óxidos en acero al carbón.",
+      "descripcion": "Detergente ácido para remover incrustaciones y óxidos del acero al carbón.",
       "foto": "assets/img/prod/magno-dex-5000.webp",
       "fotoAncho": 563,
       "fotoAlto": 720
@@ -768,7 +767,7 @@
       "industrias": [
         "mm"
       ],
-      "descripcion": "Removedor de óxido y descalcificador base agua, libre de ácido, que elimina calcificaciones y depósitos de aguas duras."
+      "descripcion": "Removedor de óxido y descalcificador a base de agua, libre de ácido, que elimina calcificaciones y depósitos de aguas duras."
     },
     {
       "id": "magno-bright-fc",
@@ -781,10 +780,7 @@
       "descripcion": "Remueve la mugre de superficies de aluminio y las deja limpias, brillantes y libres de corrosión.",
       "foto": "assets/img/prod/magno-bright-fc.webp",
       "fotoAncho": 524,
-      "fotoAlto": 720,
-      "tambienEn": [
-        "Cuidado automotriz"
-      ]
+      "fotoAlto": 720
     },
     {
       "id": "magno-bright-fc-plus",
@@ -832,7 +828,7 @@
       "industrias": [
         "mm"
       ],
-      "descripcion": "Solución para ataque de metales, compuesta de un ácido oxidante y alcohol."
+      "descripcion": "Solución para el ataque químico de metales, compuesta por un ácido oxidante y alcohol."
     },
     {
       "id": "magno-coolant-sm",
@@ -920,7 +916,7 @@
       "industrias": [
         "mm"
       ],
-      "descripcion": "Compuesto base agua con inhibidores de corrosión orgánicos que previenen la oxidación."
+      "descripcion": "Compuesto a base de agua con inhibidores de corrosión orgánicos que previenen la oxidación."
     },
     {
       "id": "antiox-t-ol",
@@ -977,7 +973,7 @@
       "industrias": [
         "au"
       ],
-      "descripcion": "Lubricante que penetra las áreas de contacto; auxiliar para desarmar y desmontar piezas de equipos y maquinaria.",
+      "descripcion": "Lubricante que penetra en las áreas de contacto y ayuda a desarmar y desmontar piezas de equipos y maquinaria.",
       "foto": "assets/img/prod/aflojatodo-magno.webp",
       "fotoAncho": 513,
       "fotoAlto": 720
@@ -989,7 +985,7 @@
       "industrias": [
         "au"
       ],
-      "descripcion": "Solvente para desengrasar equipo eléctrico donde no se permite agua y se requiere evaporación moderadamente rápida.",
+      "descripcion": "Solvente de evaporación moderadamente rápida para desengrasar equipo eléctrico en el que no se puede usar agua.",
       "foto": "assets/img/prod/dielectrol-28.webp",
       "fotoAncho": 396,
       "fotoAlto": 516
@@ -1070,7 +1066,7 @@
       "industrias": [
         "au"
       ],
-      "descripcion": "Acción súper penetrante y lubricante. Además protege las partes móviles.",
+      "descripcion": "Lubricante de acción superpenetrante que además protege las partes móviles.",
       "presentaciones": [
         "Caja con 12 piezas"
       ],
@@ -1109,7 +1105,7 @@
       "nombre": "Limpiador Magno (aerosol)",
       "linea": "Aerosoles",
       "industrias": [],
-      "descripcion": "Limpieza de todo tipo de equipos eléctricos y electrónicos.",
+      "descripcion": "Limpia todo tipo de equipos eléctricos y electrónicos.",
       "presentaciones": [
         "Caja con 12 piezas"
       ]
@@ -1132,7 +1128,7 @@
       "nombre": "Grasa Litio (aerosol)",
       "linea": "Aerosoles",
       "industrias": [],
-      "descripcion": "Grasa que resiste altas presiones y evita la corrosión y el óxido sobre metales.",
+      "descripcion": "Grasa que resiste altas presiones y evita la corrosión y el óxido en los metales.",
       "presentaciones": [
         "Caja con 12 piezas"
       ],
@@ -1172,7 +1168,7 @@
       "industrias": [
         "mm"
       ],
-      "descripcion": "Evita las perlas de soldadura en la pieza a tratar.",
+      "descripcion": "Evita las perlas de soldadura en la pieza.",
       "presentaciones": [
         "Caja con 12 piezas"
       ],
@@ -1306,7 +1302,7 @@
       "industrias": [
         "al"
       ],
-      "descripcion": "Compuesto yodóforo limpiador que inactiva microorganismos patógenos."
+      "descripcion": "Limpiador yodóforo que inactiva microorganismos patógenos."
     },
     {
       "id": "shampoo-minsa",
@@ -1430,7 +1426,7 @@
       "industrias": [
         "in"
       ],
-      "descripcion": "Deja una capa protectora y brillante. Para la limpieza de oficinas y hogar.",
+      "descripcion": "Limpiador para oficinas y hogar que deja una capa protectora y brillante.",
       "foto": "assets/img/prod/alto-brillo.webp",
       "fotoAncho": 559,
       "fotoAlto": 720
@@ -1451,7 +1447,7 @@
       "industrias": [
         "in"
       ],
-      "descripcion": "Para las franelas o trapos con que se limpian muebles en seco.",
+      "descripcion": "Para las franelas o los trapos con los que se limpian muebles en seco.",
       "foto": "assets/img/prod/aceite-polish.webp",
       "fotoAncho": 537,
       "fotoAlto": 720
@@ -1557,7 +1553,7 @@
       "nombre": "Cloro para alberca",
       "linea": "Albercas",
       "industrias": [],
-      "descripcion": "Combate los gérmenes dentro de las albercas.",
+      "descripcion": "Combate los gérmenes en el agua de las albercas.",
       "foto": "assets/img/prod/cloro-alberca.webp",
       "fotoAncho": 337,
       "fotoAlto": 441
@@ -1567,14 +1563,14 @@
       "nombre": "Estabilizador de pH",
       "linea": "Albercas",
       "industrias": [],
-      "descripcion": "Controla el pH de piscinas y albercas. Para pH alcalino y ácido."
+      "descripcion": "Controla el pH de piscinas y albercas, tanto ácido como alcalino."
     },
     {
       "id": "alguicida-clarificador",
       "nombre": "Alguicida clarificador",
       "linea": "Albercas",
       "industrias": [],
-      "descripcion": "Elimina y previene el crecimiento de alga verde o amarilla."
+      "descripcion": "Elimina las algas verdes o amarillas y previene su crecimiento."
     },
     {
       "id": "clarificador-l",

@@ -17,7 +17,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-24p"
+VERSION = "2026-12-24q"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -231,7 +231,7 @@ def formulario(con_necesidad=True, con_lista=False, ayuda="Por ejemplo: qué pro
 {contacto}{necesidad}
 <label class="campo completo"><span>{campo} <span class="opc">(opcional)</span></span><span class="ayuda">{ayuda}</span><textarea name="detalles" maxlength="1000" data-etiqueta="{campo}"></textarea></label>
 <div class="completo botones"><button class="btn" type="submit" data-canal="whatsapp">{ICONO_WHATS}Enviar por WhatsApp</button><button class="btn btn-sec" type="button" data-canal="correo">Enviar por correo</button></div>
-<p class="aviso-form completo">Le respondemos por el mismo medio, en menos de 24 horas en días hábiles. <span class="req" aria-hidden="true">*</span> Obligatorio. Usamos sus datos solo para responder esta solicitud: <a href="aviso-de-privacidad.html">aviso de privacidad</a>.</p>
+<p class="aviso-form completo">Le respondemos por el mismo medio en menos de 24 horas, en días hábiles. <span class="req" aria-hidden="true">*</span> Obligatorio. Usamos sus datos solo para responder esta solicitud: <a href="aviso-de-privacidad.html">aviso de privacidad</a>.</p>
 <div class="mensaje completo" data-mensaje hidden role="status" aria-live="polite"></div>
 </form>"""
 
@@ -249,7 +249,7 @@ PAGINAS["index.html"] = ("Fábrica de productos químicos en Saltillo | Química
 <div class="hero-txt">
 <p class="hero-sobre">Fábrica de productos químicos industriales</p>
 <h1>Líder en soluciones químicas</h1>
-<p class="lead">Fabricamos productos químicos y damos servicio de tratamiento de superficies, limpieza y mantenimiento industrial y tratamiento de aguas.</p>
+<p class="lead">Fabricamos productos químicos y ofrecemos tratamiento de superficies, tratamiento de aguas, limpieza y mantenimiento industrial.</p>
 <div class="acciones">
 <a class="btn btn-claro" href="cotizacion.html">Solicitar cotización</a>
 <a class="btn btn-sec" href="productos.html">Ver productos</a>
@@ -260,8 +260,8 @@ PAGINAS["index.html"] = ("Fábrica de productos químicos en Saltillo | Química
 <div class="datos"><dl class="contenedor">
 <div><dt>Calidad</dt><dd>ISO 9001:2015, certificado por TÜV NORD<a href="nosotros.html#certificados">Ver certificado</a></dd></div>
 <div><dt>Trayectoria</dt><dd>Certificados desde 2016</dd></div>
-<div><dt>Cotización</dt><dd>Respuesta en menos de 24 horas en días hábiles</dd></div>
-<div><dt>Entrega</dt><dd>Envíos por paquetería a otras ciudades; entrega en Saltillo, Ramos Arizpe y Monterrey</dd></div>
+<div><dt>Cotización</dt><dd>Respuesta en menos de 24 horas, en días hábiles</dd></div>
+<div><dt>Entrega</dt><dd>Entrega en Saltillo, Ramos Arizpe y Monterrey; envíos por paquetería a otras ciudades</dd></div>
 </dl></div>
 
 <section class="seccion" aria-labelledby="t-ind">
@@ -282,7 +282,7 @@ PAGINAS["index.html"] = ("Fábrica de productos químicos en Saltillo | Química
 <section class="cierre oscura" aria-labelledby="t-cot">
 <div class="contenedor">
 <div><h2 id="t-cot">Cuéntenos qué necesita su planta</h2>
-<p class="lead">Le respondemos su cotización en menos de 24 horas en días hábiles.</p></div>
+<p class="lead">Le respondemos su cotización en menos de 24 horas, en días hábiles.</p></div>
 <div class="acciones"><a class="btn btn-claro" href="cotizacion.html">Solicitar cotización</a><a class="btn btn-sec" href="tel:+528444311127">Llamar al (844) 431 11 27</a></div>
 </div>
 </section>
@@ -303,15 +303,15 @@ TITULO_LINEA = {
 }
 # Texto de cada industria: el mismo de las tarjetas del inicio
 TEXTO_INDUSTRIA = {
-    "mm": "Desengrasantes de uso rudo, ácidos para óxido, refrigerantes de corte e inhibidores de corrosión.",
-    "au": "Solventes dieléctricos, removedores, anticongelante y productos de cuidado automotriz.",
-    "al": "Limpiadores y desinfectantes: yodados, clorados, detergentes y lavatrastes.",
-    "in": "Limpieza de oficinas e instituciones: desinfectantes, ceras, shampoos y aromas.",
+    "mm": "Desengrasantes de uso rudo, desoxidantes, refrigerantes de corte e inhibidores de corrosión.",
+    "au": "Solventes dieléctricos, removedores, anticongelante y productos para el cuidado automotriz.",
+    "al": "Limpiadores, desinfectantes yodados y clorados, detergentes y lavatrastes.",
+    "in": "Desinfectantes, ceras, shampoos y aromatizantes para oficinas e instituciones.",
 }
 TITULO_INDUSTRIA = {"in": "Limpieza para oficinas e instituciones"}
 H1_PRODUCTOS = "Productos químicos industriales"
 TITULO_PRODUCTOS = "Productos químicos industriales en Saltillo | Química Magna"
-ENTREGA = "Entrega en Saltillo, Ramos Arizpe y Monterrey. Cotización en menos de 24 horas en días hábiles."
+ENTREGA = "Entrega en Saltillo, Ramos Arizpe y Monterrey. Cotización en menos de 24 horas, en días hábiles."
 # Google corta la descripción a lo que cabe en pantalla (unos 155 caracteres): primero lo propio de la página,
 # luego los datos comunes mientras quepan completos, para que no quede una frase cortada a la mitad.
 CABE = 155
@@ -405,12 +405,12 @@ def tarjeta_industria(k, actual=""):
 # Productos y servicios se enlazan entre sí (24 dic 2026): quien busca un ácido puede necesitar el decapado, y al revés.
 # Solo donde el servicio de verdad corresponde a esos productos.
 SERVICIO_AFIN = {
-    "Desengrasantes": 'También damos servicio de <a href="desengrasado.html">desengrasado de piezas</a> y de <a href="limpieza-y-mantenimiento-industrial.html">limpieza y mantenimiento industrial</a>.',
-    "Ácidos y desoxidantes": 'También damos servicio de <a href="decapado.html">decapado</a> y <a href="pasivado.html">pasivado</a> de piezas metálicas.',
-    "Limpieza institucional": 'También damos servicio de <a href="limpieza-y-mantenimiento-industrial.html">limpieza y mantenimiento industrial</a>.',
-    "Químicos para tratamiento de agua": 'También damos servicio de <a href="tratamiento-de-aguas.html">tratamiento de aguas</a> y <a href="analisis-de-agua.html">análisis de agua</a>.',
-    "mm": 'También damos servicio de <a href="tratamiento-de-superficies.html">tratamiento de superficies</a> para piezas metálicas.',
-    "au": 'También damos servicio de <a href="tratamiento-de-superficies.html">tratamiento de superficies</a> para piezas metálicas.',
+    "Desengrasantes": 'También ofrecemos servicios de <a href="desengrasado.html">desengrasado de piezas</a>, <a href="limpieza-y-mantenimiento-industrial.html">limpieza y mantenimiento industrial</a>.',
+    "Ácidos y desoxidantes": 'También ofrecemos servicios de <a href="decapado.html">decapado</a> y <a href="pasivado.html">pasivado</a> de piezas metálicas.',
+    "Limpieza institucional": 'También ofrecemos servicios de <a href="limpieza-y-mantenimiento-industrial.html">limpieza y mantenimiento industrial</a>.',
+    "Químicos para tratamiento de agua": 'También ofrecemos servicios de <a href="tratamiento-de-aguas.html">tratamiento de aguas</a> y <a href="analisis-de-agua.html">análisis de laboratorio</a>.',
+    "mm": 'También ofrecemos servicios de <a href="tratamiento-de-superficies.html">tratamiento de superficies</a> para piezas metálicas.',
+    "au": 'También ofrecemos servicios de <a href="tratamiento-de-superficies.html">tratamiento de superficies</a> para piezas metálicas.',
 }
 
 
@@ -463,7 +463,7 @@ def catalogo_html(linea="", industria=""):
 
 
 # Zona de entrega, en cada página de categoría e industria (dato confirmado por la empresa)
-ENTREGA = '<p class="texto-apoyo entrega" id="t-entrega">Hacemos la entrega en Saltillo, Ramos Arizpe y Monterrey. A otras ciudades enviamos por paquetería.</p>\n'
+ENTREGA = '<p class="texto-apoyo entrega" id="t-entrega">Entregamos en Saltillo, Ramos Arizpe y Monterrey, y enviamos por paquetería a otras ciudades.</p>\n'
 
 
 def migas_ld(*pasos):
@@ -492,14 +492,14 @@ PAGINAS["productos.html"] = (TITULO_PRODUCTOS,
 CATALOGO = {"productos.html"}
 for _n, _c in DATOS["lineas"].items():
     _l = de_linea(_n)
-    PAGINAS[url_linea(_n)] = (esc(titulo_linea(_n)), esc(resumen(_c["texto"], cuantos(len(_l)).capitalize() + ".", "Entrega en Saltillo, Ramos Arizpe y Monterrey.", "Cotización en menos de 24 horas en días hábiles.")), url_linea(_n), catalogo_html(linea=_n),
+    PAGINAS[url_linea(_n)] = (esc(titulo_linea(_n)), esc(resumen(_c["texto"], cuantos(len(_l)).capitalize() + ".", "Entrega en Saltillo, Ramos Arizpe y Monterrey.", "Cotización en menos de 24 horas, en días hábiles.")), url_linea(_n), catalogo_html(linea=_n),
                               [migas_ld(("Inicio", ""), ("Productos", "productos.html"), (_n, url_linea(_n))), lista_ld(_n, _l)])
     CATALOGO.add(url_linea(_n))
 for _k, _v in DATOS["industrias"].items():
     _l = [p for p in PRODUCTOS if _k in p["industrias"]]
     if not _l:
         continue
-    PAGINAS[url_industria(_k)] = (esc(titulo_industria(_k)), esc(resumen(TEXTO_INDUSTRIA[_k], cuantos(len(_l)).capitalize() + ".", "Entrega en Saltillo, Ramos Arizpe y Monterrey.", "Cotización en menos de 24 horas en días hábiles.")), url_industria(_k), catalogo_html(industria=_k),
+    PAGINAS[url_industria(_k)] = (esc(titulo_industria(_k)), esc(resumen(TEXTO_INDUSTRIA[_k], cuantos(len(_l)).capitalize() + ".", "Entrega en Saltillo, Ramos Arizpe y Monterrey.", "Cotización en menos de 24 horas, en días hábiles.")), url_industria(_k), catalogo_html(industria=_k),
                                   [migas_ld(("Inicio", ""), ("Productos", "productos.html"), ("Industria " + _v["nombre"].lower(), url_industria(_k))), lista_ld("Industria " + _v["nombre"].lower(), _l)])
     CATALOGO.add(url_industria(_k))
 
@@ -641,7 +641,7 @@ def pagina_producto(p):
 <div>{etiquetas(p)}</div>
 <h1>{esc(p["nombre"])}</h1>
 <p class="lead">{esc(p["descripcion"])}</p>
-<p class="plazo"><b>Cotización en menos de 24 horas en días hábiles</b><span class="nota">El precio depende de la presentación y el volumen. Enviamos por paquetería a otras ciudades. En Saltillo, Ramos Arizpe y Monterrey hacemos la entrega.</span></p>
+<p class="plazo"><b>Cotización en menos de 24 horas, en días hábiles</b><span class="nota">El precio depende de la presentación y el volumen. Entregamos en Saltillo, Ramos Arizpe y Monterrey, y enviamos por paquetería a otras ciudades.</span></p>
 <form id="f-form" class="pila" novalidate>
 {eleccion}
 <div class="acciones abajo">
@@ -659,7 +659,7 @@ def pagina_producto(p):
 </div>
 {datos_prod}<section class="seccion suave">
 <div class="contenedor"><h2 class="mb h2-m">Otros productos de {esc(linea)}</h2><div class="resultados simple">{relacionados}</div>
-<p class="rutas"><a href="{url_linea(linea)}">Ver todos los de {esc(linea)}</a></p></div>
+<p class="rutas"><a href="{url_linea(linea)}">Ver todos los productos de {esc(linea)}</a></p></div>
 </section>
 """
     # Sin marcado "Product": Google lo pide con precio, reseñas o calificación, y aquí no se publican precios;
@@ -672,7 +672,7 @@ def pagina_producto(p):
     base = p["descripcion"]
     if sum(1 for q in PRODUCTOS if q["descripcion"] == base) > 1:
         base = f'{p["nombre"]}: {base[0].lower()}{base[1:]}'
-    desc = resumen(base, "Química Magna de México, Saltillo.", "Cotización en menos de 24 horas en días hábiles.")
+    desc = resumen(base, "Química Magna de México, Saltillo.", "Cotización en menos de 24 horas, en días hábiles.")
     return esc(titulo), esc(desc), url_producto(p["id"]), cuerpo, ld, whats("Hola, me interesa " + p["nombre"] + ". ¿Me pueden ayudar?")
 
 
@@ -691,7 +691,7 @@ SERVICIOS = [
      'Si solo necesita el producto, vea <a href="acidos-y-desoxidantes.html">Ácidos y desoxidantes</a> y <a href="desengrasantes.html">Desengrasantes</a>.', [
         ("Pavonado", "Proceso termoquímico que aplica una capa de óxido abrillantado a piezas de hierro o acero al carbón. Deja un acabado negro azulado que mejora el aspecto y evita la corrosión.", "assets/img/serv/pavonado.webp"),
         ("Zincado", "Depósito de zinc de apariencia brillante que protege el acero de la corrosión.", "assets/img/serv/zincado.webp"),
-        ("Tropicalizado", "Sellado final sobre el zincado, muy resistente al agua, para piezas expuestas en exteriores.", "assets/img/serv/tropicalizado.webp"),
+        ("Tropicalizado", "Sellado final sobre el zincado, muy resistente al agua, para piezas expuestas a la intemperie.", "assets/img/serv/tropicalizado.webp"),
         ("Decapado", "Elimina impurezas o recubrimientos de las piezas metálicas.", "assets/img/serv/decapado.webp"),
         ("Fosfatizado", "Barrera química contra la corrosión que además aumenta la adherencia de la pintura.", "assets/img/serv/fosfatizado.webp"),
         ("Pasivado", "Elimina químicamente la contaminación metálica de la superficie del acero inoxidable y regenera su capa pasiva.", "assets/img/serv/pasivado.webp"),
@@ -773,12 +773,12 @@ DETALLES = {
                 ("Tipo de proceso", "Termoquímico."),
                 ("Proceso", "Las piezas se ponen en contacto con sales a temperaturas elevadas. Así se forma una capa superficial de óxido abrillantado."),
                 ("Material", "Hierro o acero al carbón."),
-                ("Acabado", "Negro azulado, con acabado decorativo."),
+                ("Acabado", "Negro azulado, decorativo."),
                 ("Función", "Mejora el aspecto de la pieza y evita la corrosión."),
                 ("Nombre en inglés", "Black oxide.")])], _PIEZAS),
     "zincado-galvanizado.html": ("superficies", "Zincado y tropicalizado", "Galvanizado electrolítico y tropicalizado en Saltillo | Química Magna",
         "Zincado o galvanizado electrolítico y tropicalizado de piezas metálicas en Saltillo para protegerlas de la corrosión, también en exteriores. Pida su cotización.",
-        "Zincado y tropicalizado", "Protección contra la corrosión para piezas de acero. El tropicalizado agrega un sellado para piezas expuestas en exteriores.", [
+        "Zincado y tropicalizado", "Protección contra la corrosión para piezas de acero. El tropicalizado agrega un sellado para piezas expuestas a la intemperie.", [
             ("zincado", "Zincado", ("assets/img/serv/zincado.webp", 240, 232, "Piezas de acero zincadas"), [
                 ("Descripción", "Depósito de zinc sobre la superficie de la pieza."),
                 ("Tipo de proceso", "Electrolítico."),  # confirmado por la empresa el 24 dic 2026
@@ -787,9 +787,10 @@ DETALLES = {
                 ("Nombre en inglés", "Zinc plating.")]),
             ("tropicalizado", "Tropicalizado", ("assets/img/serv/tropicalizado.webp", 247, 427, "Piezas tropicalizadas"), [
                 ("Descripción", "Sellado final sobre una base de zincado."),
-                ("Proceso", "Por inmersión, en un proceso de electrolitos con composición química controlada."),
-                ("Función", "Es muy resistente al agua. Se usa en piezas expuestas en exteriores."),
-                ("Nombre en inglés", "Yellow chromate.")])], _PIEZAS),
+                ("Proceso", "Por inmersión en electrolitos con composición química controlada."),
+                ("Tipo de cromo", "Trivalente."),  # confirmado por la empresa el 24 dic 2026
+                ("Función", "Es muy resistente al agua. Se usa en piezas expuestas a la intemperie."),
+                ("Nombre en inglés", "Trivalent yellow chromate.")])], _PIEZAS),
     "pasivado.html": ("superficies", "Pasivado", "Pasivado de acero en Saltillo | Química Magna",
         "Pasivado de acero inoxidable y limpieza química con pasivado de tubería de acero al carbón en Saltillo. Pida su cotización.",
         "Pasivado", "Limpieza química que elimina la contaminación de la superficie del acero.", [
@@ -853,9 +854,9 @@ DETALLES = {
         "Venta de agua destilada, agua de ósmosis y agua suavizada en Saltillo, además de sal en pellet y tiras indicadoras de pH. Pida su cotización.",
         "Agua destilada, de ósmosis y suavizada", "Agua para procesos industriales, además de sal en pellet, tiras indicadoras de pH y consumibles de ósmosis.", [
             ("tipos-de-agua", "Tipos de agua", None, [
-                ("Agua destilada", "Se obtiene al evaporar el agua y volverla a condensar. Así se separa de las sales y minerales que traía."),
+                ("Agua destilada", "Se obtiene al evaporar el agua y volver a condensarla, lo que la separa de sus sales y minerales."),
                 ("Agua de ósmosis", "Pasa a presión por una membrana que retiene la mayor parte de las sales disueltas."),
-                ("Agua suavizada", "Se le quitan el calcio y el magnesio, que son los que forman el sarro.")]),
+                ("Agua suavizada", "Se le retiran el calcio y el magnesio, los minerales que forman el sarro.")]),
             ("consumibles", "Consumibles", None, [
                 ("Sal en pellet", "Para regenerar suavizadores de agua."),
                 ("Tiras indicadoras de pH", "Para medir el pH del agua."),
@@ -882,7 +883,7 @@ ENVIAR = {
 def pie_servicio(enviar):
     """Información para cotizar, ubicación y horario: igual al final de todas las páginas de servicio."""
     return f"""<div class="dos-col detalle-pie">
-<div><h2 class="h2-m">Información para cotizar</h2><ul class="lista-datos">{"".join(f"<li>{x}</li>" for x in enviar)}</ul><p class="texto-apoyo">Cotización en menos de 24 horas en días hábiles.</p></div>
+<div><h2 class="h2-m">Información para cotizar</h2><ul class="lista-datos">{"".join(f"<li>{x}</li>" for x in enviar)}</ul><p class="texto-apoyo">Cotización en menos de 24 horas, en días hábiles.</p></div>
 <div><h2 class="h2-m">Ubicación y horario</h2><p>Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila.<br>Lunes a viernes de 8:30 a 18:00 y sábado de 9:00 a 14:30.</p><p class="rutas"><a href="https://maps.app.goo.gl/XFxXaTPZkXpVosyT8">Cómo llegar</a></p></div>
 </div>"""
 
@@ -993,7 +994,7 @@ PAGINAS["nosotros.html"] = ("Nosotros: fabricantes de químicos en Saltillo | Qu
 <section class="seccion pagina">
 <div class="contenedor dos-col">
 <div class="pila"><h1>Química Magna de México</h1>
-<p class="lead">Fabricamos en Saltillo productos profesionales para el mantenimiento y la limpieza industrial, probados en la industria, el comercio y las instituciones.</p></div>
+<p class="lead">Fabricamos en Saltillo productos químicos para la limpieza y el mantenimiento industrial, probados en la industria, el comercio y las instituciones.</p></div>
 <table class="specs arriba"><tbody>
 <tr><th scope="row">Razón social</th><td>Química Magna de México S.A. de C.V.</td></tr>
 <tr><th scope="row">Registro REPSE<span class="etq">Registro de la STPS para prestar servicios especializados</span></th><td>ARR3191/2024</td></tr>
@@ -1004,7 +1005,7 @@ PAGINAS["nosotros.html"] = ("Nosotros: fabricantes de químicos en Saltillo | Qu
 <div class="contenedor">
 <div class="cabeza col"><h2 id="t-cert">Certificación ISO 9001:2015</h2><p class="texto-apoyo">Certificados desde 2016 por TÜV NORD CERT GmbH. Alcance: elaboración y comercialización de productos químicos y servicio de tratamiento de superficies para los sectores industrial, metalmecánico, automotriz, alimenticio e institucional.</p></div>
 <table class="specs certs"><thead><tr><th scope="col">Planta</th><th scope="col">Certificado</th><th scope="col">Vigencia</th><th scope="col"><span class="sr">Documento</span></th></tr></thead><tbody>
-<tr><th scope="row">Saltillo<span class="etq">Telares No. 130, Col. La Aurora · productos químicos y tratamiento de superficies</span></th><td data-t="Certificado">44 100 16 61 0043</td><td data-t="Vigencia">29/11/2025 al 28/11/2028</td><td><a href="assets/docs/certificado-iso-9001-saltillo.pdf">Ver certificado (PDF)</a></td></tr>
+<tr><th scope="row">Saltillo<span class="etq">Telares #130, Col. La Aurora · productos químicos y tratamiento de superficies</span></th><td data-t="Certificado">44 100 16 61 0043</td><td data-t="Vigencia">29/11/2025 al 28/11/2028</td><td><a href="assets/docs/certificado-iso-9001-saltillo.pdf">Ver certificado (PDF)</a></td></tr>
 </tbody></table>
 </div>
 </section>
@@ -1033,10 +1034,10 @@ PAGINAS["contacto.html"] = ("Contacto: teléfono, WhatsApp y dirección | Quími
 <tr><th scope="row">WhatsApp</th><td><a href="https://wa.me/528445940545">(844) 594 05 45</a></td></tr>
 <tr><th scope="row">Correo</th><td><a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a></td></tr>
 <tr><th scope="row">Redes sociales</th><td><a href="https://www.instagram.com/qmm_saltillo/">Instagram</a><br><a href="https://www.facebook.com/p/Qu%C3%ADmica-Magna-de-M%C3%A9xico-100026671777800/">Facebook</a></td></tr>
-<tr><th scope="row">Entregas</th><td>Enviamos por paquetería a otras ciudades.<br>En Saltillo, Ramos Arizpe y Monterrey hacemos la entrega.</td></tr>
+<tr><th scope="row">Entregas</th><td>Entregamos en Saltillo, Ramos Arizpe y Monterrey.<br>Enviamos por paquetería a otras ciudades.</td></tr>
 <tr><th scope="row">Horario</th><td>Lunes a viernes 8:30–18:00<br>Sábado 9:00–14:30</td></tr>
 </tbody></table>
-<p class="nota">Respondemos su cotización en menos de 24 horas en días hábiles. <a href="preguntas-frecuentes.html">Preguntas frecuentes</a></p>
+<p class="nota">Respondemos su cotización en menos de 24 horas, en días hábiles. <a href="preguntas-frecuentes.html">Preguntas frecuentes</a></p>
 <figure class="fachada"><img src="assets/img/fachada.webp" alt="Fachada de Química Magna de México: muro de piedra con el letrero azul de la empresa sobre el portón" loading="lazy" width="1040" height="780"></figure></div>
 <div class="pila"><h2 class="h2-m">Escríbanos</h2>""" + formulario() + """</div>
 </div>
@@ -1046,21 +1047,21 @@ PAGINAS["contacto.html"] = ("Contacto: teléfono, WhatsApp y dirección | Quími
 # Solo respuestas que la empresa ya confirmó. Faltan menudeo o mínimo, factura, crédito y formas de pago (pregunta Q95)
 PREGUNTAS = [
     ("Cotizaciones y compras", [
-        ("¿En cuánto tiempo responden una cotización?", "En menos de 24 horas en días hábiles."),
-        ("¿Por qué no hay precios en la página?", 'Porque dependen de la presentación y del volumen. Agregue lo que necesita a <a href="cotizacion.html">Mi cotización</a> y le respondemos con su precio.'),
-        ("¿En qué presentaciones venden?", "Galón de 4 L, porrón de 20 L, tambo de 200 L y contenedor de 1,000 L. Cada producto muestra las suyas, porque no todos se venden en las cuatro. Los aerosoles se venden por caja de 12."),
-        ("No sé qué producto necesito. ¿Me ayudan?", f'Sí. Cuéntenos qué quiere limpiar o proteger y sobre qué material, por <a href="{WHATS_HOLA}">WhatsApp</a> o por teléfono.'),
+        ("¿En cuánto tiempo responden una cotización?", "En menos de 24 horas, en días hábiles."),
+        ("¿Por qué no hay precios en la página?", 'Porque dependen de la presentación y el volumen. Agregue lo que necesita a <a href="cotizacion.html">Mi cotización</a> y le enviamos los precios.'),
+        ("¿En qué presentaciones venden?", "Galón de 4 L, porrón de 20 L, tambo de 200 L y contenedor de 1,000 L. No todos los productos se venden en las cuatro; cada uno indica las suyas. Los aerosoles se venden por caja de 12."),
+        ("No sé qué producto necesito. ¿Me ayudan?", f'Sí. Díganos qué quiere limpiar o proteger y de qué material es, por <a href="{WHATS_HOLA}">WhatsApp</a> o por teléfono.'),
         ("¿Entregan la hoja de datos de seguridad?", "Sí. La hoja de datos de seguridad de los productos químicos (NOM-018-STPS-2015) se entrega con su compra."),
     ]),
     ("Envíos y ubicación", [
-        ("¿Envían a otras ciudades?", "Sí, por paquetería. En Saltillo, Ramos Arizpe y Monterrey hacemos la entrega."),
-        ("¿Dónde están y a qué hora abren?", 'En Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila. Abrimos de lunes a viernes de 8:30 a 18:00 y el sábado de 9:00 a 14:30. <a href="https://maps.app.goo.gl/XFxXaTPZkXpVosyT8">Cómo llegar</a>'),
+        ("¿Envían a otras ciudades?", "Sí, por paquetería. En Saltillo, Ramos Arizpe y Monterrey entregamos directamente."),
+        ("¿Dónde están y cuál es su horario?", 'En Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila. Abrimos de lunes a viernes de 8:30 a 18:00 y el sábado de 9:00 a 14:30. <a href="https://maps.app.goo.gl/XFxXaTPZkXpVosyT8">Cómo llegar</a>'),
     ]),
     ("Servicios", [
-        ("¿Qué necesitan para cotizar un pavonado, zincado u otro tratamiento?", 'El material de la pieza, las medidas y el peso aproximados, cuántas son y una foto o un plano, si lo tiene. Vea todos los <a href="tratamiento-de-superficies.html">tratamientos</a>.'),
-        ("¿Qué análisis de agua hacen?", 'Fisicoquímicos y microbiológicos, con los parámetros de NOM-001, NOM-002, NOM-003 y NOM-127. Si no sabe cuál le toca, vea <a href="analisis-de-agua.html">qué regula cada norma</a>.'),
-        ("¿Hacen limpieza industrial dentro de la planta?", 'Sí: pisos, domos, ductos, derrames, espacios confinados y equipos. Tenemos registro REPSE ARR3191/2024. Vea la <a href="limpieza-y-mantenimiento-industrial.html">lista completa</a>.'),
-        ("¿Están certificados?", 'Sí, en ISO 9001:2015 por TÜV NORD. Puede ver el <a href="nosotros.html#certificados">certificado</a>.'),
+        ("¿Qué necesitan para cotizar un pavonado, zincado u otro tratamiento?", 'El material, las medidas y el peso aproximados de la pieza, la cantidad y una foto o un plano, si lo tiene. Vea todos los <a href="tratamiento-de-superficies.html">tratamientos</a>.'),
+        ("¿Qué análisis de agua realizan?", 'Fisicoquímicos y microbiológicos, con los parámetros de NOM-001, NOM-002, NOM-003 y NOM-127. Si no sabe cuál le corresponde, vea <a href="analisis-de-agua.html">qué regula cada norma</a>.'),
+        ("¿Realizan limpieza industrial dentro de las plantas?", 'Sí: pisos, domos, ductos, derrames, espacios confinados y equipos. Tenemos registro REPSE ARR3191/2024. Vea la <a href="limpieza-y-mantenimiento-industrial.html">lista completa</a>.'),
+        ("¿Están certificados?", 'Sí, en ISO 9001:2015, por TÜV NORD. Puede ver el <a href="nosotros.html#certificados">certificado</a>.'),
     ]),
 ]
 PAGINAS["preguntas-frecuentes.html"] = ("Preguntas frecuentes | Química Magna de México",
@@ -1068,7 +1069,7 @@ PAGINAS["preguntas-frecuentes.html"] = ("Preguntas frecuentes | Química Magna d
  "preguntas-frecuentes.html", """
 <section class="seccion pagina">
 <div class="contenedor">
-<div class="cabeza col"><h1>Preguntas frecuentes</h1><p class="texto-apoyo">¿No está la suya? <a href="contacto.html">Escríbanos</a> y le respondemos.</p></div>
+<div class="cabeza col"><h1>Preguntas frecuentes</h1><p class="texto-apoyo">¿No encuentra su pregunta? <a href="contacto.html">Escríbanos</a> y le respondemos.</p></div>
 """ + "".join(f'<section class="preguntas"><h2 class="h2-m">{t}</h2><div>' + "".join(f'<div><h3>{q}</h3><p>{a}</p></div>' for q, a in l) + "</div></section>" for t, l in PREGUNTAS) + """
 </div>
 </section>
@@ -1088,15 +1089,15 @@ PAGINAS["compras.html"] = ("Proveedor para plantas industriales en Saltillo | Qu
 <div><h2 class="h2-m">Datos de la empresa</h2><table class="specs"><tbody>
 <tr><th scope="row">Razón social</th><td>Química Magna de México S.A. de C.V.</td></tr>
 <tr><th scope="row">Planta</th><td>Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila.</td></tr>
-<tr><th scope="row">Certificación</th><td>ISO 9001:2015, por TÜV NORD. <a href="assets/docs/certificado-iso-9001-saltillo.pdf">Ver certificado (PDF)</a></td></tr>
+<tr><th scope="row">Certificación</th><td>ISO 9001:2015, certificado por TÜV NORD. <a href="assets/docs/certificado-iso-9001-saltillo.pdf">Ver certificado (PDF)</a></td></tr>
 <tr><th scope="row">Registro REPSE</th><td>ARR3191/2024, para servicios especializados dentro de su planta.</td></tr>
-<tr><th scope="row">Documentos para alta</th><td>Constancia de situación fiscal y opinión de cumplimiento, a solicitud en <a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a></td></tr>
+<tr><th scope="row">Documentos para alta</th><td>Constancia de situación fiscal y opinión de cumplimiento, disponibles a solicitud en <a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a></td></tr>
 <tr><th scope="row">Ventas</th><td><a href="tel:+528444311127">(844) 431 11 27</a><br><a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a></td></tr>
 </tbody></table></div>
 <div><h2 class="h2-m">Condiciones de suministro</h2><table class="specs"><tbody>
-<tr><th scope="row">Cotización</th><td>En menos de 24 horas en días hábiles.</td></tr>
+<tr><th scope="row">Cotización</th><td>En menos de 24 horas, en días hábiles.</td></tr>
 <tr><th scope="row">Presentaciones</th><td>Galón de 4 L, porrón de 20 L, tambo de 200 L y contenedor de 1,000 L, según el producto. Aerosoles por caja de 12.</td></tr>
-<tr><th scope="row">Entrega</th><td>Hacemos la entrega en Saltillo, Ramos Arizpe y Monterrey. A otras ciudades enviamos por paquetería.</td></tr>
+<tr><th scope="row">Entrega</th><td>Entregamos en Saltillo, Ramos Arizpe y Monterrey, y enviamos por paquetería a otras ciudades.</td></tr>
 <tr><th scope="row">Hoja de seguridad</th><td>Se entrega con su compra (NOM-018-STPS-2015).</td></tr>
 <tr><th scope="row">Horario</th><td>Lunes a viernes de 8:30 a 18:00 y sábado de 9:00 a 14:30.</td></tr>
 </tbody></table></div>
@@ -1141,7 +1142,7 @@ PAGINAS["aviso-de-privacidad.html"] = ("Aviso de privacidad | Química Magna de 
 """, None)
 
 PAGINAS["404.html"] = ("Página no encontrada | Química Magna de México", "Página no encontrada.", "404.html", """
-<section class="seccion"><div class="contenedor pila"><h1>No encontramos esta página</h1><p>Puede que la dirección haya cambiado. Busque un producto arriba o siga por aquí:</p>
+<section class="seccion"><div class="contenedor pila"><h1>No encontramos esta página</h1><p>Puede que la dirección haya cambiado. Busque un producto arriba o elija una de estas páginas:</p>
 <div class="acciones"><a class="btn" href="productos.html">Ver productos</a><a class="btn btn-sec" href="servicios.html">Ver servicios</a><a class="btn btn-sec" href="contacto.html">Contacto</a></div></div></section>
 """, None)
 
@@ -1151,12 +1152,14 @@ def main():
     DATOS["paginas"] = {"": ["productos.html", TITULO_PRODUCTOS, H1_PRODUCTOS]}
     DATOS["paginas"].update({"l:" + n: [url_linea(n), titulo_linea(n), h1_linea(n)] for n in DATOS["lineas"]})
     DATOS["paginas"].update({"i:" + k: [url_industria(k), titulo_industria(k), h1_industria(k)] for k in DATOS["industrias"] if url_industria(k) in PAGINAS})
-    DATOS["servicios"] = [{"id": sid, "pagina": url_servicio(sid), "nombre": nombre, "palabras": " ".join([nombre, _d, EN_INGLES.get(sid, "")] + [it[0] + " " + it[1] for it in items])} for sid, nombre, _i, _u, _d, _t, _e, items in SERVICIOS]
-    DATOS["detalles"] = [{"pagina": a, "nombre": n, "palabras": w} for a, n, w in (
-        ("pavonado.html", "Pavonado", "pavonado pavonar pavon oxide blackening"), ("zincado-galvanizado.html", "Zincado y tropicalizado", "zincado galvanizado galvanizar galvanizada zinc tropicalizado tropicalizar cincado plating chromate"),
+    DATOS["servicios"] = [{"id": sid, "pagina": url_servicio(sid), "nombre": nombre, "texto": _d, "img": _i, "palabras": " ".join([nombre, _d, EN_INGLES.get(sid, "")] + [it[0] + " " + it[1] for it in items])} for sid, nombre, _i, _u, _d, _t, _e, items in SERVICIOS]
+    # "texto" e "img" son para mostrar el servicio como resultado cuando lo buscado es un servicio y no un producto
+    _foto = lambda a: next((b[2][0] for b in DETALLES[a][6] if b[2]), next(s[3] for s in SERVICIOS if s[0] == DETALLES[a][0]))
+    DATOS["detalles"] = [{"pagina": a, "nombre": n, "texto": DETALLES[a][5], "img": _foto(a), "palabras": w} for a, n, w in (
+        ("pavonado.html", "Pavonado", "pavonado pavonar pavon oxide blackening"), ("zincado-galvanizado.html", "Zincado y tropicalizado", "zincado galvanizado galvanizar galvanizada zinc tropicalizado tropicalizar cincado plating chromate trivalente trivalent"),
         ("pasivado.html", "Pasivado", "pasivado pasivar pasivacion passivation passivated"), ("decapado.html", "Decapado", "decapado decapar pickling"), ("fosfatizado.html", "Fosfatizado", "fosfatizado fosfatado fosfatizar phosphating phosphate"),
         ("despintado.html", "Despintado", "despintado despintar stripping"), ("desengrasado.html", "Desengrasado", "desengrasado desengrasar degreasing"), ("analisis-de-agua.html", "Análisis de agua", "analisis laboratorio fisicoquimico microbiologico norma nom nom001 nom002 nom003 nom127"),
-        ("agua-destilada-osmosis-suavizada.html", "Agua destilada, de ósmosis y suavizada", "destilada suavizada suavizador pellet desmineralizada tiras indicadoras"))]
+        ("agua-destilada-osmosis-suavizada.html", "Agua destilada, de ósmosis y suavizada", "destilada osmosis suavizada suavizador pellet desmineralizada tiras indicadoras"))]
     # La política de seguridad solo permite conectarse al servicio de formularios cuando el envío directo está activo
     cab = RAIZ / "_headers"
     if cab.exists():
