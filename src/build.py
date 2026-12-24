@@ -17,7 +17,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-24o"
+VERSION = "2026-12-24p"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -737,7 +737,7 @@ PAGINA_SERVICIO = {
     "superficies": ("tratamiento-de-superficies.html", "Tratamiento de superficies en Saltillo | Química Magna", "Tratamiento de superficies",
         "Pavonado, zincado o galvanizado electrolítico, tropicalizado, fosfatizado, pasivado, decapado y más para piezas metálicas en Saltillo. Pida su cotización."),
     "mantenimiento": ("limpieza-y-mantenimiento-industrial.html", "Limpieza industrial en Saltillo | Química Magna", "Limpieza y mantenimiento industrial",
-        "Limpieza de pisos, domos, ductos, derrames y espacios confinados, y mantenimiento de equipos y comedores industriales en Saltillo. Registro REPSE."),
+        "Limpieza industrial de pisos, domos, ductos, derrames y espacios confinados en Saltillo, y mantenimiento de equipos y comedores industriales. Registro REPSE."),
     "aguas": ("tratamiento-de-aguas.html", "Tratamiento de agua en Saltillo | Química Magna", "Tratamiento de aguas",
         "Equipos e instalación para plantas tratadoras de agua, pólizas de mantenimiento, análisis de laboratorio y agua de proceso en Saltillo. Pida su cotización."),
 }
