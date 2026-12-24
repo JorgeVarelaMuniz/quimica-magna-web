@@ -17,7 +17,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-24e"
+VERSION = "2026-12-24f"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -403,6 +403,18 @@ def tarjeta_industria(k, actual=""):
             f'<span class="cat-texto">{esc(TEXTO_INDUSTRIA[k])}</span><span class="cat-num">Ver productos<span class="va" aria-hidden="true">→</span></span></a>')
 
 
+# Productos y servicios se enlazan entre sí (24 dic 2026): quien busca un ácido puede necesitar el decapado, y al revés.
+# Solo donde el servicio de verdad corresponde a esos productos.
+SERVICIO_AFIN = {
+    "Desengrasantes": 'También damos servicio de <a href="desengrasado.html">desengrasado de piezas</a> y de <a href="limpieza-y-mantenimiento-industrial.html">limpieza y mantenimiento industrial</a>.',
+    "Ácidos y desoxidantes": 'También damos servicio de <a href="decapado.html">decapado</a> y <a href="pasivado.html">pasivado</a> de piezas metálicas.',
+    "Limpieza institucional": 'También damos servicio de <a href="limpieza-y-mantenimiento-industrial.html">limpieza y mantenimiento industrial</a>.',
+    "Químicos para tratamiento de agua": 'También damos servicio de <a href="tratamiento-de-aguas.html">tratamiento de aguas</a> y <a href="analisis-de-agua.html">análisis de agua</a>.',
+    "mm": 'También damos servicio de <a href="tratamiento-de-superficies.html">tratamiento de superficies</a> para piezas metálicas.',
+    "au": 'También damos servicio de <a href="tratamiento-de-superficies.html">tratamiento de superficies</a> para piezas metálicas.',
+}
+
+
 def catalogo_html(linea="", industria=""):
     """Cuerpo del catálogo. Sin argumentos es productos.html; con una categoría o industria, su página propia con la lista ya escrita."""
     tarjetas = "".join(tarjeta_linea(n, linea) for n in DATOS["lineas"])
@@ -442,7 +454,7 @@ def catalogo_html(linea="", industria=""):
     return f"""{ruta}
 <section class="seccion pagina">
 <div class="contenedor{" propia" if propia else ""}" id="catalogo"{marca}>
-<div class="cabeza col"><h1 id="t-pagina">{esc(h1)}</h1>{f'<p class="lead" id="t-entrada">{esc(entrada)}</p>' if propia else ""}</div>
+<div class="cabeza col"><h1 id="t-pagina">{esc(h1)}</h1>{f'<p class="lead" id="t-entrada">{esc(entrada)}</p>' if propia else ""}{f'<p class="texto-apoyo" id="t-afin">{SERVICIO_AFIN[linea or industria]}</p>' if (linea or industria) in SERVICIO_AFIN else ""}</div>
 {resultados_div if propia else ""}<h2 class="h2-m cats-t" id="t-cat">{"Otras categorías" if linea else "Elija una categoría"}</h2>
 <div class="cats" id="categorias">{tarjetas}</div>
 <div class="rutas por-industria"><h2 class="h2-m" id="t-inds">{"Otras industrias" if industria else "Elija una industria"}</h2><div class="cats inds" id="industrias">{chips}</div></div>
@@ -669,7 +681,8 @@ def pagina_producto(p):
 SERVICIOS = [
     ("superficies", "Tratamiento de superficies", "assets/img/galvanizado.webp", "tratamientos",
      "Protegemos y damos acabado a piezas metálicas contra la corrosión.",
-     "Tratamiento de superficies", None, [
+     "Tratamiento de superficies",
+     'Si solo necesita el producto, vea <a href="acidos-y-desoxidantes.html">Ácidos y desoxidantes</a> y <a href="desengrasantes.html">Desengrasantes</a>.', [
         ("Pavonado", "Proceso termoquímico que aplica una capa de óxido abrillantado a piezas de hierro o acero al carbón. Deja un acabado negro azulado que mejora el aspecto y evita la corrosión.", "assets/img/serv/pavonado.webp"),
         ("Zincado (galvanizado)", "Depósito de zinc de apariencia brillante que protege el acero de la corrosión.", "assets/img/serv/zincado.webp"),
         ("Tropicalizado", "Sellado final sobre el galvanizado, muy resistente al agua, para piezas expuestas en exteriores.", "assets/img/serv/tropicalizado.webp"),
@@ -681,7 +694,8 @@ SERVICIOS = [
      ]),
     ("mantenimiento", "Limpieza y mantenimiento industrial", "assets/img/servicio-campo.webp", "servicios",
      "Limpieza profunda y mantenimiento de fábricas, plantas industriales, bodegas y sus equipos.",
-     "Limpieza y mantenimiento industrial", "Registro REPSE ARR3191/2024.", [
+     "Limpieza y mantenimiento industrial",
+     'Registro REPSE ARR3191/2024.<br>Si solo necesita el producto, vea <a href="desengrasantes.html">Desengrasantes</a> y <a href="limpieza-institucional.html">Limpieza institucional</a>.', [
         ("Pisos de concreto", "Limpieza y descontaminación de pisos de concreto."),
         ("Domos y ductos de extracción", "Limpieza de domos y de ductos de extracción."),
         ("Derrames químicos", "Limpieza de derrames químicos."),
@@ -692,7 +706,7 @@ SERVICIOS = [
     ("aguas", "Tratamiento de aguas", "assets/img/tratamiento-agua.webp", "servicios",
      "Análisis de laboratorio, equipos, pólizas de mantenimiento y agua de proceso.",
      "Tratamiento de aguas y análisis de laboratorio",
-     'Los químicos se cotizan aparte, en Productos: <a href="quimicos-para-tratamiento-de-agua.html">Químicos para tratamiento de agua</a> y <a href="albercas.html">Albercas</a>.', [
+     'Si solo necesita el producto, vea <a href="quimicos-para-tratamiento-de-agua.html">Químicos para tratamiento de agua</a> y <a href="albercas.html">Albercas</a>.', [
         ("Análisis de laboratorio", "Análisis fisicoquímicos y microbiológicos de agua, con los parámetros de las normas NOM-001, NOM-002 y NOM-003 de SEMARNAT y la NOM-127-SSA1. También analizamos muestras de procesos industriales. El tiempo de entrega depende del análisis."),
         ("Equipos e instalación", "Venta e instalación de equipos para plantas tratadoras de agua. Un técnico lo acompaña durante la compra y la instalación."),
         ("Póliza integral de mantenimiento", "Asesoría técnica y visita semanal de personal calificado. Caracterizamos su agua en nuestro laboratorio."),
@@ -842,6 +856,31 @@ ENLACE_DETALLE = {"pavonado": ("pavonado.html", "Ver detalles<span class=\"sr\">
                   "agua-de-proceso-y-consumibles": ("agua-destilada-osmosis-suavizada.html", "Ver detalles<span class=\"sr\"> del agua de proceso</span>")}
 
 
+# Qué pedir para cotizar cada servicio general
+ENVIAR = {
+    "superficies": _PIEZAS,
+    "mantenimiento": ["Área o equipo que necesita limpiar.", "Medidas aproximadas.", "Ciudad donde se hará el servicio.", "Fotografías, si las tiene. Puede enviarlas por WhatsApp."],
+    "aguas": ["Servicio que necesita: análisis, equipo, póliza o agua de proceso.", "Origen del agua y para qué se usa.", "Volumen aproximado o número de muestras.", "Ciudad donde se hará el servicio."],
+}
+
+
+def pie_servicio(enviar):
+    """Información para cotizar, ubicación y horario: igual al final de todas las páginas de servicio."""
+    return f"""<div class="dos-col detalle-pie">
+<div><h2 class="h2-m">Información para cotizar</h2><ul class="lista-datos">{"".join(f"<li>{x}</li>" for x in enviar)}</ul><p class="texto-apoyo">Cotización en menos de 24 horas en días hábiles.</p></div>
+<div><h2 class="h2-m">Ubicación y horario</h2><p>Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila.<br>Lunes a viernes de 8:30 a 18:00 y sábado de 9:00 a 14:30.</p><p class="rutas"><a href="https://maps.app.goo.gl/XFxXaTPZkXpVosyT8">Cómo llegar</a></p></div>
+</div>"""
+
+
+def servicio_ld(nombre, texto, archivo):
+    return {"@context": "https://schema.org", "@type": "Service", "name": nombre, "description": texto, "url": DOMINIO + "/" + archivo,
+            "provider": {"@id": ORGANIZACION["@id"]} if "@id" in ORGANIZACION else {"@type": "LocalBusiness", "name": ORGANIZACION["name"], "url": DOMINIO + "/"}}
+
+
+# Productos que corresponden a un tratamiento
+PRODUCTO_AFIN = {"decapado.html": ("acidos-y-desoxidantes.html", "Ácidos y desoxidantes"), "desengrasado.html": ("desengrasantes.html", "Desengrasantes")}
+
+
 def pagina_detalle(archivo):
     sid, nombre, titulo, meta, h1, entrada, bloques, enviar = DETALLES[archivo]
     general = next(x for x in SERVICIOS if x[0] == sid)
@@ -861,24 +900,24 @@ def pagina_detalle(archivo):
         + (f'<span class="cat-foto"><img class="entera" src="{it[2]}" alt="" loading="lazy" width="400" height="300"></span>' if len(it) > 2 else "")
         + f'<span class="cat-nombre">{it[0]}</span><span class="cat-texto">{it[1]}</span><span class="cat-num">Ver detalles<span class="va" aria-hidden="true">→</span></span></a>'
         for it in general[7] for a in [slug(it[0].split(" (")[0])] if a not in propios) + "</div>"
+    afin = ""
+    if archivo in PRODUCTO_AFIN:
+        u, t = PRODUCTO_AFIN[archivo]
+        afin = f'<p class="texto-apoyo">Si solo necesita el producto, vea <a href="{u}">{t}</a>.</p>'
     cuerpo = f"""
 <nav class="migas contenedor" aria-label="Ruta"><ol><li><a href="./">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="{url_servicio(sid)}">{general[1]}</a></li><li aria-current="page">{nombre}</li></ol></nav>
 <section class="seccion pagina">
 <div class="contenedor">
-<div class="panel-cab"><div class="pila"><h1>{h1}</h1><p class="lead">{entrada}</p></div>
+<div class="panel-cab"><div class="pila"><h1>{h1}</h1><p class="lead">{entrada}</p>{afin}</div>
 <a class="btn" href="contacto.html?servicio={quote(nombre)}&amp;tipo={quote(general[5])}">Pedir cotización</a></div>
 {"".join(bloque(b) for b in bloques)}
-<div class="dos-col detalle-pie">
-<div><h2 class="h2-m">Información para cotizar</h2><ul class="lista-datos">{"".join(f"<li>{x}</li>" for x in enviar)}</ul><p class="texto-apoyo">Cotización en menos de 24 horas en días hábiles.</p></div>
-<div><h2 class="h2-m">Ubicación y horario</h2><p>Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila.<br>Lunes a viernes de 8:30 a 18:00 y sábado de 9:00 a 14:30.</p><p class="rutas"><a href="https://maps.app.goo.gl/XFxXaTPZkXpVosyT8">Cómo llegar</a></p></div>
-</div>
+{pie_servicio(enviar)}
 <div class="otros-servicios"><h2 class="h2-m">{"Otros tratamientos de superficies" if sid == "superficies" else "Otros servicios de agua"}</h2>{otros}</div>
 </div>
 </section>
 """
     ld = [migas_ld(("Inicio", ""), ("Servicios", "servicios.html"), (general[1], url_servicio(sid)), (nombre, archivo)),
-          {"@context": "https://schema.org", "@type": "Service", "name": nombre, "description": entrada, "url": DOMINIO + "/" + archivo,
-           "provider": {"@id": ORGANIZACION["@id"]} if "@id" in ORGANIZACION else {"@type": "LocalBusiness", "name": ORGANIZACION["name"], "url": DOMINIO + "/"}}]
+          servicio_ld(nombre, entrada, archivo)]
     return (titulo, meta, archivo, cuerpo, ld)
 
 
@@ -900,15 +939,16 @@ def pagina_servicio(sid, nombre, img, unidad, desc, tipo, extra, items):
 <nav class="migas contenedor" aria-label="Ruta"><ol><li><a href="./">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li aria-current="page">{nombre}</li></ol></nav>
 <section class="seccion pagina">
 <div class="contenedor" id="{sid}">
-<div class="panel-cab"><div class="pila"><h1>{h1}</h1><p class="texto-apoyo">{desc}</p>{nota}</div>
+<div class="panel-cab"><div class="pila"><h1>{h1}</h1><p class="lead">{desc}</p>{nota}</div>
 <a class="btn" href="contacto.html?servicio={quote(nombre)}&amp;tipo={quote(tipo)}">Pedir cotización</a></div>
 <div class="temas">{"".join(item(it) for it in items)}</div>
 {ANTES_DESPUES if sid == "mantenimiento" else ""}
+{pie_servicio(ENVIAR[sid])}
 <div class="otros-servicios"><h2 class="h2-m">Otros servicios</h2>{otros}</div>
 </div>
 </section>
 """
-    return (titulo, meta, archivo, cuerpo, migas_ld(("Inicio", ""), ("Servicios", "servicios.html"), (nombre, archivo)))
+    return (titulo, meta, archivo, cuerpo, [migas_ld(("Inicio", ""), ("Servicios", "servicios.html"), (nombre, archivo)), servicio_ld(nombre, desc, archivo)])
 
 
 PAGINAS["servicios.html"] = ("Servicios industriales en Saltillo | Química Magna",
@@ -916,7 +956,7 @@ PAGINAS["servicios.html"] = ("Servicios industriales en Saltillo | Química Magn
  "servicios.html", """
 <section class="seccion pagina">
 <div class="contenedor">
-<div class="cabeza col"><h1>Servicios</h1></div>
+<div class="cabeza col"><h1>Servicios industriales</h1></div>
 <h2 class="h2-m cats-t">Elija un servicio</h2>
 <div class="cats cats-3" id="categorias-servicio">
 """ + tarjetas_servicio() + """

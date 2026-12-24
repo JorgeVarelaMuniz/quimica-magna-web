@@ -276,7 +276,7 @@
       document.title = propia ? propia[1] : base[1];
       var h1 = document.getElementById("t-pagina");
       if (h1 && base[2]) h1.textContent = propia ? propia[2] : base[2];
-      ["ruta", "t-entrada"].forEach(function (id) { var e = document.getElementById(id); if (e) e.hidden = !propia; });
+      ["ruta", "t-entrada", "t-afin"].forEach(function (id) { var e = document.getElementById(id); if (e) e.hidden = !propia; });
       if (zona) zona.classList.toggle("propia", !!propia);
       var tc = document.getElementById("t-cat"); if (tc) tc.textContent = propia && f.lin ? "Otras categorías" : "Elija una categoría";
       res.hidden = !hay;

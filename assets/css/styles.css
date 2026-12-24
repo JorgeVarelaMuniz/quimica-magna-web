@@ -639,6 +639,7 @@ a[target="_blank"]:not(.btn):not(.whats-flotante)::after { content: " \2197"; co
 /* Las fotos son chicas: no se agrandan más allá de su tamaño real */
 .foto-serv img { display: block; width: auto; height: auto; max-width: 100%; max-height: 240px; object-fit: contain; }
 .detalle-pie { padding-top: 32px; border-top: 2px solid var(--regla); }
+.temas + .detalle-pie, .antes-despues + .detalle-pie { margin-top: 32px; }
 .detalle-pie .h2-m { margin-bottom: var(--e-titulo); }
 .detalle-pie .rutas { margin-top: 12px; }
 .lista-datos { margin: 0 0 16px; padding-left: 20px; }
