@@ -104,18 +104,6 @@
   }
 
   /* ---------- Catálogo: primero categorías, luego sus productos ---------- */
-  /* Al abrir la página se llega directo, sin animación; al hacer clic se desliza para que se vea a dónde fue */
-  /* Si la persona vuelve con el botón Atrás, el navegador la deja donde estaba; no se le mueve (Baymard) */
-  function volvioAtras() {
-    try { var n = performance.getEntriesByType("navigation")[0]; if (n && n.type === "back_forward") return true; } catch (e) { /* navegadores viejos */ }
-    return window.scrollY > 0;
-  }
-  function irA(el, directo) {
-    var suave = !directo && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    try { el.scrollIntoView({ behavior: suave ? "smooth" : "auto", block: "start" }); } catch (e) { el.scrollIntoView(); }
-    el.setAttribute("tabindex", "-1");
-    try { el.focus({ preventScroll: true }); } catch (e) { /* navegadores viejos */ }
-  }
   function catalogo() {
     var cats = $("#categorias"), res = $("#resultados"), zona = $("#catalogo");
     if (!cats || !res) return;
@@ -131,6 +119,11 @@
     if (!conFiltro && zona) { f.lin = zona.dataset.linea || ""; f.ind = zona.dataset.industria || ""; }
     if (!QM.lineas[f.lin]) f.lin = "";
     if (!QM.industrias[f.ind]) f.ind = "";
+    /* Enlaces viejos (productos.html?linea=…): se va a la página propia de esa categoría o industria */
+    var suya = !f.q && !f.todos && (!f.lin !== !f.ind) && (QM.paginas || {})[f.lin ? "l:" + f.lin : "i:" + f.ind];
+    if (conFiltro && suya) { location.replace(suya[0]); return; }
+    /* Sin búsqueda se regresa a lo propio de la página: su categoría, su industria o las categorías de Productos */
+    function inicial() { return { q: "", ind: (zona && zona.dataset.industria) || "", lin: (zona && zona.dataset.linea) || "", todos: false }; }
     var q = $(".buscador input"); q.value = f.q;
     var nombres = Object.keys(QM.lineas);
     var enLaLista = '<a class="btn btn-chico btn-lista" href="cotizacion.html"><span aria-hidden="true">✓</span> En su lista</a>';
@@ -221,7 +214,7 @@
       var iguales = lista.length > 1 && lista.every(function (p) { return clave(p) === clave(lista[0]); });
       return '<div class="prods fotos">' + lista.map(function (p) { return fila(p, enLista, h, iguales, omitir); }).join("") + "</div>";
     }
-    function pintar(mover) {
+    function pintar() {
       var hay = f.q || f.ind || f.lin || f.todos;
       cats.querySelectorAll(".cat").forEach(function (b) { b.setAttribute("aria-current", b.dataset.linea === f.lin ? "true" : "false"); });
       var u = new URLSearchParams();
@@ -237,6 +230,9 @@
       document.title = propia ? propia[1] : base[1];
       var h1 = document.getElementById("t-pagina");
       if (h1 && base[2]) h1.textContent = propia ? propia[2] : base[2];
+      ["ruta", "t-entrada"].forEach(function (id) { var e = document.getElementById(id); if (e) e.hidden = !propia; });
+      if (zona) zona.classList.toggle("propia", !!propia);
+      var tc = document.getElementById("t-cat"); if (tc) tc.textContent = propia && f.lin ? "Otras categorías" : "Elija una categoría";
       res.hidden = !hay;
       if (zona) { zona.classList.toggle("buscando", !!f.q); zona.classList.remove("sin-resultados"); }
       if (!hay) { res.innerHTML = ""; return; }
@@ -301,10 +297,9 @@
               '<div class="grupo-c" id="' + id + '"' + (cerrado ? ' hidden="until-found"' : "") + ">" + listaHtml(g, enLista, "h4", f.ind) + "</div>";
           }).join("");
         }
-        res.innerHTML = '<div class="cabeza res-cabeza"><div><h2 id="t-res">' + esc(titulo) + '</h2><p class="nota" id="conteo">' + conteo +
-          (f.lin ? ". " + esc(QM.lineas[f.lin].texto) : "") + '</p></div></div>' + cuerpo + '<a class="arriba" href="#categorias">↑ Volver a las categorías</a>';
+        res.innerHTML = '<div class="cabeza res-cabeza"><div><h2 id="t-res"' + (propia ? ' class="sr"' : "") + ">" + esc(titulo) + '</h2><p class="nota" id="conteo">' + conteo +
+          "</p></div></div>" + cuerpo + (propia ? "" : '<a class="arriba" href="#categorias">↑ Volver a las categorías</a>');
       }
-      if (mover) irA($("#t-res"));
     }
     var abiertos = {}, vistaGrupos = "";
     function leerAbiertos(vista) {
@@ -322,18 +317,10 @@
       var c = e.target.closest && e.target.closest(".grupo-c"); if (!c) return;
       var b = res.querySelector('[aria-controls="' + c.id + '"]'); if (b) ponerGrupo(b, true);
     });
-    cats.addEventListener("click", function (e) {
-      var b = e.target.closest(".cat"); if (!b) return;
-      /* Es un enlace de verdad: con Ctrl, Mayús o el botón de en medio se abre en otra pestaña, como cualquier enlace */
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
-      e.preventDefault();
-      f = { q: "", ind: "", lin: b.dataset.linea, todos: false }; q.value = "";
-      pintar(true);
-    });
     res.addEventListener("click", function (e) {
       var gb = e.target.closest("[data-grupo]");
       if (gb) { ponerGrupo(gb, gb.getAttribute("aria-expanded") !== "true"); return; }
-      if (e.target.closest("#quitar-busqueda")) { q.value = ""; f = { q: "", ind: "", lin: "", todos: false }; pintar(false); q.focus(); return; }
+      if (e.target.closest("#quitar-busqueda")) { q.value = ""; f = inicial(); pintar(); q.focus(); return; }
       var b = e.target.closest("[data-agregar]");
       if (b) {
         var p = producto(b.dataset.agregar), art0 = b.closest(".prod");
@@ -375,11 +362,10 @@
       form.remove(); if (b) b.outerHTML = enLaLista;
       avisoAgregado(p, pres.value, cant);
     });
-    function buscar(mover) { f = { q: q.value.trim(), ind: "", lin: "", todos: false }; pintar(mover); }
-    q.addEventListener("input", function () { buscar(false); if (f.q && window.scrollY > 120) window.scrollTo(0, 0); });
-    q.form.addEventListener("submit", function (e) { e.preventDefault(); buscar(false); if (f.q) { window.scrollTo(0, 0); q.blur(); } });
-    pintar(false);
-    if ((f.ind || f.lin) && $("#t-res") && !volvioAtras()) setTimeout(function () { if (!volvioAtras()) irA($("#t-res"), true); }, 60);
+    function buscar() { var t = q.value.trim(); f = t ? { q: t, ind: "", lin: "", todos: false } : inicial(); pintar(); }
+    q.addEventListener("input", function () { buscar(); if (f.q && window.scrollY > 120) window.scrollTo(0, 0); });
+    q.form.addEventListener("submit", function (e) { e.preventDefault(); buscar(); if (f.q) { window.scrollTo(0, 0); q.blur(); } });
+    pintar();
   }
 
   /* ---------- Ficha de producto (el contenido ya viene en el HTML) ---------- */

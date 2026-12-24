@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-23m"
+VERSION = "2026-12-23n"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -397,18 +397,23 @@ def catalogo_html(linea="", industria=""):
         f'<span class="cat-cuantos">{cuantos(len(de_linea(n)))}</span></span><span class="cat-nombre">{esc(n)}</span>'
         f'<span class="cat-texto">{esc(c["texto"])}</span><span class="cat-num">Ver categoría<span class="va" aria-hidden="true">→</span></span></a>'
         for n, c in DATOS["lineas"].items())
-    chips = "".join(f'<a class="chip c-{k}" href="{url_industria(k)}" data-industria="{k}">{esc(v["nombre"])}</a>'
+    chips = "".join(f'<a class="chip c-{k}" href="{url_industria(k)}" data-industria="{k}"{" aria-current=" + chr(34) + "page" + chr(34) if k == industria else ""}>{esc(v["nombre"])}</a>'
                     for k, v in DATOS["industrias"].items() if any(k in p["industrias"] for p in PRODUCTOS))
     resultados, marca = "", ""
     h1 = h1_linea(linea) if linea else h1_industria(industria) if industria else H1_PRODUCTOS
-    arriba = '<a class="arriba" href="#categorias">↑ Volver a las categorías</a>'
+    # Página de una categoría o industria: mismo acomodo que la de un servicio (ruta, título, entrada, contenido y, al final, lo demás)
+    propia = bool(linea or industria)
+    nombre = linea or ("Industria " + DATOS["industrias"][industria]["nombre"].lower() if industria else "")
+    entrada = DATOS["lineas"][linea]["texto"] if linea else TEXTO_INDUSTRIA[industria] if industria else ""
+    ruta = f"""
+<nav class="migas contenedor" id="ruta" aria-label="Ruta"><ol><li><a href="index.html">Inicio</a></li><li><a href="productos.html">Productos</a></li><li aria-current="page">{esc(nombre)}</li></ol></nav>""" if propia else ""
     if linea:
         lista = de_linea(linea)
         marca = f' data-linea="{esc(linea)}"'
         tambien = DATOS["lineas"][linea].get("tambien") or []
         vea = ('<p class="tambien vea">Vea también: ' + " · ".join(f'<a href="{url_linea(x)}">{esc(x)}</a>' for x in tambien) + "</p>") if tambien else ""
-        resultados = (f'<div class="cabeza res-cabeza"><div><h2 id="t-res">{esc(linea)}</h2><p class="nota" id="conteo">{cuantos(len(lista))}. {esc(DATOS["lineas"][linea]["texto"])}</p></div></div>'
-                      + vea + lista_html(lista, "h3") + arriba)
+        resultados = (f'<div class="cabeza res-cabeza"><div><h2 id="t-res" class="sr">{esc(linea)}</h2><p class="nota" id="conteo">{cuantos(len(lista))}</p></div></div>'
+                      + vea + lista_html(lista, "h3"))
     elif industria:
         lista = [p for p in PRODUCTOS if industria in p["industrias"]]
         marca = f' data-industria="{esc(industria)}"'
@@ -420,19 +425,20 @@ def catalogo_html(linea="", industria=""):
             ng += 1
             grupos += (f'<h3 class="grupo-t"><button type="button" data-grupo="{esc(n)}" aria-expanded="false" aria-controls="g-{ng}"><span class="grupo-f"><b>{esc(n)}</b> <span class="g-ver">Ver {cuantos(len(g))}</span><span class="g-cerrar">Cerrar</span>'
                        f'<i aria-hidden="true"></i></span></button></h3><div class="grupo-c" id="g-{ng}" hidden="until-found">{lista_html(g, "h4", industria)}</div>')
-        resultados = (f'<div class="cabeza res-cabeza"><div><h2 id="t-res">Industria {esc(DATOS["industrias"][industria]["nombre"].lower())}</h2><p class="nota" id="conteo">{cuantos(len(lista))}</p></div></div>'
-                      + grupos + arriba)
+        resultados = (f'<div class="cabeza res-cabeza"><div><h2 id="t-res" class="sr">Industria {esc(DATOS["industrias"][industria]["nombre"].lower())}</h2><p class="nota" id="conteo">{cuantos(len(lista))}</p></div></div>'
+                      + grupos)
     sin_js = "" if (linea or industria) else ('<noscript><div class="indice"><p>Lista de productos:</p>\n<ul>'
         + "".join(f'<li><a href="{url_producto(x["id"])}">{esc(x["nombre"])}</a></li>' for x in sorted(PRODUCTOS, key=lambda x: x["nombre"].lower())) + "</ul>\n</div></noscript>\n")
-    return f"""
+    resultados_div = f"""<div class="resultados" id="resultados" aria-live="polite">{resultados}</div>
+"""
+    return f"""{ruta}
 <section class="seccion pagina">
-<div class="contenedor" id="catalogo"{marca}>
-<div class="cabeza col"><h1 id="t-pagina">{esc(h1)}</h1></div>
-<h2 class="h2-m cats-t" id="t-cat">Elija una categoría</h2>
+<div class="contenedor{" propia" if propia else ""}" id="catalogo"{marca}>
+<div class="cabeza col"><h1 id="t-pagina">{esc(h1)}</h1>{f'<p class="lead" id="t-entrada">{esc(entrada)}</p>' if propia else ""}</div>
+{resultados_div if propia else ""}<h2 class="h2-m cats-t" id="t-cat">{"Otras categorías" if linea else "Elija una categoría"}</h2>
 <div class="cats" id="categorias">{tarjetas}</div>
-<div class="rutas por-industria"><h2 class="h2-m">Elija una industria</h2><div class="chips">{chips}</div></div>
-<div class="resultados" id="resultados" aria-live="polite">{resultados}</div>
-{sin_js}</div>
+<div class="rutas por-industria"><h2 class="h2-m" id="t-inds">{"Otras industrias" if industria else "Elija una industria"}</h2><div class="chips">{chips}</div></div>
+{"" if propia else resultados_div}{sin_js}</div>
 </section>
 """
 
@@ -476,6 +482,86 @@ for _k, _v in DATOS["industrias"].items():
 PAGINAS["producto.html"] = ("Producto | Química Magna de México", "Ficha de producto.", "productos.html", """
 <section class="seccion"><div class="contenedor pila" id="redir-producto"><h1>Abriendo el producto…</h1><p>Si no se abre, vaya al <a href="productos.html">catálogo</a>.</p></div></section>
 """, None)
+
+
+# Qué es cada producto con nombre propio, para su título en Google. Sale de su descripción del catálogo; los que ya se
+# llaman por lo que son (Ácido muriático, Anticongelante…) llevan "en Saltillo", como las categorías y los servicios.
+TIPO_PRODUCTO = {
+    "magno-grass-super": "desengrasante industrial",
+    "magno-grass-sw": "desengrasante para pisos y motores",
+    "magno-clean-mdi": "detergente desengrasante",
+    "magno-solv-f4": "desengrasante con solventes",
+    "magno-solv-f3": "emulsificante para motores",
+    "magno-sprex-i": "limpiador alcalino granulado",
+    "brazo-magno": "limpiador de superficies metálicas",
+    "limpia-manos-exfoliante": "quita grasa",
+    "crema-exfoliante": "desengrasante para manos",
+    "remove-magno-f1": "desoxidante para metales",
+    "magno-clean-ox": "removedor de óxido",
+    "magno-dex-5000": "desincrustante ácido",
+    "magno-dex-3000": "removedor de óxido sin ácido",
+    "magno-bright-fc": "limpiador de aluminio",
+    "magno-bright-fc-plus": "limpiador de aluminio",
+    "magno-clean-inox": "abrillantador de metales",
+    "nital-5": "solución para ataque de metales",
+    "magno-coolant-sm": "aceite emulsificable de corte",
+    "magno-coolant-smd02": "refrigerante semisintético",
+    "magno-coolant-alc-1-em": "aceite para mecanizado",
+    "magno-coolant-s": "refrigerante para esmerilado",
+    "stamp-press-magno": "compuesto semisintético",
+    "antiox-sf900": "antioxidante para metales",
+    "antiox-sf-pr": "antioxidante para metales",
+    "antiox-f1-magno": "inhibidor de corrosión",
+    "antiox-t-ol": "protector contra la corrosión",
+    "antiox-lpu": "inhibidor de corrosión",
+    "antiox-t1-magno": "inhibidor de corrosión",
+    "agua-glicol-magno": "fluido térmico",
+    "aflojatodo-magno": "lubricante penetrante",
+    "dielectrol-28": "solvente para equipo eléctrico",
+    "magno-tronick": "solvente para electrónica",
+    "removedor-mk3": "quita adhesivos y barniz",
+    "magno-roll-f1": "brillo para tableros y llantas",
+    "magno-roll-f2": "abrillantador de llantas",
+    "electroklyn": "limpiador de circuitos",
+    "dielect-nf": "limpiador de motores",
+    "limpiador-magno": "para equipo eléctrico",
+    "solvetronico": "solvente dieléctrico",
+    "desmosil": "desmoldante de silicón",
+    "carboklyn": "limpiador de carburador",
+    "antispatter": "para soldadura",
+    "antiadherente-ls": "desmoldante",
+    "espum-act": "espuma limpiadora",
+    "fabuloso-magno": "para pisos y baños",
+    "magno-kloro": "hipoclorito de sodio",
+    "magno-pin-50": "limpiador desinfectante para pisos",
+    "magno-germ": "desinfectante para pisos y cocinas",
+    "magno-grass-iodado": "limpiador con yodo",
+    "magno-yodo": "limpiador yodóforo",
+    "shampoo-minsa": "limpiador multisuperficies",
+    "magno-sarr": "limpiador para baños",
+    "lustra-pisos": "limpieza en seco",
+    "deter-h-plus-magno": "detergente para ropa",
+    "deteroxi-magno": "detergente para ropa",
+    "softly-magno": "suavizante de telas",
+    "alto-brillo": "para oficinas y hogar",
+    "magno-carpet": "limpiador de alfombras",
+    "aceite-polish": "para limpiar muebles",
+    "aromas": "aromatizante para vehículos",
+    "tca-3-magno": "para agua de enfriamiento",
+    "magno-biocida-20": "para torres de enfriamiento",
+    "tcc-3-magno": "para circuitos cerrados de agua",
+    "magno-scaling": "antiescalante para agua",
+    "sequest-magno": "antiincrustante para agua",
+    "magno-flock-1290": "para aguas emulsificadas",
+    "magno-flock-1201": "para aguas residuales",
+    "magno-clean-mac": "limpiador de membranas",
+    "magno-clean-35-al": "limpiador de serpentines",
+    "magno-clean-35-ac": "limpiador ácido de serpentines",
+    "estabilizador-ph": "para albercas",
+    "alguicida-clarificador": "para albercas",
+    "clarificador-l": "para albercas",
+    "alguicida-l": "para albercas",
+}
 
 
 def pagina_producto(p):
@@ -555,10 +641,9 @@ def pagina_producto(p):
     # Sin marcado "Product": Google lo pide con precio, reseñas o calificación, y aquí no se publican precios;
     # sin eso, Search Console lo marca como error. Las migas sí le sirven para mostrar la ruta.
     ld = [migas_ld(("Inicio", ""), ("Productos", "productos.html"), (linea, url_linea(linea)), (p["nombre"], url_producto(p["id"])))]
-    # Título corto: nombre, categoría y marca si caben en unos 60 caracteres; si no, nombre y marca
-    titulo = f'{p["nombre"]} | {linea} | Química Magna'
-    if len(titulo) > 60:
-        titulo = f'{p["nombre"]} | Química Magna'
+    # Título: nombre y qué es, para quien busca "removedor de óxido" sin conocer la marca
+    tipo = TIPO_PRODUCTO.get(p["id"], "")
+    titulo = p["nombre"] + (" en Saltillo" if not tipo else " " + tipo if tipo.startswith("para ") else ": " + tipo) + " | Química Magna"
     # Si otro producto tiene la misma descripción (el catálogo la repite), se antepone el nombre para que Google las distinga
     base = p["descripcion"]
     if sum(1 for q in PRODUCTOS if q["descripcion"] == base) > 1:
@@ -859,13 +944,13 @@ PAGINAS["nosotros.html"] = ("Nosotros: fabricantes en Saltillo desde 2011 | Quí
 </section>
 <section class="seccion">
 <div class="contenedor">
-<h2 class="sr">Política de calidad, misión, visión y valores</h2>
-<div class="temas tres">
+<h2 class="mb">Política, misión, visión y valores</h2>
+<div class="temas dos">
 <div><h3>Política de calidad</h3><p>En Química Magna de México S.A. de C.V. estamos comprometidos en aumentar la satisfacción de nuestros clientes, mediante la elaboración y comercialización de productos químicos y la prestación de servicios especializados en tratamiento de superficie, cumpliendo con los requisitos y necesidades de nuestras partes interesadas y llevando cotidianamente la mejora continua, bajo los lineamientos de la ISO 9001:2015.</p></div>
 <div><h3>Misión</h3><p>Elaborar y comercializar productos químicos y ofrecer servicios de tratamiento de superficies, garantizando la calidad que asegure la satisfacción de nuestros clientes, así como el reconocimiento por estar en la vanguardia en producto, procesos y prácticas amigables con el medio ambiente, en actitud socialmente responsable.</p></div>
 <div><h3>Visión</h3><p>Destacarse como el modelo y la mejor opción en la elaboración y comercialización de productos y servicios de tratamiento de superficies, a través del valor agregado, la satisfacción de clientes, proveedores y colaboradores, y un compromiso constante con la mejora continua.</p></div>
+<div><h3>Valores</h3><p>Integridad, calidad, innovación y respeto.</p></div>
 </div>
-<p class="rutas valores"><strong>Valores:</strong> integridad, calidad, innovación y respeto.</p>
 </div>
 </section>
 """, None)

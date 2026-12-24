@@ -170,6 +170,14 @@
     ]
   },
   "sinonimos": {
+    "cloro": [
+      "cloro",
+      "hipoclorito"
+    ],
+    "blanqueador": [
+      "hipoclorito",
+      "decolorar"
+    ],
     "spray": [
       "aerosol"
     ],
