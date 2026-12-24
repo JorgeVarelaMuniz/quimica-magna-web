@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-23g"
+VERSION = "2026-12-23h"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -241,7 +241,7 @@ PAGINAS["index.html"] = ("Fábrica de productos químicos en Saltillo | Química
 </div>
 <div class="contenedor hero-cont">
 <div class="hero-txt">
-<p class="hero-sobre">Fábrica de productos químicos industriales · Saltillo, Coahuila</p>
+<p class="hero-sobre">Fábrica de productos químicos industriales</p>
 <h1>Líder en soluciones químicas</h1>
 <p class="lead">Fabricamos productos químicos y damos servicio de tratamiento de superficies, limpieza y mantenimiento industrial y tratamiento de aguas.</p>
 <div class="acciones">
@@ -253,9 +253,9 @@ PAGINAS["index.html"] = ("Fábrica de productos químicos en Saltillo | Química
 </section>
 <div class="datos"><dl class="contenedor">
 <div><dt>Calidad</dt><dd>ISO 9001:2015, certificado por TÜV NORD<a href="nosotros.html#certificados">Ver certificado</a></dd></div>
-<div><dt>Trayectoria</dt><dd>Fabricando en Saltillo desde 2011</dd></div>
+<div><dt>Trayectoria</dt><dd>Fabricando desde 2011</dd></div>
 <div><dt>Cotización</dt><dd>Respuesta en menos de 24 horas en días hábiles</dd></div>
-<div><dt>Entrega</dt><dd>Saltillo, Ramos Arizpe y Monterrey; otras ciudades por paquetería</dd></div>
+<div><dt>Entrega</dt><dd>Envíos por paquetería a otras ciudades; entrega en Saltillo, Ramos Arizpe y Monterrey</dd></div>
 </dl></div>
 
 <section class="seccion" aria-labelledby="t-ind">
@@ -283,7 +283,7 @@ PAGINAS["index.html"] = ("Fábrica de productos químicos en Saltillo | Química
 
 <section class="seccion fabrica" aria-labelledby="t-fab">
 <div class="contenedor">
-<div class="cabeza col"><h2 id="t-fab">Fábrica de productos químicos en Saltillo</h2>
+<div class="cabeza col"><h2 id="t-fab">Fábrica de productos químicos</h2>
 <p class="texto-apoyo">Productos químicos para la industria, el mantenimiento y la limpieza: @@NUM@@ productos en @@CATS@@ categorías.</p></div>
 <div class="indice"><ul>@@LISTA@@</ul></div>
 </div>
@@ -335,21 +335,23 @@ def resumen(*partes):
     return texto
 
 
+# "en Saltillo" va solo en el título que lee Google y en su descripción, no en los encabezados que lee el cliente:
+# quien es de otra ciudad podía pensar que no le envían (lo pidió la empresa el 23 de diciembre de 2026).
 def h1_linea(n):
-    return f'{TITULO_LINEA.get(n, n)} en Saltillo'
+    return TITULO_LINEA.get(n, n)
 
 
 def titulo_linea(n):
-    return f'{h1_linea(n)} | Química Magna'
+    return f'{h1_linea(n)} en Saltillo | Química Magna'
 
 
 def h1_industria(k):
     nombre = DATOS["industrias"][k]["nombre"]
-    return f'{TITULO_INDUSTRIA.get(k, "Químicos para la industria " + nombre.lower())} en Saltillo'
+    return TITULO_INDUSTRIA.get(k, "Químicos para la industria " + nombre.lower())
 
 
 def titulo_industria(k):
-    return f'{h1_industria(k)} | Química Magna'
+    return f'{h1_industria(k)} en Saltillo | Química Magna'
 
 
 ENTERA = ' class="entera"'
@@ -427,7 +429,7 @@ def catalogo_html(linea="", industria=""):
     return f"""
 <section class="seccion pagina">
 <div class="contenedor" id="catalogo"{marca}>
-<div class="cabeza col"><h1 id="t-pagina">{esc(h1)}</h1><p class="texto-apoyo">Entregamos en Saltillo, Ramos Arizpe y Monterrey; a otras ciudades enviamos por paquetería.</p></div>
+<div class="cabeza col"><h1 id="t-pagina">{esc(h1)}</h1><p class="texto-apoyo">Enviamos por paquetería a otras ciudades. En Saltillo, Ramos Arizpe y Monterrey hacemos la entrega.</p></div>
 <h2 class="h2-m cats-t" id="t-cat">Elija una categoría</h2>
 <div class="cats" id="categorias">{tarjetas}</div>
 <div class="rutas por-industria"><span class="pi-rotulo">Ver por industria</span><div class="chips">{chips}</div></div>
@@ -531,7 +533,7 @@ def pagina_producto(p):
 <div>{etiquetas(p)}</div>
 <h1>{esc(p["nombre"])}</h1>
 <p class="lead">{esc(p["descripcion"])}</p>
-<p class="plazo"><b>Cotización en menos de 24 horas en días hábiles</b><span class="nota">El precio depende de la presentación y el volumen. Entregamos en Saltillo, Ramos Arizpe y Monterrey; a otras ciudades enviamos por paquetería.</span></p>
+<p class="plazo"><b>Cotización en menos de 24 horas en días hábiles</b><span class="nota">El precio depende de la presentación y el volumen. Enviamos por paquetería a otras ciudades. En Saltillo, Ramos Arizpe y Monterrey hacemos la entrega.</span></p>
 <form id="f-form" class="pila" novalidate>
 {eleccion}
 <div class="acciones abajo">
@@ -620,11 +622,11 @@ ANTES_DESPUES = ('<div class="antes-despues"><h3>Antes y después de una limpiez
 
 # Página de cada servicio: archivo, título para Google (60 caracteres o menos), h1 y descripción para Google
 PAGINA_SERVICIO = {
-    "superficies": ("tratamiento-de-superficies.html", "Tratamiento de superficies en Saltillo | Química Magna", "Tratamiento de superficies en Saltillo",
+    "superficies": ("tratamiento-de-superficies.html", "Tratamiento de superficies en Saltillo | Química Magna", "Tratamiento de superficies",
         "Pavonado, zincado (galvanizado), tropicalizado, fosfatizado, pasivado, decapado y más tratamientos para piezas metálicas en Saltillo. Pida su cotización."),
-    "mantenimiento": ("limpieza-y-mantenimiento-industrial.html", "Limpieza industrial en Saltillo | Química Magna", "Limpieza y mantenimiento industrial en Saltillo",
+    "mantenimiento": ("limpieza-y-mantenimiento-industrial.html", "Limpieza industrial en Saltillo | Química Magna", "Limpieza y mantenimiento industrial",
         "Limpieza de pisos, domos, ductos, derrames y espacios confinados, y mantenimiento de equipos y comedores industriales en Saltillo. Registro REPSE."),
-    "aguas": ("tratamiento-de-aguas.html", "Tratamiento de agua en Saltillo | Química Magna", "Tratamiento de aguas en Saltillo",
+    "aguas": ("tratamiento-de-aguas.html", "Tratamiento de agua en Saltillo | Química Magna", "Tratamiento de aguas",
         "Equipos e instalación para plantas tratadoras de agua, pólizas de mantenimiento, análisis de laboratorio y agua de proceso en Saltillo. Pida su cotización."),
 }
 
@@ -650,7 +652,7 @@ _PIEZAS = ["Qué pieza es y de qué material.", "Medidas y peso aproximados.", "
 DETALLES = {
     "pavonado.html": ("superficies", "Pavonado", "Pavonado de acero en Saltillo | Química Magna",
         "Pavonado de piezas de hierro y acero al carbón en Saltillo: acabado negro azulado que mejora el aspecto y evita la corrosión. Pida su cotización.",
-        "Pavonado en Saltillo", "Acabado negro azulado para piezas de hierro o acero al carbón. Mejora el aspecto y evita la corrosión.", [
+        "Pavonado", "Acabado negro azulado para piezas de hierro o acero al carbón. Mejora el aspecto y evita la corrosión.", [
             ("proceso", "Cómo es el pavonado", ("assets/img/serv/pavonado.webp", 267, 231, "Piezas de acero pavonadas"), [
                 ("Tipo de proceso", "Termoquímico."),
                 ("Cómo se hace", "Las piezas se ponen en contacto con sales a temperaturas elevadas. Así se forma una capa superficial de óxido abrillantado."),
@@ -659,7 +661,7 @@ DETALLES = {
                 ("Para qué sirve", "Mejora el aspecto de la pieza y evita la corrosión.")])], _PIEZAS),
     "zincado-galvanizado.html": ("superficies", "Zincado y tropicalizado", "Galvanizado y tropicalizado en Saltillo | Química Magna",
         "Zincado (galvanizado) y tropicalizado de piezas metálicas en Saltillo para protegerlas de la corrosión, también en exteriores. Pida su cotización.",
-        "Zincado (galvanizado) y tropicalizado en Saltillo", "Protección contra la corrosión para piezas de acero. El tropicalizado agrega un sellado para piezas expuestas en exteriores.", [
+        "Zincado (galvanizado) y tropicalizado", "Protección contra la corrosión para piezas de acero. El tropicalizado agrega un sellado para piezas expuestas en exteriores.", [
             ("zincado", "Zincado (galvanizado)", ("assets/img/serv/zincado.webp", 240, 232, "Piezas de acero zincadas"), [
                 ("Qué es", "Un depósito de zinc sobre la pieza."),
                 ("Cómo queda", "Con apariencia brillante."),
@@ -670,7 +672,7 @@ DETALLES = {
                 ("Para qué sirve", "Es muy resistente al agua. Se usa en piezas expuestas en exteriores.")])], _PIEZAS),
     "pasivado.html": ("superficies", "Pasivado", "Pasivado de acero en Saltillo | Química Magna",
         "Pasivado de acero inoxidable y limpieza química con pasivado de tubería de acero al carbón en Saltillo. Pida su cotización.",
-        "Pasivado en Saltillo", "Limpieza química que quita la contaminación de la superficie del acero.", [
+        "Pasivado", "Limpieza química que quita la contaminación de la superficie del acero.", [
             ("acero-inoxidable", "Pasivado de acero inoxidable", ("assets/img/serv/pasivado.webp", 374, 389, "Piezas de acero inoxidable pasivadas"), [
                 ("Qué quita", "La contaminación metálica de la superficie."),
                 ("Para qué sirve", "Regenera la capa pasiva del acero inoxidable.")]),
@@ -681,7 +683,7 @@ DETALLES = {
         ["Qué pieza, equipo o tubería es y de qué material.", "Medidas aproximadas: largo y diámetro, si es tubería.", "Cuántas piezas o metros son.", "Una foto o un plano, si lo tiene. Puede mandarlo por WhatsApp."]),
     "analisis-de-agua.html": ("aguas", "Análisis de agua", "Análisis de agua en Saltillo | Química Magna",
         "Laboratorio de análisis fisicoquímicos y microbiológicos de agua en Saltillo, con los parámetros de NOM-001, NOM-002, NOM-003 y NOM-127. Pida su cotización.",
-        "Análisis de agua en Saltillo", "Análisis fisicoquímicos y microbiológicos de agua. También analizamos muestras de procesos industriales.", [
+        "Análisis de agua", "Análisis fisicoquímicos y microbiológicos de agua. También analizamos muestras de procesos industriales.", [
             ("normas", "Qué norma necesita", None, [
                 ("NOM-001-SEMARNAT", "Descargas de aguas residuales en ríos, lagos y otros cuerpos de agua nacionales."),
                 ("NOM-002-SEMARNAT", "Descargas de aguas residuales al alcantarillado urbano o municipal."),
@@ -726,7 +728,7 @@ def pagina_detalle(archivo):
 """
     ld = [migas_ld(("Inicio", ""), ("Servicios", "servicios.html"), (general[1], url_servicio(sid)), (nombre, archivo)),
           {"@context": "https://schema.org", "@type": "Service", "name": nombre, "description": entrada, "url": DOMINIO + "/" + archivo,
-           "areaServed": {"@type": "City", "name": "Saltillo"}, "provider": {"@id": ORGANIZACION["@id"]} if "@id" in ORGANIZACION else {"@type": "LocalBusiness", "name": ORGANIZACION["name"], "url": DOMINIO + "/"}}]
+           "provider": {"@id": ORGANIZACION["@id"]} if "@id" in ORGANIZACION else {"@type": "LocalBusiness", "name": ORGANIZACION["name"], "url": DOMINIO + "/"}}]
     return (titulo, meta, archivo, cuerpo, ld)
 
 
@@ -822,7 +824,7 @@ PAGINAS["contacto.html"] = ("Contacto: teléfono, WhatsApp y dirección | Quími
 <tr><th scope="row">WhatsApp</th><td><a href="https://wa.me/528445940545">(844) 594 05 45</a></td></tr>
 <tr><th scope="row">Correo</th><td><a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a></td></tr>
 <tr><th scope="row">Redes sociales</th><td><a href="https://www.instagram.com/qmm_saltillo/">Instagram</a><br><a href="https://www.facebook.com/p/Qu%C3%ADmica-Magna-de-M%C3%A9xico-100026671777800/">Facebook</a></td></tr>
-<tr><th scope="row">Entregas</th><td>Saltillo, Ramos Arizpe y Monterrey.<br>A otras ciudades enviamos por paquetería.</td></tr>
+<tr><th scope="row">Entregas</th><td>Enviamos por paquetería a otras ciudades.<br>En Saltillo, Ramos Arizpe y Monterrey hacemos la entrega.</td></tr>
 <tr><th scope="row">Horario</th><td>Lunes a viernes 8:30–18:00<br>Sábado 9:00–14:30</td></tr>
 </tbody></table>
 <p class="nota">Respondemos su cotización en menos de 24 horas en días hábiles.</p>
