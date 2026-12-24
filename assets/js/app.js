@@ -229,6 +229,8 @@
       var base = pag[""] || ["productos.html", document.title];
       try { history.replaceState(null, "", propia ? propia[0] : base[0] + (u.toString() ? "?" + u : "")); } catch (e) { /* vista previa */ }
       document.title = propia ? propia[1] : base[1];
+      var h1 = document.getElementById("t-pagina");
+      if (h1 && base[2]) h1.textContent = propia ? propia[2] : base[2];
       res.hidden = !hay;
       if (zona) { zona.classList.toggle("buscando", !!f.q); zona.classList.remove("sin-resultados"); }
       if (!hay) { res.innerHTML = ""; return; }

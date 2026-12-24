@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-23d"
+VERSION = "2026-12-23e"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -232,7 +232,7 @@ def formulario(con_necesidad=True, con_lista=False, ayuda="Por ejemplo: qué pro
 
 PAGINAS = {}
 
-PAGINAS["index.html"] = ("Química Magna de México | Química industrial en Saltillo",
+PAGINAS["index.html"] = ("Química Magna de México | Productos químicos en Saltillo",
  "Fabricantes en Saltillo de productos químicos para mantenimiento y limpieza industrial. Tratamiento de superficies y de aguas, con laboratorio. ISO 9001:2015.",
  "", """
 <section class="hero oscura" aria-label="Presentación">
@@ -311,6 +311,7 @@ TEXTO_INDUSTRIA = {
     "in": "Limpieza de oficinas e instituciones: desinfectantes, ceras, shampoos y aromas.",
 }
 TITULO_INDUSTRIA = {"in": "Limpieza para oficinas e instituciones"}
+H1_PRODUCTOS = "Productos químicos industriales"
 TITULO_PRODUCTOS = "Productos químicos industriales en Saltillo | Química Magna"
 ENTREGA = "Entrega en Saltillo, Ramos Arizpe y Monterrey. Cotización en menos de 24 horas en días hábiles."
 # Google corta la descripción a lo que cabe en pantalla (unos 155 caracteres): primero lo propio de la página,
@@ -326,13 +327,21 @@ def resumen(*partes):
     return texto
 
 
+def h1_linea(n):
+    return f'{TITULO_LINEA.get(n, n)} en Saltillo'
+
+
 def titulo_linea(n):
-    return f'{TITULO_LINEA.get(n, n)} en Saltillo | Química Magna'
+    return f'{h1_linea(n)} | Química Magna'
+
+
+def h1_industria(k):
+    nombre = DATOS["industrias"][k]["nombre"]
+    return f'{TITULO_INDUSTRIA.get(k, "Químicos para la industria " + nombre.lower())} en Saltillo'
 
 
 def titulo_industria(k):
-    nombre = DATOS["industrias"][k]["nombre"]
-    return f'{TITULO_INDUSTRIA.get(k, "Químicos para la industria " + nombre.lower())} en Saltillo | Química Magna'
+    return f'{h1_industria(k)} | Química Magna'
 
 
 ENTERA = ' class="entera"'
@@ -383,6 +392,7 @@ def catalogo_html(linea="", industria=""):
     chips = "".join(f'<a class="chip c-{k}" href="{url_industria(k)}" data-industria="{k}">{esc(v["nombre"])}</a>'
                     for k, v in DATOS["industrias"].items() if any(k in p["industrias"] for p in PRODUCTOS))
     resultados, marca = "", ""
+    h1 = h1_linea(linea) if linea else h1_industria(industria) if industria else H1_PRODUCTOS
     arriba = '<a class="arriba" href="#categorias">↑ Volver a las categorías</a>'
     if linea:
         lista = de_linea(linea)
@@ -409,7 +419,7 @@ def catalogo_html(linea="", industria=""):
     return f"""
 <section class="seccion pagina">
 <div class="contenedor" id="catalogo"{marca}>
-<div class="cabeza col"><h1>Productos</h1></div>
+<div class="cabeza col"><h1 id="t-pagina">{esc(h1)}</h1><p class="texto-apoyo">Entregamos en Saltillo, Ramos Arizpe y Monterrey; a otras ciudades enviamos por paquetería.</p></div>
 <h2 class="h2-m cats-t" id="t-cat">Elija una categoría</h2>
 <div class="cats" id="categorias">{tarjetas}</div>
 <div class="rutas por-industria"><span class="pi-rotulo">Ver por industria</span><div class="chips">{chips}</div></div>
@@ -553,7 +563,7 @@ SERVICIOS = [
      "Protegemos y damos acabado a piezas metálicas contra la corrosión.",
      "Tratamiento de superficies", None, [
         ("Pavonado", "Proceso termoquímico que aplica una capa de óxido abrillantado a piezas de hierro o acero al carbón. Deja un acabado negro azulado que mejora el aspecto y evita la corrosión.", "assets/img/serv/pavonado.webp"),
-        ("Zincado", "Depósito de zinc de apariencia brillante que protege el acero de la corrosión.", "assets/img/serv/zincado.webp"),
+        ("Zincado (galvanizado)", "Depósito de zinc de apariencia brillante que protege el acero de la corrosión.", "assets/img/serv/zincado.webp"),
         ("Tropicalizado", "Sellado final sobre el galvanizado, muy resistente al agua, para piezas expuestas en exteriores.", "assets/img/serv/tropicalizado.webp"),
         ("Decapado", "Elimina impurezas o recubrimientos de las piezas metálicas.", "assets/img/serv/decapado.webp"),
         ("Fosfatizado", "Barrera química contra la corrosión que además aumenta la adherencia de la pintura.", "assets/img/serv/fosfatizado.webp"),
@@ -562,7 +572,7 @@ SERVICIOS = [
         ("Desengrasado", "Remueve grasas y aceites de la superficie con un desengrasante alcalino que no afecta el material.", "assets/img/serv/desengrasado.webp"),
      ]),
     ("mantenimiento", "Limpieza y mantenimiento industrial", "assets/img/servicio-campo.webp", "servicios",
-     "Limpieza y mantenimiento de instalaciones y equipos industriales.",
+     "Limpieza profunda y mantenimiento de fábricas, plantas industriales, bodegas y sus equipos.",
      "Limpieza y mantenimiento industrial", "Registro REPSE ARR3191/2024.", [
         ("Pisos de concreto", "Limpieza y descontaminación de pisos de concreto."),
         ("Domos y ductos de extracción", "Limpieza de domos y de ductos de extracción."),
@@ -596,8 +606,8 @@ ANTES_DESPUES = ('<div class="antes-despues"><h3>Antes y después de una limpiez
 
 # Página de cada servicio: archivo, título para Google (60 caracteres o menos), h1 y descripción para Google
 PAGINA_SERVICIO = {
-    "superficies": ("tratamiento-de-superficies.html", "Pavonado y zincado en Saltillo | Química Magna", "Tratamiento de superficies en Saltillo",
-        "Pavonado, zincado, tropicalizado, fosfatizado, pasivado, decapado, despintado y desengrasado de piezas metálicas en Saltillo. Pida su cotización."),
+    "superficies": ("tratamiento-de-superficies.html", "Pavonado, zincado y galvanizado en Saltillo | Química Magna", "Tratamiento de superficies en Saltillo",
+        "Pavonado, zincado (galvanizado), tropicalizado, fosfatizado, pasivado, decapado y más tratamientos para piezas metálicas en Saltillo. Pida su cotización."),
     "mantenimiento": ("limpieza-y-mantenimiento-industrial.html", "Limpieza industrial en Saltillo | Química Magna", "Limpieza y mantenimiento industrial en Saltillo",
         "Limpieza de pisos, domos, ductos, derrames y espacios confinados, y mantenimiento de equipos y comedores industriales en Saltillo. Registro REPSE."),
     "aguas": ("tratamiento-de-aguas.html", "Análisis de agua en Saltillo | Química Magna", "Tratamiento y análisis de agua en Saltillo",
@@ -621,7 +631,7 @@ def pagina_servicio(sid, nombre, img, unidad, desc, tipo, extra, items):
     archivo, titulo, h1, meta = PAGINA_SERVICIO[sid]
 
     def item(it):
-        ancla = slug(it[0])
+        ancla = slug(it[0].split(" (")[0])  # "Zincado (galvanizado)" → #zincado
         if len(it) > 2:  # con foto propia: miniatura a la izquierda
             return f'<div class="con-foto" id="{ancla}"><img src="{it[2]}" alt="" loading="lazy" width="120" height="120"><div><h2 class="h3">{it[0]}</h2><p>{it[1]}</p></div></div>'
         return f'<div id="{ancla}"><h2 class="h3">{it[0]}</h2><p>{it[1]}</p></div>'
@@ -755,9 +765,9 @@ PAGINAS["404.html"] = ("Página no encontrada | Química Magna de México", "Pá
 
 def main():
     # 1) datos para el navegador (incluye los nombres de servicios, para que el buscador también los encuentre)
-    DATOS["paginas"] = {"": ["productos.html", TITULO_PRODUCTOS]}
-    DATOS["paginas"].update({"l:" + n: [url_linea(n), titulo_linea(n)] for n in DATOS["lineas"]})
-    DATOS["paginas"].update({"i:" + k: [url_industria(k), titulo_industria(k)] for k in DATOS["industrias"] if url_industria(k) in PAGINAS})
+    DATOS["paginas"] = {"": ["productos.html", TITULO_PRODUCTOS, H1_PRODUCTOS]}
+    DATOS["paginas"].update({"l:" + n: [url_linea(n), titulo_linea(n), h1_linea(n)] for n in DATOS["lineas"]})
+    DATOS["paginas"].update({"i:" + k: [url_industria(k), titulo_industria(k), h1_industria(k)] for k in DATOS["industrias"] if url_industria(k) in PAGINAS})
     DATOS["servicios"] = [{"id": sid, "pagina": url_servicio(sid), "nombre": nombre, "palabras": " ".join([nombre, _d] + [it[0] + " " + it[1] for it in items])} for sid, nombre, _i, _u, _d, _t, _e, items in SERVICIOS]
     # La política de seguridad solo permite conectarse al servicio de formularios cuando el envío directo está activo
     cab = RAIZ / "_headers"
@@ -803,6 +813,7 @@ def main():
             (r"^tratamientos-de-agua/?$", url_servicio("aguas")),
             # Cada tratamiento viejo llega a su lugar dentro de la página nueva
             (r"^tratamiento-de-superficies/pavonado", url_servicio("superficies") + "#pavonado"),
+            (r"^tratamiento-de-superficies/galvanizado", url_servicio("superficies") + "#zincado"),
             (r"^tratamiento-de-superficies/tropicalizado", url_servicio("superficies") + "#tropicalizado"),
             (r"^tratamiento-de-superficies/pasivado", url_servicio("superficies") + "#pasivado"),
             (r"^tratamiento-de-superficies/", url_servicio("superficies")),

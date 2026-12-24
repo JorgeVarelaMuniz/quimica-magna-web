@@ -42,6 +42,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^pdf/ /productos.html [R=301,L,NE]
   RewriteRule ^tratamientos-de-agua/?$ /tratamiento-de-aguas.html [R=301,L,NE]
   RewriteRule ^tratamiento-de-superficies/pavonado /tratamiento-de-superficies.html#pavonado [R=301,L,NE]
+  RewriteRule ^tratamiento-de-superficies/galvanizado /tratamiento-de-superficies.html#zincado [R=301,L,NE]
   RewriteRule ^tratamiento-de-superficies/tropicalizado /tratamiento-de-superficies.html#tropicalizado [R=301,L,NE]
   RewriteRule ^tratamiento-de-superficies/pasivado /tratamiento-de-superficies.html#pasivado [R=301,L,NE]
   RewriteRule ^tratamiento-de-superficies/ /tratamiento-de-superficies.html [R=301,L,NE]
