@@ -17,7 +17,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-24r"
+VERSION = "2026-12-24s"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -689,13 +689,16 @@ SERVICIOS = [
      "Protegemos y damos acabado a piezas metálicas contra la corrosión.",
      "Tratamiento de superficies",
      '¿No sabe cuál necesita? <a href="que-tratamiento-necesita-su-pieza.html">Compare los tratamientos</a>.<br>Si solo necesita el producto, vea <a href="acidos-y-desoxidantes.html">Ácidos y desoxidantes</a> y <a href="desengrasantes.html">Desengrasantes</a>.', [
+        # Orden: de lo más buscado a lo menos buscado en Google México, 2016 a 2026 (Google Trends, 24 dic 2026).
+        # Tropicalizado va junto a zincado porque se aplica sobre él. "Decapado" y "despintado" también se buscan para pisos,
+        # cabello o ropa; por eso van después de pasivado.
         ("Pavonado", "Proceso termoquímico que aplica una capa de óxido abrillantado a piezas de hierro o acero al carbón. Deja un acabado negro azulado que mejora el aspecto y evita la corrosión.", "assets/img/serv/pavonado.webp"),
         ("Zincado", "Depósito de zinc de apariencia brillante que protege el acero de la corrosión.", "assets/img/serv/zincado.webp"),
         ("Tropicalizado", "Sellado final sobre el zincado, muy resistente al agua, para piezas expuestas a la intemperie.", "assets/img/serv/tropicalizado.webp"),
-        ("Decapado", "Elimina impurezas o recubrimientos de las piezas metálicas.", "assets/img/serv/decapado.webp"),
-        ("Fosfatizado", "Barrera química contra la corrosión que además aumenta la adherencia de la pintura.", "assets/img/serv/fosfatizado.webp"),
         ("Pasivado", "Elimina químicamente la contaminación metálica de la superficie del acero inoxidable y regenera su capa pasiva.", "assets/img/serv/pasivado.webp"),
+        ("Decapado", "Elimina impurezas o recubrimientos de las piezas metálicas.", "assets/img/serv/decapado.webp"),
         ("Despintado", "Elimina la pintura superficial de las piezas sin afectar sus propiedades.", "assets/img/serv/despintado.webp"),
+        ("Fosfatizado", "Barrera química contra la corrosión que además aumenta la adherencia de la pintura.", "assets/img/serv/fosfatizado.webp"),
         ("Desengrasado", "Remueve grasas y aceites de la superficie con un desengrasante alcalino que no afecta el material.", "assets/img/serv/desengrasado.webp"),
      ]),
     ("mantenimiento", "Limpieza y mantenimiento industrial", "assets/img/servicio-campo.webp", "servicios",
@@ -735,7 +738,7 @@ ANTES_DESPUES = ('<div class="antes-despues"><h2 class="h2-m">Antes y después d
 # Página de cada servicio: archivo, título para Google (60 caracteres o menos), h1 y descripción para Google
 PAGINA_SERVICIO = {
     "superficies": ("tratamiento-de-superficies.html", "Tratamiento de superficies en Saltillo | Química Magna", "Tratamiento de superficies",
-        "Pavonado, zincado o galvanizado electrolítico, tropicalizado, fosfatizado, pasivado, decapado y más para piezas metálicas en Saltillo. Pida su cotización."),
+        "Pavonado, zincado o galvanizado electrolítico, tropicalizado, pasivado, decapado, fosfatizado y más para piezas metálicas en Saltillo. Pida su cotización."),
     "mantenimiento": ("limpieza-y-mantenimiento-industrial.html", "Limpieza industrial en Saltillo | Química Magna", "Limpieza y mantenimiento industrial",
         "Limpieza industrial de pisos, domos, ductos, derrames y espacios confinados en Saltillo, y mantenimiento de equipos y comedores industriales. Registro REPSE."),
     "aguas": ("tratamiento-de-aguas.html", "Tratamiento de agua en Saltillo | Química Magna", "Tratamiento de aguas",
@@ -748,7 +751,7 @@ def url_servicio(sid):
 
 
 # En la lista de servicios conviene nombrar los tratamientos: es lo que la gente busca
-TEXTO_TARJETA = {"superficies": "Pavonado, zincado, tropicalizado, decapado, fosfatizado, pasivado, despintado y desengrasado."}
+TEXTO_TARJETA = {"superficies": "Pavonado, zincado, tropicalizado, pasivado, decapado, despintado, fosfatizado y desengrasado."}
 
 
 def tarjetas_servicio(sin=""):

@@ -67,6 +67,7 @@
   --sel-fondo: #012D5B;
   --sel-texto: #FFFFFF;
   --linea-2: #B9C7D0;
+  --linea-menu: #8DB9CD;
   --regla: #0F1A20;
   --resalte: #E6F2F8;
   --resalte-texto: #012D5B;
@@ -173,10 +174,11 @@ h1 + .texto-apoyo { font-size: var(--t-entrada); color: var(--texto-medio); max-
   .cotiz svg { width: 18px; height: 18px; }
   .cotiz .contador { left: 20px; }
   .buscador { order: 3; flex-basis: 100%; max-width: none; }
-  .enc-2 .contenedor { padding: 0 16px; }
-  .nav { flex: 1; flex-wrap: nowrap; justify-content: space-between; gap: 0 8px; overflow-x: auto; }
-  .nav { margin-left: 0; gap: 0 4px; }
-  .nav a { white-space: nowrap; flex: none; font-size: 15px; padding: 12px 1px 10px; }
+  /* Menú en celular: cada sección ocupa su propio espacio para el dedo y una raya delgada marca dónde termina */
+  .enc-2 .contenedor { padding: 0; }
+  .nav { flex: 1; flex-wrap: nowrap; gap: 0; margin-left: 0; overflow-x: auto; }
+  .nav a { position: relative; flex: 1 0 auto; white-space: nowrap; text-align: center; font-size: 15px; padding: 13px 0 11px; border-radius: 0; }
+  .nav a + a::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 11px; width: 1px; background: var(--linea-menu); }
   html { scroll-padding-top: 24px; }
 }
 /* Celulares de 360 a 400 px (los más comunes): logotipo y "Mi cotización" en el mismo renglón */
@@ -591,7 +593,8 @@ h1 + .texto-apoyo { font-size: var(--t-entrada); color: var(--texto-medio); max-
 .temas > div { scroll-margin-top: 170px; }
 .otros-servicios { margin-top: var(--e-bloque); }
 /* Celulares muy angostos: el menú completo cabe sin deslizar */
-@media (max-width: 360px) { .enc-2 .nav { gap: 0; } .enc-2 .nav a { font-size: 13px; padding-left: 0; padding-right: 0; } }
+@media (max-width: 374px) { .enc-2 .nav a { font-size: 14px; } }
+@media (max-width: 345px) { .enc-2 .nav a { font-size: 13px; } }
 
 /* ---------- Movimiento con propósito: avisa qué cambió, dura poco y se apaga si el usuario pidió menos movimiento ---------- */
 @keyframes aparecer { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
