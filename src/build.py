@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-23l"
+VERSION = "2026-12-23m"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -267,12 +267,12 @@ PAGINAS["index.html"] = ("Fábrica de productos químicos en Saltillo | Química
 <div class="contenedor">
 <div class="cabeza"><h2 id="t-ind">Productos químicos por industria</h2><a href="productos.html">Ver el catálogo completo</a></div>
 <div class="industrias">
-<a class="industria c-mm" href="industria-metalmecanica.html"><img src="assets/img/ind-metalmecanica.webp" alt="Corte de un tubo de acero con disco abrasivo" loading="lazy" width="800" height="600"><h3>Metalmecánica</h3><p>Desengrasantes de uso rudo, ácidos para óxido, refrigerantes de corte e inhibidores de corrosión.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
-<a class="industria c-au" href="industria-automotriz.html"><img src="assets/img/ind-automotriz.webp" alt="Motor de automóvil visto de cerca" loading="lazy" width="800" height="600"><h3>Automotriz</h3><p>Solventes dieléctricos, removedores, anticongelante y productos de cuidado automotriz.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
-<a class="industria c-al" href="industria-alimenticia.html"><img src="assets/img/ind-alimenticia.webp" alt="Tanques y tuberías de acero inoxidable" loading="lazy" width="800" height="600"><h3>Alimenticia</h3><p>Limpiadores y desinfectantes: yodados, clorados, detergentes y lavatrastes.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
-<a class="industria c-in" href="industria-institucional.html"><img src="assets/img/ind-institucional.webp" alt="Pasillo de un edificio con el piso limpio" loading="lazy" width="800" height="600"><h3>Institucional</h3><p>Limpieza de oficinas e instituciones: desinfectantes, ceras, shampoos y aromas.</p><span class="ir">Ver productos <span aria-hidden="true">→</span></span></a>
+<a class="industria c-mm" href="industria-metalmecanica.html"><img src="assets/img/ind-metalmecanica.webp" alt="Corte de un tubo de acero con disco abrasivo" loading="lazy" width="800" height="600"><h3>Metalmecánica</h3><p>Desengrasantes de uso rudo, ácidos para óxido, refrigerantes de corte e inhibidores de corrosión.</p><span class="ir">Ver productos<span class="va" aria-hidden="true">→</span></span></a>
+<a class="industria c-au" href="industria-automotriz.html"><img src="assets/img/ind-automotriz.webp" alt="Motor de automóvil visto de cerca" loading="lazy" width="800" height="600"><h3>Automotriz</h3><p>Solventes dieléctricos, removedores, anticongelante y productos de cuidado automotriz.</p><span class="ir">Ver productos<span class="va" aria-hidden="true">→</span></span></a>
+<a class="industria c-al" href="industria-alimenticia.html"><img src="assets/img/ind-alimenticia.webp" alt="Tanques y tuberías de acero inoxidable" loading="lazy" width="800" height="600"><h3>Alimenticia</h3><p>Limpiadores y desinfectantes: yodados, clorados, detergentes y lavatrastes.</p><span class="ir">Ver productos<span class="va" aria-hidden="true">→</span></span></a>
+<a class="industria c-in" href="industria-institucional.html"><img src="assets/img/ind-institucional.webp" alt="Pasillo de un edificio con el piso limpio" loading="lazy" width="800" height="600"><h3>Institucional</h3><p>Limpieza de oficinas e instituciones: desinfectantes, ceras, shampoos y aromas.</p><span class="ir">Ver productos<span class="va" aria-hidden="true">→</span></span></a>
 </div>
-<div class="por-categoria"><h3>Productos por categoría</h3><div class="chips">@@LISTA@@</div></div>
+<div class="por-categoria"><h2>Productos por categoría</h2><div class="chips">@@LISTA@@</div></div>
 </div>
 </section>
 
@@ -280,9 +280,9 @@ PAGINAS["index.html"] = ("Fábrica de productos químicos en Saltillo | Química
 <div class="contenedor">
 <div class="cabeza"><h2 id="t-serv">Servicios industriales</h2></div>
 <div class="industrias tres">
-<a class="industria" href="tratamiento-de-superficies.html"><img src="assets/img/galvanizado.webp" alt="Línea de galvanizado" loading="lazy" width="725" height="336"><h3>Tratamiento de superficies</h3><p>Pavonado, zincado, tropicalizado, fosfatizado, decapado, pasivado, despintado y desengrasado.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
-<a class="industria" href="limpieza-y-mantenimiento-industrial.html"><img src="assets/img/servicio-campo.webp" alt="Técnicos con equipo de protección revisando maquinaria" loading="lazy" width="192" height="268"><h3>Limpieza y mantenimiento</h3><p>Pisos, domos, ductos, intercambiadores, espacios confinados y comedores industriales.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
-<a class="industria c-ag" href="tratamiento-de-aguas.html"><img src="assets/img/tratamiento-agua.webp" alt="Equipo de ósmosis inversa" loading="lazy" width="401" height="267"><h3>Tratamiento de aguas</h3><p>Análisis de laboratorio, equipos, pólizas de mantenimiento y agua de proceso.</p><span class="ir">Ver servicio <span aria-hidden="true">→</span></span></a>
+<a class="industria" href="tratamiento-de-superficies.html"><img src="assets/img/galvanizado.webp" alt="Línea de galvanizado" loading="lazy" width="725" height="336"><h3>Tratamiento de superficies</h3><p>Pavonado, zincado, tropicalizado, fosfatizado, decapado, pasivado, despintado y desengrasado.</p><span class="ir">Ver servicio<span class="va" aria-hidden="true">→</span></span></a>
+<a class="industria" href="limpieza-y-mantenimiento-industrial.html"><img src="assets/img/servicio-campo.webp" alt="Técnicos con equipo de protección revisando maquinaria" loading="lazy" width="192" height="268"><h3>Limpieza y mantenimiento</h3><p>Pisos, domos, ductos, intercambiadores, espacios confinados y comedores industriales.</p><span class="ir">Ver servicio<span class="va" aria-hidden="true">→</span></span></a>
+<a class="industria c-ag" href="tratamiento-de-aguas.html"><img src="assets/img/tratamiento-agua.webp" alt="Equipo de ósmosis inversa" loading="lazy" width="401" height="267"><h3>Tratamiento de aguas</h3><p>Análisis de laboratorio, equipos, pólizas de mantenimiento y agua de proceso.</p><span class="ir">Ver servicio<span class="va" aria-hidden="true">→</span></span></a>
 </div>
 </div>
 </section>
@@ -395,7 +395,7 @@ def catalogo_html(linea="", industria=""):
         f'<a class="cat" href="{url_linea(n)}" data-linea="{esc(n)}" aria-current="{"true" if n == linea else "false"}">'
         f'<span class="cat-foto"><img{ENTERA if c.get("ajuste") == "entera" else ""} src="{esc(c["img"])}" alt="" loading="lazy" width="400" height="300">'
         f'<span class="cat-cuantos">{cuantos(len(de_linea(n)))}</span></span><span class="cat-nombre">{esc(n)}</span>'
-        f'<span class="cat-texto">{esc(c["texto"])}</span><span class="cat-num">Ver categoría <span aria-hidden="true">→</span></span></a>'
+        f'<span class="cat-texto">{esc(c["texto"])}</span><span class="cat-num">Ver categoría<span class="va" aria-hidden="true">→</span></span></a>'
         for n, c in DATOS["lineas"].items())
     chips = "".join(f'<a class="chip c-{k}" href="{url_industria(k)}" data-industria="{k}">{esc(v["nombre"])}</a>'
                     for k, v in DATOS["industrias"].items() if any(k in p["industrias"] for p in PRODUCTOS))
@@ -427,10 +427,10 @@ def catalogo_html(linea="", industria=""):
     return f"""
 <section class="seccion pagina">
 <div class="contenedor" id="catalogo"{marca}>
-<div class="cabeza col"><h1 id="t-pagina">{esc(h1)}</h1><p class="texto-apoyo">Enviamos por paquetería a otras ciudades. En Saltillo, Ramos Arizpe y Monterrey hacemos la entrega.</p></div>
+<div class="cabeza col"><h1 id="t-pagina">{esc(h1)}</h1></div>
 <h2 class="h2-m cats-t" id="t-cat">Elija una categoría</h2>
 <div class="cats" id="categorias">{tarjetas}</div>
-<div class="rutas por-industria"><span class="pi-rotulo">Ver por industria</span><div class="chips">{chips}</div></div>
+<div class="rutas por-industria"><h2 class="h2-m">Elija una industria</h2><div class="chips">{chips}</div></div>
 <div class="resultados" id="resultados" aria-live="polite">{resultados}</div>
 {sin_js}</div>
 </section>
@@ -614,7 +614,7 @@ def _par(n, que):
 
 
 # Fotos reales de limpiezas hechas por la empresa (de su sitio actual). Están en baja resolución: por eso se muestran chicas.
-ANTES_DESPUES = ('<div class="antes-despues"><h3>Antes y después de una limpieza</h3>'
+ANTES_DESPUES = ('<div class="antes-despues"><h2 class="h2-m">Antes y después de una limpieza</h2>'
                  '<div class="ad-pares">' + _par(1, "Equipo industrial") + _par(2, "Intercambiador de calor") + '</div></div>')
 
 
@@ -641,7 +641,7 @@ def tarjetas_servicio(sin=""):
     return "\n".join(
         f'<a class="cat" href="{url_servicio(sid)}" data-servicio="{sid}">'
         f'<img src="{img}" alt="" width="400" height="300"><span class="cat-nombre">{nombre}</span>'
-        f'<span class="cat-texto">{TEXTO_TARJETA.get(sid, desc)}</span><span class="cat-num">{len(items)} {unidad} <span aria-hidden="true">→</span></span></a>'
+        f'<span class="cat-texto">{TEXTO_TARJETA.get(sid, desc)}</span><span class="cat-num">Ver {len(items)} {unidad}<span class="va" aria-hidden="true">→</span></span></a>'
         for sid, nombre, img, unidad, desc, tipo, extra, items in SERVICIOS if sid != sin)
 
 
@@ -793,12 +793,13 @@ def pagina_servicio(sid, nombre, img, unidad, desc, tipo, extra, items):
 
     def item(it):
         ancla = slug(it[0].split(" (")[0])  # "Zincado (galvanizado)" → #zincado
+        toca = " toca" if ancla in ENLACE_DETALLE else ""  # con página propia: toda la caja lleva a ella, no solo "Ver detalles"
         if ancla in ENLACE_DETALLE:
             a, texto = ENLACE_DETALLE[ancla]
-            it = (it[0], it[1] + f'</p><p class="mas"><a href="{a}">{texto} <span aria-hidden="true">→</span></a>') + tuple(it[2:])
+            it = (it[0], it[1] + f'</p><p class="mas"><a href="{a}">{texto}<span class="va" aria-hidden="true">→</span></a>') + tuple(it[2:])
         if len(it) > 2:  # con foto propia: miniatura a la izquierda
-            return f'<div class="con-foto" id="{ancla}"><img src="{it[2]}" alt="" loading="lazy" width="120" height="120"><div><h2 class="h3">{it[0]}</h2><p>{it[1]}</p></div></div>'
-        return f'<div id="{ancla}"><h2 class="h3">{it[0]}</h2><p>{it[1]}</p></div>'
+            return f'<div class="con-foto{toca}" id="{ancla}"><img src="{it[2]}" alt="" loading="lazy" width="120" height="120"><div><h2 class="h3">{it[0]}</h2><p>{it[1]}</p></div></div>'
+        return f'<div{(chr(32) + "class=" + chr(34) + "toca" + chr(34)) if toca else ""} id="{ancla}"><h2 class="h3">{it[0]}</h2><p>{it[1]}</p></div>'
     nota = f'<p class="texto-apoyo">{extra}</p>' if extra else ""
     otros = "".join(f'<a class="fila con-img" href="{url_servicio(x[0])}"><img src="{x[2]}" alt="" loading="lazy" width="96" height="96"><strong>{x[1]}</strong><span class="medio">{x[4]}</span><span class="flecha" aria-hidden="true">→</span></a>'
                     for x in SERVICIOS if x[0] != sid)
@@ -822,7 +823,8 @@ PAGINAS["servicios.html"] = ("Servicios industriales en Saltillo | Química Magn
  "servicios.html", """
 <section class="seccion pagina">
 <div class="contenedor">
-<div class="cabeza col"><h1>Servicios</h1><p class="texto-apoyo">Elija un servicio para ver lo que incluye.</p></div>
+<div class="cabeza col"><h1>Servicios</h1></div>
+<h2 class="h2-m cats-t">Elija un servicio</h2>
 <div class="cats cats-3" id="categorias-servicio">
 """ + tarjetas_servicio() + """
 </div>
