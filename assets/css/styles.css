@@ -653,3 +653,12 @@ a[target="_blank"]:not(.btn):not(.whats-flotante)::after { content: " \2197"; co
 .directo .h3 { font-size: 18px; margin: 0; }
 .directo ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .directo a { display: inline-block; padding: 6px 0; }
+
+/* Preguntas frecuentes: tema a la izquierda, preguntas a la derecha; todo a la vista, sin abrir nada */
+.preguntas { padding: 32px 0; border-top: 2px solid var(--regla); }
+.preguntas .h2-m { margin-bottom: 16px; }
+.preguntas h3 { font-size: 20px; line-height: 1.25; color: var(--texto); }
+.preguntas p { margin-top: 6px; color: var(--texto-medio); max-width: 64ch; }
+.preguntas > div > div { padding: 18px 0; border-top: 1px solid var(--linea-2); }
+.preguntas > div > div:first-child { border-top: 0; padding-top: 4px; }
+@media (min-width: 900px) { .preguntas { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 0 56px; } }

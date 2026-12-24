@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-23i"
+VERSION = "2026-12-23j"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -200,7 +200,7 @@ def pie(whats_url=None, whats_texto="Escríbanos por WhatsApp"):
 <div><strong>Dirección</strong><span>Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coah.</span><a href="https://maps.app.goo.gl/XFxXaTPZkXpVosyT8">Abrir en Google Maps</a></div>
 <div><strong>Contacto</strong><a href="tel:+528444311127">Ventas (844) 431 11 27</a><a href="tel:+528441930105">Ventas (844) 193 01 05</a><a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a><a href="https://www.instagram.com/qmm_saltillo/">Instagram</a><a href="https://www.facebook.com/p/Qu%C3%ADmica-Magna-de-M%C3%A9xico-100026671777800/">Facebook</a><span>Lun a vie 8:30–18:00</span><span>Sáb 9:00–14:30</span></div>
 </div>
-<div class="pie-legal"><span>© 2026 Química Magna de México S.A. de C.V.</span><span><a href="aviso-de-privacidad.html">Aviso de privacidad</a></span></div>
+<div class="pie-legal"><span>© 2026 Química Magna de México S.A. de C.V.</span><span><a href="preguntas-frecuentes.html">Preguntas frecuentes</a> · <a href="aviso-de-privacidad.html">Aviso de privacidad</a></span></div>
 </div>
 <a class="whats-flotante" href="{whats_url or WHATS_HOLA}">{ICONO_WHATS}<span>{whats_texto}</span></a>
 </footer>
@@ -846,12 +846,43 @@ PAGINAS["contacto.html"] = ("Contacto: teléfono, WhatsApp y dirección | Quími
 <tr><th scope="row">Entregas</th><td>Enviamos por paquetería a otras ciudades.<br>En Saltillo, Ramos Arizpe y Monterrey hacemos la entrega.</td></tr>
 <tr><th scope="row">Horario</th><td>Lunes a viernes 8:30–18:00<br>Sábado 9:00–14:30</td></tr>
 </tbody></table>
-<p class="nota">Respondemos su cotización en menos de 24 horas en días hábiles.</p>
+<p class="nota">Respondemos su cotización en menos de 24 horas en días hábiles. <a href="preguntas-frecuentes.html">Preguntas frecuentes</a></p>
 <figure class="fachada"><img src="assets/img/fachada.webp" alt="Fachada de Química Magna de México: muro de piedra con el letrero azul de la empresa sobre el portón" loading="lazy" width="1040" height="780"></figure></div>
 <div class="pila"><h2 class="h2-m">Escríbanos</h2>""" + formulario() + """</div>
 </div>
 </section>
 """, None)
+
+# Solo respuestas que la empresa ya confirmó. Faltan menudeo o mínimo, factura, crédito y formas de pago (pregunta Q95)
+PREGUNTAS = [
+    ("Cotizaciones y compras", [
+        ("¿En cuánto tiempo responden una cotización?", "En menos de 24 horas en días hábiles."),
+        ("¿Por qué no hay precios en la página?", 'Porque dependen de la presentación y del volumen. Agregue lo que necesita a <a href="cotizacion.html">Mi cotización</a> y le respondemos con su precio.'),
+        ("¿En qué presentaciones venden?", "Galón de 4 L, porrón de 20 L, tambo de 200 L y contenedor de 1,000 L. Cada producto muestra las suyas, porque no todos se venden en las cuatro. Los aerosoles se venden por caja de 12."),
+        ("No sé qué producto necesito. ¿Me ayudan?", f'Sí. Cuéntenos qué quiere limpiar o proteger y sobre qué material, por <a href="{WHATS_HOLA}">WhatsApp</a> o por teléfono.'),
+        ("¿Entregan la hoja de datos de seguridad?", "Sí. La hoja de datos de seguridad de los productos químicos (NOM-018-STPS-2015) se entrega con su compra."),
+    ]),
+    ("Envíos y ubicación", [
+        ("¿Envían a otras ciudades?", "Sí, por paquetería. En Saltillo, Ramos Arizpe y Monterrey hacemos la entrega."),
+        ("¿Dónde están y a qué hora abren?", 'En Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila. Abrimos de lunes a viernes de 8:30 a 18:00 y el sábado de 9:00 a 14:30. <a href="https://maps.app.goo.gl/XFxXaTPZkXpVosyT8">Cómo llegar</a>'),
+    ]),
+    ("Servicios", [
+        ("¿Qué necesitan para cotizar un pavonado, zincado u otro tratamiento?", 'El material de la pieza, las medidas y el peso aproximados, cuántas son y una foto o un plano, si lo tiene. Vea todos los <a href="tratamiento-de-superficies.html">tratamientos</a>.'),
+        ("¿Qué análisis de agua hacen?", 'Fisicoquímicos y microbiológicos, con los parámetros de NOM-001, NOM-002, NOM-003 y NOM-127. Si no sabe cuál le toca, vea <a href="analisis-de-agua.html">qué regula cada norma</a>.'),
+        ("¿Hacen limpieza industrial dentro de la planta?", 'Sí: pisos, domos, ductos, derrames, espacios confinados y equipos. Tenemos registro REPSE ARR3191/2024. Vea la <a href="limpieza-y-mantenimiento-industrial.html">lista completa</a>.'),
+        ("¿Están certificados?", 'Sí, en ISO 9001:2015 por TÜV NORD. Puede ver el <a href="nosotros.html#certificados">certificado</a>.'),
+    ]),
+]
+PAGINAS["preguntas-frecuentes.html"] = ("Preguntas frecuentes | Química Magna de México",
+ "Tiempo de cotización, presentaciones, envíos a otras ciudades, hojas de seguridad, horario y qué necesitamos para cotizar su tratamiento o análisis.",
+ "preguntas-frecuentes.html", """
+<section class="seccion pagina">
+<div class="contenedor">
+<div class="cabeza col"><h1>Preguntas frecuentes</h1><p class="texto-apoyo">¿No está la suya? <a href="contacto.html">Escríbanos</a> y le respondemos.</p></div>
+""" + "".join(f'<section class="preguntas"><h2 class="h2-m">{t}</h2><div>' + "".join(f'<div><h3>{q}</h3><p>{a}</p></div>' for q, a in l) + "</div></section>" for t, l in PREGUNTAS) + """
+</div>
+</section>
+""", migas_ld(("Inicio", ""), ("Preguntas frecuentes", "preguntas-frecuentes.html")))
 
 PAGINAS["cotizacion.html"] = ("Mi cotización | Química Magna de México",
  "Revise los productos de su lista y envíe su solicitud de cotización.",
