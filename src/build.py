@@ -17,7 +17,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-24q"
+VERSION = "2026-12-24r"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -261,7 +261,7 @@ PAGINAS["index.html"] = ("Fábrica de productos químicos en Saltillo | Química
 <div><dt>Calidad</dt><dd>ISO 9001:2015, certificado por TÜV NORD<a href="nosotros.html#certificados">Ver certificado</a></dd></div>
 <div><dt>Trayectoria</dt><dd>Certificados desde 2016</dd></div>
 <div><dt>Cotización</dt><dd>Respuesta en menos de 24 horas, en días hábiles</dd></div>
-<div><dt>Entrega</dt><dd>Entrega en Saltillo, Ramos Arizpe y Monterrey; envíos por paquetería a otras ciudades</dd></div>
+<div><dt>Entrega</dt><dd>En Saltillo, Ramos Arizpe y Monterrey; por paquetería a otras ciudades</dd></div>
 </dl></div>
 
 <section class="seccion" aria-labelledby="t-ind">
@@ -688,7 +688,7 @@ SERVICIOS = [
     ("superficies", "Tratamiento de superficies", "assets/img/galvanizado.webp", "tratamientos",
      "Protegemos y damos acabado a piezas metálicas contra la corrosión.",
      "Tratamiento de superficies",
-     'Si solo necesita el producto, vea <a href="acidos-y-desoxidantes.html">Ácidos y desoxidantes</a> y <a href="desengrasantes.html">Desengrasantes</a>.', [
+     '¿No sabe cuál necesita? <a href="que-tratamiento-necesita-su-pieza.html">Compare los tratamientos</a>.<br>Si solo necesita el producto, vea <a href="acidos-y-desoxidantes.html">Ácidos y desoxidantes</a> y <a href="desengrasantes.html">Desengrasantes</a>.', [
         ("Pavonado", "Proceso termoquímico que aplica una capa de óxido abrillantado a piezas de hierro o acero al carbón. Deja un acabado negro azulado que mejora el aspecto y evita la corrosión.", "assets/img/serv/pavonado.webp"),
         ("Zincado", "Depósito de zinc de apariencia brillante que protege el acero de la corrosión.", "assets/img/serv/zincado.webp"),
         ("Tropicalizado", "Sellado final sobre el zincado, muy resistente al agua, para piezas expuestas a la intemperie.", "assets/img/serv/tropicalizado.webp"),
@@ -920,6 +920,8 @@ def pagina_detalle(archivo):
     if archivo in PRODUCTO_AFIN:
         u, t = PRODUCTO_AFIN[archivo]
         afin = f'<p class="texto-apoyo">Si solo necesita el producto, vea <a href="{u}">{t}</a>.</p>'
+    if archivo in ("pavonado.html", "zincado-galvanizado.html"):
+        afin = '<p class="texto-apoyo">¿No sabe cuál necesita? <a href="que-tratamiento-necesita-su-pieza.html">Compare los tratamientos</a>.</p>'
     cuerpo = f"""
 <nav class="migas contenedor" aria-label="Ruta"><ol><li><a href="./">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="{url_servicio(sid)}">{general[1]}</a></li><li aria-current="page">{nombre}</li></ol></nav>
 <section class="seccion pagina">
@@ -987,6 +989,40 @@ for _s in SERVICIOS:
     PAGINAS[url_servicio(_s[0])] = pagina_servicio(*_s)
 for _a in DETALLES:
     PAGINAS[_a] = pagina_detalle(_a)
+
+# Guía para elegir (24 dic 2026). Responde lo que la gente le pregunta a Google: "diferencia entre zincado y tropicalizado",
+# "pavonado o zincado". Todo sale de las páginas de cada tratamiento; no agrega datos nuevos de la empresa.
+GUIA = "que-tratamiento-necesita-su-pieza.html"
+_GUIA_FILAS = [
+    ("Un acabado negro azulado en hierro o acero al carbón", "pavonado.html", "Pavonado"),
+    ("Proteger el acero de la corrosión, con apariencia brillante", "zincado-galvanizado.html#zincado", "Zincado"),
+    ("Proteger piezas expuestas a la intemperie", "zincado-galvanizado.html#tropicalizado", "Zincado con tropicalizado"),
+    ("Preparar una pieza que se va a pintar", "fosfatizado.html", "Fosfatizado"),
+    ("Quitar óxido, escoria o manchas", "decapado.html", "Decapado"),
+    ("Quitar grasa y aceite", "desengrasado.html", "Desengrasado"),
+    ("Quitar la pintura", "despintado.html", "Despintado"),
+    ("Eliminar la contaminación metálica del acero inoxidable", "pasivado.html", "Pasivado"),
+]
+_GUIA_DUDAS = [
+    ("¿Qué diferencia hay entre zincado y tropicalizado?", "El zincado es un depósito de zinc sobre la pieza. El tropicalizado es un sellado que se aplica después, sobre ese zincado. Si la pieza estará a la intemperie, conviene el tropicalizado."),
+    ("¿Pavonado o zincado?", "El pavonado da un acabado negro azulado y decorativo a piezas de hierro o acero al carbón. El zincado cubre el acero con una capa de zinc de apariencia brillante. Los dos ayudan a evitar la corrosión."),
+    ("¿Una pieza puede llevar más de un tratamiento?", "Sí. El tropicalizado, por ejemplo, siempre lleva antes un zincado, y el decapado se usa para preparar la superficie antes de un recubrimiento."),
+    ("Todavía no sé cuál pedir. ¿Me ayudan?", f'Sí. Envíenos una foto de la pieza por <a href="{WHATS_HOLA}">WhatsApp</a> y díganos de qué material es y dónde se va a usar.'),
+]
+PAGINAS[GUIA] = ("Pavonado, zincado o tropicalizado: cuál elegir | Química Magna",
+ "Qué diferencia hay entre pavonado, zincado y tropicalizado, y qué tratamiento conviene para pintar, quitar óxido o proteger una pieza metálica.",
+ GUIA, f"""
+<nav class="migas contenedor" aria-label="Ruta"><ol><li><a href="./">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="tratamiento-de-superficies.html">Tratamiento de superficies</a></li><li aria-current="page">Comparar tratamientos</li></ol></nav>
+<section class="seccion pagina">
+<div class="contenedor">
+<div class="panel-cab"><div class="pila"><h1>¿Qué tratamiento necesita su pieza?</h1><p class="lead">Busque lo que necesita y vea qué tratamiento le corresponde.</p></div>
+<a class="btn" href="contacto.html?servicio={quote("Tratamiento de superficies")}&amp;tipo={quote("Tratamiento de superficies")}">Pedir cotización</a></div>
+<table class="specs guia"><thead><tr><th scope="col">Lo que necesita</th><th scope="col">Tratamiento</th></tr></thead><tbody>{"".join(f'<tr><td>{n}</td><td><a href="{u}">{t}</a></td></tr>' for n, u, t in _GUIA_FILAS)}</tbody></table>
+<section class="preguntas guia-dudas"><h2 class="h2-m">Dudas comunes</h2><div>{"".join(f"<div><h3>{q}</h3><p>{a}</p></div>" for q, a in _GUIA_DUDAS)}</div></section>
+{pie_servicio(_PIEZAS)}
+</div>
+</section>
+""", migas_ld(("Inicio", ""), ("Servicios", "servicios.html"), ("Tratamiento de superficies", "tratamiento-de-superficies.html"), ("Comparar tratamientos", GUIA)))
 
 PAGINAS["nosotros.html"] = ("Nosotros: fabricantes de químicos en Saltillo | Química Magna",
  "Fabricantes de productos químicos para mantenimiento y limpieza industrial en Saltillo, con sistema de gestión de calidad ISO 9001:2015.",
@@ -1232,7 +1268,7 @@ def main():
         if viejo.name not in paginas:
             viejo.unlink()
     for archivo, (titulo, desc, ruta, cuerpo, datos, *resto) in paginas.items():
-        activo = archivo if archivo in dict(NAV) else ("productos.html" if archivo.startswith("producto") or archivo in CATALOGO else "servicios.html" if archivo in DETALLES or archivo in [v[0] for v in PAGINA_SERVICIO.values()] else "nosotros.html" if archivo == "compras.html" else "")
+        activo = archivo if archivo in dict(NAV) else ("productos.html" if archivo.startswith("producto") or archivo in CATALOGO else "servicios.html" if archivo in DETALLES or archivo == GUIA or archivo in [v[0] for v in PAGINA_SERVICIO.values()] else "nosotros.html" if archivo == "compras.html" else "")
         html = head(titulo, desc, ruta, datos) + encabezado(activo) + cuerpo + pie(*resto)
         # Un solo acceso a WhatsApp por pantalla: sin botón flotante donde la página ya trae el suyo
         if archivo in ("cotizacion.html", "contacto.html") or "Preguntar por WhatsApp" in cuerpo:

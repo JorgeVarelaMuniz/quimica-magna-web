@@ -323,6 +323,12 @@ h1 + .texto-apoyo { font-size: var(--t-entrada); color: var(--texto-medio); max-
 .specs td { padding: 14px 0; border-bottom: 1px solid var(--linea-2); }
 .specs tr:first-child th, .specs tr:first-child td { border-top: 2px solid var(--regla); }
 .specs.arriba { align-self: start; }
+.specs.guia thead th { color: var(--texto); font-weight: 600; width: 58%; border-bottom: 1px solid var(--linea-2); }
+.specs.guia td:first-child { padding-right: 20px; }
+.specs.guia tbody tr:first-child td { border-top: 0; }
+.specs.guia td a { font-weight: 600; }
+.guia-dudas { margin-top: 48px; }
+.guia-dudas + .detalle-pie { margin-top: 24px; }
 
 /* Tabla de certificados */
 .certs thead th { width: auto; font-size: var(--t-chica); }
