@@ -17,7 +17,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-24c"
+VERSION = "2026-12-24d"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -267,13 +267,8 @@ PAGINAS["index.html"] = ("Fábrica de productos químicos en Saltillo | Química
 
 <section class="seccion" aria-labelledby="t-ind">
 <div class="contenedor">
-<div class="cabeza"><h2 id="t-ind">Productos químicos por industria</h2><a href="productos.html">Ver el catálogo completo</a></div>
-<div class="industrias">
-<a class="industria c-mm" href="industria-metalmecanica.html"><img src="assets/img/ind-metalmecanica.webp" alt="Corte de un tubo de acero con disco abrasivo" loading="lazy" width="800" height="600"><h3>Metalmecánica</h3><p>Desengrasantes de uso rudo, ácidos para óxido, refrigerantes de corte e inhibidores de corrosión.</p><span class="ir">Ver productos<span class="va" aria-hidden="true">→</span></span></a>
-<a class="industria c-au" href="industria-automotriz.html"><img src="assets/img/ind-automotriz.webp" alt="Motor de automóvil visto de cerca" loading="lazy" width="800" height="600"><h3>Automotriz</h3><p>Solventes dieléctricos, removedores, anticongelante y productos de cuidado automotriz.</p><span class="ir">Ver productos<span class="va" aria-hidden="true">→</span></span></a>
-<a class="industria c-al" href="industria-alimenticia.html"><img src="assets/img/ind-alimenticia.webp" alt="Tanques y tuberías de acero inoxidable" loading="lazy" width="800" height="600"><h3>Alimenticia</h3><p>Limpiadores y desinfectantes: yodados, clorados, detergentes y lavatrastes.</p><span class="ir">Ver productos<span class="va" aria-hidden="true">→</span></span></a>
-<a class="industria c-in" href="industria-institucional.html"><img src="assets/img/ind-institucional.webp" alt="Pasillo de un edificio con el piso limpio" loading="lazy" width="800" height="600"><h3>Institucional</h3><p>Limpieza de oficinas e instituciones: desinfectantes, ceras, shampoos y aromas.</p><span class="ir">Ver productos<span class="va" aria-hidden="true">→</span></span></a>
-</div>
+<div class="cabeza"><h2 id="t-ind">Productos químicos por industria</h2></div>
+<div class="cats inds">@@INDUSTRIAS@@</div>
 <div class="por-categoria"><h2>Productos por categoría</h2><div class="cats">@@LISTA@@</div></div>
 </div>
 </section>
@@ -474,6 +469,7 @@ def lista_ld(nombre, lista):
 # La portada enlaza a las categorías por su nombre completo
 _i = list(PAGINAS["index.html"])
 _i[3] = (_i[3].replace("@@NUM@@", str(len(PRODUCTOS))).replace("@@CATS@@", str(len(DATOS["lineas"])))
+         .replace("@@INDUSTRIAS@@", "".join(tarjeta_industria(k) for k in DATOS["industrias"]))
          .replace("@@LISTA@@", "".join(tarjeta_linea(n) for n in DATOS["lineas"])))
 PAGINAS["index.html"] = tuple(_i)
 
@@ -985,7 +981,7 @@ PAGINAS["contacto.html"] = ("Contacto: teléfono, WhatsApp y dirección | Quími
 <tr><th scope="row">Correo</th><td><a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a></td></tr>
 <tr><th scope="row">Redes sociales</th><td><a href="https://www.instagram.com/qmm_saltillo/">Instagram</a><br><a href="https://www.facebook.com/p/Qu%C3%ADmica-Magna-de-M%C3%A9xico-100026671777800/">Facebook</a></td></tr>
 <tr><th scope="row">Entregas</th><td>Enviamos por paquetería a otras ciudades.<br>En Saltillo, Ramos Arizpe y Monterrey hacemos la entrega.</td></tr>
-<tr><th scope="row">Horario</th><td>Lunes a viernes 8:30–18:00<br>Sábado 9:00–14:30<br>Cerrado el 24 y 31 de diciembre y los días de descanso obligatorio por ley</td></tr>
+<tr><th scope="row">Horario</th><td>Lunes a viernes 8:30–18:00<br>Sábado 9:00–14:30</td></tr>
 </tbody></table>
 <p class="nota">Respondemos su cotización en menos de 24 horas en días hábiles. <a href="preguntas-frecuentes.html">Preguntas frecuentes</a></p>
 <figure class="fachada"><img src="assets/img/fachada.webp" alt="Fachada de Química Magna de México: muro de piedra con el letrero azul de la empresa sobre el portón" loading="lazy" width="1040" height="780"></figure></div>
@@ -1005,7 +1001,7 @@ PREGUNTAS = [
     ]),
     ("Envíos y ubicación", [
         ("¿Envían a otras ciudades?", "Sí, por paquetería. En Saltillo, Ramos Arizpe y Monterrey hacemos la entrega."),
-        ("¿Dónde están y a qué hora abren?", 'En Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila. Abrimos de lunes a viernes de 8:30 a 18:00 y el sábado de 9:00 a 14:30. Cerramos el 24 y 31 de diciembre y los días de descanso obligatorio por ley. <a href="https://maps.app.goo.gl/XFxXaTPZkXpVosyT8">Cómo llegar</a>'),
+        ("¿Dónde están y a qué hora abren?", 'En Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila. Abrimos de lunes a viernes de 8:30 a 18:00 y el sábado de 9:00 a 14:30. <a href="https://maps.app.goo.gl/XFxXaTPZkXpVosyT8">Cómo llegar</a>'),
     ]),
     ("Servicios", [
         ("¿Qué necesitan para cotizar un pavonado, zincado u otro tratamiento?", 'El material de la pieza, las medidas y el peso aproximados, cuántas son y una foto o un plano, si lo tiene. Vea todos los <a href="tratamiento-de-superficies.html">tratamientos</a>.'),
