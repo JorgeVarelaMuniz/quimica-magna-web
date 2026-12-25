@@ -6,6 +6,7 @@ Las plantillas comunes (encabezado y pie) viven aquí; cada página es un bloque
 El resultado son archivos .html planos en la raíz del proyecto, listos para cualquier hosting.
 Regla: nada de style="..." en el HTML. Todo estilo va en assets/css/styles.css (lo exige la política de seguridad).
 """
+import html as html_lib
 import hashlib
 import html as _html
 import json
@@ -17,7 +18,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-24v"
+VERSION = "2026-12-24w"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -475,6 +476,13 @@ def migas_ld(*pasos):
     """Ruta de la página en el formato que lee Google (Inicio > Productos > …)."""
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i, "name": nombre, "item": DOMINIO + "/" + ruta} for i, (nombre, ruta) in enumerate(pasos, 1)]}
+
+
+def preguntas_ld(pares):
+    """Preguntas y respuestas visibles en la página, en el formato que leen los buscadores y los asistentes (FAQPage)."""
+    limpio = lambda t: html_lib.unescape(re.sub(r"<[^>]+>", "", t))
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": limpio(q), "acceptedAnswer": {"@type": "Answer", "text": limpio(a)}} for q, a in pares]}
 
 
 def lista_ld(nombre, lista):
@@ -1032,7 +1040,7 @@ PAGINAS[GUIA] = ("Pavonado, zincado o tropicalizado: cuál elegir | Química Mag
 {pie_servicio(_PIEZAS)}
 </div>
 </section>
-""", migas_ld(("Inicio", ""), ("Servicios", "servicios.html"), ("Tratamiento de superficies", "tratamiento-de-superficies.html"), ("Comparar tratamientos", GUIA)))
+""", [migas_ld(("Inicio", ""), ("Servicios", "servicios.html"), ("Tratamiento de superficies", "tratamiento-de-superficies.html"), ("Comparar tratamientos", GUIA)), preguntas_ld(_GUIA_DUDAS)])
 
 PAGINAS["nosotros.html"] = ("Nosotros: fabricantes de químicos en Saltillo | Química Magna",
  "Fabricantes de productos químicos para mantenimiento y limpieza industrial en Saltillo, con sistema de gestión de calidad ISO 9001:2015.",
@@ -1119,7 +1127,7 @@ PAGINAS["preguntas-frecuentes.html"] = ("Preguntas frecuentes | Química Magna d
 """ + "".join(f'<section class="preguntas"><h2 class="h2-m">{t}</h2><div>' + "".join(f'<div><h3>{q}</h3><p>{a}</p></div>' for q, a in l) + "</div></section>" for t, l in PREGUNTAS) + """
 </div>
 </section>
-""", migas_ld(("Inicio", ""), ("Preguntas frecuentes", "preguntas-frecuentes.html")))
+""", [migas_ld(("Inicio", ""), ("Preguntas frecuentes", "preguntas-frecuentes.html")), preguntas_ld([par for _t, _l in PREGUNTAS for par in _l])])
 
 # Lo que pide el área de compras para dar de alta a un proveedor, en una sola página (24 dic 2026). Solo datos confirmados.
 # Faltan: formas de pago, crédito, factura y constancia fiscal (pregunta Q95).
