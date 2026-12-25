@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-25g"
+VERSION = "2026-12-25h"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -1159,7 +1159,7 @@ PAGINAS["nosotros.html"] = ("Nosotros: fabricantes de químicos en Saltillo | Qu
 </section>
 <section class="seccion">
 <div class="contenedor">
-<h2 class="mb">Política, misión, visión y valores</h2>
+<h2 class="mb">Filosofía empresarial</h2>
 <div class="temas dos">
 <div><h3>Política de calidad</h3><p>En Química Magna de México S.A. de C.V. estamos comprometidos en aumentar la satisfacción de nuestros clientes, mediante la elaboración y comercialización de productos químicos y la prestación de servicios especializados en tratamiento de superficie, cumpliendo con los requisitos y necesidades de nuestras partes interesadas y llevando cotidianamente la mejora continua, bajo los lineamientos de la ISO 9001:2015.</p></div>
 <div><h3>Misión</h3><p>Elaborar y comercializar productos químicos y ofrecer servicios de tratamiento de superficies, garantizando la calidad que asegure la satisfacción de nuestros clientes, así como el reconocimiento por estar en la vanguardia en producto, procesos y prácticas amigables con el medio ambiente, en actitud socialmente responsable.</p></div>
