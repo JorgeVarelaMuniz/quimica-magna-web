@@ -2,8 +2,9 @@
    Tokens según la guía de diseño. Contraste verificado WCAG 2.2 AA.
    Sin estilos en línea en el HTML: así la política de seguridad (CSP) puede prohibirlos. */
 
-@font-face { font-family: "Archivo"; src: url("../fonts/archivo-latin-standard-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
-@font-face { font-family: "Inter"; src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+/* Cada archivo trae solo los grosores y anchos que el sitio usa: así pesan un tercio menos */
+@font-face { font-family: "Archivo"; src: url("../fonts/archivo-latin-400-800.woff2") format("woff2"); font-weight: 400 800; font-stretch: 82% 100%; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../fonts/inter-latin-400-900.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
 
 :root {
   --whats: #25D366; /* verde oficial de WhatsApp */
@@ -634,6 +635,9 @@ h1 + .texto-apoyo { font-size: var(--t-entrada); color: var(--texto-medio); max-
 @keyframes aparecer { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @keyframes latido { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
 .elegir, .grupo-c, .resultados, .mensaje, #f-ok { animation: aparecer .18s ease-out; }
+/* En la página de una categoría o de una industria la lista ya viene escrita y se ve desde el primer momento:
+   aparece sin animación. La animación queda para cuando la lista sale después de buscar. */
+.propia .resultados { animation: none; }
 .cotiz .contador.latido { animation: latido .35s ease-out; }
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }

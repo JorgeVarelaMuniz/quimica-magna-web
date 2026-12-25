@@ -254,7 +254,7 @@
     }
     function fila(p, enLista, h, sinEtiquetas, omitir) {
       var ya = enLista.indexOf(p.id) >= 0, href = urlProducto(p.id);
-      var img = p.foto || (QM.opciones.fotoDeCategoriaEnTarjetas ? QM.lineas[p.linea].img : "");
+      var img = p.mini || p.foto || (QM.opciones.fotoDeCategoriaEnTarjetas ? QM.lineas[p.linea].img : "");  /* en la lista, la miniatura */
       return '<article class="prod con-foto">' +
         (img ? '<a class="prod-foto" href="' + href + '" tabindex="-1" aria-hidden="true"><img class="entera" src="' + esc(img) + '" alt="" loading="lazy" width="160" height="160"></a>' : '<a class="prod-foto icono i-' + icono(p) + '" href="' + href + '" tabindex="-1" aria-hidden="true"></a>') +
         '<div class="prod-txt"><' + h + '><a class="nombre" href="' + href + '">' + esc(p.nombre) + "</a></" + h + "><p>" + esc(p.descripcion) + "</p>" + (sinEtiquetas ? "" : etiquetas(p, omitir)) + "</div>" +
@@ -365,8 +365,14 @@
               '<div class="grupo-c" id="' + id + '"' + (cerrado ? ' hidden="until-found"' : "") + ">" + listaHtml(g, enLista, "h4", f.ind) + "</div>";
           }).join("");
         }
-        res.innerHTML = '<div class="cabeza res-cabeza"><div><h2 id="t-res"' + (propia ? ' class="sr"' : "") + ">" + esc(titulo) + '</h2><p class="nota" id="conteo">' + conteo +
+        var nuevo = '<div class="cabeza res-cabeza"><div><h2 id="t-res"' + (propia ? ' class="sr"' : "") + ">" + esc(titulo) + '</h2><p class="nota" id="conteo">' + conteo +
           "</p></div></div>" + cuerpo + (propia ? "" : '<a class="arriba" href="#categorias">↑ Volver a las categorías</a>');
+        /* La página de una categoría o de una industria ya trae su lista escrita. Si es la misma, no se vuelve a pintar:
+           lo que ya se ve no parpadea, las fotos no se piden otra vez y la página termina de cargar antes.
+           La comparación se hace en un <template>, que no descarga imágenes. */
+        var prueba = document.createElement("template");
+        prueba.innerHTML = nuevo;
+        if (prueba.innerHTML !== res.innerHTML) res.innerHTML = nuevo;
       }
     }
     var abiertos = {}, vistaGrupos = "";

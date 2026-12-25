@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-25b"
+VERSION = "2026-12-25e"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -142,8 +142,8 @@ def head(titulo, descripcion, ruta, datos=None):
 <meta name="theme-color" content="#012D5B">
 <link rel="icon" type="image/png" sizes="96x96" href="assets/img/icono.png">
 <link rel="apple-touch-icon" href="assets/img/icono-180.png">
-<link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin-400-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-400-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/styles.css?v={VERSION}">
 {ld}</head>
 <body>
@@ -171,7 +171,7 @@ def encabezado(activo):
 <header class="encabezado">
 <div class="contenedor enc-1">
 <a class="marca" href="./" aria-label="Química Magna de México, inicio">
-<img src="assets/img/logo-quimica-magna.webp" alt="Química Magna de México" width="794" height="168">
+<img src="assets/img/logo-quimica-magna.webp" srcset="assets/img/logo-quimica-magna-397.webp 397w, assets/img/logo-quimica-magna-600.webp 600w, assets/img/logo-quimica-magna.webp 794w" sizes="(max-width: 760px) 190px, 284px" alt="Química Magna de México" width="794" height="168">
 </a>
 <form class="buscador" role="search" action="productos.html">
 <label><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A5A63" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr">Buscar productos</span><input type="search" name="q" autocomplete="off" enterkeyhint="search" placeholder="Buscar un producto"></label>
@@ -244,7 +244,10 @@ PAGINAS["index.html"] = ("Fábrica de productos químicos en Saltillo | Química
  "", """
 <section class="hero oscura" aria-label="Presentación">
 <div class="hero-fotos" aria-hidden="true">
+<picture>
+<source media="(max-width: 440px)" srcset="assets/img/maquinado-movil.webp" width="840" height="800">
 <img src="assets/img/maquinado.webp" alt="" width="1600" height="800" fetchpriority="high">
+</picture>
 </div>
 <div class="contenedor hero-cont">
 <div class="hero-txt">
@@ -311,7 +314,18 @@ TEXTO_INDUSTRIA = {
 }
 TITULO_INDUSTRIA = {"in": "Limpieza para oficinas e instituciones"}
 H1_PRODUCTOS = "Productos químicos industriales"
-TITULO_PRODUCTOS = "Productos químicos industriales en Saltillo | Química Magna"
+def con_ciudades(nombre):
+    """Título para Google de las páginas de productos. Lleva las ciudades donde la empresa entrega (Saltillo, Ramos Arizpe
+    y Monterrey), porque así se busca: «productos químicos monterrey», «galvanizado en monterrey», «aceite soluble saltillo»
+    (sugerencias reales de buscador, 25 dic 2026). Si no caben las tres en 70 caracteres, quedan Saltillo y Ramos Arizpe,
+    que es donde están las plantas vecinas. Saltillo va siempre primero."""
+    for cola in (" en Saltillo, Ramos Arizpe y Monterrey", " en Saltillo y Ramos Arizpe"):
+        if len(nombre + cola) <= 70:
+            return nombre + cola
+    return nombre + " en Saltillo | Química Magna"
+
+
+TITULO_PRODUCTOS = con_ciudades("Productos químicos industriales")
 ENTREGA = "Entrega en Saltillo, Ramos Arizpe y Monterrey. Cotización en menos de 24 horas, en días hábiles."
 # Google corta la descripción a lo que cabe en pantalla (unos 155 caracteres): primero lo propio de la página,
 # luego los datos comunes mientras quepan completos, para que no quede una frase cortada a la mitad.
@@ -321,7 +335,7 @@ CABE = 155
 def resumen(*partes):
     texto = partes[0]
     for x in partes[1:]:
-        if len(texto) + 1 + len(x) <= CABE:
+        if x and len(texto) + 1 + len(x) <= CABE:
             texto += " " + x
     return texto
 
@@ -339,7 +353,7 @@ TITULO_GOOGLE = {"Refrigerantes de corte y antioxidantes": "Refrigerantes de cor
 
 
 def titulo_linea(n):
-    return f'{TITULO_GOOGLE.get(n, h1_linea(n))} en Saltillo | Química Magna'
+    return con_ciudades(TITULO_GOOGLE.get(n, h1_linea(n)))
 
 
 def h1_industria(k):
@@ -348,7 +362,7 @@ def h1_industria(k):
 
 
 def titulo_industria(k):
-    return f'{h1_industria(k)} en Saltillo | Química Magna'
+    return con_ciudades(h1_industria(k))
 
 
 ENTERA = ' class="entera"'
@@ -372,10 +386,17 @@ def cuantos(n):
     return "1 producto" if n == 1 else f"{n} productos"
 
 
+def mini(src):
+    """Miniatura (-m.webp, 220 px de lado mayor) de una foto que se muestra chica: filas de producto y lista de tratamientos.
+    La foto completa de 360 a 630 px pesaba de 3 a 5 veces más para verse a 68 px (medido el 25 dic 2026)."""
+    m = src[:-5] + "-m.webp"
+    return m if src.endswith(".webp") and (RAIZ / m).exists() else src
+
+
 def fila_html(p, h, sin_etiquetas, omitir=""):
     """Un producto en la lista. Es el mismo HTML que arma assets/js/app.js (función fila), para que la página ya venga completa."""
     href, img = url_producto(p["id"]), p.get("foto") or (DATOS["lineas"][p["linea"]]["img"] if DATOS["opciones"].get("fotoDeCategoriaEnTarjetas") else "")
-    foto = (f'<a class="prod-foto" href="{href}" tabindex="-1" aria-hidden="true"><img class="entera" src="{esc(img)}" alt="" loading="lazy" width="160" height="160"></a>'
+    foto = (f'<a class="prod-foto" href="{href}" tabindex="-1" aria-hidden="true"><img class="entera" src="{esc(mini(img))}" alt="" loading="lazy" width="160" height="160"></a>'
             if img else f'<a class="prod-foto icono i-{icono(p)}" href="{href}" tabindex="-1" aria-hidden="true"></a>')
     return (f'<article class="prod con-foto">{foto}<div class="prod-txt"><{h}><a class="nombre" href="{href}">{esc(p["nombre"])}</a></{h}>'
             f'<p>{esc(p["descripcion"])}</p>{"" if sin_etiquetas else etiquetas(p, omitir)}</div>'
@@ -393,18 +414,49 @@ def lista_html(lista, h, omitir=""):
 _ANCHOS = json.loads(Path(__file__).with_name("anchos.json").read_text(encoding="utf-8")) if Path(__file__).with_name("anchos.json").exists() else {}
 
 
-def fuentes(src):
-    """Atributos srcset y sizes para una foto de tarjeta, si existe su versión de 320 px."""
+# Fotos de tarjeta: el navegador elige la versión que corresponde al ancho con que se muestra y a la pantalla.
+# Los anchos de "sizes" salen de medir cada cuadrícula de 601 a 1920 px (25 dic 2026): antes, en computadora,
+# cada tarjeta de 222 a 384 px bajaba la foto de 800 px (PageSpeed: 1,096 KiB de más en el inicio).
+_VARIANTES = (320, 480, 640)
+_SIZES = {
+    "cats": "(max-width: 600px) 92px, (max-width: 760px) 320px, (max-width: 1023px) 280px, 230px",
+    "inds": "(max-width: 600px) 92px, (max-width: 699px) 290px, (max-width: 1023px) 230px, 285px",
+    "cats-3": "(max-width: 760px) 92px, (max-width: 1023px) 280px, (max-width: 1179px) 365px, 384px",
+}
+
+
+_PROPORCION = {}
+def _tamanos(src, tipo, entera=False):
+    """El atributo sizes. Las tarjetas son 4:3 y la foto las llena (object-fit: cover). Una foto panorámica
+    se recorta por los lados y se escala por su altura: para verse nítida necesita más ancho que el del recuadro.
+    Si la foto se muestra entera (object-fit: contain), cabe en el ancho del recuadro y no hace falta más."""
+    if entera:
+        return _SIZES[tipo]
+    if src not in _PROPORCION:
+        from PIL import Image
+        with Image.open(RAIZ / src) as im:
+            _PROPORCION[src] = im.width / im.height
+    k = _PROPORCION[src] / (4 / 3)
+    if k < 1.15:
+        return _SIZES[tipo]
+    # solo los tamaños (lo que va antes de cada coma o al final), no las condiciones entre paréntesis
+    return re.sub(r"(\d+)px(?=\s*(?:,|$))", lambda m: f"{round(int(m.group(1)) * k)}px", _SIZES[tipo])
+
+
+def fuentes(src, tipo="cats", entera=False):
+    """Atributos srcset y sizes para una foto de tarjeta, con las versiones reducidas que existan."""
     if src not in _ANCHOS:
         return ""
-    return f' srcset="{src[:-5]}-320.webp 320w, {src} {_ANCHOS[src]}w" sizes="(max-width: 600px) 92px, (max-width: 919px) 30vw, 400px"'
+    cand = [f"{src[:-5]}-{v}.webp {v}w" for v in _VARIANTES if (RAIZ / f"{src[:-5]}-{v}.webp").exists()]
+    cand.append(f"{src} {_ANCHOS[src]}w")
+    return f' srcset="{", ".join(cand)}" sizes="{_tamanos(src, tipo, entera)}"'
 
 
 def tarjeta_linea(n, actual=""):
     """Una categoría con su foto. La misma tarjeta en Inicio, en Productos y al final de cada categoría o industria."""
     c = DATOS["lineas"][n]
     return (f'<a class="cat" href="{url_linea(n)}" data-linea="{esc(n)}" aria-current="{"true" if n == actual else "false"}">'
-            f'<span class="cat-foto"><img{ENTERA if c.get("ajuste") == "entera" else ""} src="{esc(c["img"])}"{fuentes(c["img"])} alt="" loading="lazy" width="400" height="300">'
+            f'<span class="cat-foto"><img{ENTERA if c.get("ajuste") == "entera" else ""} src="{esc(c["img"])}"{fuentes(c["img"], entera=c.get("ajuste") == "entera")} alt="" loading="lazy" width="400" height="300">'
             f'<span class="cat-cuantos">{cuantos(len(de_linea(n)))}</span></span><span class="cat-nombre">{esc(n)}</span>'
             f'<span class="cat-texto">{esc(c["texto"])}</span><span class="cat-num"><span class="en-rejilla">Ver categoría</span><span class="en-lista">Ver {cuantos(len(de_linea(n)))}</span><span class="va" aria-hidden="true">→</span></span></a>')
 
@@ -416,7 +468,7 @@ def tarjeta_industria(k, actual=""):
     """Una industria con su foto: igual que una categoría, con la línea del color de la industria."""
     n = sum(1 for p in PRODUCTOS if k in p["industrias"])
     return (f'<a class="cat c-{k}" href="{url_industria(k)}" data-industria="{k}" aria-current="{"true" if k == actual else "false"}">'
-            f'<span class="cat-foto"><img src="assets/img/{FOTO_INDUSTRIA[k]}.webp"{fuentes("assets/img/" + FOTO_INDUSTRIA[k] + ".webp")} alt="" loading="lazy" width="400" height="300">'
+            f'<span class="cat-foto"><img src="assets/img/{FOTO_INDUSTRIA[k]}.webp"{fuentes("assets/img/" + FOTO_INDUSTRIA[k] + ".webp", "inds")} alt="" loading="lazy" width="400" height="300">'
             f'<span class="cat-cuantos">{cuantos(n)}</span></span><span class="cat-nombre">{esc(DATOS["industrias"][k]["nombre"])}</span>'
             f'<span class="cat-texto">{esc(TEXTO_INDUSTRIA[k])}</span><span class="cat-num"><span class="en-rejilla">Ver productos</span><span class="en-lista">Ver {cuantos(n)}</span><span class="va" aria-hidden="true">→</span></span></a>')
 
@@ -536,6 +588,15 @@ PAGINAS["producto.html"] = ("Producto | Química Magna de México", "Ficha de pr
 
 # Qué es cada producto con nombre propio, para su título en Google. Sale de su descripción del catálogo; los que ya se
 # llaman por lo que son (Ácido muriático, Anticongelante…) llevan "en Saltillo", como las categorías y los servicios.
+# Cómo se dice cada juego de presentaciones en la descripción para Google (la segunda forma es más corta, por si no cabe)
+_FRASE_PRESENTACIONES = {
+    ("Galón", "Porrón", "Tambo", "Contenedor"): ("En galón, porrón de 20 litros, tambo y contenedor.", "En galón, porrón, tambo y contenedor."),
+    ("Caja con 12 piezas",): ("Se vende por caja con 12 piezas.",),
+    ("Saco de 25 kg",): ("En saco de 25 kg.",),
+    ("Galón",): ("En galón de 4 litros.",),
+    ("Galón", "Porrón"): ("En galón y porrón de 20 litros.",),
+}
+
 TIPO_PRODUCTO = {
     "magno-grass-super": "desengrasante industrial",
     "magno-grass-sw": "desengrasante para pisos y motores",
@@ -556,7 +617,7 @@ TIPO_PRODUCTO = {
     "nital-5": "solución para ataque de metales",
     "magno-coolant-sm": "aceite soluble para corte",
     "magno-coolant-smd02": "refrigerante semisintético",
-    "magno-coolant-alc-1-em": "aceite para mecanizado",
+    "magno-coolant-alc-1-em": "aceite soluble para maquinado",  # «emulsionable en agua para mecanizado»: en México se busca «aceite soluble para maquinado»
     "magno-coolant-s": "refrigerante para esmerilado",
     "stamp-press-magno": "compuesto semisintético",
     "antiox-sf900": "antioxidante para metales",
@@ -568,17 +629,17 @@ TIPO_PRODUCTO = {
     "agua-glicol-magno": "fluido térmico",
     "aflojatodo-magno": "lubricante penetrante",
     "dielectrol-28": "solvente dieléctrico industrial",
-    "magno-tronick": "solvente para electrónica",
+    "magno-tronick": "limpiador de contactos electrónicos",  # el catálogo: «limpia y protege componentes electrónicos y contactos sensibles»
     "removedor-mk3": "quita adhesivos y barniz",
     "magno-roll-f1": "brillo para tableros y llantas",
     "magno-roll-f2": "abrillantador de llantas",
-    "electroklyn": "limpiador de circuitos",
+    "electroklyn": "limpiador de contactos",  # el catálogo: «controles de precisión, tableros de circuito y cajas de contacto»
     "dielect-nf": "limpiador de motores",
     "limpiador-magno": "para equipo eléctrico",
     "solvetronico": "solvente dieléctrico",
     "desmosil": "desmoldante de silicón",
     "carboklyn": "limpiador de carburador",
-    "antispatter": "para soldadura",
+    "antispatter": "antisalpicaduras para soldadura",  # así se busca en español; el catálogo: «evita las perlas de soldadura»
     "antiadherente-ls": "desmoldante",
     "espum-act": "espuma limpiadora",
     "fabuloso-magno": "para pisos y baños",
@@ -620,11 +681,11 @@ def pagina_producto(p):
     foto = p.get("foto")
     foto_linea = DATOS["lineas"][linea].get("fotoProducto")
     if foto:
-        fig = f'<figure class="foto-prod entera"><img src="{esc(foto)}" alt="Envase de {esc(p["nombre"])} con su etiqueta" width="{p.get("fotoAncho", 400)}" height="{p.get("fotoAlto", 500)}"></figure>'
+        fig = f'<figure class="foto-prod entera"><img fetchpriority="high" src="{esc(foto)}" alt="Envase de {esc(p["nombre"])} con su etiqueta" width="{p.get("fotoAncho", 400)}" height="{p.get("fotoAlto", 500)}"></figure>'
     elif foto_linea:
-        fig = f'<figure class="foto-prod entera ilustrativa"><img src="{esc(foto_linea)}" alt="{esc(linea)}" width="1034" height="511"><figcaption>{esc(linea)}. Imagen ilustrativa.</figcaption></figure>'
+        fig = f'<figure class="foto-prod entera ilustrativa"><img fetchpriority="high" src="{esc(foto_linea)}" alt="{esc(linea)}" width="1034" height="511"><figcaption>{esc(linea)}. Imagen ilustrativa.</figcaption></figure>'
     else:
-        fig = ('<figure class="foto-prod ilustrativa"><img src="assets/img/presentaciones.webp" alt="Galón, porrón, tambo y contenedor en el almacén" width="725" height="336">'
+        fig = ('<figure class="foto-prod ilustrativa"><img fetchpriority="high" src="assets/img/presentaciones.webp" alt="Galón, porrón, tambo y contenedor en el almacén" width="725" height="336">'
                "<figcaption>Presentaciones disponibles. Imagen ilustrativa.</figcaption></figure>")
     pres = p["presentaciones"]
     # Ninguna presentación viene marcada: el cliente la elige, para que no se vaya una que no pidió
@@ -639,7 +700,7 @@ def pagina_producto(p):
         f'<a href="{esc(ficha)}"><span><strong>Ficha técnica</strong><small>Propiedades, dilución y modo de uso</small></span><span class="accion">Ver PDF →</span></a>' if ficha else
         f'<a href="{esc(whats("Hola, tengo una duda sobre " + p["nombre"] + "."))}"><span><strong>¿Dudas sobre este producto?</strong><small>Uso, dilución o compatibilidad</small></span><span class="accion">' + ICONO_WHATS + 'Preguntar por WhatsApp →</span></a>'
     )
-    hoja = "" if p.get("sinHoja") else '<p class="nota doc-info">La hoja de datos de seguridad (NOM-018-STPS-2015) se entrega con su compra.</p>'
+    hoja = "" if p.get("sinHoja") else '<p class="nota doc-info">La hoja de datos de seguridad (HDS, NOM-018-STPS-2015) se entrega con su compra.</p>'
     # Solo datos propios del producto. Línea, industrias y presentaciones ya se ven arriba; no se repiten.
     filas = [
         ("Aspecto", esc(p.get("aspecto", ""))), ("pH", esc(p.get("ph", ""))),
@@ -698,7 +759,15 @@ def pagina_producto(p):
     base = p["descripcion"]
     if sum(1 for q in PRODUCTOS if q["descripcion"] == base) > 1:
         base = f'{p["nombre"]}: {base[0].lower()}{base[1:]}'
-    desc = resumen(base, "Química Magna de México, Saltillo.", "Cotización en menos de 24 horas, en días hábiles.")
+    # Después del renglón del catálogo va lo que la gente agrega al buscar un producto (sugerencias reales de buscador,
+    # 25 dic 2026): el tamaño («20 litros», «galón»), la ciudad y la hoja de seguridad («hds»). Entra lo que quepa, en ese orden.
+    desc = base
+    for frase in _FRASE_PRESENTACIONES[tuple(p.get("presentaciones") or DATOS["presentacionesBase"])]:
+        if len(desc) + 1 + len(frase) <= CABE:
+            desc += " " + frase
+            break
+    desc = resumen(desc, "Entrega en Saltillo, Ramos Arizpe y Monterrey.", "" if p.get("sinHoja") else "Con hoja de seguridad (HDS).",
+                   "Cotización en menos de 24 horas, en días hábiles.")
     return esc(titulo), esc(desc), url_producto(p["id"]), cuerpo, ld, whats("Hola, me interesa " + p["nombre"] + ". ¿Me pueden ayudar?")
 
 
@@ -783,7 +852,7 @@ TEXTO_TARJETA = {"superficies": "Pavonado, zincado, tropicalizado, pasivado, dec
 def tarjetas_servicio(sin=""):
     return "\n".join(
         f'<a class="cat" href="{url_servicio(sid)}" data-servicio="{sid}">'
-        f'<span class="cat-foto"><img src="{img}"{fuentes(img)} alt="" loading="lazy" width="400" height="300"></span><span class="cat-nombre">{nombre}</span>'
+        f'<span class="cat-foto"><img src="{img}"{fuentes(img, "cats-3")} alt="" loading="lazy" width="400" height="300"></span><span class="cat-nombre">{nombre}</span>'
         f'<span class="cat-texto">{TEXTO_TARJETA.get(sid, desc)}</span><span class="cat-num">Ver {len(items)} {unidad}<span class="va" aria-hidden="true">→</span></span></a>'
         for sid, nombre, img, unidad, desc, tipo, extra, items in SERVICIOS if sid != sin)
 
@@ -797,16 +866,16 @@ def tarjetas_servicio(sin=""):
 # Cada bloque: (ancla, encabezado, foto o None, renglones)
 _PIEZAS = ["Tipo de pieza y material.", "Medidas y peso aproximados.", "Cantidad de piezas.", "Fotografía o plano, si lo tiene. Puede enviarlo por WhatsApp."]
 DETALLES = {
-    "pavonado.html": ("superficies", "Pavonado", "Pavonado de acero en Saltillo | Química Magna",
+    "pavonado.html": ("superficies", "Pavonado", "Pavonado de metales y acero en Saltillo | Química Magna",
         "Servicio de pavonado (black oxide) de piezas de hierro y acero al carbón en Saltillo: acabado negro azulado que evita la corrosión. Pida su cotización.",
         "Servicio de pavonado", "Acabado negro azulado para piezas de hierro o acero al carbón. Mejora el aspecto y evita la corrosión.", [
             ("proceso", "Características del pavonado", ("assets/img/serv/pavonado.webp", 267, 231, "Piezas de acero pavonadas"), [
-                ("Tipo de proceso", "Termoquímico."),
+                ("Tipo de proceso", "Termoquímico, en caliente."),
                 ("Proceso", "Las piezas se ponen en contacto con sales a temperaturas elevadas. Así se forma una capa superficial de óxido abrillantado."),
                 ("Material", "Hierro o acero al carbón."),
                 ("Acabado", "Negro azulado, decorativo."),
                 ("Función", "Mejora el aspecto de la pieza y evita la corrosión."),
-                ("Otros nombres", "Empavonado, óxido negro."),
+                ("Otros nombres", "Empavonado, pavonado negro, óxido negro."),
                 ("Nombre en inglés", "Black oxide.")])], _PIEZAS),
     "zincado-galvanizado.html": ("superficies", "Zincado y tropicalizado", "Galvanizado electrolítico y tropicalizado en Saltillo | Química Magna",
         "Servicio de zincado o galvanizado electrolítico y tropicalizado de piezas metálicas en Saltillo, para protegerlas de la corrosión. Pida su cotización.",
@@ -816,6 +885,7 @@ DETALLES = {
                 ("Tipo de proceso", "Electrolítico."),  # confirmado por la empresa el 24 dic 2026
                 ("Acabado", "Apariencia brillante."),
                 ("Función", "Protege el acero de la corrosión."),
+                ("Otros nombres", "Cincado."),
                 ("Nombre en inglés", "Zinc plating.")]),
             ("tropicalizado", "Tropicalizado", ("assets/img/serv/tropicalizado.webp", 247, 427, "Piezas tropicalizadas"), [
                 ("Descripción", "Sellado final sobre una base de zincado."),
@@ -845,6 +915,7 @@ DETALLES = {
                 ("Contaminantes que elimina", "Manchas, contaminantes inorgánicos, óxido y escoria."),
                 ("Proceso", "Depende de la pieza. Puede iniciar con un desengrasado y continuar con una solución química llamada decapante."),
                 ("Uso habitual", "Preparar la superficie antes de un recubrimiento, como el zincado o la pintura."),
+                ("Otros nombres", "Decapado químico."),
                 ("Nombre en inglés", "Pickling.")])], _PIEZAS),
     "fosfatizado.html": ("superficies", "Fosfatizado", "Fosfatizado de metales en Saltillo | Química Magna",
         "Servicio de fosfatizado de piezas metálicas en Saltillo: barrera química contra la corrosión que aumenta la adherencia de la pintura. Pida su cotización.",
@@ -864,6 +935,7 @@ DETALLES = {
                 ("Función", "Elimina la pintura superficial de la pieza."),
                 ("Efecto en el material", "No afecta las propiedades de la pieza."),
                 ("Uso habitual", "Recuperar piezas para volver a pintarlas o darles otro acabado."),
+                ("Otros nombres", "Remoción de pintura, decapado de pintura."),
                 ("Nombre en inglés", "Paint stripping.")])], _PIEZAS),
     "desengrasado.html": ("superficies", "Desengrasado", "Desengrasado de piezas metálicas en Saltillo | Química Magna",
         "Servicio de desengrasado de piezas metálicas en Saltillo con desengrasante alcalino que remueve grasas y aceites sin afectar el material. Pida su cotización.",
@@ -873,10 +945,11 @@ DETALLES = {
                 ("Producto utilizado", "Desengrasante alcalino."),
                 ("Efecto en el material", "No afecta sus propiedades."),
                 ("Uso habitual", "Limpiar la pieza antes de otro tratamiento."),
+                ("Otros nombres", "Desengrase."),
                 ("Nombre en inglés", "Degreasing.")])], _PIEZAS),
     "analisis-de-agua.html": ("aguas", "Análisis de agua", "Análisis de agua en Saltillo | Química Magna",
         "Laboratorio de análisis fisicoquímicos y microbiológicos de agua potable y residual en Saltillo, con los parámetros de la NOM-001, NOM-002, NOM-003 y NOM-127.",
-        "Análisis de agua", "Análisis fisicoquímicos y microbiológicos de agua. También analizamos muestras de procesos industriales.", [
+        "Análisis de agua", "Laboratorio de análisis fisicoquímicos y microbiológicos de agua potable y residual. También analizamos muestras de procesos industriales.", [
             ("normas", "Normas aplicables", None, [
                 ("NOM-001-SEMARNAT", "Descargas de aguas residuales en ríos, lagos y otros cuerpos de agua nacionales."),
                 ("NOM-002-SEMARNAT", "Descargas de aguas residuales al alcantarillado urbano o municipal."),
@@ -949,7 +1022,7 @@ def pagina_detalle(archivo):
         return ENLACE_DETALLE.get(a, (url_servicio(sid) + "#" + a,))[0]
     otros = '<div class="cats">' + "".join(
         f'<a class="cat" href="{destino(a)}">'
-        + (f'<span class="cat-foto"><img class="entera" src="{it[2]}"{fuentes(it[2])} alt="" loading="lazy" width="400" height="300"></span>' if len(it) > 2 else "")
+        + (f'<span class="cat-foto"><img class="entera" src="{it[2]}"{fuentes(it[2], entera=True)} alt="" loading="lazy" width="400" height="300"></span>' if len(it) > 2 else "")
         + f'<span class="cat-nombre">{it[0]}</span><span class="cat-texto">{it[1]}</span><span class="cat-num">Ver detalles<span class="va" aria-hidden="true">→</span></span></a>'
         for it in general[7] for a in [slug(it[0])] if a not in propios) + "</div>"
     afin = ""
@@ -964,7 +1037,7 @@ def pagina_detalle(archivo):
 <div class="contenedor">
 <div class="panel-cab"><div class="pila"><h1>{h1}</h1><p class="lead">{entrada}</p>{afin}</div>
 <a class="btn" href="contacto.html?servicio={quote(nombre)}&amp;tipo={quote(general[5])}">Pedir cotización</a></div>
-{"".join(bloque(b) for b in bloques)}
+{"".join(bloque(b) for b in bloques).replace('<figure class="foto-serv"><img ', '<figure class="foto-serv"><img fetchpriority="high" ', 1)}
 {pie_servicio(enviar)}
 <div class="otros-servicios"><h2 class="h2-m">{"Otros tratamientos de superficies" if sid == "superficies" else "Otros servicios de agua"}</h2>{otros}</div>
 </div>
@@ -986,7 +1059,7 @@ def pagina_servicio(sid, nombre, img, unidad, desc, tipo, extra, items):
             a, texto = ENLACE_DETALLE[ancla]
             it = (it[0], it[1] + f'</p><p class="mas"><a href="{a}">{texto}<span class="va" aria-hidden="true">→</span></a>') + tuple(it[2:])
         if len(it) > 2:  # con foto propia: miniatura a la izquierda
-            return f'<div class="con-foto{toca}" id="{ancla}"><img src="{it[2]}" alt="" loading="lazy" width="120" height="120"><div><h2 class="h3">{it[0]}</h2><p>{it[1]}</p></div></div>'
+            return f'<div class="con-foto{toca}" id="{ancla}"><img src="{mini(it[2])}" alt="" loading="lazy" width="120" height="120"><div><h2 class="h3">{it[0]}</h2><p>{it[1]}</p></div></div>'
         return f'<div{(chr(32) + "class=" + chr(34) + "toca" + chr(34)) if toca else ""} id="{ancla}"><h2 class="h3">{it[0]}</h2><p>{it[1]}</p></div>'
     nota = f'<p class="texto-apoyo">{extra}</p>' if extra else ""
     otros = f'<div class="cats cats-3">{tarjetas_servicio(sid)}</div>'
@@ -1113,7 +1186,7 @@ PAGINAS["contacto.html"] = ("Contacto: teléfono, WhatsApp y dirección | Quími
 <tr><th scope="row">Horario</th><td>Lunes a viernes 8:30–18:00<br>Sábado 9:00–14:30</td></tr>
 </tbody></table>
 <p class="nota">Respondemos su cotización en menos de 24 horas, en días hábiles. <a href="preguntas-frecuentes.html">Preguntas frecuentes</a></p>
-<figure class="fachada"><img src="assets/img/fachada.webp" alt="Fachada de Química Magna de México: muro de piedra con el letrero azul de la empresa sobre el portón" loading="lazy" width="1040" height="780"></figure></div>
+<figure class="fachada"><img src="assets/img/fachada.webp" srcset="assets/img/fachada-640.webp 640w, assets/img/fachada.webp 1040w" sizes="(max-width: 1023px) calc(100vw - 48px), 560px" alt="Fachada de Química Magna de México: muro de piedra con el letrero azul de la empresa sobre el portón" loading="lazy" width="1040" height="780"></figure></div>
 <div class="pila"><h2 class="h2-m">Escríbanos</h2>""" + formulario() + """</div>
 </div>
 </section>
@@ -1126,7 +1199,7 @@ PREGUNTAS = [
         ("¿Por qué no hay precios en la página?", 'Porque dependen de la presentación y el volumen. Agregue lo que necesita a <a href="cotizacion.html">Mi cotización</a> y le enviamos los precios.'),
         ("¿En qué presentaciones venden?", "Galón de 4 L, porrón de 20 L, tambo de 200 L y contenedor de 1,000 L. No todos los productos se venden en las cuatro; cada uno indica las suyas. Los aerosoles se venden por caja de 12."),
         ("No sé qué producto necesito. ¿Me ayudan?", f'Sí. Díganos qué quiere limpiar o proteger y de qué material es, por <a href="{WHATS_HOLA}">WhatsApp</a> o por teléfono.'),
-        ("¿Entregan la hoja de datos de seguridad?", "Sí. La hoja de datos de seguridad de los productos químicos (NOM-018-STPS-2015) se entrega con su compra."),
+        ("¿Entregan la hoja de seguridad (HDS)?", "Sí. La hoja de datos de seguridad (HDS) de los productos químicos (NOM-018-STPS-2015) se entrega con su compra."),
         ("¿Venden agua destilada o desionizada?", 'Sí. Vendemos agua destilada, desionizada, de ósmosis y suavizada. Vea los <a href="agua-destilada-osmosis-suavizada.html">tipos de agua</a>.'),
     ]),
     ("Envíos y ubicación", [
@@ -1174,7 +1247,7 @@ PAGINAS["compras.html"] = ("Proveedor de productos químicos en Saltillo | Quím
 <tr><th scope="row">Cotización</th><td>En menos de 24 horas, en días hábiles.</td></tr>
 <tr><th scope="row">Presentaciones</th><td>Galón de 4 L, porrón de 20 L, tambo de 200 L y contenedor de 1,000 L, según el producto. Aerosoles por caja de 12.</td></tr>
 <tr><th scope="row">Entrega</th><td>Entregamos en Saltillo, Ramos Arizpe y Monterrey, y enviamos por paquetería a otras ciudades.</td></tr>
-<tr><th scope="row">Hoja de seguridad</th><td>Se entrega con su compra (NOM-018-STPS-2015).</td></tr>
+<tr><th scope="row">Hoja de seguridad (HDS)</th><td>Se entrega con su compra (NOM-018-STPS-2015).</td></tr>
 <tr><th scope="row">Horario</th><td>Lunes a viernes de 8:30 a 18:00 y sábado de 9:00 a 14:30.</td></tr>
 </tbody></table></div>
 </div>
@@ -1209,7 +1282,7 @@ PAGINAS[EN_PAGINA] = ("Black oxide and zinc plating in Saltillo, Mexico | Quími
 <div class="contenedor">
 <div class="panel-cab"><div class="pila"><h1>{EN_NOMBRE}</h1><p class="lead">Coatings and finishes that protect metal parts against corrosion.</p><p class="texto-apoyo"><a href="{ES_DE_EN}" lang="es" hreflang="es-MX">Versión en español</a></p></div>
 <a class="btn" href="mailto:ventas@quimicamagna.com?subject=Quote%20request%3A%20metal%20finishing">Request a quote</a></div>
-<div class="temas">{"".join(f'<div class="con-foto" id="{a}"><img src="{_en_fotos[a]}" alt="" loading="lazy" width="120" height="120"><div><h2 class="h3">{n} <span class="en-es" lang="es">({a})</span></h2><p>{t}</p><p class="mas"><a href="{ENLACE_DETALLE[a][0]}" hreflang="es-MX">Details in Spanish<span class="sr"> about {n.lower()}</span><span class="va" aria-hidden="true">→</span></a></p></div></div>' for a, n, t in _EN_ITEMS)}</div>
+<div class="temas">{"".join(f'<div class="con-foto" id="{a}"><img src="{mini(_en_fotos[a])}" alt="" loading="lazy" width="120" height="120"><div><h2 class="h3">{n} <span class="en-es" lang="es">({a})</span></h2><p>{t}</p><p class="mas"><a href="{ENLACE_DETALLE[a][0]}" hreflang="es-MX">Details in Spanish<span class="sr"> about {n.lower()}</span><span class="va" aria-hidden="true">→</span></a></p></div></div>' for a, n, t in _EN_ITEMS)}</div>
 <div class="dos-col detalle-pie">
 <div><h2 class="h2-m">Information needed for a quote</h2><ul class="lista-datos"><li>Type of part and material.</li><li>Approximate dimensions and weight.</li><li>Number of parts.</li><li>Photo or drawing, if available. You may send it by WhatsApp.</li></ul><p class="texto-apoyo">Quote in less than 24 hours, on business days.</p></div>
 <div><h2 class="h2-m">Company</h2><table class="specs"><tbody>
@@ -1339,6 +1412,9 @@ def main():
         ht += ["  RewriteRule {} /{} [R=301,L,NE]".format(a, b) for a, b in viejas]
         ht += ["</IfModule>", ""]
         (RAIZ / ".htaccess").write_text("\n".join(ht), encoding="utf-8")
+    for _p in DATOS["productos"]:
+        if _p.get("foto") and mini(_p["foto"]) != _p["foto"]:
+            _p["mini"] = mini(_p["foto"])
     (RAIZ / "assets" / "js" / "datos.js").write_text(
         "/* Archivo generado por src/build.py a partir de src/datos.json. No lo edite a mano. */\nwindow.QM = "
         + json.dumps(DATOS, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")

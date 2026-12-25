@@ -22,9 +22,9 @@
 <meta name="theme-color" content="#012D5B">
 <link rel="icon" type="image/png" sizes="96x96" href="assets/img/icono.png">
 <link rel="apple-touch-icon" href="assets/img/icono-180.png">
-<link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=2026-12-25b">
+<link rel="preload" href="assets/fonts/archivo-latin-400-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-400-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/styles.css?v=2026-12-25e">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -32,7 +32,7 @@
 <header class="encabezado">
 <div class="contenedor enc-1">
 <a class="marca" href="./" aria-label="Química Magna de México, inicio">
-<img src="assets/img/logo-quimica-magna.webp" alt="Química Magna de México" width="794" height="168">
+<img src="assets/img/logo-quimica-magna.webp" srcset="assets/img/logo-quimica-magna-397.webp 397w, assets/img/logo-quimica-magna-600.webp 600w, assets/img/logo-quimica-magna.webp 794w" sizes="(max-width: 760px) 190px, 284px" alt="Química Magna de México" width="794" height="168">
 </a>
 <form class="buscador" role="search" action="productos.html">
 <label><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A5A63" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr">Buscar productos</span><input type="search" name="q" autocomplete="off" enterkeyhint="search" placeholder="Buscar un producto"></label>
@@ -60,7 +60,7 @@
 <div class="cabeza col"><h1>Servicios industriales</h1></div>
 <h2 class="h2-m cats-t">Elija un servicio</h2>
 <div class="cats cats-3" id="categorias-servicio">
-<a class="cat" href="tratamiento-de-superficies.html" data-servicio="superficies"><span class="cat-foto"><img src="assets/img/galvanizado.webp" srcset="assets/img/galvanizado-320.webp 320w, assets/img/galvanizado.webp 725w" sizes="(max-width: 600px) 92px, (max-width: 919px) 30vw, 400px" alt="" loading="lazy" width="400" height="300"></span><span class="cat-nombre">Tratamiento de superficies</span><span class="cat-texto">Pavonado, zincado, tropicalizado, pasivado, decapado, despintado, fosfatizado y desengrasado.</span><span class="cat-num">Ver 8 tratamientos<span class="va" aria-hidden="true">→</span></span></a>
+<a class="cat" href="tratamiento-de-superficies.html" data-servicio="superficies"><span class="cat-foto"><img src="assets/img/galvanizado.webp" srcset="assets/img/galvanizado-320.webp 320w, assets/img/galvanizado-480.webp 480w, assets/img/galvanizado-640.webp 640w, assets/img/galvanizado.webp 725w" sizes="(max-width: 760px) 149px, (max-width: 1023px) 453px, (max-width: 1179px) 591px, 621px" alt="" loading="lazy" width="400" height="300"></span><span class="cat-nombre">Tratamiento de superficies</span><span class="cat-texto">Pavonado, zincado, tropicalizado, pasivado, decapado, despintado, fosfatizado y desengrasado.</span><span class="cat-num">Ver 8 tratamientos<span class="va" aria-hidden="true">→</span></span></a>
 <a class="cat" href="limpieza-y-mantenimiento-industrial.html" data-servicio="mantenimiento"><span class="cat-foto"><img src="assets/img/servicio-campo.webp" alt="" loading="lazy" width="400" height="300"></span><span class="cat-nombre">Limpieza y mantenimiento industrial</span><span class="cat-texto">Limpieza profunda y mantenimiento de fábricas, naves y plantas industriales, bodegas y sus equipos.</span><span class="cat-num">Ver 6 servicios<span class="va" aria-hidden="true">→</span></span></a>
 <a class="cat" href="tratamiento-de-aguas.html" data-servicio="aguas"><span class="cat-foto"><img src="assets/img/tratamiento-agua.webp" alt="" loading="lazy" width="400" height="300"></span><span class="cat-nombre">Tratamiento de aguas</span><span class="cat-texto">Análisis de laboratorio, equipos, pólizas de mantenimiento y agua de proceso.</span><span class="cat-num">Ver 4 servicios<span class="va" aria-hidden="true">→</span></span></a>
 </div>
@@ -79,7 +79,7 @@
 </div>
 <a class="whats-flotante" href="https://wa.me/528445940545?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20sus%20servicios." target="_blank" rel="noopener noreferrer"><svg class="ico-whats" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Escríbanos por WhatsApp</span><span class="sr"> (se abre en otra pestaña)</span></a>
 </footer>
-<script src="assets/js/datos.js?v=2026-12-25b"></script>
-<script src="assets/js/app.js?v=2026-12-25b"></script>
+<script src="assets/js/datos.js?v=2026-12-25e"></script>
+<script src="assets/js/app.js?v=2026-12-25e"></script>
 </body>
 </html>
