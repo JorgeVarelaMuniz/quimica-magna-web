@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-25e"
+VERSION = "2026-12-25f"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -787,7 +787,7 @@ SERVICIOS = [
         # Orden: de lo más buscado a lo menos buscado en Google México, 2016 a 2026 (Google Trends, 24 dic 2026).
         # Tropicalizado va junto a zincado porque se aplica sobre él. "Decapado" y "despintado" también se buscan para pisos,
         # cabello o ropa; por eso van después de pasivado.
-        ("Pavonado", "Proceso termoquímico que aplica una capa de óxido abrillantado a piezas de hierro o acero al carbón. Deja un acabado negro azulado que mejora el aspecto y evita la corrosión.", "assets/img/serv/pavonado.webp"),
+        ("Pavonado", "Acabado negro azulado para piezas de hierro o acero al carbón. Mejora el aspecto y evita la corrosión.", "assets/img/serv/pavonado.webp"),
         ("Zincado", "Depósito de zinc de apariencia brillante que protege el acero de la corrosión.", "assets/img/serv/zincado.webp"),
         ("Tropicalizado", "Sellado final sobre el zincado, muy resistente al agua, para piezas expuestas a la intemperie.", "assets/img/serv/tropicalizado.webp"),
         ("Pasivado", "Elimina químicamente la contaminación metálica de la superficie del acero inoxidable y regenera su capa pasiva.", "assets/img/serv/pasivado.webp"),
@@ -866,7 +866,7 @@ def tarjetas_servicio(sin=""):
 # Cada bloque: (ancla, encabezado, foto o None, renglones)
 _PIEZAS = ["Tipo de pieza y material.", "Medidas y peso aproximados.", "Cantidad de piezas.", "Fotografía o plano, si lo tiene. Puede enviarlo por WhatsApp."]
 DETALLES = {
-    "pavonado.html": ("superficies", "Pavonado", "Pavonado de metales y acero en Saltillo | Química Magna",
+    "pavonado.html": ("superficies", "Pavonado", "Servicio de pavonado de metales y acero en Saltillo | Química Magna",
         "Servicio de pavonado (black oxide) de piezas de hierro y acero al carbón en Saltillo: acabado negro azulado que evita la corrosión. Pida su cotización.",
         "Servicio de pavonado", "Acabado negro azulado para piezas de hierro o acero al carbón. Mejora el aspecto y evita la corrosión.", [
             ("proceso", "Características del pavonado", ("assets/img/serv/pavonado.webp", 267, 231, "Piezas de acero pavonadas"), [
@@ -877,7 +877,7 @@ DETALLES = {
                 ("Función", "Mejora el aspecto de la pieza y evita la corrosión."),
                 ("Otros nombres", "Empavonado, pavonado negro, óxido negro."),
                 ("Nombre en inglés", "Black oxide.")])], _PIEZAS),
-    "zincado-galvanizado.html": ("superficies", "Zincado y tropicalizado", "Galvanizado electrolítico y tropicalizado en Saltillo | Química Magna",
+    "zincado-galvanizado.html": ("superficies", "Zincado y tropicalizado", "Servicio de zincado, galvanizado y tropicalizado en Saltillo",
         "Servicio de zincado o galvanizado electrolítico y tropicalizado de piezas metálicas en Saltillo, para protegerlas de la corrosión. Pida su cotización.",
         "Servicio de zincado y tropicalizado", "Protección contra la corrosión para piezas de acero. El tropicalizado agrega un sellado para piezas expuestas a la intemperie.", [
             ("zincado", "Zincado", ("assets/img/serv/zincado.webp", 240, 232, "Piezas de acero zincadas"), [
@@ -893,7 +893,7 @@ DETALLES = {
                 ("Tipo de cromo", "Trivalente."),  # confirmado por la empresa el 24 dic 2026
                 ("Función", "Es muy resistente al agua. Se usa en piezas expuestas a la intemperie."),
                 ("Nombre en inglés", "Trivalent yellow chromate.")])], _PIEZAS),
-    "pasivado.html": ("superficies", "Pasivado", "Pasivado de acero inoxidable y tubería en Saltillo | Química Magna",
+    "pasivado.html": ("superficies", "Pasivado", "Servicio de pasivado de acero inoxidable y tubería en Saltillo",
         "Servicio de pasivado de acero inoxidable y limpieza química con pasivado de tubería de acero al carbón en Saltillo. Pida su cotización.",
         "Servicio de pasivado", "Limpieza química que elimina la contaminación de la superficie del acero.", [
             ("acero-inoxidable", "Pasivado de acero inoxidable", ("assets/img/serv/pasivado.webp", 374, 389, "Piezas de acero inoxidable pasivadas"), [
@@ -908,7 +908,7 @@ DETALLES = {
         ["Tipo de pieza, equipo o tubería, y material.", "Medidas aproximadas. En tubería, largo y diámetro.", "Cantidad de piezas o de metros.", "Fotografía o plano, si lo tiene. Puede enviarlo por WhatsApp."]),
     # Catálogo 2026, págs. 33 y 34. En decapado, además, el texto que la empresa tenía en su sitio anterior (limpieza de piezas
     # metálicas). El renglón "Uso habitual" es conocimiento general del proceso: falta que la empresa lo confirme (Q96).
-    "decapado.html": ("superficies", "Decapado", "Decapado de metales en Saltillo | Química Magna",
+    "decapado.html": ("superficies", "Decapado", "Servicio de decapado de metales en Saltillo | Química Magna",
         "Servicio de decapado químico en Saltillo para eliminar óxido, escoria, impurezas o recubrimientos de piezas metálicas. Pida su cotización.",
         "Servicio de decapado", "Tratamiento químico que elimina impurezas o recubrimientos de las piezas metálicas.", [
             ("proceso", "Características del decapado", ("assets/img/serv/decapado.webp", 335, 313, "Disco metálico, mitad con óxido y mitad decapado"), [
@@ -917,7 +917,7 @@ DETALLES = {
                 ("Uso habitual", "Preparar la superficie antes de un recubrimiento, como el zincado o la pintura."),
                 ("Otros nombres", "Decapado químico."),
                 ("Nombre en inglés", "Pickling.")])], _PIEZAS),
-    "fosfatizado.html": ("superficies", "Fosfatizado", "Fosfatizado de metales en Saltillo | Química Magna",
+    "fosfatizado.html": ("superficies", "Fosfatizado", "Servicio de fosfatizado de metales en Saltillo | Química Magna",
         "Servicio de fosfatizado de piezas metálicas en Saltillo: barrera química contra la corrosión que aumenta la adherencia de la pintura. Pida su cotización.",
         "Servicio de fosfatizado", "Barrera química contra la corrosión que además aumenta la adherencia de la pintura.", [
             ("proceso", "Características del fosfatizado", ("assets/img/serv/fosfatizado.webp", 470, 470, "Pieza metálica fosfatizada"), [
@@ -928,7 +928,7 @@ DETALLES = {
                 ("Uso habitual", "Preparar piezas que se van a pintar."),
                 ("Otros nombres", "Fosfatado."),
                 ("Nombre en inglés", "Phosphating.")])], _PIEZAS),
-    "despintado.html": ("superficies", "Despintado", "Despintado de piezas metálicas en Saltillo | Química Magna",
+    "despintado.html": ("superficies", "Despintado", "Servicio de despintado de piezas metálicas en Saltillo",
         "Servicio de despintado de piezas metálicas en Saltillo: elimina la pintura superficial sin afectar las propiedades de la pieza. Pida su cotización.",
         "Servicio de despintado", "Elimina la pintura superficial de las piezas sin afectar sus propiedades.", [
             ("proceso", "Características del despintado", ("assets/img/serv/despintado.webp", 407, 295, "Piezas metálicas en proceso de despintado"), [
@@ -937,7 +937,7 @@ DETALLES = {
                 ("Uso habitual", "Recuperar piezas para volver a pintarlas o darles otro acabado."),
                 ("Otros nombres", "Remoción de pintura, decapado de pintura."),
                 ("Nombre en inglés", "Paint stripping.")])], _PIEZAS),
-    "desengrasado.html": ("superficies", "Desengrasado", "Desengrasado de piezas metálicas en Saltillo | Química Magna",
+    "desengrasado.html": ("superficies", "Desengrasado", "Servicio de desengrasado de piezas metálicas en Saltillo",
         "Servicio de desengrasado de piezas metálicas en Saltillo con desengrasante alcalino que remueve grasas y aceites sin afectar el material. Pida su cotización.",
         "Servicio de desengrasado", "Remueve grasas y aceites de la superficie de las piezas metálicas.", [
             ("proceso", "Características del desengrasado", ("assets/img/serv/desengrasado.webp", 627, 561, "Pieza metálica antes del desengrasado"), [
