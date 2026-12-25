@@ -1,5 +1,9 @@
 # Archivo generado por src/build.py. No lo edite a mano.
 ErrorDocument 404 /404.html
+# Los archivos de texto (llms.txt) llevan acentos: se avisa que están en UTF-8
+<IfModule mod_mime.c>
+  AddCharset utf-8 .txt
+</IfModule>
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
   Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'"

@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-25f"
+VERSION = "2026-12-25g"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -1092,7 +1092,7 @@ PAGINAS["servicios.html"] = ("Servicios industriales en Saltillo | Química Magn
 </div>
 </div>
 </section>
-""", None, whats("Hola, quiero información de sus servicios."))
+""", migas_ld(("Inicio", ""), ("Servicios", "servicios.html")), whats("Hola, quiero información de sus servicios."))
 _i = list(PAGINAS["index.html"])
 _i[3] = _i[3].replace("@@SERVICIOS@@", tarjetas_servicio())
 PAGINAS["index.html"] = tuple(_i)
@@ -1168,7 +1168,7 @@ PAGINAS["nosotros.html"] = ("Nosotros: fabricantes de químicos en Saltillo | Qu
 </div>
 </div>
 </section>
-""", None)
+""", [migas_ld(("Inicio", ""), ("Nosotros", "nosotros.html")), ORGANIZACION])
 
 PAGINAS["contacto.html"] = ("Contacto: teléfono, WhatsApp y dirección | Química Magna",
  "Teléfono (844) 431 11 27 y WhatsApp (844) 594 05 45. Telares #130, Col. La Aurora, Saltillo. Lunes a viernes de 8:30 a 18:00 y sábado de 9:00 a 14:30.",
@@ -1190,7 +1190,7 @@ PAGINAS["contacto.html"] = ("Contacto: teléfono, WhatsApp y dirección | Quími
 <div class="pila"><h2 class="h2-m">Escríbanos</h2>""" + formulario() + """</div>
 </div>
 </section>
-""", None)
+""", [migas_ld(("Inicio", ""), ("Contacto", "contacto.html")), ORGANIZACION])
 
 # Solo respuestas que la empresa ya confirmó. Faltan menudeo o mínimo, factura, crédito y formas de pago (pregunta Q95)
 PREGUNTAS = [
@@ -1361,7 +1361,9 @@ def main():
         cab.write_text(t, encoding="utf-8")
         # Los mismos encabezados de seguridad para un servidor Apache (el hospedaje de la empresa, por FTP)
         reglas = [l.strip() for l in t.split("/assets/*")[0].splitlines() if ":" in l and not l.startswith("/")]
-        ht = ["# Archivo generado por src/build.py. No lo edite a mano.", "ErrorDocument 404 /404.html", "<IfModule mod_headers.c>"]
+        ht = ["# Archivo generado por src/build.py. No lo edite a mano.", "ErrorDocument 404 /404.html",
+              "# Los archivos de texto (llms.txt) llevan acentos: se avisa que están en UTF-8",
+              "<IfModule mod_mime.c>", "  AddCharset utf-8 .txt", "</IfModule>", "<IfModule mod_headers.c>"]
         ht += ['  Header always set {} "{}"'.format(*[x.strip() for x in l.split(":", 1)]) for l in reglas]
         ht += ["  # Las páginas se confirman con el servidor en cada visita: así los cambios se ven de inmediato",
                '  <FilesMatch "\\.html$">', '    Header set Cache-Control "no-cache"', "  </FilesMatch>",
@@ -1487,6 +1489,33 @@ def main():
     (RAIZ / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{DOMINIO}/{u}</loc><lastmod>{fechas[u or 'index.html'][1]}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    # 5) llms.txt: resumen de la empresa y sus páginas principales para los asistentes de IA (formato de llmstxt.org).
+    # Solo repite datos ya publicados en el sitio; los nombres salen del encabezado visible de cada página.
+    def _h1(a):
+        m = re.search(r"<h1[^>]*>(.*?)</h1>", paginas[a][3], flags=re.S)
+        return html_lib.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else a
+
+    def _tipos(a):
+        return json.dumps(paginas[a][4], ensure_ascii=False) if paginas[a][4] else ""
+
+    def _lista(archivos):
+        return "".join(f"- [{_h1(a)}]({DOMINIO}/{'' if a == 'index.html' else a})\n" for a in archivos)
+
+    productos_ = ["productos.html"] + [a for a in paginas if '"ItemList"' in _tipos(a) and a != "productos.html"]
+    servicios_ = ["servicios.html"] + [a for a in paginas if '"Service"' in _tipos(a) and a != EN_PAGINA]
+    empresa_ = [a for a in ("nosotros.html", "contacto.html", "compras.html", "preguntas-frecuentes.html") if a in paginas]
+    (RAIZ / "llms.txt").write_text(
+        "# Química Magna de México\n\n"
+        "> Fabricante de productos químicos para mantenimiento y limpieza industrial en Saltillo, Coahuila, México. "
+        "Ofrece tratamiento de superficies, limpieza y mantenimiento industrial y tratamiento de aguas. Certificación ISO 9001:2015.\n\n"
+        "- Dirección: Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila, México.\n"
+        "- Teléfono: (844) 431 11 27. WhatsApp: (844) 594 05 45. Correo: ventas@quimicamagna.com.\n"
+        "- Horario: lunes a viernes de 8:30 a 18:00; sábado de 9:00 a 14:30.\n"
+        "- Entregas en Saltillo, Ramos Arizpe y Monterrey; envíos por paquetería a otras ciudades.\n"
+        "- Los precios se dan por cotización, con respuesta en menos de 24 horas, en días hábiles.\n"
+        "- La hoja de datos de seguridad (HDS, NOM-018-STPS-2015) se entrega con la compra.\n\n"
+        "## Productos\n\n" + _lista(productos_) + "\n## Servicios\n\n" + _lista(servicios_)
+        + "\n## Empresa\n\n" + _lista(empresa_) + "\n## English\n\n" + _lista([EN_PAGINA]), encoding="utf-8")
     print("ok:", len(paginas), "páginas,", len(PRODUCTOS), "productos")
 
 
