@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-24w"
+VERSION = "2026-12-24z2"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -203,7 +203,7 @@ def pie(whats_url=None, whats_texto="Escríbanos por WhatsApp"):
 <div class="contenedor">
 <div class="pie-cols">
 <div class="pie-marca"><strong>Química Magna de México</strong><span>Por un mundo sustentable con calidad de vida.</span><a href="nosotros.html#certificados">ISO 9001:2015, certificado por TÜV NORD</a></div>
-<div><strong>Sitio</strong><a href="productos.html">Productos</a><a href="servicios.html">Servicios</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a><a href="compras.html">Información para compras</a></div>
+<div><strong>Sitio</strong><a href="productos.html">Productos</a><a href="servicios.html">Servicios</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a><a href="compras.html">Información para compras</a><a href="metal-finishing-saltillo-mexico.html" lang="en" hreflang="en">English</a></div>
 <div><strong>Dirección</strong><span>Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coah.</span><a href="https://maps.app.goo.gl/XFxXaTPZkXpVosyT8">Abrir en Google Maps</a></div>
 <div><strong>Contacto</strong><a href="tel:+528444311127">Ventas (844) 431 11 27</a><a href="tel:+528441930105">Ventas (844) 193 01 05</a><a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a><a href="https://www.instagram.com/qmm_saltillo/">Instagram</a><a href="https://www.facebook.com/p/Qu%C3%ADmica-Magna-de-M%C3%A9xico-100026671777800/">Facebook</a><span>Lun a vie 8:30–18:00</span><span>Sáb 9:00–14:30</span></div>
 </div>
@@ -334,7 +334,8 @@ def h1_linea(n):
 
 # Título solo para Google cuando la gente busca el producto con otra palabra (sugerencias de Google México, 24 dic 2026):
 # "aceite soluble para maquinado / torno / corte" se busca más que "refrigerante soluble". Es el mismo producto: aceite que se emulsiona en agua.
-TITULO_GOOGLE = {"Refrigerantes de corte y antioxidantes": "Refrigerantes de corte y aceite soluble"}
+TITULO_GOOGLE = {"Refrigerantes de corte y antioxidantes": "Refrigerantes de corte y aceite soluble",
+                 "Desinfectantes": "Desinfectantes y sanitizantes"}  # "sanitizante" es como muchos clientes buscan un desinfectante
 
 
 def titulo_linea(n):
@@ -393,7 +394,7 @@ def tarjeta_linea(n, actual=""):
     return (f'<a class="cat" href="{url_linea(n)}" data-linea="{esc(n)}" aria-current="{"true" if n == actual else "false"}">'
             f'<span class="cat-foto"><img{ENTERA if c.get("ajuste") == "entera" else ""} src="{esc(c["img"])}" alt="" loading="lazy" width="400" height="300">'
             f'<span class="cat-cuantos">{cuantos(len(de_linea(n)))}</span></span><span class="cat-nombre">{esc(n)}</span>'
-            f'<span class="cat-texto">{esc(c["texto"])}</span><span class="cat-num">Ver categoría<span class="va" aria-hidden="true">→</span></span></a>')
+            f'<span class="cat-texto">{esc(c["texto"])}</span><span class="cat-num"><span class="en-rejilla">Ver categoría</span><span class="en-lista">Ver {cuantos(len(de_linea(n)))}</span><span class="va" aria-hidden="true">→</span></span></a>')
 
 
 FOTO_INDUSTRIA = {"mm": "ind-metalmecanica", "au": "ind-automotriz", "al": "ind-alimenticia", "in": "ind-institucional"}
@@ -405,7 +406,7 @@ def tarjeta_industria(k, actual=""):
     return (f'<a class="cat c-{k}" href="{url_industria(k)}" data-industria="{k}" aria-current="{"true" if k == actual else "false"}">'
             f'<span class="cat-foto"><img src="assets/img/{FOTO_INDUSTRIA[k]}.webp" alt="" loading="lazy" width="400" height="300">'
             f'<span class="cat-cuantos">{cuantos(n)}</span></span><span class="cat-nombre">{esc(DATOS["industrias"][k]["nombre"])}</span>'
-            f'<span class="cat-texto">{esc(TEXTO_INDUSTRIA[k])}</span><span class="cat-num">Ver productos<span class="va" aria-hidden="true">→</span></span></a>')
+            f'<span class="cat-texto">{esc(TEXTO_INDUSTRIA[k])}</span><span class="cat-num"><span class="en-rejilla">Ver productos</span><span class="en-lista">Ver {cuantos(n)}</span><span class="va" aria-hidden="true">→</span></span></a>')
 
 
 # Productos y servicios se enlazan entre sí (24 dic 2026): quien busca un ácido puede necesitar el decapado, y al revés.
@@ -693,8 +694,8 @@ def pagina_producto(p):
 # en Google, la página vieja de pavonado salía en 1.er lugar y la del laboratorio en 2.º (23 dic 2026). Una página por
 # servicio conserva esos lugares mejor que mandar todo a una página general.
 # Las plantas de capital extranjero los piden por su nombre en inglés: el buscador también los reconoce
-EN_INGLES = {"superficies": "black oxide zinc plating yellow chromate pickling phosphating passivation paint stripping degreasing metal finishing surface treatment",
-             "mantenimiento": "industrial cleaning", "aguas": "water treatment water analysis"}
+EN_INGLES = {"superficies": "black oxide zinc plating yellow chromate pickling phosphating passivation paint stripping degreasing metal finishing surface treatment recubrimientos metalicos galvanoplastia",
+             "mantenimiento": "industrial cleaning naves nave lavado lavar tanque", "aguas": "water treatment water analysis"}
 # Cada servicio: (id, nombre, foto, unidad, descripción, opción del formulario, nota extra en HTML o None, lista).
 # Para ponerle foto propia a un tratamiento, agregue un tercer dato con la ruta de la imagen.
 SERVICIOS = [
@@ -715,7 +716,7 @@ SERVICIOS = [
         ("Desengrasado", "Remueve grasas y aceites de la superficie con un desengrasante alcalino que no afecta el material.", "assets/img/serv/desengrasado.webp"),
      ]),
     ("mantenimiento", "Limpieza y mantenimiento industrial", "assets/img/servicio-campo.webp", "servicios",
-     "Limpieza profunda y mantenimiento de fábricas, plantas industriales, bodegas y sus equipos.",
+     "Limpieza profunda y mantenimiento de fábricas, naves y plantas industriales, bodegas y sus equipos.",
      "Limpieza y mantenimiento industrial",
      'Registro REPSE ARR3191/2024.<br>Si solo necesita el producto, vea <a href="desengrasantes.html">Desengrasantes</a> y <a href="limpieza-institucional.html">Limpieza institucional</a>.', [
         ("Pisos industriales de concreto", "Limpieza y descontaminación de pisos de concreto."),
@@ -791,6 +792,7 @@ DETALLES = {
                 ("Material", "Hierro o acero al carbón."),
                 ("Acabado", "Negro azulado, decorativo."),
                 ("Función", "Mejora el aspecto de la pieza y evita la corrosión."),
+                ("Otros nombres", "Empavonado, óxido negro."),
                 ("Nombre en inglés", "Black oxide.")])], _PIEZAS),
     "zincado-galvanizado.html": ("superficies", "Zincado y tropicalizado", "Galvanizado electrolítico y tropicalizado en Saltillo | Química Magna",
         "Zincado o galvanizado electrolítico y tropicalizado de piezas metálicas en Saltillo para protegerlas de la corrosión, también en exteriores. Pida su cotización.",
@@ -813,6 +815,7 @@ DETALLES = {
             ("acero-inoxidable", "Pasivado de acero inoxidable", ("assets/img/serv/pasivado.webp", 374, 389, "Piezas de acero inoxidable pasivadas"), [
                 ("Contaminantes que elimina", "La contaminación metálica que dejan la fabricación y el manejo de las piezas."),
                 ("Función", "Regenera la capa pasiva del acero inoxidable."),
+                ("Otros nombres", "Pasivación."),
                 ("Nombre en inglés", "Passivation.")]),
             ("tuberia", "Pasivado de tubería de acero al carbón", None, [
                 ("Contaminantes que elimina", "Residuos orgánicos e inorgánicos, viruta, productos de corrosión, incrustaciones y aceites."),
@@ -838,6 +841,7 @@ DETALLES = {
                 ("Función", "Protege contra la corrosión."),
                 ("Beneficio adicional", "Aumenta la adherencia de la pintura."),
                 ("Uso habitual", "Preparar piezas que se van a pintar."),
+                ("Otros nombres", "Fosfatado."),
                 ("Nombre en inglés", "Phosphating.")])], _PIEZAS),
     "despintado.html": ("superficies", "Despintado", "Despintado de piezas metálicas en Saltillo | Química Magna",
         "Despintado de piezas metálicas en Saltillo: elimina la pintura superficial sin afectar las propiedades de la pieza. Pida su cotización.",
@@ -857,13 +861,13 @@ DETALLES = {
                 ("Uso habitual", "Limpiar la pieza antes de otro tratamiento."),
                 ("Nombre en inglés", "Degreasing.")])], _PIEZAS),
     "analisis-de-agua.html": ("aguas", "Análisis de agua", "Análisis de agua en Saltillo | Química Magna",
-        "Laboratorio de análisis fisicoquímicos y microbiológicos de agua en Saltillo, con los parámetros de la NOM-001, NOM-002, NOM-003 y NOM-127. Pida su cotización.",
+        "Laboratorio de análisis fisicoquímicos y microbiológicos de agua potable y residual en Saltillo, con los parámetros de la NOM-001, NOM-002, NOM-003 y NOM-127.",
         "Análisis de agua", "Análisis fisicoquímicos y microbiológicos de agua. También analizamos muestras de procesos industriales.", [
             ("normas", "Normas aplicables", None, [
                 ("NOM-001-SEMARNAT", "Descargas de aguas residuales en ríos, lagos y otros cuerpos de agua nacionales."),
                 ("NOM-002-SEMARNAT", "Descargas de aguas residuales al alcantarillado urbano o municipal."),
                 ("NOM-003-SEMARNAT", "Aguas residuales tratadas que se reúsan en servicios al público."),
-                ("NOM-127-SSA1", "Agua para uso y consumo humano.")])],
+                ("NOM-127-SSA1", "Agua para uso y consumo humano (agua potable).")])],
         ["Origen del agua: pozo, red, descarga o proceso.", "Norma o parámetros requeridos. Si no los conoce, indíquenos el motivo del análisis.", "Número de muestras.", "Fecha en que necesita los resultados. El tiempo de entrega depende del análisis."]),
     # En el rendimiento de la ficha de Google (jul-dic 2026) hay quien llega buscando dónde comprar este tipo de agua
     "agua-destilada-osmosis-suavizada.html": ("aguas", "Agua destilada, desionizada, de ósmosis y suavizada", "Agua destilada, desionizada y de ósmosis en Saltillo | Química Magna",
@@ -872,7 +876,7 @@ DETALLES = {
             ("tipos-de-agua", "Tipos de agua", None, [
                 ("Agua destilada", "Se obtiene al evaporar el agua y volver a condensarla, lo que la separa de sus sales y minerales."),
                 # Confirmado por la empresa el 24 dic 2026 (no viene en el catálogo 2026), con sus cuatro presentaciones
-                ("Agua desionizada", "Pasa por resinas de intercambio iónico que retienen las sales disueltas. En galón de 4 L, porrón de 20 L, tambo de 200 L y contenedor de 1,000 L."),
+                ("Agua desionizada", "También se conoce como agua desmineralizada. Pasa por resinas de intercambio iónico que retienen las sales disueltas. En galón de 4 L, porrón de 20 L, tambo de 200 L y contenedor de 1,000 L."),
                 ("Agua de ósmosis", "Pasa a presión por una membrana que retiene la mayor parte de las sales disueltas."),
                 ("Agua suavizada", "Se le retiran el calcio y el magnesio, los minerales que forman el sarro.")]),
             ("consumibles", "Consumibles", None, [
@@ -954,7 +958,8 @@ def pagina_detalle(archivo):
 """
     ld = [migas_ld(("Inicio", ""), ("Servicios", "servicios.html"), (general[1], url_servicio(sid)), (nombre, archivo)),
           servicio_ld(nombre, entrada, archivo)]
-    return (titulo, meta, archivo, cuerpo, ld)
+    # El botón de WhatsApp lleva escrito el servicio que se está viendo, igual que en las páginas de producto
+    return (titulo, meta, archivo, cuerpo, ld, whats("Hola, quiero cotizar " + nombre[0].lower() + nombre[1:] + "."))
 
 
 def pagina_servicio(sid, nombre, img, unidad, desc, tipo, extra, items):
@@ -984,7 +989,8 @@ def pagina_servicio(sid, nombre, img, unidad, desc, tipo, extra, items):
 </div>
 </section>
 """
-    return (titulo, meta, archivo, cuerpo, [migas_ld(("Inicio", ""), ("Servicios", "servicios.html"), (nombre, archivo)), servicio_ld(nombre, desc, archivo)])
+    return (titulo, meta, archivo, cuerpo, [migas_ld(("Inicio", ""), ("Servicios", "servicios.html"), (nombre, archivo)), servicio_ld(nombre, desc, archivo)],
+            whats("Hola, quiero cotizar " + nombre[0].lower() + nombre[1:] + "."))
 
 
 PAGINAS["servicios.html"] = ("Servicios industriales en Saltillo | Química Magna",
@@ -999,7 +1005,7 @@ PAGINAS["servicios.html"] = ("Servicios industriales en Saltillo | Química Magn
 </div>
 </div>
 </section>
-""", None)
+""", None, whats("Hola, quiero información de sus servicios."))
 _i = list(PAGINAS["index.html"])
 _i[3] = _i[3].replace("@@SERVICIOS@@", tarjetas_servicio())
 PAGINAS["index.html"] = tuple(_i)
@@ -1040,7 +1046,8 @@ PAGINAS[GUIA] = ("Pavonado, zincado o tropicalizado: cuál elegir | Química Mag
 {pie_servicio(_PIEZAS)}
 </div>
 </section>
-""", [migas_ld(("Inicio", ""), ("Servicios", "servicios.html"), ("Tratamiento de superficies", "tratamiento-de-superficies.html"), ("Comparar tratamientos", GUIA)), preguntas_ld(_GUIA_DUDAS)])
+""", [migas_ld(("Inicio", ""), ("Servicios", "servicios.html"), ("Tratamiento de superficies", "tratamiento-de-superficies.html"), ("Comparar tratamientos", GUIA)), preguntas_ld(_GUIA_DUDAS)],
+ whats("Hola, quiero cotizar un tratamiento de superficies."))
 
 PAGINAS["nosotros.html"] = ("Nosotros: fabricantes de químicos en Saltillo | Química Magna",
  "Fabricantes de productos químicos para mantenimiento y limpieza industrial en Saltillo, con sistema de gestión de calidad ISO 9001:2015.",
@@ -1106,6 +1113,7 @@ PREGUNTAS = [
         ("¿En qué presentaciones venden?", "Galón de 4 L, porrón de 20 L, tambo de 200 L y contenedor de 1,000 L. No todos los productos se venden en las cuatro; cada uno indica las suyas. Los aerosoles se venden por caja de 12."),
         ("No sé qué producto necesito. ¿Me ayudan?", f'Sí. Díganos qué quiere limpiar o proteger y de qué material es, por <a href="{WHATS_HOLA}">WhatsApp</a> o por teléfono.'),
         ("¿Entregan la hoja de datos de seguridad?", "Sí. La hoja de datos de seguridad de los productos químicos (NOM-018-STPS-2015) se entrega con su compra."),
+        ("¿Venden agua destilada o desionizada?", 'Sí. Vendemos agua destilada, desionizada, de ósmosis y suavizada. Vea los <a href="agua-destilada-osmosis-suavizada.html">tipos de agua</a>.'),
     ]),
     ("Envíos y ubicación", [
         ("¿Envían a otras ciudades?", "Sí, por paquetería. En Saltillo, Ramos Arizpe y Monterrey entregamos directamente."),
@@ -1162,6 +1170,49 @@ PAGINAS["compras.html"] = ("Proveedor de productos químicos industriales en Sal
 </section>
 """, migas_ld(("Inicio", ""), ("Nosotros", "nosotros.html"), ("Información para compras", "compras.html")))
 
+# Página en inglés de los tratamientos de superficies (24 dic 2026). Al buscar en inglés "black oxide" o "zinc plating"
+# en Saltillo la empresa no aparecía. Solo traduce lo que ya está confirmado en las páginas en español; no agrega datos.
+# No dice dónde se hace cada proceso: la dirección va como domicilio de la empresa, igual que en español.
+EN_PAGINA = "metal-finishing-saltillo-mexico.html"
+ES_DE_EN = "tratamiento-de-superficies.html"  # su equivalente en español
+EN_NOMBRE = "Metal finishing services"
+EN_META = "Black oxide, zinc plating, trivalent yellow chromate, passivation, pickling, phosphating and degreasing of metal parts in Saltillo, Mexico. ISO 9001:2015."
+_EN_ITEMS = [  # ancla en español, nombre en inglés (el mismo de «Nombre en inglés» de cada página), traducción del texto de la lista
+    ("pavonado", "Black oxide", "Thermochemical process that applies a glossy oxide layer to iron or carbon steel parts. It leaves a blue-black finish that improves appearance and prevents corrosion."),
+    ("zincado", "Zinc plating", "Electrolytic zinc deposit with a bright appearance that protects steel from corrosion."),
+    ("tropicalizado", "Trivalent yellow chromate", "Final seal applied over zinc plating, highly resistant to water, for parts exposed to the weather."),
+    ("pasivado", "Passivation", "Chemically removes metallic contamination from the surface of stainless steel and restores its passive layer. Also performed on carbon steel piping."),
+    ("decapado", "Pickling", "Removes impurities or coatings from metal parts."),
+    ("despintado", "Paint stripping", "Removes surface paint from parts without affecting their properties."),
+    ("fosfatizado", "Phosphating", "Chemical barrier against corrosion that also improves paint adhesion."),
+    ("desengrasado", "Degreasing", "Removes grease and oil from the surface with an alkaline degreaser that does not affect the material."),
+]
+_en_fotos = {slug(it[0]): it[2] for it in next(x for x in SERVICIOS if x[0] == "superficies")[7]}
+assert [a for a, _n, _t in _EN_ITEMS] == list(_en_fotos), "la página en inglés debe llevar los mismos tratamientos, en el mismo orden, que la página en español"
+PAGINAS[EN_PAGINA] = ("Black oxide and zinc plating in Saltillo, Mexico | Química Magna", EN_META, EN_PAGINA, f"""
+<nav class="migas contenedor" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li><a href="servicios.html">Services</a></li><li aria-current="page">{EN_NOMBRE}</li></ol></nav>
+<section class="seccion pagina">
+<div class="contenedor">
+<div class="panel-cab"><div class="pila"><h1>{EN_NOMBRE}</h1><p class="lead">Coatings and finishes that protect metal parts against corrosion.</p><p class="texto-apoyo"><a href="{ES_DE_EN}" lang="es" hreflang="es-MX">Versión en español</a></p></div>
+<a class="btn" href="mailto:ventas@quimicamagna.com?subject=Quote%20request%3A%20metal%20finishing">Request a quote</a></div>
+<div class="temas">{"".join(f'<div class="con-foto" id="{a}"><img src="{_en_fotos[a]}" alt="" loading="lazy" width="120" height="120"><div><h2 class="h3">{n} <span class="en-es" lang="es">({a})</span></h2><p>{t}</p><p class="mas"><a href="{ENLACE_DETALLE[a][0]}" hreflang="es-MX">Details in Spanish<span class="sr"> about {n.lower()}</span><span class="va" aria-hidden="true">→</span></a></p></div></div>' for a, n, t in _EN_ITEMS)}</div>
+<div class="dos-col detalle-pie">
+<div><h2 class="h2-m">Information needed for a quote</h2><ul class="lista-datos"><li>Type of part and material.</li><li>Approximate dimensions and weight.</li><li>Number of parts.</li><li>Photo or drawing, if available. You may send it by WhatsApp.</li></ul><p class="texto-apoyo">Quote in less than 24 hours, on business days.</p></div>
+<div><h2 class="h2-m">Company</h2><table class="specs"><tbody>
+<tr><th scope="row">Legal name</th><td>Química Magna de México S.A. de C.V.</td></tr>
+<tr><th scope="row">Certification</th><td>ISO 9001:2015, certified by TÜV NORD since 2016. <a href="assets/docs/certificado-iso-9001-saltillo.pdf">View certificate (PDF)</a></td></tr>
+<tr><th scope="row">Scope</th><td>Manufacture and sale of chemical products, and surface treatment service, for the industrial, metalworking, automotive, food and institutional sectors.</td></tr>
+<tr><th scope="row">Address</th><td>Telares #130, Col. La Aurora, 25298 Saltillo, Coahuila, Mexico.<br><a href="https://maps.app.goo.gl/XFxXaTPZkXpVosyT8">Open in Google Maps</a></td></tr>
+<tr><th scope="row">Hours</th><td>Monday to Friday, 8:30 to 18:00. Saturday, 9:00 to 14:30.</td></tr>
+<tr><th scope="row">Sales</th><td><a href="tel:+528444311127">+52 844 431 11 27</a><br><a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a></td></tr>
+</tbody></table></div>
+</div>
+<p class="texto-apoyo en-cierre">Química Magna also manufactures industrial chemical products and provides water treatment and industrial cleaning and maintenance services. See <a href="productos.html" hreflang="es-MX">products</a> and <a href="servicios.html" hreflang="es-MX">services</a> (in Spanish).</p>
+</div>
+</section>
+""", [migas_ld(("Home", ""), ("Services", "servicios.html"), (EN_NOMBRE, EN_PAGINA)), servicio_ld(EN_NOMBRE, EN_META, EN_PAGINA)],
+ whats("Hello, I would like a quote for metal finishing."), "Message us on WhatsApp")
+
 PAGINAS["cotizacion.html"] = ("Mi cotización | Química Magna de México",
  "Revise los productos de su lista y envíe su solicitud de cotización.",
  "cotizacion.html", """
@@ -1210,9 +1261,9 @@ def main():
     # "texto" e "img" son para mostrar el servicio como resultado cuando lo buscado es un servicio y no un producto
     _foto = lambda a: next((b[2][0] for b in DETALLES[a][6] if b[2]), next(s[3] for s in SERVICIOS if s[0] == DETALLES[a][0]))
     DATOS["detalles"] = [{"pagina": a, "nombre": n, "texto": DETALLES[a][5], "img": _foto(a), "palabras": w} for a, n, w in (
-        ("pavonado.html", "Pavonado", "pavonado pavonar pavon oxide blackening"), ("zincado-galvanizado.html", "Zincado y tropicalizado", "zincado galvanizado galvanizar galvanizada zinc tropicalizado tropicalizar cincado plating chromate trivalente trivalent"),
-        ("pasivado.html", "Pasivado", "pasivado pasivar pasivacion passivation passivated"), ("decapado.html", "Decapado", "decapado decapar pickling"), ("fosfatizado.html", "Fosfatizado", "fosfatizado fosfatado fosfatizar phosphating phosphate"),
-        ("despintado.html", "Despintado", "despintado despintar stripping"), ("desengrasado.html", "Desengrasado", "desengrasado desengrasar degreasing"), ("analisis-de-agua.html", "Análisis de agua", "analisis laboratorio fisicoquimico microbiologico norma nom nom001 nom002 nom003 nom127"),
+        ("pavonado.html", "Pavonado", "pavonado pavonar pavon empavonado empavonar oxide blackening"), ("zincado-galvanizado.html", "Zincado y tropicalizado", "zincado galvanizado galvanizar galvanizada zinc tropicalizado tropicalizar cincado electrozincado electrocincado electrogalvanizado galvanoplastia cromatizado iridiscente plating chromate trivalente trivalent"),
+        ("pasivado.html", "Pasivado", "pasivado pasivar pasivacion passivation passivated"), ("decapado.html", "Decapado", "decapado decapar pickling"), ("fosfatizado.html", "Fosfatizado", "fosfatizado fosfatado fosfatacion fosfatar fosfatizar fosfato parkerizado phosphating phosphate"),
+        ("despintado.html", "Despintado", "despintado despintar stripping"), ("desengrasado.html", "Desengrasado", "desengrasado desengrasar degreasing"), ("analisis-de-agua.html", "Análisis de agua", "analisis laboratorio fisicoquimico microbiologico norma nom nom001 nom002 nom003 nom127 potable residual pozo"),
         ("agua-destilada-osmosis-suavizada.html", "Agua destilada, desionizada, de ósmosis y suavizada", "destilada desionizada osmosis suavizada suavizador pellet desmineralizada tiras indicadoras"))]
     # La política de seguridad solo permite conectarse al servicio de formularios cuando el envío directo está activo
     cab = RAIZ / "_headers"
@@ -1286,7 +1337,7 @@ def main():
         if viejo.name not in paginas:
             viejo.unlink()
     for archivo, (titulo, desc, ruta, cuerpo, datos, *resto) in paginas.items():
-        activo = archivo if archivo in dict(NAV) else ("productos.html" if archivo.startswith("producto") or archivo in CATALOGO else "servicios.html" if archivo in DETALLES or archivo == GUIA or archivo in [v[0] for v in PAGINA_SERVICIO.values()] else "nosotros.html" if archivo == "compras.html" else "")
+        activo = archivo if archivo in dict(NAV) else ("productos.html" if archivo.startswith("producto") or archivo in CATALOGO else "servicios.html" if archivo in DETALLES or archivo in (GUIA, EN_PAGINA) or archivo in [v[0] for v in PAGINA_SERVICIO.values()] else "nosotros.html" if archivo == "compras.html" else "")
         html = head(titulo, desc, ruta, datos) + encabezado(activo) + cuerpo + pie(*resto)
         # Un solo acceso a WhatsApp por pantalla: sin botón flotante donde la página ya trae el suyo
         if archivo in ("cotizacion.html", "contacto.html") or "Preguntar por WhatsApp" in cuerpo:
@@ -1298,6 +1349,21 @@ def main():
         html = re.sub(r'<a ([^>]*href="https?://[^"]*"[^>]*)>(.*?)</a>',
                       lambda m: m.group(0) if "target=" in m.group(1) else f'<a {m.group(1)} target="_blank" rel="noopener noreferrer">{m.group(2)}<span class="sr"> (se abre en otra pestaña)</span></a>',
                       html, flags=re.S)
+        # Las dos versiones de tratamiento de superficies (español e inglés) se señalan entre sí para Google
+        if archivo in (EN_PAGINA, ES_DE_EN):
+            canon = f'<link rel="canonical" href="{DOMINIO}/{ruta}">\n'
+            assert html.count(canon) == 1, archivo
+            html = html.replace(canon, canon + "".join(f'<link rel="alternate" hreflang="{h}" href="{DOMINIO}/{u}">\n' for h, u in (("es-MX", ES_DE_EN), ("en", EN_PAGINA), ("x-default", ES_DE_EN))))
+        # La página en inglés declara su idioma; el encabezado y el pie, que siguen en español, declaran el suyo
+        if archivo == EN_PAGINA:
+            for viejo_, nuevo_ in (('<html lang="es-MX">', '<html lang="en">'), ('content="es_MX"', 'content="en_US"'),
+                                   ('href="#contenido">Saltar al contenido</a>', 'href="#contenido">Skip to content</a>'),
+                                   ('<header class="encabezado"', '<header class="encabezado" lang="es-MX"'), ('<footer class="pie"', '<footer class="pie" lang="es-MX"'),
+                                   ('<a class="whats-flotante"', '<a class="whats-flotante" lang="en"')):
+                assert html.count(viejo_) == 1, (archivo, viejo_)
+                html = html.replace(viejo_, nuevo_)
+            ini, fin = html.index("<main"), html.index("</main>")
+            html = html[:ini] + html[ini:fin].replace("(se abre en otra pestaña)", "(opens in a new tab)") + html[fin:]
         # El inicio tiene una sola dirección, la misma que ve Google (sin index.html)
         html = html.replace('href="index.html"', 'href="./"')
         # La clave de una norma no se parte en dos renglones (NOM- / 001): solo en el texto visible, no en etiquetas ni en datos

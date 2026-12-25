@@ -204,10 +204,24 @@ h1 + .texto-apoyo { font-size: var(--t-entrada); color: var(--texto-medio); max-
 .migas a { color: var(--texto-suave); }
 .migas ol { list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 0; padding: 0; }
 .migas li:not(:last-child)::after { content: "/"; content: "/" / ""; margin-left: 6px; }
+/* Celular: la ruta empieza en la sección (Inicio ya está en el menú, arriba) y no repite la página actual, que es el título.
+   Ocupa un solo renglón. Si la sección y la categoría no caben juntas, queda a la vista la más cercana a la página:
+   las líneas se acomodan hacia abajo y la caja mide un renglón, así que la que sobra queda fuera. Con el teclado se muestra completa. */
+@media (max-width: 600px) {
+  .migas li:first-child, .migas li[aria-current] { display: none; }
+  .migas li:nth-last-child(2)::after { content: none; }
+  .migas li { flex: none; white-space: nowrap; }
+  .migas li:nth-last-child(2) { flex: 0 1 auto; min-width: 0; }
+  .migas li:nth-last-child(2) a { max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+  .migas ol { align-items: center; align-content: flex-end; row-gap: 0; height: calc(1.6em + 6px); overflow: hidden; }
+  .migas ol:focus-within { height: auto; overflow: visible; }
+}
 
 /* Portada */
 .datos { border-top: 1px solid var(--regla); border-bottom: 1px solid var(--regla); }
-.datos dl { margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.datos dl { margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* Son cuatro datos: en fila cuando caben, o dos y dos. Nunca tres y uno suelto (tableta) */
+@media (max-width: 983px) { .datos dl { grid-template-columns: 1fr 1fr; } }
 .datos div { padding: 20px 24px 20px 0; }
 .datos dt { font-size: var(--t-chica); color: var(--texto-suave); }
 .datos dd { margin: 2px 0 0; font-weight: 600; }
@@ -238,6 +252,9 @@ h1 + .texto-apoyo { font-size: var(--t-entrada); color: var(--texto-medio); max-
 .temas .con-foto { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 0 16px; align-items: start; }
 .temas .con-foto img { width: 92px; height: 92px; margin: 0; aspect-ratio: 1; object-fit: contain; padding: 10px; background: var(--fondo-foto); border-radius: var(--radio); }
 .temas p { margin-top: 8px; color: var(--texto-medio); }
+/* Página en inglés: el nombre en español va junto al título, más discreto; el párrafo final se separa de las tablas */
+.temas .h3 .en-es { font-weight: 400; color: var(--texto-suave); }
+.en-cierre { margin-top: 40px; max-width: 72ch; }
 
 /* Cierre de la portada: una sola acción */
 .cierre { background: var(--oscura); color: #fff; padding: 64px 0; }
@@ -246,7 +263,7 @@ h1 + .texto-apoyo { font-size: var(--t-entrada); color: var(--texto-medio); max-
 .cierre .lead { color: #C9D6E3; margin-top: 10px; }
 
 /* Formularios */
-.form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 22px 24px; align-content: start; }
+.form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(240px, (100% - 24px) / 2)), 1fr)); gap: 22px 24px; align-content: start; }
 .campo { display: flex; flex-direction: column; gap: 8px; font-size: var(--t-texto); font-weight: 600; }
 .campo.completo, .form .completo { grid-column: 1 / -1; }
 .campo.corto { width: 110px; }
@@ -437,7 +454,22 @@ h1 + .texto-apoyo { font-size: var(--t-entrada); color: var(--texto-medio); max-
   .cats-3 .cat-nombre { margin-top: 0; padding-top: 0; border-top: 0; }
   .cats-3 .cat .cat-texto { display: block; font-size: var(--t-texto); line-height: 1.45; }
 }
-@media (max-width: 600px) { .cats { grid-template-columns: 1fr 1fr; gap: 26px 14px; } }
+/* Celular: categorías, industrias y tratamientos van en lista, igual que los servicios: miniatura, nombre, descripción y enlace.
+   Con la foto grande solo cabían cuatro por pantalla y no se leía qué incluye cada una (24 dic 2026). */
+@media (max-width: 600px) {
+  .cats { grid-template-columns: 1fr; gap: 0; border-top: 2px solid var(--regla); }
+  .cats .cat { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 16px; align-content: center; padding: 14px 0; border-bottom: 1px solid var(--linea); }
+  .cats .cat-foto { grid-row: 1 / span 3; align-self: start; }
+  .cats .cat img { aspect-ratio: 1; }
+  .cats .cat img.entera { padding: 6px; }
+  .cats .cat-nombre { margin-top: 0; padding-top: 0; border-top: 0; }
+  .cats .cat .cat-texto { display: block; font-size: var(--t-texto); line-height: 1.45; }
+  .cats .cat-cuantos { display: none; }
+  /* La industria conserva su color con el mismo punto que llevan las etiquetas de cada producto */
+  .cats.inds .cat-nombre::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-right: 8px; }
+}
+.cat .en-lista { display: none; }
+@media (max-width: 600px) { .cats .cat .en-rejilla { display: none; } .cats .cat .en-lista { display: inline; } }
 .cat { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; text-decoration: none; }
 .cat img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; background: var(--resalte); border-radius: var(--radio); }
 .cat img.entera { object-fit: contain; background: var(--fondo-foto); padding: 12px; }
@@ -453,7 +485,9 @@ h1 + .texto-apoyo { font-size: var(--t-entrada); color: var(--texto-medio); max-
 .cat span { display: block; }
 .cat span span { display: inline; }
 .cat-nombre { font: 700 var(--t3)/1.15 var(--titulo); font-stretch: 90%; color: var(--texto); margin-top: 12px; padding-top: 10px; border-top: 3px solid var(--c, var(--titulos)); }
-@media (min-width: 900px) { .cats.inds { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Son cuatro industrias: en fila desde tableta, o dos y dos. Nunca tres y una suelta */
+@media (min-width: 700px) { .cats.inds { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 601px) and (max-width: 699px) { .cats.inds { grid-template-columns: 1fr 1fr; } }
 .cat-texto { font-size: var(--t-chica); line-height: 1.45; color: var(--texto-suave); margin-top: 6px; }
 .cat-num { margin-top: 8px; color: var(--enlace); font-weight: 600; font-size: var(--t-texto); text-decoration: underline; text-underline-offset: 3px; }
 .cat:hover { color: inherit; }
@@ -461,7 +495,7 @@ h1 + .texto-apoyo { font-size: var(--t-entrada); color: var(--texto-medio); max-
 .cat[aria-current="true"] img { outline: 4px solid var(--enlace); outline-offset: -4px; }
 .cat[aria-current="true"] .cat-nombre { color: var(--enlace); border-top-color: var(--enlace); }
 .cat[aria-current="true"] .cat-num { text-decoration: none; }
-@media (max-width: 600px) { .cat .cat-texto { display: none; } }
+
 .resultados { margin-top: var(--e-bloque); padding-top: 32px; border-top: 2px solid var(--regla); }
 .propia .resultados, .resultados.simple { margin-top: 0; padding-top: 0; border-top: 0; }
 /* Otros productos: el mismo renglón del catálogo; toda la caja abre el producto */
@@ -692,3 +726,46 @@ a[target="_blank"]:not(.btn):not(.whats-flotante)::after { content: " \2197"; co
 
 @media (max-width: 340px) { .specs a[href^="mailto:"] { overflow-wrap: anywhere; } }
 .nb { white-space: nowrap; }
+/* En pantallas de 320 px una clave o un correo largo dentro de una tabla puede partirse, para no ensanchar la página.
+   Solo ahí: en pantallas normales la tabla se acomoda sola y el correo queda entero. */
+@media (max-width: 340px) { .specs .nb { white-space: normal; } .specs td { overflow-wrap: anywhere; } }
+/* Tableta vertical: las diez categorías y los otros tratamientos van en cuatro columnas, igual que las cuatro industrias.
+   Con tres quedaba una tarjeta suelta al final (10 = 3+3+3+1 y 7 = 3+3+1); con cuatro quedan 4+4+2 y 4+3. */
+@media (min-width: 761px) and (max-width: 919px) {
+  .por-categoria .cats, #catalogo:not(.propia) #categorias, .otros-servicios .cats:not(.cats-3):not(.inds) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 16px; }
+}
+
+/* Impresión y guardado en PDF. Compras suele archivar la ficha del producto o los datos del proveedor:
+   se quita lo que solo sirve en pantalla (buscador, menú, botones, WhatsApp flotante, enlaces del pie
+   y los bloques de «otros productos» u «otros servicios»)
+   y se evita cortar filas, tarjetas y títulos entre una hoja y otra. El contenido no cambia. */
+@media print {
+  .saltar, .pendiente, .buscador, .enc-acciones, .enc-2, .migas, .whats-flotante, .btn, .acciones.abajo, .mensaje,
+  .pie-cols > div:nth-child(2), .otros-servicios, #ficha ~ .seccion.suave { display: none !important; }
+  html, body { background: #fff; }
+  .encabezado { position: static; background: none; }
+  .seccion, .seccion.suave { background: none; }
+  /* Las zonas de fondo oscuro se imprimen sin fondo: su texto pasa a oscuro para que se lea */
+  .hero, .cierre, .seccion.oscura { background: none; color: #000; }
+  .hero::before, .hero-fotos { display: none; }
+  .hero-cont { min-height: 0; padding-top: 24px; padding-bottom: 24px; }
+  .hero h1, .cierre h2, .seccion.oscura h2 { color: var(--marino); }
+  .hero .lead, .hero-sobre, .cierre p { color: #000; }
+  .pie { background: none; color: #000; padding-top: 16px; border-top: 1px solid #000; }
+  .pie a:not(.whats-flotante), .pie-cols strong { color: #000; }
+  .pie-cols { grid-template-columns: 1.2fr 1.2fr 1fr; gap: 16px 32px; padding-bottom: 16px; }
+  a { text-decoration: none; }
+  tr, .cat, .cats > *, li, figure, blockquote { break-inside: avoid; }
+  /* Ficha de producto: en bloque, con la foto a la derecha, para que pueda repartirse entre hojas sin dejar una en blanco */
+  .ficha { display: block; padding: 20px 0 24px; }
+  .ficha::after { content: ""; display: block; clear: both; }
+  .foto-prod { float: right; width: 36%; margin: 0 0 12px 28px; position: static; }
+  .ficha-info { display: block; }
+  .ficha-info > * + * { margin-top: 16px; }
+  .ficha-info h1 { margin-top: 6px; }
+  .pie { break-inside: avoid; }
+  .pie-legal { display: none; }
+  h1, h2, h3, h4, legend { break-after: avoid; }
+  .cat .en-lista { display: none !important; }
+  .cat .en-rejilla { display: inline !important; }
+}

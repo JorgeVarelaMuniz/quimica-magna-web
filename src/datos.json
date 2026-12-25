@@ -87,7 +87,7 @@
     },
     "Desinfectantes": {
       "img": "assets/img/cat/desinfectantes.webp",
-      "texto": "Para desinfectar pisos, superficies, áreas y manos.",
+      "texto": "Para desinfectar y sanitizar pisos, superficies, áreas y manos.",
       "ajuste": "llena",
       "tambien": [
         "Limpieza institucional"
@@ -224,7 +224,7 @@
       "incrust",
       "desincrust",
       "descalcific"
-    ],
+    ], "quitasarro": ["sarr", "incrust", "desincrust", "descalcific"],
     "soluble": [
       "emulsific",
       "miscible"
