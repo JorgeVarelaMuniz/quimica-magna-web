@@ -28,6 +28,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^(.*)$ https://www.quimicamagna.com/$1 [R=301,L]
   RewriteRule ^empresa/?$ /nosotros.html [R=301,L,NE]
   RewriteRule ^contacto/?$ /contacto.html [R=301,L,NE]
+  RewriteRule ^laboratorio\.html$ /analisis-de-agua.html [R=301,L,NE]
   RewriteRule ^productos/industria/au[tr]+omotriz/estetica /cuidado-automotriz.html [R=301,L,NE]
   RewriteRule ^productos/industria/au[tr]+omotriz/solventes /solventes.html [R=301,L,NE]
   RewriteRule ^productos/industria/metal-mecanica/acidos /acidos-y-desoxidantes.html [R=301,L,NE]

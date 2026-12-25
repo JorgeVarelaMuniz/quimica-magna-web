@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-24z2"
+VERSION = "2026-12-25a"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -388,11 +388,23 @@ def lista_html(lista, h, omitir=""):
     return '<div class="prods fotos">' + "".join(fila_html(p, h, iguales, omitir) for p in lista) + "</div>"
 
 
+# Fotos de tarjeta: en celular se ven a 92 px, así que el navegador puede pedir una versión de 320 px de ancho
+# en lugar de la de 800 (25 dic 2026). src/anchos.json guarda el ancho real de cada foto grande que tiene versión chica.
+_ANCHOS = json.loads(Path(__file__).with_name("anchos.json").read_text(encoding="utf-8")) if Path(__file__).with_name("anchos.json").exists() else {}
+
+
+def fuentes(src):
+    """Atributos srcset y sizes para una foto de tarjeta, si existe su versión de 320 px."""
+    if src not in _ANCHOS:
+        return ""
+    return f' srcset="{src[:-5]}-320.webp 320w, {src} {_ANCHOS[src]}w" sizes="(max-width: 600px) 92px, (max-width: 919px) 30vw, 400px"'
+
+
 def tarjeta_linea(n, actual=""):
     """Una categoría con su foto. La misma tarjeta en Inicio, en Productos y al final de cada categoría o industria."""
     c = DATOS["lineas"][n]
     return (f'<a class="cat" href="{url_linea(n)}" data-linea="{esc(n)}" aria-current="{"true" if n == actual else "false"}">'
-            f'<span class="cat-foto"><img{ENTERA if c.get("ajuste") == "entera" else ""} src="{esc(c["img"])}" alt="" loading="lazy" width="400" height="300">'
+            f'<span class="cat-foto"><img{ENTERA if c.get("ajuste") == "entera" else ""} src="{esc(c["img"])}"{fuentes(c["img"])} alt="" loading="lazy" width="400" height="300">'
             f'<span class="cat-cuantos">{cuantos(len(de_linea(n)))}</span></span><span class="cat-nombre">{esc(n)}</span>'
             f'<span class="cat-texto">{esc(c["texto"])}</span><span class="cat-num"><span class="en-rejilla">Ver categoría</span><span class="en-lista">Ver {cuantos(len(de_linea(n)))}</span><span class="va" aria-hidden="true">→</span></span></a>')
 
@@ -404,7 +416,7 @@ def tarjeta_industria(k, actual=""):
     """Una industria con su foto: igual que una categoría, con la línea del color de la industria."""
     n = sum(1 for p in PRODUCTOS if k in p["industrias"])
     return (f'<a class="cat c-{k}" href="{url_industria(k)}" data-industria="{k}" aria-current="{"true" if k == actual else "false"}">'
-            f'<span class="cat-foto"><img src="assets/img/{FOTO_INDUSTRIA[k]}.webp" alt="" loading="lazy" width="400" height="300">'
+            f'<span class="cat-foto"><img src="assets/img/{FOTO_INDUSTRIA[k]}.webp"{fuentes("assets/img/" + FOTO_INDUSTRIA[k] + ".webp")} alt="" loading="lazy" width="400" height="300">'
             f'<span class="cat-cuantos">{cuantos(n)}</span></span><span class="cat-nombre">{esc(DATOS["industrias"][k]["nombre"])}</span>'
             f'<span class="cat-texto">{esc(TEXTO_INDUSTRIA[k])}</span><span class="cat-num"><span class="en-rejilla">Ver productos</span><span class="en-lista">Ver {cuantos(n)}</span><span class="va" aria-hidden="true">→</span></span></a>')
 
@@ -771,7 +783,7 @@ TEXTO_TARJETA = {"superficies": "Pavonado, zincado, tropicalizado, pasivado, dec
 def tarjetas_servicio(sin=""):
     return "\n".join(
         f'<a class="cat" href="{url_servicio(sid)}" data-servicio="{sid}">'
-        f'<span class="cat-foto"><img src="{img}" alt="" loading="lazy" width="400" height="300"></span><span class="cat-nombre">{nombre}</span>'
+        f'<span class="cat-foto"><img src="{img}"{fuentes(img)} alt="" loading="lazy" width="400" height="300"></span><span class="cat-nombre">{nombre}</span>'
         f'<span class="cat-texto">{TEXTO_TARJETA.get(sid, desc)}</span><span class="cat-num">Ver {len(items)} {unidad}<span class="va" aria-hidden="true">→</span></span></a>'
         for sid, nombre, img, unidad, desc, tipo, extra, items in SERVICIOS if sid != sin)
 
@@ -935,7 +947,7 @@ def pagina_detalle(archivo):
         return ENLACE_DETALLE.get(a, (url_servicio(sid) + "#" + a,))[0]
     otros = '<div class="cats">' + "".join(
         f'<a class="cat" href="{destino(a)}">'
-        + (f'<span class="cat-foto"><img class="entera" src="{it[2]}" alt="" loading="lazy" width="400" height="300"></span>' if len(it) > 2 else "")
+        + (f'<span class="cat-foto"><img class="entera" src="{it[2]}"{fuentes(it[2])} alt="" loading="lazy" width="400" height="300"></span>' if len(it) > 2 else "")
         + f'<span class="cat-nombre">{it[0]}</span><span class="cat-texto">{it[1]}</span><span class="cat-num">Ver detalles<span class="va" aria-hidden="true">→</span></span></a>'
         for it in general[7] for a in [slug(it[0])] if a not in propios) + "</div>"
     afin = ""
@@ -1139,7 +1151,7 @@ PAGINAS["preguntas-frecuentes.html"] = ("Preguntas frecuentes | Química Magna d
 
 # Lo que pide el área de compras para dar de alta a un proveedor, en una sola página (24 dic 2026). Solo datos confirmados.
 # Faltan: formas de pago, crédito, factura y constancia fiscal (pregunta Q95).
-PAGINAS["compras.html"] = ("Proveedor de productos químicos industriales en Saltillo | Química Magna",
+PAGINAS["compras.html"] = ("Proveedor de productos químicos en Saltillo | Química Magna",
  "Datos para dar de alta a Química Magna como proveedor: razón social, ISO 9001:2015, REPSE, hojas de seguridad, presentaciones, entregas y contacto.",
  "compras.html", f"""
 <nav class="migas contenedor" aria-label="Ruta"><ol><li><a href="./">Inicio</a></li><li><a href="nosotros.html">Nosotros</a></li><li aria-current="page">Información para compras</li></ol></nav>
@@ -1292,6 +1304,8 @@ def main():
         viejas = [
             (r"^empresa/?$", "nosotros.html"),
             (r"^contacto/?$", "contacto.html"),
+            # Página del laboratorio que tuvo el sitio nuevo en sus primeros días: ahora es Análisis de agua
+            (r"^laboratorio\.html$", "analisis-de-agua.html"),
             # Subpáginas viejas que Google todavía muestra (revisado el 18 de diciembre de 2026 con site:quimicamagna.com)
             (r"^productos/industria/au[tr]+omotriz/estetica", url_linea("Cuidado automotriz")),
             (r"^productos/industria/au[tr]+omotriz/solventes", url_linea("Solventes")),
