@@ -1087,6 +1087,18 @@ def pagina_servicio(sid, nombre, img, unidad, desc, tipo, extra, items):
             whats("Hola, quiero cotizar " + nombre[0].lower() + nombre[1:] + "."))
 
 
+def directorio_servicios():
+    """Enlace directo a cada servicio, para no pasar por la página general."""
+    filas = ""
+    for s in SERVICIOS:
+        enlaces = "".join(f'<a href="{ENLACE_DETALLE[slug(it[0])][0] if slug(it[0]) in ENLACE_DETALLE else url_servicio(s[0]) + "#" + slug(it[0])}">{it[0]}</a>' for it in s[7])
+        filas += f'<tr><th scope="row">{s[1]}</th><td><div class="acciones">{enlaces}</div></td></tr>'
+    filas += (f'<tr><th scope="row">Ayuda para elegir</th><td><div class="acciones"><a href="que-tratamiento-necesita-su-pieza.html">Qué tratamiento necesita su pieza</a>'
+              '<a href="preguntas-frecuentes.html">Preguntas frecuentes</a><a href="compras.html">Información para compras</a></div></td></tr>')
+    return ('<section class="otros-servicios" id="todos-los-servicios" aria-labelledby="t-todos"><h2 class="h2-m" id="t-todos">Todos los servicios</h2>'
+            f'<table class="specs"><tbody>{filas}</tbody></table></section>')
+
+
 PAGINAS["servicios.html"] = ("Servicios industriales en Saltillo | Química Magna",
  "Tratamiento de superficies, limpieza y mantenimiento industrial (REPSE) y tratamiento de aguas con laboratorio de análisis, en Saltillo.",
  "servicios.html", """
@@ -1097,6 +1109,7 @@ PAGINAS["servicios.html"] = ("Servicios industriales en Saltillo | Química Magn
 <div class="cats cats-3" id="categorias-servicio">
 """ + tarjetas_servicio() + """
 </div>
+""" + directorio_servicios() + """
 </div>
 </section>
 """, migas_ld(("Inicio", ""), ("Servicios", "servicios.html")), whats("Hola, quiero información de sus servicios."))
