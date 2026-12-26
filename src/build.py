@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-25h"
+VERSION = "2026-12-25i"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -1264,6 +1264,57 @@ EN_PAGINA = "metal-finishing-saltillo-mexico.html"
 ES_DE_EN = "tratamiento-de-superficies.html"  # su equivalente en español
 EN_NOMBRE = "Metal finishing services"
 EN_META = "Black oxide, zinc plating, trivalent yellow chromate, passivation, pickling, phosphating and degreasing of metal parts in Saltillo, Mexico. ISO 9001:2015."
+# Las cuatro páginas en inglés y su equivalente en español. Las tres nuevas (versión 25i) solo traducen datos ya publicados en español.
+EN_PROD = "industrial-chemicals-saltillo-mexico.html"
+EN_LIMP = "industrial-cleaning-saltillo-mexico.html"
+EN_AGUA = "water-treatment-saltillo-mexico.html"
+EN_PARES = {EN_PAGINA: ES_DE_EN, EN_PROD: "productos.html", EN_LIMP: "limpieza-y-mantenimiento-industrial.html", EN_AGUA: "tratamiento-de-aguas.html"}
+_EN_NOMBRES = {EN_PAGINA: EN_NOMBRE, EN_PROD: "Industrial chemical products", EN_LIMP: "Industrial cleaning and maintenance", EN_AGUA: "Water treatment"}
+
+
+def _en_otras(actual):
+    """Cierre de cada página en inglés: enlaza a las otras páginas en inglés."""
+    return ('<p class="texto-apoyo en-cierre">More in English: '
+            + ", ".join(f'<a href="{a}">{n}</a>' for a, n in _EN_NOMBRES.items() if a != actual) + ".</p>")
+
+
+def _en_fila(nombre, es, texto, destino=None, enlace="Details in Spanish", h='h2 class="h3"'):
+    mas = (f'<p class="mas"><a href="{destino}" hreflang="es-MX">{enlace}<span class="sr">: {nombre.lower()}</span>'
+           f'<span class="va" aria-hidden="true">→</span></a></p>' if destino else "")
+    return f'<div><{h}>{nombre} <span class="en-es" lang="es">({es})</span></{h.split()[0]}><p>{texto}</p>{mas}</div>'
+
+
+def _en_empresa(*extra):
+    filas = [("Legal name", "Química Magna de México S.A. de C.V."), *extra,
+             ("Address", 'Telares #130, Col. La Aurora, 25298 Saltillo, Coahuila, Mexico.<br><a href="https://maps.app.goo.gl/XFxXaTPZkXpVosyT8">Open in Google Maps</a>'),
+             ("Hours", "Monday to Friday, 8:30 to 18:00. Saturday, 9:00 to 14:30."),
+             ("Sales", '<a href="tel:+528444311127">+52 844 431 11 27</a><br><a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a>')]
+    return ('<div><h2 class="h2-m">Company</h2><table class="specs"><tbody>\n'
+            + "".join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>\n' for a, b in filas) + "</tbody></table></div>")
+
+
+def _en_pagina(archivo, titulo, meta, lead, asunto, filas, cotizar, empresa, migas, mensaje, servicio=True, nota="", extra_cotizar=""):
+    nombre, es = _EN_NOMBRES[archivo], EN_PARES[archivo]
+    assert len(titulo) <= 70 and len(meta) <= 155, (archivo, len(titulo), len(meta))
+    cuerpo = f"""
+<nav class="migas contenedor" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li><a href="{migas[1]}">{migas[0]}</a></li><li aria-current="page">{nombre}</li></ol></nav>
+<section class="seccion pagina">
+<div class="contenedor">
+<div class="panel-cab"><div class="pila"><h1>{nombre}</h1><p class="lead">{lead}</p>{nota}<p class="texto-apoyo"><a href="{es}" lang="es" hreflang="es-MX">Versión en español</a></p></div>
+<a class="btn" href="mailto:ventas@quimicamagna.com?subject={asunto}">Request a quote</a></div>
+{filas}
+<div class="dos-col detalle-pie">
+<div><h2 class="h2-m">Information needed for a quote</h2><ul class="lista-datos">{"".join(f"<li>{x}</li>" for x in cotizar)}</ul><p class="texto-apoyo">Quote in less than 24 hours, on business days.</p>{extra_cotizar}</div>
+{empresa}
+</div>
+{_en_otras(archivo)}
+</div>
+</section>
+"""
+    ld = [migas_ld(("Home", ""), migas, (nombre, archivo))] + ([servicio_ld(nombre, meta, archivo)] if servicio else [])
+    return (titulo, meta, archivo, cuerpo, ld, whats(mensaje), "Message us on WhatsApp")
+
+
 _EN_ITEMS = [  # ancla en español, nombre en inglés (el mismo de «Nombre en inglés» de cada página), traducción del texto de la lista
     ("pavonado", "Black oxide", "Thermochemical process that applies a glossy oxide layer to iron or carbon steel parts. It leaves a blue-black finish that improves appearance and prevents corrosion."),
     ("zincado", "Zinc plating", "Electrolytic zinc deposit with a bright appearance that protects steel from corrosion."),
@@ -1294,11 +1345,82 @@ PAGINAS[EN_PAGINA] = ("Black oxide and zinc plating in Saltillo, Mexico | Quími
 <tr><th scope="row">Sales</th><td><a href="tel:+528444311127">+52 844 431 11 27</a><br><a href="mailto:ventas@quimicamagna.com">ventas@quimicamagna.com</a></td></tr>
 </tbody></table></div>
 </div>
-<p class="texto-apoyo en-cierre">Química Magna also manufactures industrial chemical products and provides water treatment and industrial cleaning and maintenance services. See <a href="productos.html" hreflang="es-MX">products</a> and <a href="servicios.html" hreflang="es-MX">services</a> (in Spanish).</p>
+<p class="texto-apoyo en-cierre">Química Magna also manufactures <a href="{EN_PROD}">industrial chemical products</a> and provides <a href="{EN_AGUA}">water treatment</a> and <a href="{EN_LIMP}">industrial cleaning and maintenance</a> services.</p>
 </div>
 </section>
 """, [migas_ld(("Home", ""), ("Services", "servicios.html"), (EN_NOMBRE, EN_PAGINA)), servicio_ld(EN_NOMBRE, EN_META, EN_PAGINA)],
  whats("Hello, I would like a quote for metal finishing."), "Message us on WhatsApp")
+
+_ISO_EN = ("Certification", 'ISO 9001:2015, certified by TÜV NORD since 2016. <a href="assets/docs/certificado-iso-9001-saltillo.pdf">View certificate (PDF)</a>')
+_ALCANCE_EN = ("Scope", "Manufacture and sale of chemical products, and surface treatment service, for the industrial, metalworking, automotive, food and institutional sectors.")
+_EN_CATS = [  # categoría: nombre en inglés, nombre en español, traducción del texto de productos.html, página en español
+    ("Degreasers", "desengrasantes", "Remove mechanical, vegetable and animal grease from engines, machinery and floors.", "desengrasantes.html"),
+    ("Acids and rust removers", "ácidos y desoxidantes", "Remove rust, slag and scale, and brighten aluminum and stainless steel.", "acidos-y-desoxidantes.html"),
+    ("Cutting fluids and rust inhibitors", "refrigerantes de corte y antioxidantes", "Soluble oils and semi-synthetic and synthetic coolants for cutting and machining, stamping compound and rust inhibitors for metal.", "refrigerantes-de-corte-y-antioxidantes.html"),
+    ("Solvents", "solventes", "Solvents for electrical equipment, penetrating oil, and paint and adhesive removers.", "solventes.html"),
+    ("Automotive care", "cuidado automotriz", "Antifreeze, glass cleaner and protectants for dashboards, seats and tires.", "cuidado-automotriz.html"),
+    ("Aerosols", "aerosoles", "Penetrating oil, dielectric cleaners, lithium grease, mold release agents and foaming cleaner.", "aerosoles.html"),
+    ("Disinfectants", "desinfectantes", "For disinfecting and sanitizing floors, surfaces, areas and hands.", "desinfectantes.html"),
+    ("Institutional cleaning", "limpieza institucional", "Products for floors, restrooms, carpets, laundry and hands, as well as disinfectants and air fresheners.", "limpieza-institucional.html"),
+    ("Water treatment chemicals", "químicos para tratamiento de agua", "For cooling towers, closed loops, reverse osmosis and wastewater.", "quimicos-para-tratamiento-de-agua.html"),
+    ("Pool chemicals", "albercas", "Chlorine, algaecides, clarifiers and pH control.", "albercas.html"),
+]
+_EN_INDS = [
+    ("Metalworking", "metalmecánica", "Heavy-duty degreasers, rust removers, cutting fluids and corrosion inhibitors.", "industria-metalmecanica.html"),
+    ("Automotive", "automotriz", "Dielectric solvents, removers, antifreeze and automotive care products.", "industria-automotriz.html"),
+    ("Food", "alimenticia", "Cleaners, iodine-based and chlorine-based disinfectants, detergents and dishwashing liquids.", "industria-alimenticia.html"),
+    ("Institutional", "institucional", "Disinfectants, floor waxes, shampoos and air fresheners for offices and institutions.", "industria-institucional.html"),
+]
+assert all(d in PAGINAS for *_x, d in _EN_CATS + _EN_INDS), "las páginas en español que enlaza la página en inglés deben existir"
+PAGINAS[EN_PROD] = _en_pagina(
+    EN_PROD, "Industrial chemicals supplier in Saltillo, Mexico | Química Magna",
+    "Manufacturer of degreasers, rust removers, cutting fluids, solvents, disinfectants and water treatment chemicals in Saltillo, Mexico. ISO 9001:2015.",
+    "Chemical products for industrial maintenance and cleaning, manufactured and sold by Química Magna.",
+    "Quote%20request%3A%20industrial%20chemicals",
+    '<div class="temas">' + "".join(_en_fila(n, e, x, d, "Products in Spanish") for n, e, x, d in _EN_CATS) + "</div>\n"
+    + '<h2 class="h2-m">By industry</h2>\n<div class="temas">' + "".join(_en_fila(n, e, x, d, "Products in Spanish", "h3") for n, e, x, d in _EN_INDS) + "</div>",
+    ["Product you need, or what you need to clean or protect.", "Container size or approximate volume.", "City where it will be delivered."],
+    _en_empresa(_ISO_EN, _ALCANCE_EN), ("Products", "productos.html"), "Hello, I would like a quote for industrial chemicals.", servicio=False,
+    extra_cotizar='<h2 class="h2-m">Supply</h2><ul class="lista-datos"><li>Liquid products are supplied in 4 L, 20 L, 200 L and 1,000 L containers, depending on the product.</li>'
+                  "<li>Aerosols are sold by the box of 12.</li><li>Delivery in Saltillo, Ramos Arizpe and Monterrey; shipping by parcel carrier to other cities.</li>"
+                  "<li>The Safety Data Sheet (SDS, NOM-018-STPS-2015) is delivered with your purchase.</li></ul>")
+
+PAGINAS[EN_LIMP] = _en_pagina(
+    EN_LIMP, "Industrial cleaning services in Saltillo, Mexico | Química Magna",
+    "Deep cleaning and maintenance of factories, industrial buildings, warehouses and their equipment in Saltillo, Mexico. REPSE registration ARR3191/2024.",
+    "Deep cleaning and maintenance of factories, industrial buildings and plants, warehouses and their equipment.",
+    "Quote%20request%3A%20industrial%20cleaning",
+    '<div class="temas">' + "".join(_en_fila(n, e, x) for n, e, x in [
+        ("Concrete industrial floors", "pisos industriales de concreto", "Cleaning and decontamination of concrete floors."),
+        ("Skylights and exhaust ducts", "domos y ductos de extracción", "Cleaning of skylights and exhaust ducts."),
+        ("Chemical spills", "derrames químicos", "Chemical spill cleanup."),
+        ("Industrial equipment", "equipos industriales", "Maintenance and repair of equipment, such as heat exchangers."),
+        ("Cisterns, tanks and confined spaces", "cisternas, tanques y espacios confinados", "Cleaning and maintenance of cisterns, pits, furnaces and tanks."),
+        ("Industrial kitchens and cafeterias", "comedores y cocinas industriales", "Maintenance of exhaust hoods, dishwashers, hot holding cabinets, air curtains, griddles, ovens, stock pot ranges, bains-marie, cold rooms, freezer rooms, refrigerators, water tanks, floors and ice machines."),
+    ]) + "</div>",
+    ["Area or equipment to be cleaned.", "Approximate dimensions.", "City where the service will be performed.", "Photos, if available. You may send them by WhatsApp."],
+    _en_empresa(("REPSE registration", "ARR3191/2024")), ("Services", "servicios.html"), "Hello, I would like a quote for industrial cleaning.",
+    nota='<p class="texto-apoyo">REPSE registration ARR3191/2024.</p>')
+
+PAGINAS[EN_AGUA] = _en_pagina(
+    EN_AGUA, "Water treatment and water analysis in Saltillo, Mexico | Química Magna",
+    "Water analysis laboratory, treatment equipment, maintenance contracts and process water in Saltillo, Mexico. NOM-001, NOM-002, NOM-003 and NOM-127.",
+    "Laboratory analysis, equipment, maintenance contracts and process water.",
+    "Quote%20request%3A%20water%20treatment",
+    '<div class="temas">' + "".join(_en_fila(*f) for f in [
+        ("Laboratory analysis", "análisis de laboratorio", "Physicochemical and microbiological water analysis, with the parameters of SEMARNAT standards NOM-001, NOM-002 and NOM-003, and of NOM-127-SSA1 for water for human use and consumption. We also analyze samples from industrial processes. Turnaround time depends on the analysis.", "analisis-de-agua.html"),
+        ("Equipment and installation", "equipos e instalación", "Sale and installation of equipment for water treatment plants. A technician assists you during purchase and installation."),
+        ("Comprehensive maintenance contract", "póliza integral de mantenimiento", "Technical advice and a weekly visit by qualified personnel. We characterize your water in our laboratory."),
+        ("Process water and consumables", "agua de proceso y consumibles", "Distilled, deionized, reverse osmosis and softened water; salt pellets, pH test strips and reverse osmosis consumables.", "agua-destilada-osmosis-suavizada.html"),
+    ]) + "</div>\n"
+    + '<h2 class="h2-m">Applicable standards</h2>\n<table class="specs"><tbody>\n' + "".join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>\n' for a, b in [
+        ("NOM-001-SEMARNAT", "Wastewater discharges into rivers, lakes and other national bodies of water."),
+        ("NOM-002-SEMARNAT", "Wastewater discharges into urban or municipal sewer systems."),
+        ("NOM-003-SEMARNAT", "Treated wastewater reused in services to the public."),
+        ("NOM-127-SSA1", "Water for human use and consumption (drinking water)."),
+    ]) + "</tbody></table>",
+    ["Service needed: analysis, equipment, maintenance contract or process water.", "Source of the water and what it is used for.", "Approximate volume or number of samples.", "City where the service will be performed."],
+    _en_empresa(), ("Services", "servicios.html"), "Hello, I would like a quote for water treatment.")
 
 PAGINAS["cotizacion.html"] = ("Mi cotización | Química Magna de México",
  "Revise los productos de su lista y envíe su solicitud de cotización.",
@@ -1431,7 +1553,7 @@ def main():
         if viejo.name not in paginas:
             viejo.unlink()
     for archivo, (titulo, desc, ruta, cuerpo, datos, *resto) in paginas.items():
-        activo = archivo if archivo in dict(NAV) else ("productos.html" if archivo.startswith("producto") or archivo in CATALOGO else "servicios.html" if archivo in DETALLES or archivo in (GUIA, EN_PAGINA) or archivo in [v[0] for v in PAGINA_SERVICIO.values()] else "nosotros.html" if archivo == "compras.html" else "")
+        activo = archivo if archivo in dict(NAV) else ("productos.html" if archivo.startswith("producto") or archivo in CATALOGO or archivo == EN_PROD else "servicios.html" if archivo in DETALLES or archivo in (GUIA, EN_PAGINA, EN_LIMP, EN_AGUA) or archivo in [v[0] for v in PAGINA_SERVICIO.values()] else "nosotros.html" if archivo == "compras.html" else "")
         html = head(titulo, desc, ruta, datos) + encabezado(activo) + cuerpo + pie(*resto)
         # Un solo acceso a WhatsApp por pantalla: sin botón flotante donde la página ya trae el suyo
         if archivo in ("cotizacion.html", "contacto.html") or "Preguntar por WhatsApp" in cuerpo:
@@ -1444,12 +1566,13 @@ def main():
                       lambda m: m.group(0) if "target=" in m.group(1) else f'<a {m.group(1)} target="_blank" rel="noopener noreferrer">{m.group(2)}<span class="sr"> (se abre en otra pestaña)</span></a>',
                       html, flags=re.S)
         # Las dos versiones de tratamiento de superficies (español e inglés) se señalan entre sí para Google
-        if archivo in (EN_PAGINA, ES_DE_EN):
+        _par = next(((e_, s_) for e_, s_ in EN_PARES.items() if archivo in (e_, s_)), None)
+        if _par:
             canon = f'<link rel="canonical" href="{DOMINIO}/{ruta}">\n'
             assert html.count(canon) == 1, archivo
-            html = html.replace(canon, canon + "".join(f'<link rel="alternate" hreflang="{h}" href="{DOMINIO}/{u}">\n' for h, u in (("es-MX", ES_DE_EN), ("en", EN_PAGINA), ("x-default", ES_DE_EN))))
+            html = html.replace(canon, canon + "".join(f'<link rel="alternate" hreflang="{h}" href="{DOMINIO}/{u}">\n' for h, u in (("es-MX", _par[1]), ("en", _par[0]), ("x-default", _par[1]))))
         # La página en inglés declara su idioma; el encabezado y el pie, que siguen en español, declaran el suyo
-        if archivo == EN_PAGINA:
+        if archivo in EN_PARES:
             for viejo_, nuevo_ in (('<html lang="es-MX">', '<html lang="en">'), ('content="es_MX"', 'content="en_US"'),
                                    ('href="#contenido">Saltar al contenido</a>', 'href="#contenido">Skip to content</a>'),
                                    ('<header class="encabezado"', '<header class="encabezado" lang="es-MX"'), ('<footer class="pie"', '<footer class="pie" lang="es-MX"'),
@@ -1502,7 +1625,7 @@ def main():
         return "".join(f"- [{_h1(a)}]({DOMINIO}/{'' if a == 'index.html' else a})\n" for a in archivos)
 
     productos_ = ["productos.html"] + [a for a in paginas if '"ItemList"' in _tipos(a) and a != "productos.html"]
-    servicios_ = ["servicios.html"] + [a for a in paginas if '"Service"' in _tipos(a) and a != EN_PAGINA]
+    servicios_ = ["servicios.html"] + [a for a in paginas if '"Service"' in _tipos(a) and a not in EN_PARES]
     empresa_ = [a for a in ("nosotros.html", "contacto.html", "compras.html", "preguntas-frecuentes.html") if a in paginas]
     (RAIZ / "llms.txt").write_text(
         "# Química Magna de México\n\n"
@@ -1515,7 +1638,7 @@ def main():
         "- Los precios se dan por cotización, con respuesta en menos de 24 horas, en días hábiles.\n"
         "- La hoja de datos de seguridad (HDS, NOM-018-STPS-2015) se entrega con la compra.\n\n"
         "## Productos\n\n" + _lista(productos_) + "\n## Servicios\n\n" + _lista(servicios_)
-        + "\n## Empresa\n\n" + _lista(empresa_) + "\n## English\n\n" + _lista([EN_PAGINA]), encoding="utf-8")
+        + "\n## Empresa\n\n" + _lista(empresa_) + "\n## English\n\n" + _lista(list(EN_PARES)), encoding="utf-8")
     print("ok:", len(paginas), "páginas,", len(PRODUCTOS), "productos")
 
 
