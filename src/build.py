@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-25i"
+VERSION = "2026-12-25j"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -700,7 +700,7 @@ def pagina_producto(p):
         f'<a href="{esc(ficha)}"><span><strong>Ficha técnica</strong><small>Propiedades, dilución y modo de uso</small></span><span class="accion">Ver PDF →</span></a>' if ficha else
         f'<a href="{esc(whats("Hola, tengo una duda sobre " + p["nombre"] + "."))}"><span><strong>¿Dudas sobre este producto?</strong><small>Uso, dilución o compatibilidad</small></span><span class="accion">' + ICONO_WHATS + 'Preguntar por WhatsApp →</span></a>'
     )
-    hoja = "" if p.get("sinHoja") else '<p class="nota doc-info">La hoja de datos de seguridad (HDS, NOM-018-STPS-2015) se entrega con su compra.</p>'
+    hoja = "" if p.get("sinHoja") else '<p class="nota doc-info">La hoja de datos de seguridad (HDS, NOM-018-STPS-2015) se entrega con su compra. Si su planta la necesita antes para aprobar el producto, pídala con su cotización. La ficha técnica se envía por correo a solicitud.</p>'
     # Solo datos propios del producto. Línea, industrias y presentaciones ya se ven arriba; no se repiten.
     filas = [
         ("Aspecto", esc(p.get("aspecto", ""))), ("pH", esc(p.get("ph", ""))),
@@ -1199,7 +1199,9 @@ PREGUNTAS = [
         ("¿Por qué no hay precios en la página?", 'Porque dependen de la presentación y el volumen. Agregue lo que necesita a <a href="cotizacion.html">Mi cotización</a> y le enviamos los precios.'),
         ("¿En qué presentaciones venden?", "Galón de 4 L, porrón de 20 L, tambo de 200 L y contenedor de 1,000 L. No todos los productos se venden en las cuatro; cada uno indica las suyas. Los aerosoles se venden por caja de 12."),
         ("No sé qué producto necesito. ¿Me ayudan?", f'Sí. Díganos qué quiere limpiar o proteger y de qué material es, por <a href="{WHATS_HOLA}">WhatsApp</a> o por teléfono.'),
-        ("¿Entregan la hoja de seguridad (HDS)?", "Sí. La hoja de datos de seguridad (HDS) de los productos químicos (NOM-018-STPS-2015) se entrega con su compra."),
+        ("¿Entregan la hoja de seguridad (HDS)?", "Sí. La hoja de datos de seguridad (HDS) de los productos químicos (NOM-018-STPS-2015) se entrega con su compra. Si su planta la necesita antes para aprobar el producto, pídala con su cotización."),
+        ("¿Entregan ficha técnica?", "Sí. La ficha técnica del producto se envía por correo a solicitud."),
+        ("¿Cómo se factura y cómo se paga?", "Emitimos factura electrónica (CFDI). El pago es por transferencia bancaria. Ofrecemos crédito, previa autorización."),
         ("¿Venden agua destilada o desionizada?", 'Sí. Vendemos agua destilada, desionizada, de ósmosis y suavizada. Vea los <a href="agua-destilada-osmosis-suavizada.html">tipos de agua</a>.'),
     ]),
     ("Envíos y ubicación", [
@@ -1247,7 +1249,10 @@ PAGINAS["compras.html"] = ("Proveedor de productos químicos en Saltillo | Quím
 <tr><th scope="row">Cotización</th><td>En menos de 24 horas, en días hábiles.</td></tr>
 <tr><th scope="row">Presentaciones</th><td>Galón de 4 L, porrón de 20 L, tambo de 200 L y contenedor de 1,000 L, según el producto. Aerosoles por caja de 12.</td></tr>
 <tr><th scope="row">Entrega</th><td>Entregamos en Saltillo, Ramos Arizpe y Monterrey, y enviamos por paquetería a otras ciudades.</td></tr>
-<tr><th scope="row">Hoja de seguridad (HDS)</th><td>Se entrega con su compra (NOM-018-STPS-2015).</td></tr>
+<tr><th scope="row">Hoja de seguridad (HDS)</th><td>Se entrega con su compra (NOM-018-STPS-2015). Si su planta la requiere antes para aprobar el producto, se envía a solicitud.</td></tr>
+<tr><th scope="row">Ficha técnica</th><td>Se envía por correo a solicitud.</td></tr>
+<tr><th scope="row">Facturación</th><td>Factura electrónica (CFDI).</td></tr>
+<tr><th scope="row">Pago</th><td>Transferencia bancaria. Crédito, previa autorización.</td></tr>
 <tr><th scope="row">Horario</th><td>Lunes a viernes de 8:30 a 18:00 y sábado de 9:00 a 14:30.</td></tr>
 </tbody></table></div>
 </div>
@@ -1383,7 +1388,8 @@ PAGINAS[EN_PROD] = _en_pagina(
     _en_empresa(_ISO_EN, _ALCANCE_EN), ("Products", "productos.html"), "Hello, I would like a quote for industrial chemicals.", servicio=False,
     extra_cotizar='<h2 class="h2-m">Supply</h2><ul class="lista-datos"><li>Liquid products are supplied in 4 L, 20 L, 200 L and 1,000 L containers, depending on the product.</li>'
                   "<li>Aerosols are sold by the box of 12.</li><li>Delivery in Saltillo, Ramos Arizpe and Monterrey; shipping by parcel carrier to other cities.</li>"
-                  "<li>The Safety Data Sheet (SDS, NOM-018-STPS-2015) is delivered with your purchase.</li></ul>")
+                  "<li>The Safety Data Sheet (SDS, NOM-018-STPS-2015) is delivered with your purchase, or beforehand on request. Technical data sheets are sent by e-mail on request.</li>"
+                  "<li>Electronic invoice (CFDI). Payment by bank transfer; credit subject to approval.</li></ul>")
 
 PAGINAS[EN_LIMP] = _en_pagina(
     EN_LIMP, "Industrial cleaning services in Saltillo, Mexico | Química Magna",
@@ -1430,7 +1436,7 @@ PAGINAS["cotizacion.html"] = ("Mi cotización | Química Magna de México",
 <div class="pila"><h1>Mi cotización</h1>
 <p class="texto-apoyo">Revise su lista, escriba su nombre y envíe la solicitud.</p>
 <div id="lista-cotizacion"></div></div>
-<div class="pila"><h2 class="h2-m">Sus datos</h2>""" + formulario(con_necesidad=False, con_lista=True, ayuda="Por ejemplo: para qué lo va a usar o a qué ciudad se envía.", campo="Comentarios") + """</div>
+<div class="pila"><h2 class="h2-m">Sus datos</h2>""" + formulario(con_necesidad=False, con_lista=True, ayuda="Por ejemplo: para qué lo va a usar, a qué ciudad se envía o si necesita la hoja de seguridad (HDS) o la ficha técnica.", campo="Comentarios") + """</div>
 </div>
 </section>
 """, None)
@@ -1636,7 +1642,8 @@ def main():
         "- Horario: lunes a viernes de 8:30 a 18:00; sábado de 9:00 a 14:30.\n"
         "- Entregas en Saltillo, Ramos Arizpe y Monterrey; envíos por paquetería a otras ciudades.\n"
         "- Los precios se dan por cotización, con respuesta en menos de 24 horas, en días hábiles.\n"
-        "- La hoja de datos de seguridad (HDS, NOM-018-STPS-2015) se entrega con la compra.\n\n"
+        "- La hoja de datos de seguridad (HDS, NOM-018-STPS-2015) se entrega con la compra, o antes a solicitud. La ficha técnica se envía a solicitud.\n"
+        "- Factura electrónica (CFDI). Pago por transferencia bancaria; crédito, previa autorización.\n\n"
         "## Productos\n\n" + _lista(productos_) + "\n## Servicios\n\n" + _lista(servicios_)
         + "\n## Empresa\n\n" + _lista(empresa_) + "\n## English\n\n" + _lista(list(EN_PARES)), encoding="utf-8")
     print("ok:", len(paginas), "páginas,", len(PRODUCTOS), "productos")
