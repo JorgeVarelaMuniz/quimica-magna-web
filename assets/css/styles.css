@@ -693,7 +693,7 @@ a[target="_blank"]:not(.btn):not(.whats-flotante)::after { content: " \2197"; co
 .detalle-pie .rutas { margin-top: 12px; }
 /* Páginas en inglés: un subtítulo que sigue a una lista, o a un párrafo de la misma columna, lleva su separación */
 html[lang="en"] .temas + .h2-m { margin-top: 40px; margin-bottom: var(--e-titulo); }
-html[lang="en"] .detalle-pie p + .h2-m { margin-top: 32px; }
+.detalle-pie p + .h2-m { margin-top: 32px; }
 html[lang="en"] .specs + .detalle-pie { margin-top: 32px; }
 .lista-datos { margin: 0 0 16px; padding-left: 20px; }
 .lista-datos li { padding: 4px 0; }

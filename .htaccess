@@ -30,6 +30,8 @@ ErrorDocument 404 /404.html
   # (hoy las dos responden con el mismo contenido). No toca sub.quimicamagna.com ni otras.
   RewriteCond %{HTTP_HOST} ^quimicamagna\.com$ [NC]
   RewriteRule ^(.*)$ https://www.quimicamagna.com/$1 [R=301,L]
+  # La carpeta con que se genera el sitio y sus notas no son para el público
+  RewriteRule ^(src/|README\.md$) - [R=404,L]
   RewriteRule ^empresa/?$ /nosotros.html [R=301,L,NE]
   RewriteRule ^contacto/?$ /contacto.html [R=301,L,NE]
   RewriteRule ^laboratorio\.html$ /analisis-de-agua.html [R=301,L,NE]

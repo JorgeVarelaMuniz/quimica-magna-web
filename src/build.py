@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "2026-12-25j"
+VERSION = "2026-12-25l"
 DOMINIO = "https://www.quimicamagna.com"
 
 # ---------- Datos: la única fuente es src/datos.json ----------
@@ -989,11 +989,18 @@ ENVIAR = {
 }
 
 
-def pie_servicio(enviar):
+# El alcance del certificado (44 100 16 61 0043) incluye el servicio de tratamiento de superficies; los demás servicios no se nombran en él
+CERTIFICADO_SUPERFICIES = ('<h2 class="h2-m">Certificación</h2><p>El servicio de tratamiento de superficies está incluido en el alcance de nuestra certificación ISO 9001:2015, por TÜV NORD. '
+                           '<a href="assets/docs/certificado-iso-9001-saltillo.pdf">Ver certificado (PDF)</a></p>'
+                           '<p class="rutas">Para el alta de proveedores, vea <a href="compras.html">Información para compras</a>.</p>')
+
+
+def pie_servicio(enviar, sid=""):
     """Información para cotizar, ubicación y horario: igual al final de todas las páginas de servicio."""
+    certificado = CERTIFICADO_SUPERFICIES if sid == "superficies" else ""
     return f"""<div class="dos-col detalle-pie">
 <div><h2 class="h2-m">Información para cotizar</h2><ul class="lista-datos">{"".join(f"<li>{x}</li>" for x in enviar)}</ul><p class="texto-apoyo">Cotización en menos de 24 horas, en días hábiles.</p></div>
-<div><h2 class="h2-m">Ubicación y horario</h2><p>Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila.<br>Lunes a viernes de 8:30 a 18:00 y sábado de 9:00 a 14:30.</p><p class="rutas"><a href="https://maps.app.goo.gl/XFxXaTPZkXpVosyT8">Cómo llegar</a></p></div>
+<div><h2 class="h2-m">Ubicación y horario</h2><p>Telares #130, Col. La Aurora, C.P. 25298, Saltillo, Coahuila.<br>Lunes a viernes de 8:30 a 18:00 y sábado de 9:00 a 14:30.</p><p class="rutas"><a href="https://maps.app.goo.gl/XFxXaTPZkXpVosyT8">Cómo llegar</a></p>{certificado}</div>
 </div>"""
 
 
@@ -1038,7 +1045,7 @@ def pagina_detalle(archivo):
 <div class="panel-cab"><div class="pila"><h1>{h1}</h1><p class="lead">{entrada}</p>{afin}</div>
 <a class="btn" href="contacto.html?servicio={quote(nombre)}&amp;tipo={quote(general[5])}">Pedir cotización</a></div>
 {"".join(bloque(b) for b in bloques).replace('<figure class="foto-serv"><img ', '<figure class="foto-serv"><img fetchpriority="high" ', 1)}
-{pie_servicio(enviar)}
+{pie_servicio(enviar, sid)}
 <div class="otros-servicios"><h2 class="h2-m">{"Otros tratamientos de superficies" if sid == "superficies" else "Otros servicios de agua"}</h2>{otros}</div>
 </div>
 </section>
@@ -1071,7 +1078,7 @@ def pagina_servicio(sid, nombre, img, unidad, desc, tipo, extra, items):
 <a class="btn" href="contacto.html?servicio={quote(nombre)}&amp;tipo={quote(tipo)}">Pedir cotización</a></div>
 <div class="temas">{"".join(item(it) for it in items)}</div>
 {ANTES_DESPUES if sid == "mantenimiento" else ""}
-{pie_servicio(ENVIAR[sid])}
+{pie_servicio(ENVIAR[sid], sid)}
 <div class="otros-servicios"><h2 class="h2-m">Otros servicios</h2>{otros}</div>
 </div>
 </section>
@@ -1130,7 +1137,7 @@ PAGINAS[GUIA] = ("Pavonado, zincado o tropicalizado: cuál elegir | Química Mag
 <a class="btn" href="contacto.html?servicio={quote("Tratamiento de superficies")}&amp;tipo={quote("Tratamiento de superficies")}">Pedir cotización</a></div>
 <table class="specs guia"><thead><tr><th scope="col">Lo que necesita</th><th scope="col">Tratamiento</th></tr></thead><tbody>{"".join(f'<tr><td>{n}</td><td><a href="{u}">{t}</a></td></tr>' for n, u, t in _GUIA_FILAS)}</tbody></table>
 <section class="preguntas guia-dudas"><h2 class="h2-m">Dudas comunes</h2><div>{"".join(f"<div><h3>{q}</h3><p>{a}</p></div>" for q, a in _GUIA_DUDAS)}</div></section>
-{pie_servicio(_PIEZAS)}
+{pie_servicio(_PIEZAS, "superficies")}
 </div>
 </section>
 """, [migas_ld(("Inicio", ""), ("Servicios", "servicios.html"), ("Tratamiento de superficies", "tratamiento-de-superficies.html"), ("Comparar tratamientos", GUIA)), preguntas_ld(_GUIA_DUDAS)],
@@ -1365,8 +1372,8 @@ _EN_CATS = [  # categoría: nombre en inglés, nombre en español, traducción d
     ("Solvents", "solventes", "Solvents for electrical equipment, penetrating oil, and paint and adhesive removers.", "solventes.html"),
     ("Automotive care", "cuidado automotriz", "Antifreeze, glass cleaner and protectants for dashboards, seats and tires.", "cuidado-automotriz.html"),
     ("Aerosols", "aerosoles", "Penetrating oil, dielectric cleaners, lithium grease, mold release agents and foaming cleaner.", "aerosoles.html"),
-    ("Disinfectants", "desinfectantes", "For disinfecting and sanitizing floors, surfaces, areas and hands.", "desinfectantes.html"),
-    ("Institutional cleaning", "limpieza institucional", "Products for floors, restrooms, carpets, laundry and hands, as well as disinfectants and air fresheners.", "limpieza-institucional.html"),
+    ("Disinfectants", "desinfectantes", "For disinfecting and sanitizing floors, surfaces and work areas.", "desinfectantes.html"),
+    ("Institutional cleaning", "limpieza institucional", "Products for floors, restrooms, carpets and laundry, as well as disinfectants and air fresheners.", "limpieza-institucional.html"),
     ("Water treatment chemicals", "químicos para tratamiento de agua", "For cooling towers, closed loops, reverse osmosis and wastewater.", "quimicos-para-tratamiento-de-agua.html"),
     ("Pool chemicals", "albercas", "Chlorine, algaecides, clarifiers and pH control.", "albercas.html"),
 ]
@@ -1505,7 +1512,9 @@ def main():
                "  # Una sola dirección para Google: quimicamagna.com (sin www) pasa a https://www.quimicamagna.com",
                "  # (hoy las dos responden con el mismo contenido). No toca sub.quimicamagna.com ni otras.",
                "  RewriteCond %{HTTP_HOST} ^quimicamagna\\.com$ [NC]",
-               "  RewriteRule ^(.*)$ https://www.quimicamagna.com/$1 [R=301,L]"]
+               "  RewriteRule ^(.*)$ https://www.quimicamagna.com/$1 [R=301,L]",
+               "  # La carpeta con que se genera el sitio y sus notas no son para el público",
+               "  RewriteRule ^(src/|README\\.md$) - [R=404,L]"]
         viejas = [
             (r"^empresa/?$", "nosotros.html"),
             (r"^contacto/?$", "contacto.html"),
@@ -1632,6 +1641,7 @@ def main():
 
     productos_ = ["productos.html"] + [a for a in paginas if '"ItemList"' in _tipos(a) and a != "productos.html"]
     servicios_ = ["servicios.html"] + [a for a in paginas if '"Service"' in _tipos(a) and a not in EN_PARES]
+    servicios_.insert(servicios_.index("tratamiento-de-superficies.html") + 1, GUIA)
     empresa_ = [a for a in ("nosotros.html", "contacto.html", "compras.html", "preguntas-frecuentes.html") if a in paginas]
     (RAIZ / "llms.txt").write_text(
         "# Química Magna de México\n\n"
