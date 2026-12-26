@@ -963,8 +963,8 @@ DETALLES = {
             ("tipos-de-agua", "Tipos de agua", None, [
                 ("Agua destilada", "Se obtiene al evaporar el agua y volver a condensarla, lo que la separa de sus sales y minerales."),
                 # Confirmado por la empresa el 24 dic 2026 (no viene en el catálogo 2026), con sus cuatro presentaciones
-                ("Agua desionizada", "También se conoce como agua desmineralizada. Pasa por resinas de intercambio iónico que retienen las sales disueltas. En galón de 4 L, porrón de 20 L, tambo de 200 L y contenedor de 1,000 L."),
-                ("Agua de ósmosis", "Pasa a presión por una membrana que retiene la mayor parte de las sales disueltas."),
+                ("Agua desionizada", "Agua a la que se le retiran las sales disueltas. En galón de 4 L, porrón de 20 L, tambo de 200 L y contenedor de 1,000 L."),
+                ("Agua de ósmosis", "También se conoce como agua desmineralizada. Pasa a presión por una membrana que retiene la mayor parte de las sales disueltas."),
                 ("Agua suavizada", "Se le retiran el calcio y el magnesio, los minerales que forman el sarro.")]),
             ("consumibles", "Consumibles", None, [
                 ("Sal en pellet", "Para regenerar suavizadores de agua."),
